@@ -27,6 +27,8 @@ No active GPU run.
 
 ## Done
 
+- T-11 Updated [Cell 6](stage1_cpu_llm_validation.ipynb) to reduce CUDA fragmentation after an L4 load failed. Eleven [offline checks](test_stage1.py) and a miniature CPU run passed. Full L4 validation remains in T-03. 2026-12-28.
+
 - T-10 Isolated the Test 2 loader, checked 4-bit expert conversion and tested a small CPU Qwen MoE with a drafter. Nine [offline tests](test_stage1.py) passed on 2026-12-28.
 
 - T-09 Fixed busy-port startup and preserved downloads after failures. Seven [offline tests](test_stage1.py) passed on 2026-12-28.

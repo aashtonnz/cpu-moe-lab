@@ -21,7 +21,7 @@ A weak Q4 baseline can make relative thresholds easy to meet. Inspect absolute s
 
 ## R-5 GPU memory or disk may run out
 
-The first Pro attempt stopped during device placement after downloading the target. The pinned loader checks memory before loading and verifies quantisation. Confirm 18,432 four-bit expert projections on the full target and check whether the drafter fits (T-03).
+The pinned loader reached 9 of 16 shards on an L4 with 21.7 GiB initially free, then ran out of memory with 11.92 GiB reserved but unused. The revised worker skips bulk preallocation and requests expandable CUDA segments. Confirm 18,432 four-bit expert projections on the full target and check whether the drafter fits (T-03).
 
 ## Settled
 

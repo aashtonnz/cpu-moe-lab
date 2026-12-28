@@ -135,3 +135,36 @@ HTTPServer(('127.0.0.1', int(sys.argv[-1])), Handler).serve_forever()
         target.model.layers[-1].mlp.experts[0].down_proj = object()
         with self.assertRaisesRegex(RuntimeError, "down_proj"):
             check(target, FourBit)
+
+    def test_router_allocator_is_child_only(self):
+        parent = {"PYTORCH_CUDA_ALLOC_CONF": "backend:cudaMallocAsync",
+                  "HF_ENABLE_PARALLEL_LOADING": "true", "HF_HOME": "/test-cache"}
+        original = parent.copy()
+        child = self.ns["router_worker_env"](parent)
+        self.assertEqual(parent, original)
+        self.assertEqual(child["HF_HOME"], parent["HF_HOME"])
+        for key in ("PYTORCH_CUDA_ALLOC_CONF", "PYTORCH_ALLOC_CONF"):
+            self.assertEqual(child[key], "expandable_segments:True")
+        self.assertEqual(child["HF_ENABLE_PARALLEL_LOADING"], "false")
+
+    def test_skip_warmup_only_during_target_load(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        warmup = Mock()
+        utils = SimpleNamespace(caching_allocator_warmup=warmup)
+
+        def loader(name, **kw):
+            utils.caching_allocator_warmup(None, {}, None)
+            if name == "fail":
+                raise MemoryError()
+            return name, kw
+
+        load = self.ns["load_router_target"]
+        result = load(utils, loader, "target", device_map={"": 0}, quantization_config="nf4")
+        self.assertEqual(result, ("target", {"device_map": {"": 0}, "quantization_config": "nf4"}))
+        self.assertIs(utils.caching_allocator_warmup, warmup)
+        with self.assertRaises(MemoryError):
+            load(utils, loader, "fail")
+        self.assertIs(utils.caching_allocator_warmup, warmup)
+        warmup.assert_not_called()

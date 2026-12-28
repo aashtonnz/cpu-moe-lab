@@ -16,6 +16,8 @@ Keep the original runtime connected. Copy the updated Cell 6 into the existing n
 
 Cell 6 runs Transformers 4.57.6 in a separate process. This version exposes Qwen's expert projections as individual linear layers that bitsandbytes can quantise. The worker uses the runtime's PyTorch and bitsandbytes. It checks free GPU memory before loading and verifies the expert projections before tracing. The Pro estimate of 18 GiB free is a starting point. Peak usage depends on the runtime. If only the drafter runs out of GPU memory, the notebook keeps the traces and labels the forecast's acceptance rate as assumed.
 
+On an L4, a load can run out of memory even when PyTorch reports several GiB reserved but unused. The worker now enables expandable CUDA segments, loads shards serially and skips the target loader’s initial bulk reservation. Look for `Target loaded` followed by `Verified 18432 four-bit expert projections` on the Pro profile. Wait for the Test 2 JSON to be saved before running Cell 7. If loading still fails, save the Test 1 JSON before changing runtimes.
+
 ## Interpret the results
 
 - Compare each quantisation with Q4. A candidate must retain at least 85% of the Q4 pass rate with at most 10% loops. Check absolute scores too.
