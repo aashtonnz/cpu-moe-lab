@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [rule repair study](concepts/repair/README.md) recovered positive decisions after failed checks. A third route or two independent exceptions can still defeat the learner. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
+The [rule learning study](concepts/growth/README.md) learned new decision branches. Gains on harder tasks depended on extra questions and the combined method withheld many familiar exceptions. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-75 Test whether counterexamples can trigger a new alternative or a separate exception. Use fresh subjects and measure recovered decisions, missed exceptions, new errors and teaching costs against the current approach.
+- T-78 Compare strategies for choosing high-value questions with the same small budget. Set a separate minimum for rare exceptions. Measure actual spending, errors and withheld answers on fresh subjects.
 
 ## Later / ideas
 
@@ -36,6 +36,10 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-77 Tested a switch to learned diagrams when the old explanations fail. Fresh harder problems had 40 errors against 398, with 3,072 follow-ups against 563. At matched spending the balanced scores nearly tied. 2026-12-28.
+- T-76 Replayed both solvers on the same answers. New questions disproved every old explanation on the 24 harder problems by 128 attempts. 2026-12-28.
+- T-75 Learned decision branches from contrasting examples. The diagram passed the harder test and failed both familiar task checks. 2026-12-28.
 
 - T-74 Tested additional checks on the same subjects. Random checks prevented 490 of 526 errors and withheld 4,306 correct decisions. 2026-12-28.
 - T-73 Fixed stalled question search by charging a check and moving to a fresh batch. Replayed all original traces. 2026-12-28.

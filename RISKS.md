@@ -93,6 +93,10 @@ The [targeted check](concepts/design/README.md) exposed missing conditions but l
 
 The [rule repair study](concepts/repair/README.md) recovered 99.26% of withheld positives on covered tasks while leaving 43 of 70 actual exceptions unresolved at the same budget. On harder tasks it added 522 errors. Measure exceptions and affirmative decisions separately on new problems, including ones the learner cannot express (T-72 to T-75).
 
+## R-26 More teaching can look like a better learning method
+
+In the [rule learning study](concepts/growth/README.md), the combined learner gained 28.15 balanced points on fresh harder problems while using 5.5 times as many follow-ups. Matching actual counts erased the gain. It withheld 40 of 65 familiar exceptions even with the larger budget. Compare matched costs and report rare exceptions separately. Random rules also require rapidly growing amounts of evidence (T-78).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
