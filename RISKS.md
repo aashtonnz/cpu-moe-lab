@@ -149,6 +149,10 @@ A later layer can reverse a confident prediction. Measuring when the final token
 
 A fixed state may preserve the old answer after a correction or forget the original fact as unrelated text intervenes. Include unchanged cases as well as replacements and withdrawals, record distances and grade both parts of a pair. Compare the same model settings and count visible tokens with a common tokenizer (T-96).
 
+## R-40 Parallel words can contradict each other or require repeated work
+
+A model filling blanks together can make mutually inconsistent choices. Counting all guesses as output inflates speed. Record each pass, how many positions it finalises, the first stable text and how often changes to the prompt produce the right new explanation (T-97).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

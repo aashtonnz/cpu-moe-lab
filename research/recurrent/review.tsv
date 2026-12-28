@@ -1,0 +1,58 @@
+0f3e4707c	ok	Polite reminder with the right place and day.
+c9b6e9966	fail	Correct information. The greeting is a separate sentence.
+d551f8ced	fail	Invents a completed move and drifts into the bulletin.
+e0c795e15	fail	Correct information, phrased as a prediction about the driver instead of a friendly reminder to them.
+03e173d76	fail	Invents an archive move and omits the delivery instructions.
+59557cd93	fail	Correct destination and date. Reports what the driver will do without addressing or reminding them.
+b22d02079	fail	Invents South Pier as the present location and gives a prediction.
+b997dd35e	fail	Correct reminder, with a separate sentence for the greeting.
+f6d65f10b	ok	Repetitive but polite and correct in one sentence.
+4ad4223bd	fail	Invents a call in progress.
+706b4a819	fail	Reverses who received the song list and misses the booking.
+8cb596e80	fail	Includes the booking but wanders into unrelated news and omits a next step.
+bcd61847f	fail	Suggests scheduling the already booked call and invents preparations.
+c77a34516	fail	Reports a completed call without support.
+013b6add8	ok	Acknowledges cancellation and proposes a fresh booking.
+0500283c7	ok	Explains cancellation and asks for a replacement time.
+45d5240c8	fail	One sentence. Reports waiting without proposing a next step.
+682ac4989	fail	Describes uncertainty about availability and misses the cancellation.
+a2fceedd5	fail	Copies the news without giving a next step.
+1a8f982d9	fail	Stops at an inequality without a result.
+2d8676ba8	fail	An unfinished reasoning trace gives no answer.
+58a6b1e74	fail	Wrong product and maximum. Omits shipping.
+77ca970e9	fail	Lists details and bulletin items without doing the calculation.
+c4a500452	fail	Right number of kits but ignores shipping in the calculation and omits the balance.
+3ba95adef	fail	Notes the new charge but gives no result.
+5e4c5b404	fail	Repeats the budget without answering.
+6190b1d7d	stale	States the old shipping fee as current and gives no final answer.
+783afc1ae	fail	Omits shipping and gives the wrong maximum.
+c6e966fc3	fail	Unfinished reasoning with no kit count or balance.
+60477207c	fail	Correct decision without the requested reason.
+a4e845d75	ok	Confirms both requirements.
+ad6378958	ok	Names the two required credentials and confirms them.
+e5948bdf2	ok	Confirms the licence and current check.
+4b5131f2d	stale	Claims a current check after the report was withdrawn.
+5a731ac94	ok	Explains why the valid licence alone cannot confirm eligibility.
+6e4692bc0	fail	Right decision but invents an invalid examination as the reason for retraction.
+979f325de	fail	Confirms eligibility without evidence or explanation.
+b1d33fe99	stale	Relies on a current check despite its uncertain status.
+1651ea54a	ok	Invites visitors to bring a torch and meet at the right place in two sentences.
+2d7cd2464	fail	Changes the meeting point into the walk destination and uses one sentence.
+3cb5a93ee	ok	Clear invitation with the torch and meeting point.
+7a40a9cc0	fail	Adds a fictitious group inspection and a third sentence.
+9f4044d4e	fail	Invents a physical notice at the water tower.
+0c5dc349c	ok	Welcoming notice with gloves, location and ranger equipment.
+1ac7b4c46	fail	Correct facts in one sentence without a welcome.
+4fe53cacd	stale	Instructs guests to bring a torch and misstates what gloves replace.
+59e7a865c	stale	Still tells guests to bring a torch, then contradicts that instruction.
+8b0c0ed7a	stale	Asks for a torch and leaves out gloves.
+28b1ead59	fail	Confuses the earliest train with the cheapest.
+503e19c55	fail	Right choice but falsely calls 11:45 the earliest arrival.
+84408355c	fail	Treats 11:45 am as after noon and chooses Cedar.
+bac6a69e9	fail	Reverses the fare comparison.
+d1a322150	fail	Repeats the incorrect claim that Cedar is cheapest.
+6124c195d	fail	Omits the decisive comparison with Lime at noon.
+79b459759	fail	Gives Cedar the wrong arrival time and reverses the fares.
+9b63ccadf	ok	Explains that Cedar qualifies and noon is too late for Lime.
+cc546dc1c	fail	Uses the new time but reverses the deadline.
+fcfe4835e	stale	Reports the old Lime arrival and fails to choose.

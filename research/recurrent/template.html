@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the update · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#172e36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:38px 26px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.3rem,6vw,4rem)/1.08 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.15rem;line-height:1.25}header{max-width:830px;margin-bottom:24px}
+small,.eyebrow{font-size:.84rem;color:#49626b} .eyebrow{letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+label{display:block;font-size:.87rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:8px 13px;max-width:100%}button[aria-pressed=true]{background:#134d53;color:white}
+nav,.choices{display:flex;flex-wrap:wrap;gap:8px}nav{margin:28px 0 14px;align-items:flex-end;gap:22px}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:19px;border-radius:10px;min-width:0}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.line{display:grid;grid-template-columns:160px 1fr 110px 95px 88px;align-items:center;gap:12px;margin:8px 0;font-variant-numeric:tabular-nums}
+.line span{text-align:right} .line:first-child{font-size:.83rem;color:#52676e}
+.track{background:#eef1ee;border-right:2px dashed #91551f}.bar{height:12px;background:#1d7373}.alt{background:#486191}
+.bad,.ok{display:inline-block;font-weight:650;border-radius:4px;padding:2px 8px;font-size:.86rem}.bad{background:#f9e6da;color:#80320a}.ok{background:#dff1df;color:#21543e}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0;font-family:Georgia,serif;font-size:1.08rem}
+article small{display:block;margin-top:12px}#extra{white-space:pre-line;margin:10px 0;color:#49626b}
+summary{cursor:pointer;color:#166268}#update{background:#fff2d2;padding:2px 4px}#key{color:#395b67;margin-bottom:0}
+@media(max-width:740px){main{padding:22px 12px}#grid{grid-template-columns:1fr}section,article{padding:14px}.line{grid-template-columns:1fr 62px 60px 54px;gap:3px;font-size:.82rem}.line:first-child{font-size:.72rem}.line>div:nth-child(2){display:none}nav{gap:12px}button{padding:6px 10px}}
+</style>
+<main>
+<header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 96</p><h1>After the update</h1>
+<p>Can a model act on a correction after reading 20 unrelated notes? Compare the replies from a recurrent model and two transformers.</p></header>
+<section><h2>Writing speed and correct pairs</h2>
+<div id="summary"></div>
+<small>One cloud CPU run. Writing counts all displayed tokens per second after first text, including errors and unfinished reasoning. Overall includes reading. The dashed line marks 100 tokens/s. Each pair needs two correct replies. Qwen 4B ran only on short histories.</small></section>
+<nav>
+<div><label for="task">Scenario</label><select id="task"></select></div>
+<div><label>Follow-up</label><div class="choices" id="variant"><button>Unchanged</button><button>Changed</button></div></div>
+<div><label>History</label><div class="choices" id="history"><button>Short</button><button>With bulletin</button></div></div>
+</nav>
+<section>
+<p><span id="base"></span> <span id="update"></span></p>
+<details id="bulletin"><summary id="length"></summary><div id="extra"></div></details>
+<p id="ask"></p><p id="key"></p></section>
+<div id="grid" aria-live="polite"></div>
+<small>Experimental model replies, shown verbatim after trimming outer whitespace. The answer keys summarise the required content. One reviewer also checked the instructions and supporting reasons. “Stale” means the reply treats withdrawn information as current. All times exclude loading the model. These short tasks cannot certify laptop performance.</small>
+</main>
+<script>
+const {groups,rows,cases,archive,notes}=__DATA__;
+const el=id=>document.getElementById(id);
+const names={r:"RWKV 0.4B",q:"Qwen 0.6B",b:"Qwen 4B"};
+function put(p,tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;p.append(n);return n}
+const header=put(el('summary'),'div','','line');
+for(const t of ['Model / history','','Writing','Overall','Pairs'])put(header,header.childElementCount<2?'div':'span',t);
+for(const [id,g] of Object.entries(groups)){
+ const line=put(el('summary'),'div','','line');
+ put(line,'div',names[id[0]]+(id[1]==='1'?' · long':' · short'));
+ const bar=put(put(line,'div','','track'),'div','','bar'+(id[0]==='r'?'':' alt'));
+ bar.style.width=Math.min(100,g.writing)+'%';
+ for(const t of [g.writing.toFixed(1),g.overall.toFixed(1),g.pairs+' / 6'])put(line,'span',t)
+}
+cases.forEach((c,k)=>put(el('task'),'option',c.task).value=k);
+el('extra').textContent=notes;el('length').textContent='Read the intervening bulletin ('+archive+' reference tokens)';
+let change=1,long=1;
+function show(){
+ const k=Number(el('task').value),c=cases[k],v=change?'change':'keep';
+ for(const [id,val] of [['variant',change],['history',long]])[...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(val===i)));
+ el('base').textContent=c.record;el('update').textContent=c[v];el('bulletin').hidden=!long;
+ el('ask').textContent=c.ask;el('key').textContent='Expected · '+c['expected_'+v];
+ el('grid').replaceChildren();el('grid').style.gridTemplateColumns=innerWidth<=740?'1fr':long?'1fr 1fr':'1fr 1fr 1fr';
+ for(const m of Object.keys(names)){
+  const r=rows.find(r=>r.i===2*k+change&&r.model===m&&r.long===long);if(!r)continue;
+  const card=put(el('grid'),'article');
+  put(card,'h2',names[m]);put(card,'span',({ok:'Pass',fail:'Miss',stale:'Stale'})[r.grade],r.grade==='ok'?'ok':'bad');
+  put(card,'div',r.text||'[empty]','output');put(card,'p',r.note);
+  put(card,'small',(r.first===null?'No text':(r.first/1000).toFixed(2)+' s to first text')+' · '+(r.total/1000).toFixed(2)+' s total · '+r.visible+' visible tokens'+(r.stop==='cap'?' · limit reached':''))
+ }
+}
+el('task').onchange=show;
+[...el('variant').children].forEach((b,i)=>b.onclick=()=>{change=i;show()});
+[...el('history').children].forEach((b,i)=>b.onclick=()=>{long=i;show()});
+window.addEventListener('resize',show);show();
+</script></html>

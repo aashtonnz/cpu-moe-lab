@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [depth study](research/depth/README.md) found little opportunity to skip late layers. Compare a pretrained recurrent alternative at realistic context lengths.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [recurrent model](research/recurrent/README.md) preserved speed better than accuracy. Test whether a pretrained model can fill several positions of an answer in one pass.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-96 Test an available pretrained recurrent language model against a transformer on unseen changed facts, reasoning and original writing. Compare short and long histories, charge for reading them and check whether updates displace obsolete facts. Record model revisions, visible token rates and quality on the same settings. Stop if either quality or speed makes the route unpromising.
+- T-97 Test a pretrained block diffusion model that can write several tokens together. Validate the decoding procedure on a separate example. Compare conservative and aggressive filling against a serial model on fresh changed facts, reasoning and writing. Account for all repeated work, delayed output and answer quality. Stop if even an optimistic pass budget cannot approach the target on this CPU.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-96 [Tested RWKV7-G1](research/recurrent/README.md) on 12 short requests and the same requests after 20 unrelated notes. Writing fell from 47.99 to 44.64 tokens/s. Acceptable answers fell from three to zero. Stopped the tested setup. 2026-12-28.
 
 - T-95 [Inspected all 36 layers](research/depth/README.md) at 484 decisions. The median first match after the prompt was layer 30. A real 24-layer model differed on every response. Even perfect hindsight projected just 14.68 tokens/s. Stopped the tested design. 2026-12-28.
 
