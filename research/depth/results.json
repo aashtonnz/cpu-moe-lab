@@ -1,0 +1,1863 @@
+{
+  "groups": {
+    "all": {
+      "base": {
+        "choices": 484,
+        "visible": 478,
+        "post_first_visible": 466,
+        "decode_ms": 39192.9622,
+        "first_ms": 15812.846,
+        "all_s": 55.0058,
+        "rate": 11.89,
+        "per_step": 83.0359,
+        "overall": 8.69,
+        "median_first_ms": 1330.893,
+        "stopped": 6
+      },
+      "shallow": {
+        "choices": 398,
+        "visible": 392,
+        "post_first_visible": 380,
+        "decode_ms": 24330.5664,
+        "first_ms": 11151.3072,
+        "all_s": 35.4819,
+        "rate": 15.618,
+        "per_step": 63.0326,
+        "overall": 11.048,
+        "median_first_ms": 910.198,
+        "stopped": 6
+      },
+      "steps": 472,
+      "n": 12,
+      "avg_first": 29.1547,
+      "median_first": 30.0,
+      "avg_stable": 30.7161,
+      "median_stable": 31.0,
+      "reversals": 131,
+      "no_early": 26,
+      "optimistic_gain": 1.2348,
+      "optimistic_rate": 14.682,
+      "one_head_rate": 14.26,
+      "block_ms": 2.01633,
+      "layers": [
+        {
+          "layer": 1,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 2,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 3,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 4,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 5,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 6,
+          "agree": 1,
+          "first": 1,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 7,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 8,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 9,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 10,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 11,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 12,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 13,
+          "agree": 2,
+          "first": 1,
+          "stable": 0,
+          "reversed": 2
+        },
+        {
+          "layer": 14,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 15,
+          "agree": 3,
+          "first": 1,
+          "stable": 1,
+          "reversed": 2
+        },
+        {
+          "layer": 16,
+          "agree": 2,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 17,
+          "agree": 5,
+          "first": 2,
+          "stable": 1,
+          "reversed": 3
+        },
+        {
+          "layer": 18,
+          "agree": 9,
+          "first": 6,
+          "stable": 1,
+          "reversed": 6
+        },
+        {
+          "layer": 19,
+          "agree": 10,
+          "first": 5,
+          "stable": 1,
+          "reversed": 6
+        },
+        {
+          "layer": 20,
+          "agree": 13,
+          "first": 5,
+          "stable": 2,
+          "reversed": 7
+        },
+        {
+          "layer": 21,
+          "agree": 20,
+          "first": 6,
+          "stable": 2,
+          "reversed": 12
+        },
+        {
+          "layer": 22,
+          "agree": 28,
+          "first": 8,
+          "stable": 8,
+          "reversed": 12
+        },
+        {
+          "layer": 23,
+          "agree": 41,
+          "first": 16,
+          "stable": 12,
+          "reversed": 13
+        },
+        {
+          "layer": 24,
+          "agree": 66,
+          "first": 29,
+          "stable": 16,
+          "reversed": 22
+        },
+        {
+          "layer": 25,
+          "agree": 83,
+          "first": 26,
+          "stable": 18,
+          "reversed": 21
+        },
+        {
+          "layer": 26,
+          "agree": 106,
+          "first": 21,
+          "stable": 13,
+          "reversed": 31
+        },
+        {
+          "layer": 27,
+          "agree": 139,
+          "first": 36,
+          "stable": 25,
+          "reversed": 39
+        },
+        {
+          "layer": 28,
+          "agree": 167,
+          "first": 39,
+          "stable": 28,
+          "reversed": 39
+        },
+        {
+          "layer": 29,
+          "agree": 190,
+          "first": 26,
+          "stable": 25,
+          "reversed": 37
+        },
+        {
+          "layer": 30,
+          "agree": 235,
+          "first": 52,
+          "stable": 52,
+          "reversed": 30
+        },
+        {
+          "layer": 31,
+          "agree": 264,
+          "first": 26,
+          "stable": 39,
+          "reversed": 20
+        },
+        {
+          "layer": 32,
+          "agree": 303,
+          "first": 27,
+          "stable": 41,
+          "reversed": 18
+        },
+        {
+          "layer": 33,
+          "agree": 351,
+          "first": 38,
+          "stable": 47,
+          "reversed": 19
+        },
+        {
+          "layer": 34,
+          "agree": 379,
+          "first": 35,
+          "stable": 40,
+          "reversed": 7
+        },
+        {
+          "layer": 35,
+          "agree": 425,
+          "first": 40,
+          "stable": 53,
+          "reversed": 0
+        },
+        {
+          "layer": 36,
+          "agree": 472,
+          "first": 26,
+          "stable": 47,
+          "reversed": 0
+        }
+      ],
+      "identical": 0,
+      "prefix_median": 0.0,
+      "prefix_disagree": 0,
+      "prefix_tests": 16
+    },
+    "prose": {
+      "base": {
+        "choices": 176,
+        "visible": 174,
+        "post_first_visible": 170,
+        "decode_ms": 13720.9782,
+        "first_ms": 4661.9171,
+        "all_s": 18.3829,
+        "rate": 12.39,
+        "per_step": 79.7731,
+        "overall": 9.465,
+        "median_first_ms": 1129.336,
+        "stopped": 2
+      },
+      "shallow": {
+        "choices": 129,
+        "visible": 127,
+        "post_first_visible": 123,
+        "decode_ms": 7777.0376,
+        "first_ms": 3063.0824,
+        "all_s": 10.8401,
+        "rate": 15.816,
+        "per_step": 62.2163,
+        "overall": 11.716,
+        "median_first_ms": 753.34,
+        "stopped": 2
+      },
+      "steps": 172,
+      "n": 4,
+      "avg_first": 30.1453,
+      "median_first": 31.0,
+      "avg_stable": 31.8547,
+      "median_stable": 33.0,
+      "reversals": 55,
+      "no_early": 10,
+      "optimistic_gain": 1.1942,
+      "optimistic_rate": 14.796,
+      "one_head_rate": 14.429,
+      "block_ms": 1.92569,
+      "layers": [
+        {
+          "layer": 1,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 2,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 3,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 4,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 5,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 6,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 7,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 8,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 9,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 10,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 11,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 12,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 13,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 14,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 15,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 16,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 17,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 18,
+          "agree": 3,
+          "first": 3,
+          "stable": 0,
+          "reversed": 3
+        },
+        {
+          "layer": 19,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 20,
+          "agree": 2,
+          "first": 1,
+          "stable": 1,
+          "reversed": 1
+        },
+        {
+          "layer": 21,
+          "agree": 3,
+          "first": 1,
+          "stable": 0,
+          "reversed": 2
+        },
+        {
+          "layer": 22,
+          "agree": 4,
+          "first": 1,
+          "stable": 1,
+          "reversed": 2
+        },
+        {
+          "layer": 23,
+          "agree": 9,
+          "first": 5,
+          "stable": 3,
+          "reversed": 4
+        },
+        {
+          "layer": 24,
+          "agree": 16,
+          "first": 9,
+          "stable": 5,
+          "reversed": 6
+        },
+        {
+          "layer": 25,
+          "agree": 23,
+          "first": 9,
+          "stable": 5,
+          "reversed": 8
+        },
+        {
+          "layer": 26,
+          "agree": 33,
+          "first": 11,
+          "stable": 4,
+          "reversed": 14
+        },
+        {
+          "layer": 27,
+          "agree": 36,
+          "first": 9,
+          "stable": 3,
+          "reversed": 14
+        },
+        {
+          "layer": 28,
+          "agree": 48,
+          "first": 11,
+          "stable": 9,
+          "reversed": 17
+        },
+        {
+          "layer": 29,
+          "agree": 59,
+          "first": 9,
+          "stable": 7,
+          "reversed": 21
+        },
+        {
+          "layer": 30,
+          "agree": 65,
+          "first": 16,
+          "stable": 11,
+          "reversed": 16
+        },
+        {
+          "layer": 31,
+          "agree": 75,
+          "first": 9,
+          "stable": 16,
+          "reversed": 10
+        },
+        {
+          "layer": 32,
+          "agree": 92,
+          "first": 10,
+          "stable": 16,
+          "reversed": 11
+        },
+        {
+          "layer": 33,
+          "agree": 114,
+          "first": 18,
+          "stable": 21,
+          "reversed": 12
+        },
+        {
+          "layer": 34,
+          "agree": 128,
+          "first": 19,
+          "stable": 20,
+          "reversed": 6
+        },
+        {
+          "layer": 35,
+          "agree": 150,
+          "first": 21,
+          "stable": 28,
+          "reversed": 0
+        },
+        {
+          "layer": 36,
+          "agree": 172,
+          "first": 10,
+          "stable": 22,
+          "reversed": 0
+        }
+      ],
+      "identical": 0,
+      "prefix_median": 0.0,
+      "prefix_disagree": 0,
+      "prefix_tests": 5
+    },
+    "code": {
+      "base": {
+        "choices": 150,
+        "visible": 147,
+        "post_first_visible": 143,
+        "decode_ms": 12475.4331,
+        "first_ms": 4962.9114,
+        "all_s": 17.4383,
+        "rate": 11.463,
+        "per_step": 85.4482,
+        "overall": 8.43,
+        "median_first_ms": 1260.918,
+        "stopped": 3
+      },
+      "shallow": {
+        "choices": 152,
+        "visible": 150,
+        "post_first_visible": 146,
+        "decode_ms": 9126.6829,
+        "first_ms": 3572.6661,
+        "all_s": 12.6993,
+        "rate": 15.997,
+        "per_step": 61.6668,
+        "overall": 11.812,
+        "median_first_ms": 864.683,
+        "stopped": 2
+      },
+      "steps": 146,
+      "n": 4,
+      "avg_first": 28.8767,
+      "median_first": 29.0,
+      "avg_stable": 30,
+      "median_stable": 30.0,
+      "reversals": 32,
+      "no_early": 6,
+      "optimistic_gain": 1.2467,
+      "optimistic_rate": 14.29,
+      "one_head_rate": 13.872,
+      "block_ms": 2.08333,
+      "layers": [
+        {
+          "layer": 1,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 2,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 3,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 4,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 5,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 6,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 7,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 8,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 9,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 10,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 11,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 12,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 13,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 14,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 15,
+          "agree": 1,
+          "first": 1,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 16,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 17,
+          "agree": 3,
+          "first": 2,
+          "stable": 1,
+          "reversed": 2
+        },
+        {
+          "layer": 18,
+          "agree": 3,
+          "first": 2,
+          "stable": 0,
+          "reversed": 2
+        },
+        {
+          "layer": 19,
+          "agree": 5,
+          "first": 3,
+          "stable": 0,
+          "reversed": 4
+        },
+        {
+          "layer": 20,
+          "agree": 3,
+          "first": 0,
+          "stable": 0,
+          "reversed": 2
+        },
+        {
+          "layer": 21,
+          "agree": 7,
+          "first": 2,
+          "stable": 2,
+          "reversed": 4
+        },
+        {
+          "layer": 22,
+          "agree": 12,
+          "first": 3,
+          "stable": 5,
+          "reversed": 4
+        },
+        {
+          "layer": 23,
+          "agree": 15,
+          "first": 4,
+          "stable": 3,
+          "reversed": 4
+        },
+        {
+          "layer": 24,
+          "agree": 23,
+          "first": 8,
+          "stable": 4,
+          "reversed": 8
+        },
+        {
+          "layer": 25,
+          "agree": 25,
+          "first": 7,
+          "stable": 5,
+          "reversed": 5
+        },
+        {
+          "layer": 26,
+          "agree": 30,
+          "first": 5,
+          "stable": 5,
+          "reversed": 5
+        },
+        {
+          "layer": 27,
+          "agree": 44,
+          "first": 11,
+          "stable": 11,
+          "reversed": 8
+        },
+        {
+          "layer": 28,
+          "agree": 58,
+          "first": 19,
+          "stable": 14,
+          "reversed": 8
+        },
+        {
+          "layer": 29,
+          "agree": 67,
+          "first": 10,
+          "stable": 11,
+          "reversed": 6
+        },
+        {
+          "layer": 30,
+          "agree": 78,
+          "first": 11,
+          "stable": 14,
+          "reversed": 3
+        },
+        {
+          "layer": 31,
+          "agree": 92,
+          "first": 11,
+          "stable": 15,
+          "reversed": 2
+        },
+        {
+          "layer": 32,
+          "agree": 104,
+          "first": 10,
+          "stable": 11,
+          "reversed": 3
+        },
+        {
+          "layer": 33,
+          "agree": 117,
+          "first": 13,
+          "stable": 14,
+          "reversed": 2
+        },
+        {
+          "layer": 34,
+          "agree": 124,
+          "first": 8,
+          "stable": 9,
+          "reversed": 0
+        },
+        {
+          "layer": 35,
+          "agree": 138,
+          "first": 10,
+          "stable": 14,
+          "reversed": 0
+        },
+        {
+          "layer": 36,
+          "agree": 146,
+          "first": 6,
+          "stable": 8,
+          "reversed": 0
+        }
+      ],
+      "identical": 0,
+      "prefix_median": 1.0,
+      "prefix_disagree": 0,
+      "prefix_tests": 7
+    },
+    "reason": {
+      "base": {
+        "choices": 158,
+        "visible": 157,
+        "post_first_visible": 153,
+        "decode_ms": 12996.5509,
+        "first_ms": 6188.0176,
+        "all_s": 19.1846,
+        "rate": 11.772,
+        "per_step": 84.3932,
+        "overall": 8.184,
+        "median_first_ms": 1562.579,
+        "stopped": 1
+      },
+      "shallow": {
+        "choices": 117,
+        "visible": 115,
+        "post_first_visible": 111,
+        "decode_ms": 7426.8459,
+        "first_ms": 4515.5587,
+        "all_s": 11.9424,
+        "rate": 14.946,
+        "per_step": 65.7243,
+        "overall": 9.63,
+        "median_first_ms": 1130.81,
+        "stopped": 2
+      },
+      "steps": 154,
+      "n": 4,
+      "avg_first": 28.3117,
+      "median_first": 29.0,
+      "avg_stable": 30.1234,
+      "median_stable": 30.0,
+      "reversals": 44,
+      "no_early": 10,
+      "optimistic_gain": 1.2716,
+      "optimistic_rate": 14.969,
+      "one_head_rate": 14.482,
+      "block_ms": 2.05403,
+      "layers": [
+        {
+          "layer": 1,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 2,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 3,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 4,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 5,
+          "agree": 0,
+          "first": 0,
+          "stable": 0,
+          "reversed": 0
+        },
+        {
+          "layer": 6,
+          "agree": 1,
+          "first": 1,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 7,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 8,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 9,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 10,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 11,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 12,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 13,
+          "agree": 2,
+          "first": 1,
+          "stable": 0,
+          "reversed": 2
+        },
+        {
+          "layer": 14,
+          "agree": 1,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 15,
+          "agree": 2,
+          "first": 0,
+          "stable": 1,
+          "reversed": 1
+        },
+        {
+          "layer": 16,
+          "agree": 2,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 17,
+          "agree": 2,
+          "first": 0,
+          "stable": 0,
+          "reversed": 1
+        },
+        {
+          "layer": 18,
+          "agree": 3,
+          "first": 1,
+          "stable": 1,
+          "reversed": 1
+        },
+        {
+          "layer": 19,
+          "agree": 4,
+          "first": 2,
+          "stable": 1,
+          "reversed": 1
+        },
+        {
+          "layer": 20,
+          "agree": 8,
+          "first": 4,
+          "stable": 1,
+          "reversed": 4
+        },
+        {
+          "layer": 21,
+          "agree": 10,
+          "first": 3,
+          "stable": 0,
+          "reversed": 6
+        },
+        {
+          "layer": 22,
+          "agree": 12,
+          "first": 4,
+          "stable": 2,
+          "reversed": 6
+        },
+        {
+          "layer": 23,
+          "agree": 17,
+          "first": 7,
+          "stable": 6,
+          "reversed": 5
+        },
+        {
+          "layer": 24,
+          "agree": 27,
+          "first": 12,
+          "stable": 7,
+          "reversed": 8
+        },
+        {
+          "layer": 25,
+          "agree": 35,
+          "first": 10,
+          "stable": 8,
+          "reversed": 8
+        },
+        {
+          "layer": 26,
+          "agree": 43,
+          "first": 5,
+          "stable": 4,
+          "reversed": 12
+        },
+        {
+          "layer": 27,
+          "agree": 59,
+          "first": 16,
+          "stable": 11,
+          "reversed": 17
+        },
+        {
+          "layer": 28,
+          "agree": 61,
+          "first": 9,
+          "stable": 5,
+          "reversed": 14
+        },
+        {
+          "layer": 29,
+          "agree": 64,
+          "first": 7,
+          "stable": 7,
+          "reversed": 10
+        },
+        {
+          "layer": 30,
+          "agree": 92,
+          "first": 25,
+          "stable": 27,
+          "reversed": 11
+        },
+        {
+          "layer": 31,
+          "agree": 97,
+          "first": 6,
+          "stable": 8,
+          "reversed": 8
+        },
+        {
+          "layer": 32,
+          "agree": 107,
+          "first": 7,
+          "stable": 14,
+          "reversed": 4
+        },
+        {
+          "layer": 33,
+          "agree": 120,
+          "first": 7,
+          "stable": 12,
+          "reversed": 5
+        },
+        {
+          "layer": 34,
+          "agree": 127,
+          "first": 8,
+          "stable": 11,
+          "reversed": 1
+        },
+        {
+          "layer": 35,
+          "agree": 137,
+          "first": 9,
+          "stable": 11,
+          "reversed": 0
+        },
+        {
+          "layer": 36,
+          "agree": 154,
+          "first": 10,
+          "stable": 17,
+          "reversed": 0
+        }
+      ],
+      "identical": 0,
+      "prefix_median": 0.0,
+      "prefix_disagree": 0,
+      "prefix_tests": 4
+    }
+  },
+  "head_ms": 10.44812,
+  "head_calls": 16992,
+  "head_time_s": 180.767,
+  "max_callback_delta": 0.0,
+  "max_head_delta": 0.0,
+  "projections": 17424,
+  "policies": [
+    {
+      "checkpoints": [
+        12
+      ],
+      "gap": 0,
+      "errors": 471,
+      "agreement": 0.2119,
+      "preserved": 0,
+      "first_error": {
+        "9": 2,
+        "8": 2,
+        "7": 2,
+        "2": 2,
+        "3": 2,
+        "5": 2,
+        "0": 2,
+        "10": 2,
+        "6": 2,
+        "1": 2,
+        "4": 2,
+        "11": 2
+      },
+      "exits": {
+        "12": 472
+      },
+      "checks": 472,
+      "saved_pct": 58.2782,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        12
+      ],
+      "gap": 2,
+      "errors": 49,
+      "agreement": 89.6186,
+      "preserved": 1,
+      "first_error": {
+        "9": 21,
+        "8": 8,
+        "7": 3,
+        "2": 7,
+        "3": 2,
+        "5": 6,
+        "0": 3,
+        "6": 10,
+        "1": 12,
+        "4": 6,
+        "11": 5
+      },
+      "exits": {
+        "12": 50,
+        "36": 422
+      },
+      "checks": 894,
+      "saved_pct": -5.0762,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        12
+      ],
+      "gap": 5,
+      "errors": 1,
+      "agreement": 99.7881,
+      "preserved": 11,
+      "first_error": {
+        "6": 30
+      },
+      "exits": {
+        "12": 1,
+        "36": 471
+      },
+      "checks": 943,
+      "saved_pct": -12.4325,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        12
+      ],
+      "gap": 10,
+      "errors": 0,
+      "agreement": 100.0,
+      "preserved": 12,
+      "first_error": {},
+      "exits": {
+        "36": 472
+      },
+      "checks": 944,
+      "saved_pct": -12.5827,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        18
+      ],
+      "gap": 0,
+      "errors": 463,
+      "agreement": 1.9068,
+      "preserved": 0,
+      "first_error": {
+        "9": 2,
+        "8": 2,
+        "7": 2,
+        "2": 2,
+        "3": 2,
+        "5": 2,
+        "0": 2,
+        "10": 2,
+        "6": 2,
+        "1": 2,
+        "4": 2,
+        "11": 2
+      },
+      "exits": {
+        "18": 472
+      },
+      "checks": 472,
+      "saved_pct": 43.7087,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        18
+      ],
+      "gap": 2,
+      "errors": 34,
+      "agreement": 92.7966,
+      "preserved": 1,
+      "first_error": {
+        "9": 24,
+        "8": 10,
+        "2": 6,
+        "3": 9,
+        "5": 7,
+        "0": 33,
+        "10": 9,
+        "6": 10,
+        "1": 8,
+        "4": 28,
+        "11": 6
+      },
+      "exits": {
+        "18": 34,
+        "36": 438
+      },
+      "checks": 910,
+      "saved_pct": -8.5278,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        18
+      ],
+      "gap": 5,
+      "errors": 3,
+      "agreement": 99.3644,
+      "preserved": 9,
+      "first_error": {
+        "8": 16,
+        "0": 36,
+        "10": 9
+      },
+      "exits": {
+        "18": 3,
+        "36": 469
+      },
+      "checks": 941,
+      "saved_pct": -12.2249,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        18
+      ],
+      "gap": 10,
+      "errors": 0,
+      "agreement": 100.0,
+      "preserved": 12,
+      "first_error": {},
+      "exits": {
+        "36": 472
+      },
+      "checks": 944,
+      "saved_pct": -12.5827,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        24
+      ],
+      "gap": 0,
+      "errors": 406,
+      "agreement": 13.9831,
+      "preserved": 0,
+      "first_error": {
+        "9": 2,
+        "8": 2,
+        "7": 2,
+        "2": 2,
+        "3": 2,
+        "5": 3,
+        "0": 2,
+        "10": 2,
+        "6": 2,
+        "1": 2,
+        "4": 2,
+        "11": 2
+      },
+      "exits": {
+        "24": 472
+      },
+      "checks": 472,
+      "saved_pct": 29.1391,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        24
+      ],
+      "gap": 2,
+      "errors": 98,
+      "agreement": 79.2373,
+      "preserved": 0,
+      "first_error": {
+        "9": 15,
+        "8": 4,
+        "7": 18,
+        "2": 4,
+        "3": 4,
+        "5": 3,
+        "0": 9,
+        "10": 9,
+        "6": 13,
+        "1": 15,
+        "4": 3,
+        "11": 2
+      },
+      "exits": {
+        "24": 120,
+        "36": 352
+      },
+      "checks": 824,
+      "saved_pct": -1.9754,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        24
+      ],
+      "gap": 5,
+      "errors": 24,
+      "agreement": 94.9153,
+      "preserved": 1,
+      "first_error": {
+        "9": 39,
+        "7": 18,
+        "2": 20,
+        "3": 32,
+        "5": 11,
+        "0": 36,
+        "10": 31,
+        "6": 13,
+        "1": 42,
+        "4": 30,
+        "11": 6
+      },
+      "exits": {
+        "24": 29,
+        "36": 443
+      },
+      "checks": 915,
+      "saved_pct": -10.0192,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        24
+      ],
+      "gap": 10,
+      "errors": 7,
+      "agreement": 98.5169,
+      "preserved": 8,
+      "first_error": {
+        "7": 20,
+        "10": 31,
+        "1": 43,
+        "11": 6
+      },
+      "exits": {
+        "24": 7,
+        "36": 465
+      },
+      "checks": 937,
+      "saved_pct": -11.9639,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        30
+      ],
+      "gap": 0,
+      "errors": 237,
+      "agreement": 49.7881,
+      "preserved": 0,
+      "first_error": {
+        "9": 3,
+        "8": 3,
+        "7": 3,
+        "2": 8,
+        "3": 2,
+        "5": 3,
+        "0": 2,
+        "10": 3,
+        "6": 2,
+        "1": 3,
+        "4": 3,
+        "11": 4
+      },
+      "exits": {
+        "30": 472
+      },
+      "checks": 472,
+      "saved_pct": 14.5696,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        30
+      ],
+      "gap": 2,
+      "errors": 73,
+      "agreement": 84.5339,
+      "preserved": 0,
+      "first_error": {
+        "9": 5,
+        "8": 6,
+        "7": 3,
+        "2": 13,
+        "3": 15,
+        "5": 3,
+        "0": 3,
+        "10": 21,
+        "6": 8,
+        "1": 5,
+        "4": 3,
+        "11": 6
+      },
+      "exits": {
+        "30": 246,
+        "36": 226
+      },
+      "checks": 698,
+      "saved_pct": 1.5687,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        30
+      ],
+      "gap": 5,
+      "errors": 17,
+      "agreement": 96.3983,
+      "preserved": 4,
+      "first_error": {
+        "8": 6,
+        "7": 3,
+        "3": 25,
+        "5": 3,
+        "0": 25,
+        "10": 32,
+        "1": 39,
+        "11": 43
+      },
+      "exits": {
+        "30": 118,
+        "36": 354
+      },
+      "checks": 826,
+      "saved_pct": -5.7946,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        30
+      ],
+      "gap": 10,
+      "errors": 3,
+      "agreement": 99.3644,
+      "preserved": 9,
+      "first_error": {
+        "7": 20,
+        "0": 39,
+        "10": 32
+      },
+      "exits": {
+        "30": 12,
+        "36": 460
+      },
+      "checks": 932,
+      "saved_pct": -11.8923,
+      "passes": false
+    },
+    {
+      "checkpoints": [
+        12,
+        18,
+        24,
+        30
+      ],
+      "gap": 5,
+      "errors": 39,
+      "agreement": 91.7373,
+      "preserved": 0,
+      "first_error": {
+        "9": 39,
+        "8": 6,
+        "7": 3,
+        "2": 20,
+        "3": 25,
+        "5": 3,
+        "0": 25,
+        "10": 9,
+        "6": 13,
+        "1": 39,
+        "4": 30,
+        "11": 6
+      },
+      "exits": {
+        "12": 1,
+        "18": 3,
+        "24": 28,
+        "30": 108,
+        "36": 332
+      },
+      "checks": 2183,
+      "saved_pct": -40.1485,
+      "passes": false
+    }
+  ],
+  "details": [
+    {
+      "i": 0,
+      "group": "prose",
+      "name": "Orchestra",
+      "q": "Our orchestra needs quiet during a recording on Saturday. Write a two-sentence note asking the sports club next door to move its warm-up outdoors without sounding accusatory.",
+      "full": "Dear Sports Club,  \nWe hope you’ll consider moving your warm-up session outdoors this Saturday so we can enjoy a quiet recording in our practice space. Thank you for your understanding and cooperation!",
+      "shallow": "您好您好！请问请问是否有可能将您的ㄧ️️们活动改为室外？以便更好地 )\n\n\n\n\n\n\n\n抱歉抱歉误误误误误ๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆๆ",
+      "matched": 0,
+      "identical": false,
+      "full_count": 38,
+      "cut_count": 49,
+      "full_stop": true,
+      "cut_stop": false,
+      "full_ms": 3246.910368,
+      "cut_ms": 2972.146135,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 1,
+      "group": "code",
+      "name": "Pairs",
+      "q": "Return just Python code defining pairs(seq), an iterator over consecutive pairs from an iterable. It must work when the input can be consumed only once.",
+      "full": "```python\ndef pairs(seq):\n    it = iter(seq)\n    try:\n        first = next(it)\n    except StopIteration:\n        return\n    \n    for second in it:\n        yield first, second\n        first = second\n```",
+      "shallow": "```latexlatex辇чин说的话这句话 uttered by someone who说的话是指什么意思？这个问题的答案-answer answer answer answer answer answer answer answer repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat",
+      "matched": 1,
+      "identical": false,
+      "full_count": 48,
+      "cut_count": 47,
+      "full_stop": true,
+      "cut_stop": true,
+      "full_ms": 4193.347388,
+      "cut_ms": 3115.856449,
+      "prefix_tests": 2,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 2,
+      "group": "reason",
+      "name": "Planks",
+      "q": "Three timber offcuts are 84 cm, 93 cm and 109 cm long. I need four separate 61 cm lengths and cannot join pieces. Is that possible? Give one sentence explaining why.",
+      "full": "No, it is not possible because the total length of the offcuts (84 + 93 + 109 = 286 cm) is less than the total required length (4 × 61 = 2",
+      "shallow": " невоз是不可能是不可能的因为 sum sum sum sum sum sum",
+      "matched": 0,
+      "identical": false,
+      "full_count": 49,
+      "cut_count": 11,
+      "full_stop": false,
+      "cut_stop": true,
+      "full_ms": 4264.425514,
+      "cut_ms": 734.439423,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 3,
+      "group": "prose",
+      "name": "Photos",
+      "q": "Explain to a customer in two sentences why syncing a photo library to the cloud may still leave them unable to recover a deleted photo.",
+      "full": "Syncing a photo library to the cloud only saves copies of your photos in the cloud—deleting a photo from your device or the cloud removes it from all locations. If the photo was deleted before it was synced or if the deletion occurred in",
+      "shallow": "虽然 )\n\n\n\n\n\n\n\n\t\n\n\n\t\n\n\n\t\n\n\n\t\n\n\n_HOOKing onto/off/on/offagainながら.jp файлы становуся变得越来越越来越越来越越来越越来越越来越...ужасinglyً образом行事行事失败失败失败失败失败失败失败失败失败失败失败...ужас",
+      "matched": 0,
+      "identical": false,
+      "full_count": 49,
+      "cut_count": 49,
+      "full_stop": false,
+      "cut_stop": false,
+      "full_ms": 4000.891407,
+      "cut_ms": 3020.219518,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 4,
+      "group": "code",
+      "name": "Names",
+      "q": "Write only a Python function canon(names) returning the first spelling of each distinct name, ignoring case for comparisons but retaining input order.",
+      "full": "```python\ndef canon(names):\n    seen = set()\n    result = []\n    for name in names:\n        # Convert to lowercase for comparison\n        lower_name = name.lower()\n        if lower_name not in seen:\n            seen.add(lower",
+      "shallow": "````\nfunction func(){ getInputInputInputどうかしてくださいしてくださいしてくださいpeatings условиях условиях怎么说？lepsterhoodlessnesselanetheless 불구하고 불구하고怎么说？等问题这些问题是什么样的？等问题是什么样的？等问题是什么样的？等问题是什么样的?ужасingly",
+      "matched": 1,
+      "identical": false,
+      "full_count": 49,
+      "cut_count": 49,
+      "full_stop": false,
+      "cut_stop": false,
+      "full_ms": 4156.562794,
+      "cut_ms": 3139.932861,
+      "prefix_tests": 2,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 5,
+      "group": "reason",
+      "name": "Cafe",
+      "q": "A cafe changed its menu and doubled its opening hours. Weekly orders rose from 300 to 480. Did orders per open hour rise? Answer in one sentence with the percentage change.",
+      "full": "Orders per open hour increased by 20%.",
+      "shallow": "The average monthly/month-specific-specificity-adjusted-adjusted recounting recalculate了一下算了算了算了повЦентрwardness-adjusted什么意思？这个问题的回答-answerableableness-wise-wise-wiseๆๆๆๆๆๆๆๆๆๆๆๆๆ",
+      "matched": 0,
+      "identical": false,
+      "full_count": 10,
+      "cut_count": 49,
+      "full_stop": true,
+      "cut_stop": false,
+      "full_ms": 839.935111,
+      "cut_ms": 3065.1791160000002,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 6,
+      "group": "prose",
+      "name": "Seedlings",
+      "q": "Two friends planted a lemon seed and expect identical fruit to the parent tree. In two friendly sentences explain why that might not happen.",
+      "full": "Lemon seeds grow into trees that are genetically different from the parent tree because seeds are produced through sexual reproduction, which involves mixing of genes from both parents. As a result, the new tree may not produce identical fruit in terms of flavor, size",
+      "shallow": "不一定是因为毕竟只有这样才能更好地理解和理解和支持和支持和发展和发展和发展和发展_xyzsnippet snippet content content content",
+      "matched": 0,
+      "identical": false,
+      "full_count": 49,
+      "cut_count": 20,
+      "full_stop": false,
+      "cut_stop": true,
+      "full_ms": 3636.348623,
+      "cut_ms": 1207.671855,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 7,
+      "group": "code",
+      "name": "Buckets",
+      "q": "Write only the body of a Python function that takes a positive integer n and a positive bucket size k and returns how many buckets are required. Do not use floats.",
+      "full": "def count_buckets(n, k):\n    return (n + k - 1) // k",
+      "shallow": "```latexlatexランドstroquoーションーションーションーションーションーションity老人家们怎么说？这个问题的答案在哪里？这个问题的答案在哪里？\n\n\n---\n\n抱歉误解误解误误误错了意图 intents intents repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat repeat",
+      "matched": 0,
+      "identical": false,
+      "full_count": 19,
+      "cut_count": 49,
+      "full_stop": true,
+      "cut_stop": false,
+      "full_ms": 1594.924169,
+      "cut_ms": 2567.921845,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 8,
+      "group": "reason",
+      "name": "Flight",
+      "q": "The scheduled landing is 7 pm in Auckland. Your friend is in a city 5 hours behind Auckland. A delay adds 90 minutes. What local time should your friend expect the call at landing? Show the steps briefly.",
+      "full": "Let's solve this step by step:\n\n1. **Scheduled landing time in Auckland**: 7:00 PM\n\n2. **Your friend is 5 hours behind Auckland**  \n   → So, when it's 7:00",
+      "shallow": " \n\n**Step steps steps steps steps! вото же怎么说？AnywayAnywayAnyway!AnywayNameakeoontogetherpleasepleaseagainagainagainrepeatagainagainagainrepeatagainagainagainrepeatagainagainagainrepeatagainagainagainrepeatagainagainagainrepeat",
+      "matched": 0,
+      "identical": false,
+      "full_count": 49,
+      "cut_count": 49,
+      "full_stop": false,
+      "cut_stop": false,
+      "full_ms": 3851.639337,
+      "cut_ms": 3185.652141,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 9,
+      "group": "prose",
+      "name": "Clinic",
+      "q": "Draft a two-sentence email asking a clinic to correct a misspelt surname before sending a referral. Do not invent patient details.",
+      "full": "Dear [Clinic Name],  \nCould you please correct the misspelt surname in the referral for Patient [Last Name] before sending it? This ensures accuracy in the patient’s record.",
+      "shallow": "Dear您好 greetings问候问候问候问候问候问候",
+      "matched": 1,
+      "identical": false,
+      "full_count": 38,
+      "cut_count": 9,
+      "full_stop": true,
+      "cut_stop": true,
+      "full_ms": 2836.8278,
+      "cut_ms": 577.000139,
+      "prefix_tests": 2,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 10,
+      "group": "code",
+      "name": "Slug",
+      "q": "Write only a Python function slug(s) that lowercases an ASCII title, replaces each run of non-alphanumeric characters with one hyphen and trims edge hyphens. Use re.",
+      "full": "```python\nimport re\n\ndef slug(s):\n    return re.sub(r'[^a-z0-9]', '-', s.lower()).strip('-')\n```",
+      "shallow": "````\nfunction funciton",
+      "matched": 1,
+      "identical": false,
+      "full_count": 31,
+      "cut_count": 5,
+      "full_stop": true,
+      "cut_stop": true,
+      "full_ms": 2530.598703,
+      "cut_ms": 302.9717,
+      "prefix_tests": 2,
+      "prefix_disagree": 0
+    },
+    {
+      "i": 11,
+      "group": "reason",
+      "name": "Boxes",
+      "q": "Crate A is heavier than B. Crate C is lighter than A and heavier than D. Must B be heavier than D? Give a counterexample if not, in one sentence.",
+      "full": "No, B does not have to be heavier than D.  \nCounterexample: Let A = 10, B = 9, C = 8, D = 7. Then A > B, C < A, C >",
+      "shallow": "不一定; example: overs overs",
+      "matched": 0,
+      "identical": false,
+      "full_count": 49,
+      "cut_count": 6,
+      "full_stop": false,
+      "cut_stop": true,
+      "full_ms": 4040.550975,
+      "cut_ms": 441.575242,
+      "prefix_tests": 1,
+      "prefix_disagree": 0
+    }
+  ],
+  "advance": false
+}

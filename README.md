@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
+In the [depth study](research/depth/README.md), Qwen3-4B usually first chose its final token at layer 30 of 36 or nearby. Even a free perfect stopping rule projected only 14.68 tokens/s on the cloud CPU. A 24-layer copy diverged on every request. [Inspect each prediction](research/depth/lab.html).
+
 In the [arithmetic trial](research/workpad/README.md), the small model passed 8 of 24 requests alone, 10 with automatic calculations and 15 with hand-written evidence. The large model passed 21. The automatic system failed all four requests with missing facts. [Inspect the calculations](research/workpad/lab.html).
 
 In the [decision transfer trial](research/transfer/README.md), a large reader passed one yes-or-no decision to a smaller writer. Correct decisions rose from 16 to 20 of 24, but just 13 answers also had sound explanations. Even a perfect starting choice left eight unacceptable explanations. [Compare both versions](research/transfer/lab.html).

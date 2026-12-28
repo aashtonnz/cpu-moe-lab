@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a token settle? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#132e39;--sea:#006554;--rust:#9c421d;--line:#c6d2ce;--light:#e2f2ed;color:var(--ink);background:#f8f7f2;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1008px;margin:26px auto;padding:0 18px}
+header,section{padding:24px 0;border-top:1px solid var(--line)}header{border-top:5px solid var(--ink)}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{font:500 2rem/1.1 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,3.6rem)}h3{font-size:17px}p{max-width:83ch}.label{font:700 13px ui-monospace,monospace;color:var(--sea);letter-spacing:.1em;text-transform:uppercase;margin:0 0 11px}
+small,.note{font-size:14px;color:#445f67}
+nav,.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{color:inherit;font:inherit;background:white;border-radius:6px;border:1px solid var(--line);padding:7px 12px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.metrics,.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+article,.plot{border:1px solid var(--line);background:white;padding:16px 18px;border-radius:9px;min-width:0}
+strong{display:block;font-size:1.9rem;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums;color:var(--sea)}
+#chart{width:100%;height:auto;display:block}input{width:100%;accent-color:var(--sea)}.plot{margin:16px 0}
+#caption{font-weight:600;margin:4px 0 8px}.key{display:flex;flex-wrap:wrap;gap:12px;font-size:14px}.key span:before{content:'';display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:var(--c)}
+pre{font:15px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+#tokens{display:flex;gap:4px;flex-wrap:wrap;margin:15px 0}
+#tokens button{font:14px/1.4 ui-monospace,monospace;padding:3px 6px;white-space:pre-wrap;overflow-wrap:anywhere;border:0;background:#dfe5e5;color:var(--ink)}
+#tokens button.hit,#track span.hit{background:#0c7161;color:white}#tokens button[aria-pressed=true]{outline:2px solid var(--rust);outline-offset:1px}
+#track{display:grid;grid-template-columns:repeat(36,1fr);gap:2px;margin:12px 0}
+#track span{background:#dfe5e5;min-width:0;height:24px;border-radius:2px}
+#question{margin:14px 0}.readout{background:#e5eeeb;padding:13px 16px;border-radius:7px;margin:10px 0}
+@media(max-width:650px){main{margin:12px auto;padding:0 6px}.cards{grid-template-columns:1fr}.metrics{gap:6px}.metrics article{padding:9px}.metrics small{font-size:13px;line-height:1.2;display:block;margin-top:5px}strong{font-size:1.4rem}button,select{font-size:14px;padding:6px 9px}nav{gap:6px}.plot{padding:9px}section{padding:18px 0}}
+</style></head><body><main>
+<header><div class="label">CPU MoE Lab &nbsp; / &nbsp; Study 95</div>
+<h1>When does a token settle?</h1>
+<p>Qwen3-4B makes 36 passes through successive layers to choose each piece of text. We applied its usual vocabulary scoring rule after every layer to see when the top choice matched its final one.</p>
+<small>12 new requests · Four cloud CPU threads · No GPU · Short samples</small></header>
+<section>
+<h2>Look inside a prediction</h2>
+<nav id="group" aria-label="Topic"></nav>
+<div class="metrics"><article><strong id="first"></strong><small>Median layer of first match</small></article><article><strong id="stable"></strong><small>Median layer of lasting match</small></article><article><strong id="reversed"></strong><small>Matched, then changed</small></article></div>
+<div class="plot">
+<div class="key"><span style="--c:#0c7161">Matches at this layer</span><span style="--c:#9c421d">Matches from here to the end</span></div>
+<svg id="chart" viewBox="0 0 680 195" role="img" aria-label="Share of decisions matching the final token by layer"></svg>
+<label for="depth" id="caption"></label><input type="range" min="1" max="36" value="24" id="depth">
+<div id="detail" class="note"></div>
+</div>
+<p class="note">All percentages use decisions after the first token, including stop signals, on the full model’s own history. A match means the same next token, regardless of whether the answer is true. You can only know a match is permanent by looking ahead.</p>
+</section>
+<section><h2>Follow one reply</h2>
+<label>Request <select id="case"></select></label><p id="question"></p>
+<p id="legend" class="note"></p><div id="tokens" aria-label="Generated pieces after the first"></div>
+<div class="plot"><b id="piece"></b><div id="track"></div><div id="explain" class="note"></div></div>
+<h3>What happens when we actually stop after 24 layers?</h3>
+<p class="note">These are independent generations, capped at 49 decisions. Both start with the same question. Once their answers differ, the next steps see different text. Generated code has not been executed.</p>
+<div class="cards"><article><div class="label">Full 36 layers</div><pre id="full"></pre><small id="a"></small></article>
+<article><div class="label">First 24 layers only</div><pre id="cut"></pre><small id="b"></small></article></div>
+<p id="prefix"></p>
+</section>
+<section><h2>Would checking early save time?</h2>
+<p>Replay a rule that accepts the early winner when its score exceeds the runner-up by at least the selected gap. Otherwise it continues to the last layer and scores again.</p>
+<label>Rule <select id="policy"></select></label><div class="readout" id="gate"></div>
+<p id="timing" class="note"></p>
+<p class="note">This calculation assigns equal time to each layer and charges one measured median check for each vocabulary scan. It assumes the original model history stays available for free. Actual early exits can invalidate that history. The replay is a projection on one cloud CPU.</p></section>
+<section><h2>Measured and hypothetical rates</h2>
+<div class="metrics"><article><strong id="v1"></strong><small>Measured full model · tokens/s</small></article><article><strong id="v2"></strong><small>Measured 24 layers · tokens/s</small></article><article><strong id="v3"></strong><small>Ideal first match · projected tokens/s</small></article></div>
+<p class="note">Pooled visible tokens per second after the first token, across all tasks. The ideal calculation assumes advance knowledge of the eventual winner and scales all decoding time with depth. The 24-layer text can be incoherent. These are short cloud measurements without a quality filter. None demonstrates useful sustained laptop speed.</p>
+<small>AMD EPYC 9V74 · llama.cpp b8180 · Qwen3-4B-Instruct-2507 Q4_K_M · 16 GiB VM</small>
+</section></main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),all=data.groups.all;
+let g='all',t=0;
+function add(p,tag,s){const n=document.createElement(tag);n.textContent=s;p.appendChild(n);return n}
+const hit=(mask,j)=>Math.floor(mask/2**j)%2===1;
+function draw(){
+ const d=data.groups[g],k=+el('depth').value,c=el('chart'),y=n=>155-140*n/d.steps,x=j=>65+(j-1)*17;
+ c.replaceChildren();
+ function svg(tag,attrs,label=''){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [a,v] of Object.entries(attrs))node.setAttribute(a,v);node.textContent=label;c.append(node)}
+ for(const v of [0,50,100]){
+  let py=y(d.steps*v/100);svg('line',{x1:x(1),y1:py,x2:x(36),y2:py,stroke:'#d4dddc'});svg('text',{x:55,y:py+6,'text-anchor':'end',fill:'#41575e','font-size':18},v+'%');
+ }
+ for(const j of [1,6,12,18,24,30,36])svg('text',{x:x(j),y:182,'text-anchor':'middle',fill:'#41575e','font-size':18},j);
+ let count=0;const values=d.layers.map(r=>[r.agree,count+=r.stable]);
+ svg('line',{x1:x(k),y1:10,x2:x(k),y2:157,stroke:'#132e39','stroke-dasharray':'4 4'});
+ for(const [j,color] of ['#0c7161','#9c421d'].entries()){
+  const pts=values.map((r,i)=>x(i+1)+','+y(r[j])).join(' ');
+  svg('polyline',{points:pts,stroke:color,'stroke-width':3,fill:'none','stroke-dasharray':j?'6 4':'none'});
+  svg('circle',{cx:x(k),cy:y(values[k-1][j]),r:5,fill:color});
+ }
+ const [n,f]=values[k-1];el('caption').textContent='Layer '+k+' of 36';
+ el('detail').textContent=n+' of '+d.steps+' choices match here. '+f+' stay correct through layer 36. '+(n-f)+' change again.';
+ el('legend').textContent='Select a token below. Green marks matches at layer '+k+'. The dot represents a space and ↵ a line break.';
+ Array.from(el('tokens').children).forEach((b,i)=>b.classList.toggle('hit',hit(current().tokens[i][1],k-1)));
+}
+function current(){return data.details[+el('case').value]}
+function token(j){
+ t=j;const [piece,mask]=current().tokens[t];el('track').replaceChildren();
+ const flags=Array.from({length:36},(_,k)=>hit(mask,k));
+ flags.forEach((v,i)=>{let n=add(el('track'),'span','');n.className=v?'hit':'';n.title='Layer '+(i+1)+(v?' matches':' differs')});
+ el('piece').textContent='Decision '+(t+2)+' · '+JSON.stringify(piece);
+ el('explain').textContent='First match at layer '+(1+flags.indexOf(true))+'. Lasting match from layer '+(2+flags.lastIndexOf(false))+'. Each block represents one layer, from 1 to 36.';
+ Array.from(el('tokens').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===t));
+}
+function choose(){
+ const r=current();el('question').textContent=r.q;el('tokens').replaceChildren();
+ r.tokens.forEach(([s,mask],j)=>{let b=add(el('tokens'),'button',s.replaceAll(' ','·').replaceAll('\n','↵').replaceAll('\t','⇥'));b.onclick=()=>token(j)});
+ el('full').textContent=r.full;el('cut').textContent=r.shallow;
+ el('a').textContent=r.full_stop?'Natural stop':'Sample limit';el('b').textContent=r.cut_stop?'Natural stop':'Sample limit';
+ el('prefix').textContent=r.identical?'The token sequences matched.':'The first '+r.matched+' decisions matched. The replies diverged at decision '+(r.matched+1)+'.';
+ token(Math.max(0,r.tokens.findIndex(([s,m])=>{const f=Array.from({length:36},(_,j)=>hit(m,j));return f.indexOf(true)<f.lastIndexOf(false)})));draw();
+}
+function group(name){
+ g=name;const d=data.groups[g];
+ for(const btn of el('group').children)btn.setAttribute('aria-pressed',btn.dataset.g===g);
+ el('first').textContent=d.median_first;el('stable').textContent=d.median_stable;
+ el('reversed').textContent=(100*d.reversals/d.steps).toFixed(1)+'%';
+ el('case').replaceChildren();
+ data.details.forEach(r=>{if(g==='all'||r.group===g)add(el('case'),'option',r.name).value=r.i});el('case').selectedIndex=0;choose();
+}
+function policy(){
+ const p=data.policies[+el('policy').value];
+ el('gate').textContent='Across all requests, '+p.errors+' of '+all.steps+' decisions differ. '+p.preserved+' of 12 requests keep every decision tested. Estimated time '+Math.abs(p.saved_pct).toFixed(1)+'% '+(p.saved_pct<0?'longer.':'shorter.');
+ el('timing').textContent=p.checks.toLocaleString('en-US')+' vocabulary checks at '+data.head_ms.toFixed(2)+' ms each. Original model time per decision averaged '+all.base.per_step.toFixed(2)+' ms.';
+}
+for(const [name,title] of Object.entries({all:'All requests',prose:'Prose',code:'Code',reason:'Reasoning'})){
+ const b=add(el('group'),'button',title);b.onclick=()=>group(name);b.dataset.g=name;
+}
+data.policies.forEach((p,i)=>add(el('policy'),'option','Layer '+p.checkpoints.join(' / ')+' · gap '+p.gap).value=i);
+el('policy').value=10;el('policy').onchange=policy;el('depth').oninput=draw;el('case').onchange=choose;
+for(const [i,v] of [all.base.rate,all.shallow.rate,all.optimistic_rate].entries())el('v'+(i+1)).textContent=v.toFixed(1);
+group('all');policy();
+</script></body></html>

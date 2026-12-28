@@ -1,0 +1,12 @@
+prose	Orchestra	Our orchestra needs quiet during a recording on Saturday. Write a two-sentence note asking the sports club next door to move its warm-up outdoors without sounding accusatory.
+code	Pairs	Return just Python code defining pairs(seq), an iterator over consecutive pairs from an iterable. It must work when the input can be consumed only once.
+reason	Planks	Three timber offcuts are 84 cm, 93 cm and 109 cm long. I need four separate 61 cm lengths and cannot join pieces. Is that possible? Give one sentence explaining why.
+prose	Photos	Explain to a customer in two sentences why syncing a photo library to the cloud may still leave them unable to recover a deleted photo.
+code	Names	Write only a Python function canon(names) returning the first spelling of each distinct name, ignoring case for comparisons but retaining input order.
+reason	Cafe	A cafe changed its menu and doubled its opening hours. Weekly orders rose from 300 to 480. Did orders per open hour rise? Answer in one sentence with the percentage change.
+prose	Seedlings	Two friends planted a lemon seed and expect identical fruit to the parent tree. In two friendly sentences explain why that might not happen.
+code	Buckets	Write only the body of a Python function that takes a positive integer n and a positive bucket size k and returns how many buckets are required. Do not use floats.
+reason	Flight	The scheduled landing is 7 pm in Auckland. Your friend is in a city 5 hours behind Auckland. A delay adds 90 minutes. What local time should your friend expect the call at landing? Show the steps briefly.
+prose	Clinic	Draft a two-sentence email asking a clinic to correct a misspelt surname before sending a referral. Do not invent patient details.
+code	Slug	Write only a Python function slug(s) that lowercases an ASCII title, replaces each run of non-alphanumeric characters with one hyphen and trims edge hyphens. Use re.
+reason	Boxes	Crate A is heavier than B. Crate C is lighter than A and heavier than D. Must B be heavier than D? Give a counterexample if not, in one sentence.

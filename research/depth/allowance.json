@@ -1,0 +1,44 @@
+[
+  {
+    "agreement": 100,
+    "errors": 0,
+    "mean_min_depth": 29.1547,
+    "uniform_tps": 14.6816,
+    "reserved_tps": 14.2603
+  },
+  {
+    "agreement": 99,
+    "errors": 4,
+    "mean_min_depth": 28.8581,
+    "uniform_tps": 14.8325,
+    "reserved_tps": 14.3845
+  },
+  {
+    "agreement": 95,
+    "errors": 23,
+    "mean_min_depth": 27.4492,
+    "uniform_tps": 15.5938,
+    "reserved_tps": 15.0056
+  },
+  {
+    "agreement": 90,
+    "errors": 47,
+    "mean_min_depth": 25.714,
+    "uniform_tps": 16.646,
+    "reserved_tps": 15.8484
+  },
+  {
+    "agreement": 75,
+    "errors": 118,
+    "mean_min_depth": 20.7458,
+    "uniform_tps": 20.6325,
+    "reserved_tps": 18.8852
+  },
+  {
+    "agreement": 50,
+    "errors": 236,
+    "mean_min_depth": 13.1928,
+    "uniform_tps": 32.4447,
+    "reserved_tps": 26.6481
+  }
+]

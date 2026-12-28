@@ -145,6 +145,10 @@ The [decision study](research/transfer/README.md) found no complete numerical pa
 
 A later layer can reverse a confident prediction. Measuring when the final token first appeared overstates the usable savings if finding it requires repeated scoring or completing the model. Measure reversals, detection overhead, effects on subsequent state and the difference between fixed-prefix and free generation (T-95).
 
+## R-39 Fast recurrent memory can lose an important update
+
+A fixed state may preserve the old answer after a correction or forget the original fact as unrelated text intervenes. Include unchanged cases as well as replacements and withdrawals, record distances and grade both parts of a pair. Compare the same model settings and count visible tokens with a common tokenizer (T-96).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

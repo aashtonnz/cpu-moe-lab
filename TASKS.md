@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. In the [arithmetic study](research/workpad/README.md) a stronger model substantially outperformed the compact writer. Investigate how much neural computation it needs for each new token.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [depth study](research/depth/README.md) found little opportunity to skip late layers. Compare a pretrained recurrent alternative at realistic context lengths.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-95 Measure when a stronger model first settles on its final next token. Use separate unseen prose, code and reasoning requests, account for scoring and detection costs, and distinguish a hindsight limit from a usable stopping policy. Keep model kernels unchanged. Stop if even ideal opportunities cannot close enough of the speed gap.
+- T-96 Test an available pretrained recurrent language model against a transformer on unseen changed facts, reasoning and original writing. Compare short and long histories, charge for reading them and check whether updates displace obsolete facts. Record model revisions, visible token rates and quality on the same settings. Stop if either quality or speed makes the route unpromising.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-95 [Inspected all 36 layers](research/depth/README.md) at 484 decisions. The median first match after the prompt was layer 30. A real 24-layer model differed on every response. Even perfect hindsight projected just 14.68 tokens/s. Stopped the tested design. 2026-12-28.
 
 - T-94 [Tested automatic evidence](research/workpad/README.md) on 24 requests and a wording check. Automatic calculations raised full answers from eight to ten in both trials and failed on all four unknown outcomes. Retired this design. 2026-12-28.
 
