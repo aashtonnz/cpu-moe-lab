@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a remembered rule fail? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#152f37;font:16px/1.48 system-ui,sans-serif}main{max-width:1030px;margin:auto;padding:32px 22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header b{letter-spacing:.14em;font-size:13px;color:#276461}
+h1,h2,p{margin:0 0 12px}h1{font:normal clamp(34px,5vw,54px)/1.08 Georgia;letter-spacing:-.025em;margin:12px 0 16px}h2{font-size:21px}
+.lead{max-width:800px;font-size:18px}section,article{background:white;border-radius:12px;padding:20px;border:1px solid #d3ddda;margin-top:16px;min-width:0}
+select,button{font:inherit;border:1px solid #729292;background:white;color:#163c40;border-radius:7px;padding:7px 12px;cursor:pointer;max-width:100%}
+select{font-weight:600}button{font-weight:600;font-size:14px}button:hover{background:#e4f4ee}button:disabled{opacity:.5;cursor:auto}
+small,label{font-size:14px;color:#416066}label{font-weight:600}label select{margin-left:6px}
+.stats,.pair,.choose{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.pair{grid-template-columns:1fr 1fr}
+.stats div{padding:14px 17px;background:#deece8;border-radius:10px}.stats div:last-child{background:#f5e7d4}.stats b{font-size:28px;display:block;line-height:1.25}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:5px 0 12px}
+#facts>div{display:grid;grid-template-columns:24px 1fr 124px;align-items:center;border-top:1px solid #e3e9e6;gap:8px;padding:7px 0}
+#facts b{color:#266865}#facts select{font-size:14px;font-weight:500}#question{margin:15px 0 10px}
+.tag{padding:3px 8px;border-radius:5px;background:#e2f2e9;color:#145748;font-weight:700;font-size:14px}.tag.bad{background:#f9dfce;color:#923e1e}
+.code{display:block;overflow-wrap:anywhere;background:#f5f5f1;padding:10px 12px;border-radius:7px;margin:4px 0 12px;font-size:14px}
+dl{margin:0 0 12px}dl div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #e0e9e4}dd{font-weight:700;margin:0}article p{min-height:7.3em}
+#length{width:100%;accent-color:#216759}#bars>div{display:grid;grid-template-columns:95px 1fr 84px;align-items:center;gap:10px;margin:12px 0}
+#bars span{display:block;background:#ebefed;border-radius:5px}i{display:block;height:20px;background:#366683;border-radius:5px}#bars div+div i{background:#237266}#bars b{text-align:right}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:12px}
+td,th{border-bottom:1px solid #d3ddda;padding:8px 4px;text-align:right}th{color:#476264;font-size:14px}
+td:first-child,th:first-child{text-align:left}
+footer{margin:14px 0}#note{font-size:15px;color:#426268;margin-top:10px}#cards{margin:0}
+@media(max-width:680px){td,th{font-size:13px;padding:7px 2px}main{padding:20px 11px}.stats,.pair{grid-template-columns:1fr;gap:7px}.stats div{display:flex;justify-content:space-between;align-items:center;padding:7px 12px}.stats b{font-size:22px}
+section,article{padding:14px}article p{min-height:0}article+article{margin-top:2px}#facts>div{grid-template-columns:17px 1fr 105px;font-size:15px;gap:5px}select,button{padding:7px}label select{margin-left:2px}#bars>div{grid-template-columns:68px 1fr 70px;font-size:14px}#note{margin-bottom:0}}
+</style>
+<main>
+<header><b>CPU MOE LAB &nbsp; / &nbsp; TRIAL 109</b><label>Model <select id="model"><option value="small">Qwen3 4B</option><option value="large" selected>Qwen3 30B A3B</option></select></label></header>
+<h1>When does a remembered rule fail?</h1>
+<p class="lead">A model read six policies and six revisions. We asked it to decide each case directly, then compared those answers with decisions from a rule it wrote once for each policy version.</p>
+<div class="stats">
+<div>Direct answers correct <b id="direct"></b></div><div>Reused decisions correct <b id="reuse"></b></div><div>Fully correct rules <b id="exact"></b></div>
+</div>
+<section>
+<h2>Change the facts</h2>
+<div class="controls"><label>Policy <select id="topic"></select></label><label>Case <select id="case"></select></label></div>
+<p id="question"></p><div id="facts"></div>
+<div class="controls"><small>Missing means either true or false is possible.</small><button id="miss">Find a rule error</button></div>
+<small>Each decision below uses the same five facts. Unknown is correct only if the missing facts could change the answer.</small>
+</section>
+<div id="cards" class="pair"></div>
+<p id="note"></p>
+<section><h2>How long did both methods take?</h2>
+<p>Choose how many cases to count from each version. The totals include reading the policy, creating or loading rules and answering every selected case, including errors.</p>
+<label for="length" id="label"></label><input type="range" min="1" max="8" value="8" id="length">
+<div id="bars"></div><p id="cost"></p>
+<small>One warm cloud CPU run. Both methods kept unchanged input tokens between cases and across a revision. The totals exclude model loading and warmup. These are short decisions, with no writing speed measurement.</small>
+</section>
+<section><h2>Can feedback repair a rule?</h2>
+<p>In a separate simulation, a learner chose new cases to ask about. We supplied the correct decision every time. The eight recorded cases for each version were withheld from these questions.</p>
+<div class="controls"><label>Questions allowed per version <select id="budget"></select></label></div>
+<table><thead><tr><th>Starting<br>point</th><th>Questions<br>asked</th><th>Correct<br>of 96</th><th>Exact rules<br>of 12</th></tr></thead><tbody id="study"></tbody></table>
+<small id="feedback"></small><p style="margin:12px 0 0"><small>These scores assume perfect outside information. The learner considers simple combinations of facts, using each at most once, plus the proposed rule when valid. It may stop early if no more questions can separate its remaining possibilities. This test is separate from live inference.</small></p>
+</section>
+<footer><small>Six fictional policies · Four CPU threads · AMD EPYC 9V74 cloud VM · No GPU · Qwen3 Instruct 2507 in Q4_K_M (4B) or IQ3_XS (30B A3B). The same author supplied the policies and the reference answers. This viewer uses only recorded results and exhaustive checks.</small></footer>
+</main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),names={Y:'Yes',N:'No',U:'Unknown',I:'Invalid rule'};
+function add(p,t,v=''){let x=document.createElement(t);x.textContent=v;p.append(x);return x}
+const set=(id,v)=>el(id).textContent=v,model=()=>data.models[el('model').value],index=()=>Number(el('topic').value),item=()=>data.items[index()];
+for(let [j,d] of data.items.entries())add(el('topic'),'option',d.title).value=j;
+for(let j=0;j<8;j++)add(el('case'),'option','Recorded '+(j+1)).value=j;
+add(el('case'),'option','Custom').value=-1;el('case').lastChild.disabled=true;
+function values(){return [...el('facts').querySelectorAll('select')].map(s=>s.value).join('')}
+function loadCase(x){
+ const d=item();el('facts').replaceChildren();set('question',d.question);
+ d.facts.forEach((f,j)=>{
+  let row=add(el('facts'),'div');add(row,'b','ABCDE'[j]);add(row,'span',f);
+  const s=add(row,'select');s.setAttribute('aria-label',f);
+  for(const [v,n] of [['1','True'],['0','False'],['?','Missing']])add(s,'option',n).value=v;
+  s.value=x[j];s.onchange=show
+ });show()
+}
+function show(){
+ const m=model(),i=index(),d=item(),x=values(),k=data.space.indexOf(x),c=d.cases.indexOf(x);
+ el('case').value=c;
+ for(const a of ['direct','reuse'])set(a,m.overall[a].live.join(' / '));
+ set('exact',m.exact+' / 12');
+ let errors=0;el('cards').replaceChildren();
+ for(let v=0;v<2;v++){
+  let j=i*2+v,r=m.rules[j],truth=data.gold[i][v][k],y=r.pred[k];
+  const a=add(el('cards'),'article'),top=add(a,'div');top.className='controls';
+  add(top,'b',v?'Revised policy':'Original policy');let ok=y===truth;
+  add(top,'span',ok?'Rule correct':'Rule failed').className='tag'+(ok?'':' bad');
+  add(a,'p',d.rules[v]);let dl=add(a,'dl');
+  for(let [label,z] of [['Expected',names[truth]],['From rule',names[y]],['Direct',c<0?'Untested':names[m.direct[j][c]]]]){
+   let row=add(dl,'div');add(row,'dt',label);add(row,'dd',z)
+  }
+  add(a,'small',r.valid?'Stored expression':'Rejected expression');
+  add(a,'code',r.text||'(empty)').className='code';
+  add(a,'small',(32-r.bad)+' of 32 complete cases correct.');errors+=r.bad
+ }
+ el('miss').disabled=errors===0;
+ set('note',(c<0?'Custom case. Direct answers are available only for the eight recorded cases. ':'')+'The expression uses ! for “not”, & for “and” and | for “or”. A rejected expression fails every case.');
+ timing();feedback()
+}
+function timing(){
+ const n=Number(el('length').value),m=model(),t=m.costs[n-1];
+ set('label',n+' '+(n===1?'case':'cases')+' per version · '+12*n+' decisions');
+ el('bars').replaceChildren();
+ for(const k of ['direct','reuse']){
+  const row=add(el('bars'),'div');add(row,'div',k==='direct'?'Direct':'Reuse');
+  add(add(row,'span'),'i').style.width=(100*t[k]/Math.max(t.direct,t.reuse))+'%';add(row,'b',t[k].toFixed(2)+' s')
+ }
+ set('cost','Reusing rules took '+Math.abs(t.direct-t.reuse).toFixed(2)+' seconds '+(t.direct>t.reuse?'less':'more')+' across all 12 versions.')
+}
+el('miss').onclick=()=>{
+ const k=data.space.indexOf(values()),i=index();
+ for(let j=1;j<=243;j++){
+  let a=(k+j)%243;
+  if([0,1].some(v=>model().rules[2*i+v].pred[a]!==data.gold[i][v][a])){loadCase(data.space[a]);return}
+ }
+};
+el('topic').onchange=()=>loadCase(item().cases[0]);
+el('model').onchange=show;el('length').oninput=timing;
+el('case').onchange=()=>loadCase(item().cases[Number(el('case').value)]);
+function feedback(){
+ const j=Number(el('budget').value);
+ el('study').replaceChildren();
+ for(const k of ['uniform','small','large']){
+   const s=data.learning[k].points[j],a=add(el('study'),'tr');
+   for(const v of [{uniform:'No model',small:'4B rule',large:'30B rule'}[k],s.asked,s.correct,s.exact])add(a,'td',v)
+ }
+ const q=data.learning[el('model').value].points[j];
+ set('feedback','For the selected model, feedback fixed '+q.fixed+' decisions and lost '+q.lost+' compared with the same learner at zero questions.')
+}
+for(const [j,p] of data.learning.uniform.points.entries())add(el('budget'),'option',p.budget).value=j;
+el('budget').value='3';el('budget').onchange=feedback;
+el('topic').value='0';loadCase(item().cases[1])
+</script></html>

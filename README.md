@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
+[Reusing a policy as a rule](research/policies/README.md) let Qwen3 30B A3B answer 93/96 structured cases in 166 seconds, versus 47 in 306 seconds for direct one-letter answers. Revisions changed three answers that should have stayed the same. [Try changing the facts](research/policies/lab.html).
+
 [Removing three quarters of the feed-forward channels](research/channels/README.md) raised processing speed from 67 to 126 positions/s on identical input. The smaller model then wrote three repetitive messages and one empty reply. [Inspect all 128 replies](research/channels/lab.html).
 
 [Writing four paragraphs together](research/sections/README.md) reduced total time by 40.5% compared with writing the same four parts in sequence. Nearly 70% of generated tokens waited for earlier text and all six concurrent replies were incomplete. [See what reached the reader](research/sections/lab.html).

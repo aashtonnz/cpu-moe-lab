@@ -221,6 +221,12 @@ In [Trial 108](research/channels/README.md), the strongest quarter of channels c
 
 A model could omit an exception, convert missing evidence into a negative answer or reuse an old rule after the policy changes. Limit model output to a small data format evaluated by a fixed interpreter. Reject invalid rules, bind them to exact policy content and count every error per policy and per case. Include the cost of building and replacing rules, even when only one case is asked (T-109).
 
+In [Trial 109](research/policies/README.md) the larger model made three errors on two revised policies despite applying all required changes. Both model sizes agreed on those mistakes. A syntactically valid rule and agreement across models are insufficient checks.
+
+## R-53 Preserving existing decisions can preserve errors
+
+A selective update can look safe by making very few changes. Score against the correct original and revised policies separately. Include changes that must reverse old decisions, cases where the initial rule was already wrong and evidence that remains insufficient. Charge time spent comparing versions. Keep the reference inaccessible during inference (T-110).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

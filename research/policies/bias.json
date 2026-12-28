@@ -1,0 +1,133 @@
+{
+  "small": {
+    "gold": {
+      "N": 39,
+      "U": 15,
+      "Y": 42
+    },
+    "choices": {
+      "U": 12,
+      "Y": 84
+    },
+    "restricted_changed": 27,
+    "adjusted_choices": {
+      "N": 16,
+      "U": 6,
+      "Y": 74
+    },
+    "folds": [
+      {
+        "i": 0,
+        "N": 11.0,
+        "U": 3.0,
+        "base": 4,
+        "adjusted": 5
+      },
+      {
+        "i": 1,
+        "N": 10.5,
+        "U": -0.5,
+        "base": 8,
+        "adjusted": 7
+      },
+      {
+        "i": 2,
+        "N": 11.0,
+        "U": 0.0,
+        "base": 6,
+        "adjusted": 9
+      },
+      {
+        "i": 3,
+        "N": 11.0,
+        "U": -4.5,
+        "base": 8,
+        "adjusted": 8
+      },
+      {
+        "i": 4,
+        "N": 8.0,
+        "U": -7.5,
+        "base": 6,
+        "adjusted": 7
+      },
+      {
+        "i": 5,
+        "N": 11.0,
+        "U": -4.5,
+        "base": 10,
+        "adjusted": 7
+      }
+    ],
+    "adjusted": 43,
+    "load_s": 3.947820701,
+    "warm_s": 0.563602156,
+    "peak_gib": 4.31121826171875
+  },
+  "large": {
+    "gold": {
+      "N": 39,
+      "U": 15,
+      "Y": 42
+    },
+    "choices": {
+      "N": 8,
+      "U": 28,
+      "Y": 60
+    },
+    "restricted_changed": 0,
+    "adjusted_choices": {
+      "N": 36,
+      "U": 2,
+      "Y": 58
+    },
+    "folds": [
+      {
+        "i": 0,
+        "N": 7.0,
+        "U": -4.5,
+        "base": 10,
+        "adjusted": 11
+      },
+      {
+        "i": 1,
+        "N": 8.0,
+        "U": -3.0,
+        "base": 7,
+        "adjusted": 9
+      },
+      {
+        "i": 2,
+        "N": 7.0,
+        "U": -4.5,
+        "base": 7,
+        "adjusted": 13
+      },
+      {
+        "i": 3,
+        "N": 7.0,
+        "U": -4.5,
+        "base": 10,
+        "adjusted": 10
+      },
+      {
+        "i": 4,
+        "N": 8.0,
+        "U": -3.0,
+        "base": 6,
+        "adjusted": 7
+      },
+      {
+        "i": 5,
+        "N": 8.0,
+        "U": -4.5,
+        "base": 7,
+        "adjusted": 12
+      }
+    ],
+    "adjusted": 62,
+    "load_s": 1.178642578,
+    "warm_s": 2.28419494,
+    "peak_gib": 12.150390625
+  }
+}

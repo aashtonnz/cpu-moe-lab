@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. [Skipping channels](research/channels/README.md) raised raw speed and destroyed answer quality. Test whether a capable model can leave reusable rules for the CPU when a user asks about several cases under one policy. Measure the initial cost and every revision.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. [Reusing rules](research/policies/README.md) improved both decision quality and total time over short direct answers. The larger model changed three decisions unnecessarily. Test whether memory can be updated selectively without external answers. Original writing speed remains unresolved.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-109 Build a restricted rule interpreter for decisions from new policies. Have a local model read each policy once and propose a rule. Compare direct answers and rule reuse on first cases, changed facts, exceptions, insufficient information and changed policies. Use independently computed expected answers. Include all preparation, failure and update time. Stop if incorrect rules spread mistakes or savings require implausibly long sessions. Treat this as a component test. Sustained original writing remains open.
+- T-110 Test learning the change to a rule on fresh policies. Compare updating just the affected cases with rewriting the full rule. Include changed exceptions, missing facts and initially incorrect memory. No reference answers during learning. Count necessary changes, unnecessary changes, missed repairs, time and cases needed to recover setup costs. Stop if protecting the old rule preserves its mistakes or prevents needed changes.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-109 [Stored rules from a language model](research/policies/README.md). Qwen3 30B A3B answered 93/96 in 166.48 s versus 47/96 in 305.75 s for direct one-letter replies. Only ten of 12 rules were exact. All three live mistakes came from unnecessary changes. Separate simulated feedback reached 92/96 after 120 answers. Keep the interpreter and retire unverified rewrites and this voting method. 2026-12-28.
 
 - T-108 [Removed feed-forward channels](research/channels/README.md). Retaining 25% increased processing to 126 positions/s but matched only 5/128 original choices and passed 0/16 requests. Prompt selection kept 51% of squared activity and touched almost every output block. Retire both selections. 2026-12-28.
 

@@ -1,0 +1,55 @@
+{
+  "labels": [
+    56,
+    45,
+    52
+  ],
+  "load_ns": 1178642578,
+  "warm": {
+    "sha": "37d2b2b970b885e87c2cf7a90ad7a27223cc56b346993484826d1e5daea8a3d8",
+    "n": 17,
+    "reuse": 0,
+    "stop": "choice",
+    "rss": 12714332,
+    "hex": "59",
+    "scores": [
+      56.3134232,
+      34.065567,
+      26.1815109
+    ],
+    "best": 56,
+    "tokens": [
+      56
+    ],
+    "ids": [
+      151644,
+      872,
+      198,
+      3872,
+      11174,
+      14401,
+      30,
+      17841,
+      809,
+      476,
+      451,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198
+    ],
+    "ns": 2284194940
+  },
+  "model": "00941f5286d5ce3cbfe809c65a42ce8f090ca7c9644dcaad812901aefe56816f",
+  "binary": "39f8d6d954ba2c4e80f5fbad38b215c2ff08c287be0244e3635f815773a7aceb",
+  "base": "2b0559b908cabb68e206397cc99ad8415ce0a8a8",
+  "lock": "b9293a05e2190516d0350793cf0f27a82b629374ca09cfa7c8c338556d9990d2",
+  "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "threads": 4,
+  "gpu": null,
+  "events": "714c51673648d6a4edf33576e47eaba7046cc40b7886d797d7f6b3d31f9a66bc"
+}

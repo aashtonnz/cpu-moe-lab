@@ -1,0 +1,3 @@
+# Follow-up with the reference model
+
+After inspecting early compiler outputs on the smaller model, repeat the same frozen design, policies, scoring and thresholds with Qwen3-30B-A3B-Instruct-2507 IQ3_XS. An early 4B rule would run a pump whenever water was available. This follow-up asks whether the project's quality reference can avoid such errors in the same restricted language. Keep the exact same executable, method order, prefix sharing and cap. Give each model its own memory directory. Include the same direct comparison on all cases. This is a second model on the same questions, not an independent replication or a comparison of size alone. The models differ in architecture and precision too.
