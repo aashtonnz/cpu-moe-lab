@@ -1,0 +1,11 @@
+# Decision before computation
+
+Freeze the rules before measuring the eight files in sources.json. The six files used as tests in the earlier memory experiment become training data here. Use the first 16,384 targets per file. Each new sample starts one third of the way through the source file and has 16,384 targets. Use the frozen Small networks and adaptive blend weights from 89aa338, seeds 17 and 41.
+
+Every 64 inputs, select memory alone or the full blend before seeing the first input of the next block. The recurrent network resets at this interval already. The selector sees only memory evidence and character types from completed blocks. Never replay skipped neural work. Estimate its recent error on resumption from past memory statistics. Count the decision, updates and resumption in CPU time.
+
+Compare always using the blend, always using memory, alternating blocks starting with the blend, spending the entire half budget at the beginning, a learned half budget and a learned threshold without a quota. Predict next-block savings in bits per byte with linear ridge regression on completed blocks. Use the median fitted gain for the threshold policy. Give the first block to the network in both learned policies. Test all six modes in balanced order on one thread. Time six complete passes of each file, pairing by seed, file and round.
+
+The primary rule has a budget of exactly half the blocks. Call it useful if, separately on books and code, it reduces median paired time by at least 25% relative to the full blend, retains at least 70% of the full blend's reduction in mean prediction loss versus memory alone, and beats both simple half schedules on mean loss. These are design targets for this experiment. Report failures and tradeoffs. The unbounded threshold is exploratory.
+
+Separately, after the first 4,097 bytes, sample 512 bytes with temperature one and four random streams per file, mode and seed. Start a new eight-block decision budget while keeping prefix memory and error history. Measure generation after the prefix, including sampling. Keep the actual continuations for inspection. Compare repeated four-byte sequences and unexpected control bytes to the held-out text. Compare these diagnostics with prediction loss on supplied text without equating either to answer quality.

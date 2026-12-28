@@ -41,6 +41,10 @@ The [next-byte pilot](multirate/README.md) resets every 64 inputs and trains on 
 
 The [local memory test](multirate/gate/README.md) uses true text histories. Generated mistakes could reinforce themselves. All three missed literal keys in the count control were overwritten. Keep document state separate, test generated continuations and include the cost of skipping or resuming the network (T-29).
 
+## R-13 Fast predictions can still produce unusable text
+
+The [conditional experiment](multirate/skip/README.md) found incoherent continuations even from the full blend. Character loss and repetition metrics do not establish coherent answers. Require a separate end-to-end quality test before treating speed as progress toward useful language generation (T-30).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

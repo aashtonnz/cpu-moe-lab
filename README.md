@@ -4,7 +4,9 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 ## Designing a model for CPUs
 
-In the [next experiment](multirate/gate/README.md), a learned blend of local memory and a recurrent network improved next-byte prediction on all six book and code samples compared with a fixed blend. The memory-only rule ran over six times as fast as the learned blend and lost some prediction quality.
+[Skipping half the neural network calls](multirate/skip/README.md) saved 46% of CPU time on books and 43% on code. The learned schedule missed the prediction target in both groups. A simple rule that spent the same budget early predicted the book samples better. Even full computation produced incoherent continuations.
+
+In the [local memory experiment](multirate/gate/README.md), a learned blend of local memory and a recurrent network improved next-byte prediction on all six book and code samples compared with a fixed blend. The memory-only rule ran over six times as fast as the learned blend and lost some prediction quality.
 
 We [trained four small language models from scratch](multirate/README.md) and measured them on one cloud CPU thread. Adding a table of familiar sequences helped a small model predict two English texts. On Python code, a simpler blend with overall character frequencies worked better. This pilot measures next-byte prediction. The Qwen benchmark below measures full model generation.
 

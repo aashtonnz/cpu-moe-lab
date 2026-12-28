@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-29 Test whether a decision based on recent memory can skip the neural network for whole blocks. Compare both prediction loss and elapsed time with continuous neural and memory-only baselines on fresh files and generated continuations.
+- T-30 Establish a language quality baseline before optimizing the schedule further. Compare a stronger small model with and without local memory on fresh short tasks. Check generated answers for meaning and instruction following at equal CPU time. Keep the simple early schedule as a control.
 
 - T-24 Test eight, six and four active experts on a larger held-out set with room for full answers. Separate correctness, instruction following and truncation. Compare elapsed time per correct answer.
 
@@ -34,6 +34,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-29 Tested [decisions before neural computation](multirate/skip/README.md) across eight new files and 384 generated continuations. The learned half schedule missed the planned quality threshold on books and code. Independent review confirmed both results. 2026-12-28.
 
 - T-28 Added a full byte check of the saved artificial inputs after review, with a modified filler byte regression. 2026-12-28.
 - T-27 Added four competing keys to remove the single-delimiter shortcut. A second reviewer independently reproduced the 253/256 count result and checked the three evictions. 2026-12-28.

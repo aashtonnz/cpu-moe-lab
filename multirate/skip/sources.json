@@ -1,0 +1,42 @@
+{
+  "moby": {
+    "url": "https://www.gutenberg.org/files/2701/2701-0.txt",
+    "sha256": "f12eb530502755ef2b8f535e2ecef3e95802eab584e60ac7992ccf856256fdbe",
+    "offset": 411548
+  },
+  "jane": {
+    "url": "https://www.gutenberg.org/files/1260/1260-0.txt",
+    "sha256": "693618b2da336410626b96d793af9988215d39a8e5f192e3e7800c5f927d6c43",
+    "offset": 348021
+  },
+  "treasure": {
+    "url": "https://www.gutenberg.org/files/120/120-0.txt",
+    "sha256": "f65a6168abcaaa8d31d1aa31992edb8bb21e54210b7b755c44cfb5e5ee90a5c6",
+    "offset": 124240
+  },
+  "emma": {
+    "url": "https://www.gutenberg.org/files/158/158-0.txt",
+    "sha256": "f2719c1869d7d124783ff422fa93d6d16b2994506269410f64f81304586b2253",
+    "offset": 299194
+  },
+  "django": {
+    "url": "https://raw.githubusercontent.com/django/django/5.1/django/db/models/query.py",
+    "sha256": "add98891e7615c1687a86bdfd342376296ee3c770288b0e9223c657be654db94",
+    "offset": 35178
+  },
+  "click": {
+    "url": "https://raw.githubusercontent.com/pallets/click/8.1.7/src/click/core.py",
+    "sha256": "8faa045ad1a01a76bc25aac3e96c615e6367c4b9df463c178256c173ef23afb5",
+    "offset": 38028
+  },
+  "pandas": {
+    "url": "https://raw.githubusercontent.com/pandas-dev/pandas/v2.2.3/pandas/core/frame.py",
+    "sha256": "9b813159606b62af03bfe76a7089da282d2d6091f308cf2f4d90dd0661a01105",
+    "offset": 149034
+  },
+  "rich": {
+    "url": "https://raw.githubusercontent.com/Textualize/rich/v13.9.4/rich/console.py",
+    "sha256": "ce04b0bd10cf8835e1eb043f91b9cd4b17dffaceeeba58d599a4dea183f287a1",
+    "offset": 33361
+  }
+}
