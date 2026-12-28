@@ -6,7 +6,9 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [architecture review](research/README.md) compares laptop measurements, our cloud results and three ways to reduce the work per answer. The proposed [372-case benchmark](research/benchmark/README.md) requires the same assistant to pass quality checks and sustain 100 visible reference tokens per second. In a [60-question screen](research/screen/README.md), none of seven configurations cleared the minimum for changed instructions and facts. All seven applied an expired address. A separate review found that the large Qwen model often got the conclusion right while missing the requested format. No model has taken the full test.
 
-The [second architecture review](research/review/README.md) compares three directions on 96 short development questions. A small model got eight answers right. Using calendar and numerical helpers first raised that to 27 and cut replay time from 93 to 75 seconds. The helpers relied on recognisable input formats. Testing that handoff on ordinary language takes priority over more simulated rule experiments. [Compare the results](research/review/lab.html).
+The [second architecture review](research/review/README.md) compares three directions on 96 short development questions. A small model got eight answers right. Using calendar and numerical helpers first raised that to 27 and cut replay time from 93 to 75 seconds. The helpers relied on recognisable input formats. [Compare the results](research/review/lab.html).
+
+In the [handoff experiment](research/handoff/README.md), the same model answered both questions correctly on 10 of 100 pairs. Trying the helpers first raised that to 34 and cut replay time by 28%. All the gains came from Python and simulated calendars. Five deliberately tricky changes in meaning drew wrong helper answers. Improving the reader now takes priority. [Inspect the examples](research/handoff/lab.html).
 
 ## Can a CPU learn rules across subjects?
 

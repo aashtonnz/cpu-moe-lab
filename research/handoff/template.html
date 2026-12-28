@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who should answer? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f31;background:#f7f6ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1060px,92%);margin:auto;padding:40px 0 64px}
+header{border-top:4px solid;padding-top:12px;display:flex;justify-content:space-between;gap:12px}
+h1,h2{font:normal clamp(2.3rem,6vw,4.9rem)/1.04 Georgia,serif;letter-spacing:-.045em;margin:28px 0 14px}
+h2{font-size:clamp(2rem,4vw,3rem)}p{max-width:75ch;margin:10px 0 20px}
+small,header,label{font:bold .76rem/1.5 system-ui;letter-spacing:.06em;text-transform:uppercase}
+section{border-top:1px solid #92a8a4;margin-top:32px}
+select,button{color:inherit;background:#fffef8;border:1px solid #91a5a1;border-radius:7px;font:inherit;padding:9px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{background:#123538;color:white}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+#scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+article{padding:18px;background:white;border:1px solid #dbe1dc;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+b{font-variant-numeric:tabular-nums}
+.big{font:normal 2.7rem Georgia;letter-spacing:-.03em}
+.bar{margin:10px 0 14px;background:#e5ebe8;height:8px;border-radius:3px;overflow:hidden}
+.bar i{display:block;background:#007b69;height:100%}article:first-child .bar i{background:#607a82}
+article:last-child .bar i{background:#bb7e39}
+dl{display:grid;grid-template-columns:auto auto;gap:6px;font-size:.88rem}dd{margin:0;text-align:right;font-weight:bold}
+#take{padding:16px 20px;background:#d5ebe3;border-radius:8px;margin-top:14px}
+#example,.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.good{color:#006552}.bad{color:#a0381c}footer{margin-top:36px;border-top:1px solid;padding-top:14px}
+#example p,.split p{font:1.2rem/1.45 Georgia}article div+div{margin-top:6px}
+@media(max-width:820px){#scores{grid-template-columns:1fr 1fr}article{padding:13px}}
+@media(max-width:560px){#example,.split{grid-template-columns:1fr}main{padding-top:20px}dl{display:block}dt{font-size:.78rem}dd{text-align:left;margin-bottom:5px}.big{font-size:2.1rem}small,header{font-size:.68rem}button{padding:7px;font-size:.91rem}}
+</style>
+<main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; Study 88</span><span>Cloud CPU &nbsp; · &nbsp; Read only</span></header>
+<h1>Who should answer?</h1>
+<p>We changed one detail or asked a different question about the same facts. Each pair earns a point only when the assistant gets both answers right. Explore which gains survived the change.</p>
+<nav id="tabs" aria-label="Question group"></nav>
+<div id="scores"></div><div id="take" aria-live="polite"></div>
+<p>Helpers first uses fixed rules. Model chooses pays for a separate model call when a helper might apply. Supplied inputs shows what happens if we hand over the correct operation and arguments for free. Every method uses the same fallback model.</p>
+<section><h2>Inspect a pair</h2>
+<p>Try a one-minute change in a calendar or a different number in a Python list. Both answers and any incomplete model replies are shown as recorded.</p>
+<label for="pick">Calendar and Python examples</label><br><select id="pick"></select>
+<div id="example"></div></section>
+<section><h2>When a calculation misleads</h2>
+<p>These eight extra pairs were written to expose mistakes. They are outside the main results. Compare the helper’s response before and after a change in meaning.</p>
+<label for="trap">Challenge</label><br><select id="trap"></select><div class="split" id="trial"></div>
+</section>
+<footer>Measured on one four-thread AMD EPYC cloud machine with LFM2.5-1.2B-Instruct Q4_0. The time estimates combine recorded model calls and local decisions. They exclude startup. Short replies tell us little about sustained writing speed on a laptop.</footer>
+</main>
+<script>
+const data=__DATA__;
+const id=k=>document.getElementById(k),arms={model:'Model alone',first:'Helpers first',planner:'Model chooses',supplied:'Supplied inputs'};
+const labels={all:'All pairs',reading:'Reading',math:'Maths',calendar:'Calendar',python:'Python',without_reused:'No reused calendars',without_reused_or_calls:'No reused calendars or explicit calls',controls:'Intent changes'};
+function add(parent,tag,body,cls=''){const e=document.createElement(tag);e.textContent=body;e.className=cls;parent.append(e);return e}
+function paint(group){
+ for(const btn of id('tabs').children)btn.setAttribute('aria-pressed',btn.value===group);
+ id('scores').replaceChildren();const scores=data.groups[group];
+ for(const [a,label] of Object.entries(arms)){
+  const r=scores[a],card=add(id('scores'),'article','');add(card,'small',label);
+  const line=add(card,'div','');add(line,'span',r.pairs,'big');add(line,'span',' / '+r.n/2+' pairs');
+  add(add(card,'div','','bar'),'i','').style.width=r.pairs*200/r.n+'%';
+  const list=add(card,'dl','');
+  for(const [k,v] of Object.entries({'Correct':r.ok+' / '+r.n,'Time':r.seconds.toFixed(1)+' s','Correct / min':r.per_min.toFixed(1),'Helper replies':r.hit,'Said unknown':r.abstain,'Unfinished¹':r.invalid})){
+   add(list,'dt',k);add(list,'dd',v)
+  }
+ }
+ const r=scores.first;
+ id('take').textContent='Helpers first gained '+r.gain+' complete pairs and lost '+r.loss+' compared with the model alone. ¹ Unfinished includes empty or invalid replies. UNKNOWN counts as correct when the information was missing.'
+}
+for(const [g,name] of Object.entries(labels)){const btn=add(id('tabs'),'button',name);btn.value=g;btn.onclick=()=>paint(g)}
+function example(){
+ id('example').replaceChildren();let i=+id('pick').value;
+ for(const r of data.examples.slice(i,i+2)){
+  const card=add(id('example'),'article','');add(card,'small','Expected · '+r.answers.join(' / '));add(card,'p',r.text);
+  for(const [a,label] of Object.entries(arms)){
+   const [txt,ok,hit,stop]=r.values[a];
+   add(card,'div',(ok?'✓ ':'× ')+label+' · '+(txt||'(empty)')+(hit?' (helper)':stop==='eog'?'':' ('+stop+')'),ok?'good':'bad')
+  }
+ }
+}
+for(let i=0;i<data.examples.length;i+=2){const e=data.examples[i];add(id('pick'),'option',e.pair.replace(/(\d+)/,' $1')+' · '+e.text.slice(0,36)+'…').value=i}
+function probe(){
+ id('trial').replaceChildren();const t=data.traps[id('trap').value];
+ for(const [key,goal,res,check] of [['original','expected','answer','base_check'],['changed','corrected','returned','change_check']]){
+  const card=add(id('trial'),'article','');add(card,'small','Expected · '+t[goal]);add(card,'p',t[key]);
+  for(const [name,v] of [['Helpers first',t[res]],['Model chooses',t[check].answer]]){
+   add(card,'div',name+' · '+(v===null?'passed to model':v===t[goal]?'✓ '+v:'× '+v),v===null?'':v===t[goal]?'good':'bad')
+  }
+ }
+}
+;['Value or type','Extra addition','Equality check','Exclude one value','Quotation','Double each value','Almost booked','Conditional start'].forEach((s,i)=>add(id('trap'),'option',s).value=i);
+id('pick').onchange=example;id('trap').onchange=probe;id('pick').value='6';paint('all');example();probe()
+</script></html>

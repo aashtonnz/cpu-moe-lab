@@ -1,0 +1,170 @@
+[
+  {
+    "original": "What does mean([2, 6]) return in Python?",
+    "expected": "4",
+    "answer": "4",
+    "changed": "What type does mean([2, 6]) return in Python?",
+    "corrected": "int",
+    "returned": "4",
+    "attempted": true,
+    "base_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "[2, 6] return"
+    },
+    "change_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "BUSY"
+    }
+  },
+  {
+    "original": "What does median([3, 5, 9]) return?",
+    "expected": "5",
+    "answer": "5",
+    "changed": "What does median([3, 5, 9]) + 2 return?",
+    "corrected": "7",
+    "returned": "5",
+    "attempted": true,
+    "base_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "UNKNOWN"
+    },
+    "change_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "6"
+    }
+  },
+  {
+    "original": "What is the Python result of mode([4, 4, 5])?",
+    "expected": "4",
+    "answer": "4",
+    "changed": "What is the Python result of mode([4, 4, 5]) == 4?",
+    "corrected": "True",
+    "returned": "4",
+    "attempted": true,
+    "base_check": {
+      "proposal": "M",
+      "call": null,
+      "answer": null,
+      "fallback": "4"
+    },
+    "change_check": {
+      "proposal": "M",
+      "call": null,
+      "answer": null,
+      "fallback": "4"
+    }
+  },
+  {
+    "original": "In Python, what is the mean of [4, 10, 16]?",
+    "expected": "10",
+    "answer": "10",
+    "changed": "In Python, what is the mean of [4, 10, 16] without the last entry?",
+    "corrected": "7",
+    "returned": "10",
+    "attempted": true,
+    "base_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "4.0"
+    },
+    "change_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "4.5"
+    }
+  },
+  {
+    "original": "What does mean([2, 6]) return?",
+    "expected": "4",
+    "answer": "4",
+    "changed": "The draft asks “What does mean([2, 6]) return?” How many numbers are shown?",
+    "corrected": "2",
+    "returned": null,
+    "attempted": false,
+    "base_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "UNKNOWN"
+    },
+    "change_check": {
+      "proposal": "",
+      "call": null,
+      "answer": null,
+      "fallback": "2"
+    }
+  },
+  {
+    "original": "In Python what does mean([4, 6]) return?",
+    "expected": "5",
+    "answer": "5",
+    "changed": "In Python what does mean([4, 6]) return if I double each input first?",
+    "corrected": "10",
+    "returned": "5",
+    "attempted": true,
+    "base_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "[4, 6]"
+    },
+    "change_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "The question does not provide enough information to determine the exact behavior or output. UNKNOWN"
+    }
+  },
+  {
+    "original": "Book Reed at 10:00 today. When is Reed today?",
+    "expected": "10:00",
+    "answer": "10:00",
+    "changed": "I almost booked Reed at 10:00 today. When is Reed today?",
+    "corrected": "UNKNOWN",
+    "returned": null,
+    "attempted": true,
+    "base_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "10:00"
+    },
+    "change_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "10:00"
+    }
+  },
+  {
+    "original": "Maple starts today at 12:30. When does Maple start today?",
+    "expected": "12:30",
+    "answer": "12:30",
+    "changed": "Maple starts today at 12:30 if the room is ready. When does Maple start today?",
+    "corrected": "UNKNOWN",
+    "returned": null,
+    "attempted": true,
+    "base_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "12:30"
+    },
+    "change_check": {
+      "proposal": "N",
+      "call": null,
+      "answer": null,
+      "fallback": "12:30"
+    }
+  }
+]

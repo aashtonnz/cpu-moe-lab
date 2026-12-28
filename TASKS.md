@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [second architecture review](research/review/README.md) prioritises a read-only assistant with a small language model and explicit CPU operations. The remaining risk is whether it can recognise when those operations apply. Keep the [joint target](research/benchmark/README.md) unchanged.
+The [handoff experiment](research/handoff/README.md) supports keeping the two helpers read-only. The model answered only 29 of 136 fallback requests correctly. Prioritise a stronger reader before expanding the helpers. Keep the [joint target](research/benchmark/README.md) unchanged.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-88 Test a read-only hybrid on previously unseen wording without task preambles. Compare plain model, helpers first, validated model proposals and supplied operations on the same requests. Track complete pairs, abstentions, unsupported calls, delay and correct answers per minute.
+- T-89 Test a stronger reader on fresh changed-fact and missing-evidence pairs. Freeze the helpers. Compare short and reasoning-friendly budgets on the same requests. Check the intended operation, fallback accuracy, abstentions, complete pairs and total time including failures.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-88 Compared four strategies on 100 changed-answer pairs without task labels. Helpers first raised complete pairs from 10 to 34 and cut replay time 28%. Five of eight additional changes in meaning elicited wrong helper answers. No independent author panel was available. 2026-12-28.
 
 - T-87 Reviewed the architecture and compared eight configurations on 96 short requests. The two helpers corrected 19 model misses and lost none. Extra examples did not earn their additional cost. Neither the quality nor sustained laptop target is established. 2026-12-28.
 - T-85 A diagram check recovered all 16 always-open rules, up from one, at 48 attempts. On 244 problems the full system got one more answer right than T-82, with 179 fewer errors and 178 more withheld. Earlier switches added mistakes. 2026-12-28.

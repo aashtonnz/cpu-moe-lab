@@ -117,6 +117,10 @@ In the [strategy choice study](concepts/select/README.md) one learner saw consis
 
 The [architecture comparison](research/review/README.md) exposed task formats through explicit wording. Helpers handled 19 of 96 cases and the fallback model answered only eight of the other 77 correctly. Ten reading replies with retrieval matched text from the example missing from the current input. Test without format hints, keep examples separate from current evidence and disallow external actions (T-88).
 
+## R-32 A correct number can hide the wrong operation
+
+In the [handoff study](research/handoff/README.md) four of seven accepted model proposals used the wrong operation but returned the right answer. Direct rules ignored a change from asking for the value to asking for its type. Use changed inputs that separate plausible operations. Verify the requested operation and its arguments, keep the helpers read-only and score missed intent separately (T-89).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
