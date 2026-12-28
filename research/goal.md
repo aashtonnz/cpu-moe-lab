@@ -1,0 +1,27 @@
+# One offline assistant on a mainstream laptop
+
+**Goal** · Develop and experimentally validate an architecture that delivers useful general-purpose intelligence at 100 or more visible tokens per second on an ordinary consumer laptop CPU without a dedicated GPU. The same system must demonstrate both quality and speed.
+
+A fast model that guesses, a calculator that solves only known operations and a capable model that pauses for long periods all miss the goal. A new result needs to explain which constraint it changes. Compare real outputs with established models on unfamiliar requests. Include corrections, changed priorities, missing evidence, arithmetic, instructions, writing and reasoning.
+
+## Evidence needed to finish
+
+Use the existing [joint benchmark](benchmark/README.md) as the working protocol. These are the lab’s engineering choices for testing the goal. An experiment on a cloud CPU can reject a candidate or justify a laptop test. It cannot establish success.
+
+- Freeze one assistant, including its local models, memory, operating policy and helpers. Measure capability against Qwen3-30B-A3B-Instruct-2507 on the same tasks. Require the component minimums and an overall quality gap within five percentage points. Validate on independently authored unfamiliar tasks before claiming general capability.
+- Use a retail mainstream 16 GB laptop CPU at its normal power setting. Report the specific configuration, memory, power and cooling. Keep all inference local. Count time spent on reading, planning, validation and errors. No GPU, external assistant, cached answers or pooled throughput across users.
+- Measure sustained single-user delivery of useful writing. Require at least 100 visible reference tokens/s at the tenth percentile at both context lengths, at least 95% accepted writing and first visible output within two seconds at the 95th percentile. Include cold start and complete response latency separately. Repeat on another mainstream laptop before generalising.
+
+## Research decisions
+
+Treat these constraints as separate until the same prototype passes them together.
+
+| Constraint | Evidence so far | Research direction |
+|---|---|---|
+| Interpretation | A [stronger reader](readers/README.md) completed 15/24 model-only pairs with room to calculate, versus 3/24 for the small model in short mode. | Retain strong interpretation where it changes the outcome. Count the cost of recognising those cases. |
+| Selective computation | [Software helpers](handoff/README.md) can skip entire model calls. A correct calculation can answer the wrong question. | Keep actions read-only. Check the chosen operation and its arguments. |
+| Reusable knowledge | The [session study](reuse/README.md) measures reuse up to an edit. A changed input can invalidate everything after it. | Require evidence of safe updates. Keep remembered facts and their sources separate from generated text. |
+| Sustained generation | The [architecture review](review/README.md) found no integrated winner. Reading speed alone cannot raise the rate of subsequent output. | Test whether a learned decision can produce multiple useful words through an explicit plan, source spans or a lightweight text generator. Include novel prose and negative controls. |
+| Alternatives to transformers | Our [rule-learning work](../concepts/select/README.md) exposed failures when important facts were missing. | Reopen a line of work when a design addresses its failure on new data. Avoid more tuning on the same artificial cases. |
+
+After each study, publish the inputs, result, limitations and resulting decision. Stop expanding approaches that cannot plausibly close the gap. Use the [task board](../TASKS.md) for current work and the [risk register](../RISKS.md) for unresolved failure modes.

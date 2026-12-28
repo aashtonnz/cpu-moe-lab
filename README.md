@@ -4,6 +4,10 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 ## Can a laptop assistant be both fast and capable?
 
+The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
+
+In the [document session prototype](research/reuse/README.md), keeping only unchanged input blocks cut 30 short answers from 85 to 45 seconds with identical output tokens. It correctly handled all six corrections and all six withdrawals. Sustained generation remains open. [Inspect each change](research/reuse/lab.html).
+
 The [architecture review](research/README.md) compares laptop measurements, our cloud results and three ways to reduce the work per answer. The proposed [372-case benchmark](research/benchmark/README.md) requires the same assistant to pass quality checks and sustain 100 visible reference tokens per second. In a [60-question screen](research/screen/README.md), none of seven configurations cleared the minimum for changed instructions and facts. All seven applied an expired address. A separate review found that the large Qwen model often got the conclusion right while missing the requested format. No model has taken the full test.
 
 The [second architecture review](research/review/README.md) compares three directions on 96 short development questions. A small model got eight answers right. Using calendar and numerical helpers first raised that to 27 and cut replay time from 93 to 75 seconds. The helpers relied on recognisable input formats. [Compare the results](research/review/lab.html).

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can the CPU keep? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f0;color:#17313d;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(970px,92%);margin:auto;padding:30px 0 50px}
+header,small,label{font-size:.76rem;letter-spacing:.075em;font-weight:bold;text-transform:uppercase}
+header{border-top:4px solid;padding-top:12px;display:flex;justify-content:space-between;gap:12px}
+h1,h2{font:normal clamp(2.6rem,6vw,4.6rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:22px 0 12px}
+h2{font-size:clamp(2rem,4vw,2.5rem)}p{max-width:78ch}button,select{font:inherit;background:white;color:inherit;padding:8px 12px;border:1px solid #98a9ae;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:#17313d;color:white}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+section{margin-top:28px;padding-top:5px;border-top:1px solid #b9c5c2}
+#totals,#replies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 16px}
+article{min-width:0;background:white;border:1px solid #dce3de;border-radius:12px;padding:18px;overflow-wrap:anywhere}
+.big{font:normal 2rem Georgia,serif;margin:8px 0}.track{display:flex;background:#e4eae9;border-radius:5px;height:11px;overflow:hidden;margin:12px 0}
+i{display:block;background:#465c9e}article:last-child i,#saved{background:#007766}
+.pass{color:#006956}.fail{color:#993823}.note{padding:16px 20px;background:#e2eee7;border-left:4px solid #007766}
+#doc{font:1.25rem/1.5 Georgia,serif;margin:12px 0}#doc strong{font-family:system-ui,sans-serif;font-size:1.04rem}
+footer,.sub{color:#4a626a;font-size:.9rem}footer{border-top:1px solid #b9c5c2;margin-top:28px;padding-top:14px}
+@media(max-width:640px){#totals,#replies{grid-template-columns:1fr;gap:7px}article{padding:13px}.big{font-size:1.55rem}button{font-size:.9rem}header{font-size:.68rem}}
+</style></head>
+<body><main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; 90</span><span>Qwen 4B &nbsp; · &nbsp; CPU only</span></header>
+<h1>What can the CPU keep?</h1>
+<p>When a document changes, the model can keep its work up to the first changed block. We asked it to read six fictional documents, answer follow-ups, adapt to corrections and recognise when information disappeared.</p>
+<nav id="scope" aria-label="Timing group"></nav>
+<div id="totals" aria-live="polite"></div>
+<p id="finding" class="note"></p>
+<p class="sub">Whole reads the entire prompt at once. Split reads blocks of 32 tokens from scratch. Reuse keeps only identical leading blocks from the last request. The first read counts in every session. Each bar shows total time relative to the slowest method in the selected group.</p>
+<section><h2>Follow a document through an edit</h2>
+<label for="name">Document</label> &nbsp; <select id="name"></select><nav id="step" aria-label="Question within session"></nav>
+<article><div id="doc"></div><strong id="expected"></strong><div class="track"><i id="saved"></i></div>
+<div id="tokens" class="sub"></div></article>
+<div id="replies" aria-live="polite"></div>
+<p id="check"></p>
+</section>
+<footer>One run on four AMD EPYC cloud CPU threads using Qwen3-4B-Instruct-2507 Q4_K_M. Times include input processing, state checks and generation. Model loading is excluded. This test measures short answers. The project’s sustained 100-token/s laptop goal remains open.</footer>
+</main>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id);
+const modes={whole:'Whole',split:'Split',reuse:'Reuse'};
+const steps={first:'First read',follow:'Follow-up',change:'Changed fact',withdraw:'Withdrawn',unrelated:'New topic'};
+function add(p,tag,text='',cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;p.append(e);return e}
+function button(parent,name,key,fn){const b=add(el(parent),'button',name);b.value=key;b.onclick=()=>fn(key)}
+function mark(p,k){for(const b of el(p).children)b.setAttribute('aria-pressed',String(b.value===k))}
+function totals(k){
+ mark('scope',k);const stats=k==='all'?d.overall:d.steps[k],root=el('totals');root.replaceChildren();
+ const max=Math.max(...Object.values(stats).map(x=>x.seconds));
+ for(const [m,title] of Object.entries(modes)){
+  const r=stats[m],card=add(root,'article');add(card,'small',title);
+  add(card,'div',r.seconds.toFixed(2)+' s','big');
+  add(add(card,'div','','track'),'i').style.width=(100*r.seconds/max)+'%';
+  add(card,'b',r.ok+' / '+r.n+' correct');add(card,'div',r.reused.toLocaleString('en-US')+' tokens reused','sub');
+ }
+ const change=stats.whole.saved_percent;
+ el('finding').textContent='Reuse took '+Math.abs(change).toFixed(1)+'% '+(change>=0?'less':'more')+' time than whole. It matched the split method token for token on '+stats.split.identical_to_reuse+' of '+stats.reuse.n+' replies.'
+}
+let pos='follow';
+function inspect(k){
+ pos=k;mark('step',k);
+ const r=d.records.find(v=>v.name===el('name').value&&v.step===k),box=el('doc');box.replaceChildren();
+ const parts=r.text.split('\n\n');if(parts.length===2)add(box,'p',parts[0]);add(box,'strong',parts.at(-1));
+ el('expected').textContent='Expected · '+r.answer;
+ const kept=r.arms.reuse.kept;
+ el('saved').style.width=100*kept/r.prompt+'%';
+ el('tokens').textContent=r.prompt+' input tokens · '+r.common+' matching at the start · '+kept+' kept in full blocks · '+(r.prompt-kept)+' processed now';
+ const root=el('replies');root.replaceChildren();
+ for(const [m,label] of Object.entries(modes)){
+  const a=r.arms[m],card=add(root,'article');add(card,'small',label);
+  add(card,'div',(a.ok?'✓ ':'× ')+(a.text||'(empty)'),'big '+(a.ok?'pass':'fail'));
+  add(card,'div',(a.ms/1000).toFixed(3)+' s total');
+  add(card,'div',a.first===null?'No token':(a.first/1000).toFixed(3)+' s to first token','sub')
+ }
+ el('check').textContent=r.stale.length?'Earlier values checked for accidental reuse · '+r.stale.join(', '):'Prior assistant replies are always discarded. Only unchanged input can be retained.'
+}
+button('scope','All requests','all',totals);
+for(const [k,label] of Object.entries(steps)){button('scope',label,k,totals);button('step',label,k,inspect)}
+for(const n of Object.keys(d.sessions))add(el('name'),'option',n);
+el('name').onchange=()=>inspect(pos);totals('all');inspect(pos)
+</script></body></html>

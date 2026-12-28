@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [reader comparison](research/readers/README.md) found a substantial accuracy gain at a high time cost. Keep the helpers read-only. Focus on the time spent reading each request while preserving the [joint target](research/benchmark/README.md).
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [session trial](research/reuse/README.md) reduced repeated input work. Focus next on how much useful output one model decision can produce.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-90 Measure exact prefix reuse on fresh document sessions with Qwen 4B. Include unrelated questions, a changed source and a withdrawal. Compare whole prompts, split prompts without reuse and split prompts with reuse. Charge the first read, track stale answers and check both quality and total time. Keep the answer setting fixed within each comparison.
+- T-91 Compare direct writing with a compact plan that selects source spans and hands text assembly to the CPU. Use fresh corrections, unrelated material and requests for original explanation. Charge all planning and rendering time, check factual accuracy and useful output, and measure how much serial generation can actually be removed. Stop the approach if gains require templated answers or leaked reference text.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-90 Reusing full identical 32-token blocks reduced time by 47% on 30 short questions across six fictional sessions. All outputs matched both controls and no withdrawn or superseded value was returned. This only addresses repeated input. 2026-12-28.
 
 - T-89 Compared two readers at two answer budgets behind fixed helpers. Short Qwen gained seven complete model-only pairs but took 4.6 times as long overall as short LFM. The longer Qwen setting completed 15 of 24 model-only pairs and took 266 seconds overall. 2026-12-28.
 

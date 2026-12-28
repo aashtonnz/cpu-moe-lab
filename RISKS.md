@@ -125,6 +125,10 @@ In the [handoff study](research/handoff/README.md) four of seven accepted model 
 
 The [reader study](research/readers/README.md) found 56% of short Qwen input tokens could repeat when pairs stay together. Only 31% came from the introduction shared across all requests. Actual savings depend on the workload, cache overhead and where the first edit occurs. The [earlier trials](bench/prefix.md) also found that changing prompt batches can alter outputs. Compare split and whole prompts and include changed or withdrawn facts before trusting a gain (T-90).
 
+## R-34 Copied words can inflate writing speed
+
+The [session trial](research/reuse/README.md) reduced input processing while generating just 56 output tokens per method. For plan-based writing count original claims, copied spans, planning delay and total useful completion time. Require genuinely new explanations, changed sources and unrelated controls. Reject fluent copying that misses the request or reuses a withdrawn fact (T-91).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
