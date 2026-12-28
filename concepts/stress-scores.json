@@ -1,0 +1,22 @@
+{
+    "0": {
+        "correct": 1069.0,
+        "wrong": 954.0,
+        "unknown": 13.0
+    },
+    "5": {
+        "correct": 144.875,
+        "wrong": 62.631,
+        "unknown": 3.437
+    },
+    "20": {
+        "correct": 1.542,
+        "wrong": 0.576,
+        "unknown": 0.044
+    },
+    "all": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0
+    }
+}

@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [intent experiment](memory/intent/README.md) separated possible and pending decisions from confirmed bookings. The system can still mistake an intention for a completed change. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
+The [concept study](concepts/README.md) found that agreement between candidate rules can hide a shared mistake. Test whether checking for exceptions can trigger useful learning. Keep the [joint target](research/benchmark/README.md) separate from small reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-62 Test a separate record for reported changes against simulated external confirmation. Measure whether an unverified statement can ever overwrite a verified event. Include missing, contradictory and delayed confirmations.
+- T-66 Test learning a more complex rule after a contradiction. Compare with starting from the larger library under an equal budget on fresh subjects with rare exceptions. Report errors, unknowns and questions per subject.
 
 ## Later / ideas
 
@@ -37,6 +37,10 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Done
 
+- T-65 Tested twelve missing rules. Independent checks on unused examples can expose mistakes but can also block correct answers. 2026-12-28.
+- T-64 Learned six rules without related-source hints. Favouring familiar rules missed the improvement criterion. 2026-12-28.
+- T-63 Tested rule learning, supplied analogies and alternative explanations on six fictional subjects. 2026-12-28.
+- T-62 Tested verified updates, disputed evidence, late reports and isolated edits in a generic fact journal across 145 cases. Real calendar integration remains untested. 2026-12-28.
 - T-61 Rejected defeated motions and abandoned intentions after review. This lost eight correct reports on the known cases. 2026-12-28.
 - T-60 Added source checks to avoid incidental evidence such as “off” in “signed off”. Preserved the original scores. 2026-12-28.
 - T-59 Tested explicit evidence for the speaker’s commitment after an information request was mistaken for cancellation. The check retained 82 of 114 correct readings and missed its target. 2026-12-28.

@@ -6,6 +6,10 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [architecture review](research/README.md) compares laptop measurements, our cloud results and three ways to reduce the work per answer. The proposed [372-case benchmark](research/benchmark/README.md) requires the same assistant to pass quality checks and sustain 100 visible reference tokens per second. In a [60-question screen](research/screen/README.md), none of seven configurations cleared the minimum for changed instructions and facts. All seven applied an expired address. A separate review found that the large Qwen model often got the conclusion right while missing the requested format. No model has taken the full test.
 
+## Can a CPU learn rules across subjects?
+
+The [concept study](concepts/README.md) learned six rules without a source hint in 14–17 questions each. It answered all 1,018 cases on new objects correctly. The test used complete fictional graphs and deliberately covered the rules required. With the right explanation missing, the same learner made 954 errors on 2,036 decisions. The offline demo shows why removing one piece of evidence may leave a conclusion intact.
+
 ## Is explicit memory useful?
 
 The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.

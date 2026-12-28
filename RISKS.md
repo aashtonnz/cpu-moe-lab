@@ -77,6 +77,10 @@ The [wording study](memory/meaning/README.md) confused “hoping” with “plan
 
 In the [intent study](memory/intent/README.md), the reader inferred a completed cancellation from a defeated motion. The final restriction lost eight correct reports. Keep the simulated record separate from any actual booking. Test whether trusted confirmation can protect stored facts regardless of classification errors (T-62).
 
+## R-22 All available explanations can share a mistake
+
+The [rule learner](concepts/README.md) stopped asking questions in twelve cases where no available rule fit all the training facts. It made 954 errors. Check examples outside the chosen questions and measure the cost of blocking correct answers. A benchmark that supplies the related source also gives the learner a strong hint. Keep this separate from automatic transfer (T-63 to T-66).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
