@@ -1,0 +1,31 @@
+# Tasks
+
+Last updated 2026-12-28 (UTC)
+Follows task board v1.14 through changelog entry 44. See [Risks](RISKS.md).
+
+Prioritise reproducible evidence before kernel development.
+
+## Doing
+
+No active GPU run.
+
+## Waiting on you
+
+- T-03 Colab Pro validation. Run the [notebook](stage1_cpu_llm_validation.ipynb) on an A100 if available and share stage1_results.zip with the GPU name. Start with the default preliminary run. Raised 2026-12-28.
+
+## Next
+
+- T-04 Check the archive for missing prompts, quantisation substitutions, router coverage and draft yield.
+- T-05 Validate the full coding suite in an isolated disposable environment.
+- T-06 Measure draft overhead and compare observed throughput with the forecast on a representative laptop.
+- T-07 Have an independent reviewer check the results, model assumptions and decision criteria.
+- T-08 Decide whether the quality, locality and speed evidence warrants Stage 2. If inconclusive, revise the experiment first.
+
+## Later / ideas
+
+- Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
+
+## Done
+
+- T-02 Corrected the [forecast](stage1_cpu_llm_validation.ipynb) and passed five [offline checks](test_stage1.py) on 2026-12-28.
+- T-01 Set up [project instructions](AGENTS.md), this board and the [risk list](RISKS.md) on 2026-12-28.
