@@ -4,6 +4,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 ## Designing a model for CPUs
 
+The [reading test](reader/README.md) used 96 real questions. A small CPU extractor matched 28 human reference answers. Qwen3-0.6B matched 30 after sentence retrieval and 26 with the full text. The confidence rule for choosing between them missed its target. Neither reader handled missing facts reliably.
+
 [Skipping half the neural network calls](multirate/skip/README.md) saved 46% of CPU time on books and 43% on code. The learned schedule missed the prediction target in both groups. A simple rule that spent the same budget early predicted the book samples better. Even full computation produced incoherent continuations.
 
 In the [local memory experiment](multirate/gate/README.md), a learned blend of local memory and a recurrent network improved next-byte prediction on all six book and code samples compared with a fixed blend. The memory-only rule ran over six times as fast as the learned blend and lost some prediction quality.

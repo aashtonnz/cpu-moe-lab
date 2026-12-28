@@ -45,6 +45,10 @@ The [local memory test](multirate/gate/README.md) uses true text histories. Gene
 
 The [conditional experiment](multirate/skip/README.md) found incoherent continuations even from the full blend. Character loss and repetition metrics do not establish coherent answers. Require a separate end-to-end quality test before treating speed as progress toward useful language generation (T-30).
 
+## R-14 A plausible answer can belong to a different subject
+
+In the [reading test](reader/README.md), Qwen borrowed another booking’s detail on every missing-attribute example. The direct CPU extractor always proposes a span. Require independent evidence for abstention and report both missed answers and unsupported guesses (T-34).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

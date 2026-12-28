@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much should a CPU read?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#102e31;font:16px/1.5 system-ui,sans-serif}main{max-width:1060px;margin:0 auto;padding:40px 26px}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(37px,6vw,62px);margin:10px 0}h2{font-size:clamp(24px,3vw,34px);margin:14px 0}.k,output,b,small{font-variant-numeric:tabular-nums}.k{color:#316862;letter-spacing:.12em;font-size:12px;font-weight:bold;text-transform:uppercase}.note,small,footer{color:#455c5e;font-size:14px}section{border-top:1px solid #bbc7bc;margin-top:24px;padding-top:20px}.top,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}output{font-size:24px;color:#11685f}button,select{font:inherit;font-size:14px;border:1px solid #9eb2ab;border-radius:6px;padding:9px 12px;color:inherit;background:#fff;max-width:100%;cursor:pointer}button:hover{background:#e2eee9}input[type=range]{width:100%;margin:10px 0 17px;accent-color:#087268}.bar{display:grid;grid-template-columns:210px 1fr 65px;align-items:center;gap:10px;margin:9px 0;font-size:15px}.track{height:18px;background:#e3e7df;border-radius:3px;overflow:hidden}.fill{height:100%;background:#128079}.bar:nth-child(n+4) .fill{background:#5673a2}.bar b{text-align:right}.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#explain{margin:15px 0}#refs{font-weight:600;margin-top:4px}#answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}article{border:1px solid #ced8cf;background:white;padding:15px;border-radius:7px;overflow-wrap:anywhere}article p{margin:9px 0}.hit,.miss,.late{font-weight:650;font-size:13px}.hit{color:#086250}.miss{color:#904127}.late{color:#725018}#text{padding:16px 0;line-height:1.65;white-space:pre-wrap}footer{margin-top:22px;border-top:1px solid #c3cabe;padding-top:15px}a{color:#125d56}summary{cursor:pointer;font-weight:600}#topic{margin-top:18px}#filter{max-width:100%}
+@media(max-width:680px){main{padding:23px 15px}#answers{grid-template-columns:1fr}.bar{grid-template-columns:122px 1fr 43px;font-size:13px;gap:6px}.nav{width:100%}select{flex:1;min-width:120px}.flex{gap:7px}button{padding:8px}.track{height:13px}}
+</style>
+<main><div class="k">CPU MoE Lab · Reading test</div>
+<h1>How much should a CPU read?</h1>
+<p>96 questions from 48 articles. Compare answers from a small CPU reader and Qwen3-0.6B.</p>
+<section>
+<div class="top"><label for="budget"><b>CPU time allowed per question</b></label><output id="limit"></output>
+<label><input type="checkbox" id="uncapped"> Ignore time limit</label></div>
+<input type="range" id="budget" min="0.1" max="12" step="0.1" value="4">
+<div class="k">Exact answers within budget · out of 96</div>
+<div id="bars"></div>
+<p id="explain" class="note">Each bar spans 96 questions. A CPU-second is one second of work on one core. Four busy cores can spend four CPU-seconds in about a second. Changing the allowance scores recorded timings. It does not rerun the models.</p>
+<details><summary>How the six approaches work</summary><p class="note">Qwen receives either the entire passage or the two highest-ranked sentences in their original order. The CPU reader selects words from those sentences. The three blue bars simulate sending half the questions to Qwen with two sentences and answering the rest by extraction. The last rule sends Qwen the questions where the reader is least confident. These simulations combine recorded costs.</p></details>
+</section>
+<section>
+<div class="flex"><div class="k">Inspect a question</div><div class="nav">
+<select id="filter" aria-label="Question filter"><option value="all">All questions</option><option value="diff">Readers disagree on score</option><option value="none">All three miss</option><option value="any">At least one match</option></select>
+<button id="prev" aria-label="Previous question">←</button><span id="pos"></span><button id="next" aria-label="Next question">→</button></div></div>
+<div id="topic" class="k"></div><h2 id="question"></h2>
+<div class="note">Human references</div><p id="refs"></p>
+<div id="answers"></div>
+<label for="source"><b>Evidence</b></label> &nbsp; <select id="source"><option value="short">Retrieved sentences</option><option value="text">Full passage</option></select>
+<p id="text"></p>
+</section>
+<footer>Answers are compared after lowercasing and removing English articles, punctuation and extra spaces. Reference answers can conflict. Exact matches measure wording and can miss equivalent facts. A late match receives zero credit under a time limit. All runs used one cloud CPU machine. The two-sentence path includes a small estimate of retrieval wall time.<br><br>
+Selected and reformatted from <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 1.1</a> by Rajpurkar et al., based on Wikipedia. The data and adaptations are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Generated and extracted answers are experimental.</footer></main>
+<script>
+const rows=__DATA__, ids=['full','short','direct','early','alternate','adaptive'],labels=['Qwen · full passage','Qwen · two sentences','CPU reader','First half to Qwen','Alternate questions','Confidence rule'];
+const el=id=>document.getElementById(id);
+let index=0,list=rows;
+const write=(parent,tag,s,style)=>{const node=document.createElement(tag);node.textContent=s;node.className=style||'';parent.append(node);return node};
+function show(){
+ const t=el('uncapped').checked?Infinity:+el('budget').value*1000;
+ el('budget').disabled=!isFinite(t);el('limit').textContent=isFinite(t)?(t/1000).toFixed(1)+' CPU-s':'No limit';
+ el('bars').replaceChildren();
+ ids.forEach((m,i)=>{
+ const wins=rows.filter(r=>r.runs[m].exact&&r.runs[m].cpu_ms<=t).length;
+ const bar=write(el('bars'),'div','','bar');write(bar,'span',labels[i]);
+ const track=write(bar,'div','','track');write(track,'div','','fill').style.width=(100*wins/rows.length)+'%';
+ write(bar,'b',String(wins));
+ });
+ const row=list[index];
+ el('pos').textContent=(index+1)+' / '+list.length;
+ el('topic').textContent=row.topic+' · Question '+(rows.indexOf(row)+1);
+ el('question').textContent=row.q;el('refs').textContent=row.refs.join('  ·  ');el('text').textContent=row[el('source').value];
+ el('answers').replaceChildren();
+ ids.forEach((m,i)=>{
+ const a=row.runs[m],card=write(el('answers'),'article',''),late=a.cpu_ms>t;
+ write(card,'b',labels[i]);
+ write(card,'p',a.answer.trim()||'(empty)');
+ write(card,'div',(a.exact?'Match':'Miss')+(late?' · over budget':'')+(!a.complete?' · token cap':''),late?'late':a.exact?'hit':'miss');
+ write(card,'small',(a.cpu_ms/1000).toFixed(3)+' CPU-s · '+Math.round(a.wall_ms)+' ms elapsed');
+ if(i>=3)write(card,'div',a.route==='direct'?'Used CPU reader':'Used Qwen','note');
+ });
+}
+el('filter').onchange=()=>{list=rows.filter(r=>{const n=ids.slice(0,3).reduce((s,k)=>s+r.runs[k].exact,0);return {all:true,diff:n>0&&n<3,none:n===0,any:n>0}[el('filter').value]});index=0;show()};
+el('next').onclick=()=>{index=(index+1)%list.length;show()};
+el('prev').onclick=()=>{index=(index+list.length-1)%list.length;show()};
+el('budget').oninput=show;el('uncapped').onchange=show;el('source').onchange=show;show();
+</script></html>

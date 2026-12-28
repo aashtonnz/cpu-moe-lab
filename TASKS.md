@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-30 Establish a language quality baseline before optimizing the schedule further. Compare a stronger small model with and without local memory on fresh short tasks. Check generated answers for meaning and instruction following at equal CPU time. Keep the simple early schedule as a control.
+- T-34 Test whether the retrieved text supports the requested fact for the right entity. Evaluate an abstention rule on fresh, independently annotated answerable and unanswerable questions before optimizing dispatch again.
 
 - T-24 Test eight, six and four active experts on a larger held-out set with room for full answers. Separate correctness, instruction following and truncation. Compare elapsed time per correct answer.
 
@@ -34,6 +34,11 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-33 Added a fixed-passage diagnostic to distinguish changed facts from a positional shortcut. Both readers still made mistakes when a requested detail was missing. 2026-12-28.
+- T-32 Corrected copy scoring to use the passage shown to the model and added a regression. 2026-12-28.
+- T-31 Corrected evidence coverage to check annotated source positions after review identified a partial word match. Added a regression. 2026-12-28.
+- T-30 Established a [reading quality baseline](reader/README.md) on 96 SQuAD questions, 24 controlled fact checks and 24 additional question changes. The confidence rule failed its planned comparison. 2026-12-28.
 
 - T-29 Tested [decisions before neural computation](multirate/skip/README.md) across eight new files and 384 generated continuations. The learned half schedule missed the planned quality threshold on books and code. Independent review confirmed both results. 2026-12-28.
 
