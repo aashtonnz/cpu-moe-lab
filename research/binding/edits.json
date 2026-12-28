@@ -1,0 +1,14 @@
+[
+ ["Control","roles", [["Cedar Lab","owner","Vale Trust"],["Cedar Lab","location","Aster Bay"]], [[0,0,"Vale Trust"],[0,2,"Cedar Lab"],[1,0,"Vale Trust"]]],
+ ["Office","roles", [["Iris Dale","successor","Tomas Wynn"],["Iris Dale","birthPlace","Moro"]], [[0,0,"Tomas Wynn"],[0,2,"Iris Dale"]]],
+ ["Capital","roles", [["Neril","capital","Lodom"],["Neril","language","Veyan"]], [[0,0,"Lodom"],[0,2,"Neril"],[1,0,"Lodom"]]],
+ ["Publisher","roles", [["Tern Press","owner","River Books"],["Foxglove","publisher","Tern Press"],["Tern Press","location","Amesport"]], [[0,0,"River Books"],[0,2,"Tern Press"]]],
+ ["Shuttle","value", [["Pine Shuttle","manufacturer","Merrow Works"],["Pine Shuttle","ticketPrice","$18"],["Pine Shuttle","capacity","46 passengers"]], [[1,2,"$46"],[2,2,"18 passengers"]]],
+ ["Gallery","value", [["Glow Hall","location","Mere Bay"],["Glow Hall","openingTime","9 am"],["Glow Hall","closingTime","5 pm"]], [[1,2,"11 am"]]],
+ ["Equipment","value", [["Oriel Camera","owner","Holt Media"],["Oriel Camera","purchasePrice","$430"],["Oriel Camera","resalePrice","$260"]], [[1,2,"$260"],[2,2,"$430"]]],
+ ["Relay","value", [["Echo Race","winner","Tala Ray"],["Echo Race","runnerUp","Niko Bay"],["Echo Race","location","Tavia"]], [[0,2,"Niko Bay"],[1,2,"Tala Ray"]]],
+ ["Artist","missing", [["Reva Mott","birthPlace","Flint Bay"],["Reva Mott","instrument","cello"],["Reva Mott","birthDate","12 May 1988"]], [[0,2,null]]],
+ ["Bakery","missing", [["Sun Mill","owner","Dove Group"],["Sun Mill","location","West Quay"]], [[0,2,null]]],
+ ["Lecture","missing", [["River Talk","speaker","Noel Day"],["River Talk","startTime","2 pm"],["River Talk","room","Gold Room"]], [[1,2,null]]],
+ ["Freight","missing", [["Cargo 42","destination","Reed Island"],["Cargo 42","deliveryDate","16 March"],["Cargo 42","sender","Sol Co"]], [[0,2,null]]]
+]

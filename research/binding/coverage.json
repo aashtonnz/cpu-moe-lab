@@ -1,0 +1,52 @@
+{
+  "training": 13211,
+  "predicates": 372,
+  "specialised": 147,
+  "general": "the % of @ is #",
+  "support": 76,
+  "order_pairs": 927,
+  "groups": {
+    "familiar": {
+      "graphs": 966,
+      "train_graphs": 0,
+      "literal_values": 966,
+      "only_specialised": 475,
+      "new_predicate_graphs": 74,
+      "facts": 3327,
+      "train_edges": 2046,
+      "new_predicates": 86,
+      "specialised": 2470,
+      "orders": 4539,
+      "observed": 3379,
+      "decided": 3355,
+      "right": 2248
+    },
+    "new": {
+      "graphs": 813,
+      "train_graphs": 0,
+      "literal_values": 813,
+      "only_specialised": 239,
+      "new_predicate_graphs": 454,
+      "facts": 2312,
+      "train_edges": 19,
+      "new_predicates": 856,
+      "specialised": 1102,
+      "orders": 2557,
+      "observed": 333,
+      "decided": 333,
+      "right": 220
+    }
+  },
+  "posthoc_tense": {
+    "train": {
+      "graphs": 0,
+      "distinct_subjects": 0,
+      "present": 0
+    },
+    "test": {
+      "graphs": 8,
+      "distinct_subjects": 1,
+      "present": 8
+    }
+  }
+}

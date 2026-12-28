@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who did what? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#193038;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 24px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.4rem,6vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.04em}
+header{max-width:760px;margin-bottom:18px}h2{font-size:1.12rem;line-height:1.25}small,.eyebrow{font-size:.84rem;color:#465f68}.eyebrow{letter-spacing:.15em;font-weight:680;text-transform:uppercase}
+label{font-size:.9rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:7px 12px;max-width:100%}button[aria-pressed=true]{background:#124957;color:white}
+nav,.spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}nav{margin:24px 0 12px}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:18px;border-radius:10px;min-width:0}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.line{display:grid;grid-template-columns:150px 1fr 95px 76px 90px 114px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.line span{text-align:right}.line:first-child{font-size:.8rem;color:#425d68}
+.bar{height:12px;position:relative;background:#e9edeb}.bar div{height:100%;position:absolute;top:0;left:0}
+.bar .facts{background:#dcae52}.bar .passed{background:#126961}
+.bad,.ok,.part{display:inline-block;font-weight:650;border-radius:4px;padding:2px 8px;font-size:.84rem}
+.bad{background:#f9e6da;color:#80320a}.ok{background:#dff1df;color:#21543e}.part{background:#fff0ce;color:#77510e}
+.reply{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;font:1.13rem/1.5 Georgia,serif}
+#grid p{margin:5px 0;color:#455d66;font-size:.93rem}#grid h2{margin:0}
+summary{cursor:pointer;color:#166268}details{margin-top:8px}details div{font-size:.9rem;white-space:pre-line;overflow-wrap:anywhere;padding:10px;background:#f3f6f5;margin-top:6px}
+#facts div{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e6e8e7;padding:6px 0;gap:10px;overflow-wrap:anywhere}
+#facts div:first-child{color:#526a73;font-size:.84rem;border:0}mark{background:#fae9b9;color:inherit}
+@media(max-width:750px){main{padding:20px 10px}section,article{padding:12px}#grid{grid-template-columns:1fr}.line{grid-template-columns:minmax(86px,1fr) 54px 48px 78px;gap:4px;font-size:.8rem}.line:first-child{font-size:.7rem}.line>:nth-child(2),.line>:nth-child(5){display:none}button,select{padding:6px 8px}nav label{width:100%}nav select{min-width:60%}#facts{font-size:.88rem}h2{font-size:1rem}}
+</style>
+<main>
+<header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 99</p><h1>Who did what?</h1>
+<p>Keep names and numbers attached to their source while a small program chooses the words around them. Change a fact and see how each writer handles it.</p></header>
+<section><div class="spread"><h2>Quality and response time</h2>
+<select id="group" aria-label="Select group"><option value="all">All records</option><option value="authored">All edited pairs</option><option value="roles">Swapped roles</option><option value="value">Changed values</option><option value="missing">Missing details</option><option value="public">New topics · WebNLG</option></select></div>
+<div id="summary"></div>
+<small>Facts requires complete and correct relationships. Pass also requires natural prose. Gold shows factually sound replies that missed the writing requirement. Literal checks only that all supplied values appear. Times are median CPU response times from structured input.</small></section>
+<nav><label for="task">Record &nbsp; <select id="task"></select></label><div id="buttons"><button id="a">Version A</button> <button id="b">Version B</button></div></nav>
+<section><div class="spread"><h2>Input facts</h2><small id="source"></small></div>
+<div id="facts"></div><small id="change"></small>
+<details><summary>How the learned writer formed the sentences</summary><div id="recipe"></div></details>
+</section>
+<div id="grid"></div>
+<small>One reviewer graded distinct answers with method labels hidden. The plain list preserves the input by definition. The learned and general writers use the same ordering. The general writer uses one sentence form throughout. Answers are experimental. Structured facts are provided, and these short responses cannot establish sustained laptop performance.</small>
+<p><small>Public examples adapted from the English WebNLG+ dataset by Castro Ferreira and colleagues (2020), distributed through GEM under CC BY-NC 4.0. Entity labels have been normalised. See the report for source and licence links.</small></p>
+</main>
+<script>
+const {groups,inputs,rows}=__DATA__;
+const el=id=>document.getElementById(id);
+const names={learned:'Learned writer',general:'General form',l:'Liquid 350M',q:'Qwen 4B',list:'Plain list'};
+const time=x=>x<1?(x*1000).toFixed(1)+' µs':x<1000?x.toFixed(1)+' ms':(x/1000).toFixed(2)+' s';
+function put(p,tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;p.append(n);return n}
+function loadGroup(){
+ const g=el('group').value;el('task').replaceChildren();el('summary').replaceChildren();
+ const header=put(el('summary'),'div','','line');
+ for(const t of ['Method','','Facts','Pass','Literal','Time'])put(header,header.childElementCount<2?'div':'span',t);
+ for(const [m,title] of Object.entries(names)){
+  const stats=groups[m][g],line=put(el('summary'),'div','','line');
+  put(line,'b',title);const bar=put(line,'div','','bar');
+  for(const [cls,n] of [['facts',stats.faithful],['passed',stats.pass_count]])put(bar,'div','',cls).style.width=100*n/stats.n+'%';
+  for(const t of [stats.faithful+'/'+stats.n,stats.pass_count+'/'+stats.n,stats.literal+'/'+stats.n,time(stats.median_ms)])put(line,'span',t)
+ }
+ inputs.forEach((c,i)=>{
+  if(i<24&&i%2)return;
+  if(g==='all'||c.group===g||(g==='authored'&&i<24))put(el('task'),'option',i<24?c.name.slice(0,-2):c.name).value=i
+ });
+ show(0);
+}
+function show(v){
+ const base=Number(el('task').value),paired=base<24,i=base+(paired?v:0),c=inputs[i];
+ el('buttons').hidden=!paired;
+ for(const [j,id] of ['a','b'].entries())el(id).setAttribute('aria-pressed',String(j===v));
+ el('source').textContent=c.source||'Fictional example';
+ el('facts').replaceChildren();const head=put(el('facts'),'div');
+ for(const k of ['Subject','Relationship','Value'])put(head,'span',k);
+ c.facts.forEach((f,j)=>{
+  const row=put(el('facts'),'div');
+  f.forEach((s,k)=>{const span=put(row,'span');put(span,paired&&s!==inputs[i^1].facts[j][k]?'mark':'span',s??'Unknown')});
+ });
+ el('change').textContent=paired?'Highlighted fields change between A and B.':'Unseen training category. The model received only the facts above.';
+ el('grid').replaceChildren();
+ for(const [m,title] of Object.entries(names)){
+  const r=rows.find(x=>x.m===m&&x.i===i);
+  if(m==='learned')el('recipe').textContent=r.details.map(([j,kind,f])=>'Row '+(j+1)+' · '+kind+' · '+f.replace('@','[subject]').replace('#','[value]').replace('%','[relationship]')).join('\n');
+  const card=put(el('grid'),'article'),h=put(card,'div','','spread');
+  put(h,'h2',title);put(h,'span',r.passed?'Pass':r.faithful?'Facts only':'Miss',r.passed?'ok':r.faithful?'part':'bad');
+  put(card,'div',r.text,'reply');put(card,'p',r.note);
+  put(card,'small',time(r.ms)+' · '+(r.literal?'All values appear literally':'Some values absent or rephrased')+(r.stop==='cap'?' · limit reached':''))
+ }
+}
+el('group').onchange=loadGroup;el('task').onchange=()=>show(0);el('a').onclick=()=>show(0);el('b').onclick=()=>show(1);loadGroup();
+</script></html>

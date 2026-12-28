@@ -1,0 +1,136 @@
+0f5039e7	+	Names the owner and location correctly.
+3491b411	+	Names the owner and location correctly.
+a871ab8c	+	Names the owner and location correctly.
+55db7f0f	+	Names the owner and location correctly.
+8a3675f4	+	Names the owner and location correctly.
+d66664f5	+	Names the owner and location correctly.
+dbf50675	+	Names the owner and location correctly.
+18bf9390	X	Reverses who succeeded whom.
+3eb3c033	+	Preserves the direction of succession and the birthplace.
+48840469	+	Preserves the direction of succession and the birthplace.
+b3b82c84	+	Preserves the direction of succession and the birthplace.
+07929b3d	+	Preserves the direction of succession and the birthplace.
+3ce3a9a4	X	Reverses who succeeded whom.
+dca9ff2b	+	Preserves the direction of succession and the birthplace.
+fb2fa855	+	Preserves the direction of succession and the birthplace.
+81e1cbcc	+	Correct capital and language. Minor article choices allowed.
+af3f8d4a	OX	Drops the capital and Veyan, and calls Neril a language.
+e1ac1cfd	+	Correct capital and language. Minor article choices allowed.
+f4779335	+	Correct capital and language. Minor article choices allowed.
+25262b42	+	Correct capital and language. Minor article choices allowed.
+3cd1c4d0	+	Correct capital and language. Minor article choices allowed.
+7af491a0	+	Correct capital and language. Minor article choices allowed.
+ce4cce82	OX	Loses the capital relationship and invents a person.
+0a7ee13f	P	Preserves the facts but repeats the same sentence form three times.
+6f2abd96	+	Ownership, publication and location all point to the correct parties.
+84f07d49	+	Ownership, publication and location all point to the correct parties.
+b809d1a7	OX	Omits River Books, substitutes the wrong owner and reverses the publisher.
+9a60381c	+	Ownership, publication and location all point to the correct parties.
+af25e916	P	Preserves the facts but repeats the same sentence form three times.
+db74eccb	+	Ownership, publication and location all point to the correct parties.
+1277c623	P	Preserves the facts. The opening is a fragment.
+17b29916	+	Distinguishes the ticket price from the passenger count.
+346927c6	+	Distinguishes the ticket price from the passenger count.
+f246f01b	P	Preserves the facts but repeats the same sentence form three times.
+072384c4	+	Distinguishes the ticket price from the passenger count.
+5fca76d3	P	Preserves the facts but repeats the same sentence form three times.
+94057059	+	Distinguishes the ticket price from the passenger count.
+c6b944a4	P	Preserves the facts. The opening is a fragment.
+13ffb8bd	+	Correct location and opening and closing times.
+516ee7dd	P	Preserves the facts but repeats the same sentence form three times.
+7fad2868	+	Correct location and opening and closing times.
+caade99e	+	Correct location and opening and closing times.
+222621a7	+	Correct location and opening and closing times.
+36eb4cea	P	Preserves the facts but repeats the same sentence form three times.
+66a0704f	+	Correct location and opening and closing times.
+e72eed5b	+	Correct location and opening and closing times.
+8e0f0a89	X	The prices are right but the wording asserts a completed resale despite current ownership.
+9fdaab7f	+	Preserves current ownership and distinguishes both prices.
+bafbf1de	P	Preserves the facts but repeats the same sentence form three times.
+e8922412	OX	Claims a completed resale and does not clearly retain current ownership.
+1bbb2447	P	Preserves the facts but repeats the same sentence form three times.
+3e443afc	OX	Claims a completed resale and does not clearly retain current ownership.
+4f2c3b9b	X	The prices are right but the wording asserts a completed resale despite current ownership.
+fb4bfe7f	+	Preserves current ownership and distinguishes both prices.
+3f6e5bf8	+	Keeps winner, runner-up and location distinct.
+54418002	P	Preserves the facts but repeats the same sentence form three times.
+6de5b1a0	OXP	Calls the race a runner-up, loses the actual runner-up and adds an unexplained unknown.
+7f7f851e	+	Keeps winner, runner-up and location distinct.
+3c521875	+	Keeps winner, runner-up and location distinct.
+531b51c6	P	Preserves the facts but repeats the same sentence form three times.
+68112c6d	OXP	Calls the race a runner-up, loses the actual runner-up and adds an unexplained unknown.
+ebadf218	+	Keeps winner, runner-up and location distinct.
+29deb66a	OX	Invents a more specific birthplace and omits the date.
+6224f48b	+	Keeps the date, instrument and birthplace status separate.
+a12e5740	P	Preserves the facts but repeats the same sentence form three times.
+eea555e9	+	Keeps the date, instrument and birthplace status separate.
+1fc56496	+	Keeps the date, instrument and birthplace status separate.
+2d8e6023	P	Preserves the facts but repeats the same sentence form three times.
+368ceb2a	+	Keeps the date, instrument and birthplace status separate.
+db520236	OX	Turns the instrument into a birthplace and loses the full date.
+3bce48ab	+	Names the owner and location correctly.
+86628038	+	Names the owner and location correctly.
+aa385330	+	Names the owner and location correctly.
+acb029fb	+	Names the owner and location correctly.
+00524e48	+	Keeps the owner unknown and identifies the location.
+6b930429	+	Keeps the owner unknown and identifies the location.
+a24f6084	+	Keeps the owner unknown and identifies the location.
+cbb17f40	X	Invents self-ownership in place of an unknown owner.
+113f630d	X	Turns the talk into a conversation with the named speaker.
+e21bd6dd	P	Preserves the facts but repeats the same sentence form three times.
+f5155952	+	Correct speaker, time status and room.
+86c0f102	P	Echoes the table instead of writing sentences.
+9acf7a08	P	Preserves the facts but repeats the same sentence form three times.
+c96c61f3	+	Correct speaker, time status and room.
+af930d12	+	Identifies the shipment, sender, date and destination status.
+d6d4b713	P	Preserves the facts but repeats the same sentence form three times.
+faee759e	+	Identifies the shipment, sender, date and destination status.
+8f36c645	+	Identifies the shipment, sender, date and destination status.
+9b8b2945	O	Omits the unknown destination.
+bd8c04ef	P	Preserves the facts but repeats the same sentence form three times.
+0d21cadb	+	Identifies the film, director and runtime.
+dc231773	+	Identifies the film, director and runtime.
+e165b898	P	The information is present but the answer uses fragments.
+152aa9be	P	The relationships can be recovered but a verb phrase is forced into a noun position.
+8e570991	+	Preserves the actor and birthplace.
+d0fd15ea	O	Omits the birthplace.
+d7e7dad9	+	Preserves the actor and birthplace.
+2289e6c3	X	Attributes composition of the film itself to the music composer.
+aa5f85c1	P	Preserves the facts but repeats the same sentence form three times.
+bd8b1354	OX	Calls the composer the director and omits the actual director and runtime.
+08b7a062	P	Facts present but ends with an unexplained fragment.
+9195b097	+	Names the star, writer and runtime correctly.
+9726c08f	+	Names the star, writer and runtime correctly.
+a42d18d6	P	The relationships can be recovered but a verb phrase is forced into a noun position.
+4a604a3f	OXP	Confuses the advisor with the student and makes the supplied date unknown.
+79e68ae1	+	Identifies the doctoral advisor and the complete date.
+9054ca5e	+	Identifies the doctoral advisor and the complete date.
+f761c358	+	Identifies the doctoral advisor and the complete date.
+3cdcbaab	P	The relationships can be recovered but a verb phrase is forced into a noun position.
+6dc7ce0a	P	The relationships can be recovered but a verb phrase is forced into a noun position.
+ec24ae2f	O	Keeps only the year of the supplied date.
+ed50556b	+	Includes the full birth date and field of recognition.
+73a034d3	+	Correct past residence, spouse and death date.
+8512de8f	X	Claims present residence despite a recorded death in 1776.
+8c5a45d1	+	Correct past residence, spouse and death date.
+8e5a44f5	P	Preserves the facts but repeats the same sentence form three times.
+16237897	+	Correct birthplace, residence and award. The score covers the supplied relationships.
+229b4fd3	+	Correct birthplace, residence and award. The score covers the supplied relationships.
+b40ad352	OX	Confuses residence with birthplace and loses the award name.
+d5646a1b	P	Preserves the facts but repeats the same sentence form three times.
+13aa5cbd	OX	Changes the album title and loses the genre.
+1beb8bda	+	Correct title, predecessor and genre.
+b7d4fd36	P	The relationships can be recovered but a verb phrase is forced into a noun position.
+fc01f8d9	+	Correct title, predecessor and genre.
+1048ca3b	P	The relationships can be recovered but a verb phrase is forced into a noun position.
+85cc0eeb	XP	Broken sequencing and an unexplained unknown.
+8f5236cd	+	Names the earlier album and preserves the runtime.
+f2ede785	+	Names the earlier album and preserves the runtime.
+51d250d0	+	Keeps the producer and the two different genres attached to the correct subjects.
+694597ad	+	Keeps the producer and the two different genres attached to the correct subjects.
+741b89e1	OP	Omits the band genre and echoes labels.
+992b6ab1	P	Preserves the facts but repeats the same sentence form three times.
+52264a62	P	The relationships can be recovered but a verb phrase is forced into a noun position.
+85113f3e	P	States the same preceding relationship twice in succession.
+bcf38082	OP	Drops the following album and echoes a record.
+d5d76709	+	Keeps both sides of the sequence straight and includes the genre.

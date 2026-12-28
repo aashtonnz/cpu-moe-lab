@@ -1,0 +1,273 @@
+{
+  "original": {
+    "learned": {
+      "total": 29,
+      "authored": 20,
+      "public": 9,
+      "learned_only": [],
+      "other_only": []
+    },
+    "general": {
+      "total": 10,
+      "authored": 8,
+      "public": 2,
+      "learned_only": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        25,
+        27,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "other_only": []
+    },
+    "list": {
+      "total": 0,
+      "authored": 0,
+      "public": 0,
+      "learned_only": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        27,
+        28,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "other_only": []
+    },
+    "l": {
+      "total": 8,
+      "authored": 7,
+      "public": 1,
+      "learned_only": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        24,
+        25,
+        27,
+        28,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "other_only": [
+        22,
+        30
+      ]
+    },
+    "q": {
+      "total": 32,
+      "authored": 22,
+      "public": 10,
+      "learned_only": [
+        12,
+        13,
+        35
+      ],
+      "other_only": [
+        20,
+        21,
+        22,
+        23,
+        29,
+        30
+      ]
+    }
+  },
+  "allow_repetition": {
+    "learned": {
+      "total": 34,
+      "authored": 24,
+      "public": 10,
+      "learned_only": [],
+      "other_only": []
+    },
+    "general": {
+      "total": 30,
+      "authored": 24,
+      "public": 6,
+      "learned_only": [
+        25,
+        27,
+        32,
+        33,
+        35
+      ],
+      "other_only": [
+        30
+      ]
+    },
+    "list": {
+      "total": 0,
+      "authored": 0,
+      "public": 0,
+      "learned_only": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "other_only": []
+    },
+    "l": {
+      "total": 8,
+      "authored": 7,
+      "public": 1,
+      "learned_only": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "other_only": [
+        30
+      ]
+    },
+    "q": {
+      "total": 32,
+      "authored": 22,
+      "public": 10,
+      "learned_only": [
+        12,
+        13,
+        26,
+        35
+      ],
+      "other_only": [
+        29,
+        30
+      ]
+    }
+  },
+  "source_order_changed": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    18,
+    19,
+    31,
+    35
+  ],
+  "wording": {
+    "all": {
+      "n": 14,
+      "passed": 14,
+      "faithful": 14
+    },
+    "some": {
+      "n": 16,
+      "passed": 14,
+      "faithful": 15
+    },
+    "none": {
+      "n": 6,
+      "passed": 1,
+      "faithful": 6
+    }
+  }
+}

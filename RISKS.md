@@ -161,6 +161,12 @@ Keep the plan structured, with no ready-made prose. Test changed and missing det
 
 A writer can include every required name and number while giving the wrong party credit, swapping prices and quantities or reviving an obsolete fact. Test both directions of a relationship, separate unfamiliar subjects from familiar training patterns and score meaning independently of value coverage (T-99).
 
+The [writer](research/binding/README.md) retained all the supplied values but used present tense alongside a historical death date. Check the combined meaning across sentences and record when several failures concern the same individual.
+
+## R-43 A writer can faithfully repeat a reading error
+
+A copied name might refer to a previous owner, a denied claim or a withdrawn plan. Test the reader on fresh passages and record the source of every relationship. Keep supplied records apart from live extraction. Report changes to complete answers alongside reading accuracy, omissions, false additions and elapsed time (T-100).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

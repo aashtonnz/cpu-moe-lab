@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [small writers](research/writers/README.md) lost facts even when given correct plans. Test whether a learned writer can preserve relationships by keeping references to its input while composing sentences.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [learned writer](research/binding/README.md) can express short records cheaply. Test whether a reader can extract current relationships from ordinary language and preserve the evidence through writing.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-99 Train a CPU writer to learn wording and relation order from paired facts and descriptions. Bind the actual values from the input during output. Compare with direct neural generation and a plain list on held-out topics, changed values, swapped roles and missing fields. Score factual relationships, omissions, original prose and latency. Keep supplied structured inputs separate from general assistant claims. Stop if only memorised patterns work.
+- T-100 Build a reader that links each role and value to its source words. Give the reader and direct neural controls the same fresh passages, including passive wording, corrections, negations and withdrawals. Compare the complete answers with a separate supplied-record control. Measure reading errors, unsupported claims, prose and total latency. Stop if the reader loses the gain from binding values.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-99 [Learned sentence patterns](research/binding/README.md) preserved meaning on 35/36 short records and passed the prose requirement too on 29. Qwen3 4B passed 32. Allowing repetition reduced the advantage over the general form from 19 to four. Retain source references and pause phrase expansion. 2026-12-28.
 
 - T-98 [Compared two tiny writers](research/writers/README.md) with Qwen3 4B on six changed-fact requests. Smol direct reached a median 128.12 visible tokens/s but gave no factually complete messages. Neither small writer passed with correct supplied plans or live planning. Stopped this design. 2026-12-28.
 
