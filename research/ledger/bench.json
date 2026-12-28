@@ -1,0 +1,18 @@
+{
+  "index": {
+    "total": 3.15919,
+    "index": 2.0581,
+    "initial": 0.88152,
+    "repeat": 0.30217,
+    "edits": 1.92862
+  },
+  "rebuild": {
+    "total": 4.57216,
+    "index": 3.32614,
+    "initial": 1.01739,
+    "repeat": 0.88187,
+    "edits": 2.688
+  },
+  "faster_cycles": 23,
+  "trace": "1b5e7926f6b06112be5a42d222030bc0b2a2a4a6f09d1e2d9bb733615d56133b"
+}

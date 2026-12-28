@@ -1,0 +1,1700 @@
+[
+ {
+  "title": "Parcel team",
+  "turns": [
+   {
+    "step": "original",
+    "q": "How many more parcels did Lena ship than Omar on Monday?",
+    "doc": "On Monday, Lena shipped 42 parcels. Omar shipped 23 parcels on Monday. Jules shipped 36 parcels on Monday. Lena shipped 18 parcels on Tuesday. The supervisor was Rae.",
+    "op": "gap",
+    "values": [
+     42,
+     23
+    ],
+    "gold": "19"
+   },
+   {
+    "step": "question",
+    "q": "How many parcels did Jules and Omar ship in total on Monday?",
+    "doc": "On Monday, Lena shipped 42 parcels. Omar shipped 23 parcels on Monday. Jules shipped 36 parcels on Monday. Lena shipped 18 parcels on Tuesday. The supervisor was Rae.",
+    "op": "sum",
+    "values": [
+     36,
+     23
+    ],
+    "gold": "59"
+   },
+   {
+    "step": "swap",
+    "q": "How many more parcels did Lena ship than Omar on Monday?",
+    "doc": "On Monday, Lena shipped 36 parcels. Omar shipped 23 parcels on Monday. Jules shipped 42 parcels on Monday. Lena shipped 18 parcels on Tuesday. The supervisor was Rae.",
+    "op": "gap",
+    "values": [
+     36,
+     23
+    ],
+    "gold": "13"
+   },
+   {
+    "step": "distraction",
+    "q": "How many more parcels did Lena ship than Omar on Monday?",
+    "doc": "On Monday, Lena shipped 42 parcels. Omar shipped 23 parcels on Monday. Jules shipped 36 parcels on Monday. Lena shipped 50 parcels on Tuesday. The supervisor was Rae.",
+    "op": "gap",
+    "values": [
+     42,
+     23
+    ],
+    "gold": "19"
+   },
+   {
+    "step": "withdrawal",
+    "q": "How many more parcels did Lena ship than Omar on Monday?",
+    "doc": "On Monday, Lena shipped 42 parcels. Jules shipped 36 parcels on Monday. Lena shipped 18 parcels on Tuesday. The supervisor was Rae.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Who was the supervisor?",
+    "doc": "On Monday, Lena shipped 42 parcels. Omar shipped 23 parcels on Monday. Jules shipped 36 parcels on Monday. Lena shipped 18 parcels on Tuesday. The supervisor was Rae.",
+    "op": "copy",
+    "values": [],
+    "gold": "Rae"
+   }
+  ]
+ },
+ {
+  "title": "Student attendance",
+  "turns": [
+   {
+    "step": "original",
+    "q": "How many students attended the morning and afternoon sessions combined, counting each attendance?",
+    "doc": "West Hall had 64 students and 12 teachers at the morning briefing. At the afternoon session West Hall welcomed 51 students and 17 teachers. The coordinator was Helen Park.",
+    "op": "sum",
+    "values": [
+     64,
+     51
+    ],
+    "gold": "115"
+   },
+   {
+    "step": "question",
+    "q": "How many more teachers came in the afternoon than in the morning?",
+    "doc": "West Hall had 64 students and 12 teachers at the morning briefing. At the afternoon session West Hall welcomed 51 students and 17 teachers. The coordinator was Helen Park.",
+    "op": "gap",
+    "values": [
+     17,
+     12
+    ],
+    "gold": "5"
+   },
+   {
+    "step": "swap",
+    "q": "How many students attended the morning and afternoon sessions combined, counting each attendance?",
+    "doc": "West Hall had 12 students and 64 teachers at the morning briefing. At the afternoon session West Hall welcomed 51 students and 17 teachers. The coordinator was Helen Park.",
+    "op": "sum",
+    "values": [
+     12,
+     51
+    ],
+    "gold": "63"
+   },
+   {
+    "step": "distraction",
+    "q": "How many students attended the morning and afternoon sessions combined, counting each attendance?",
+    "doc": "West Hall had 64 students and 12 teachers at the morning briefing. At the afternoon session West Hall welcomed 51 students and 19 teachers. The coordinator was Helen Park.",
+    "op": "sum",
+    "values": [
+     64,
+     51
+    ],
+    "gold": "115"
+   },
+   {
+    "step": "withdrawal",
+    "q": "How many students attended the morning and afternoon sessions combined, counting each attendance?",
+    "doc": "West Hall had 64 students and 12 teachers at the morning briefing. At the afternoon session West Hall welcomed 17 teachers. The coordinator was Helen Park.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Who coordinated the briefings?",
+    "doc": "West Hall had 64 students and 12 teachers at the morning briefing. At the afternoon session West Hall welcomed 51 students and 17 teachers. The coordinator was Helen Park.",
+    "op": "copy",
+    "values": [],
+    "gold": "Helen Park"
+   }
+  ]
+ },
+ {
+  "title": "Dry goods",
+  "turns": [
+   {
+    "step": "original",
+    "q": "How many kg of flour did Grove and Hill supply altogether?",
+    "doc": "The cafe bought 16 kg of flour from Grove and 24 kg of flour from Hill. It ordered 32 kg of rice from Grove. Hill delivered 13 kg of rice. The invoice went to Paula.",
+    "op": "sum",
+    "values": [
+     16,
+     24
+    ],
+    "gold": "40"
+   },
+   {
+    "step": "question",
+    "q": "What was the difference between the kg of rice from Grove and Hill?",
+    "doc": "The cafe bought 16 kg of flour from Grove and 24 kg of flour from Hill. It ordered 32 kg of rice from Grove. Hill delivered 13 kg of rice. The invoice went to Paula.",
+    "op": "gap",
+    "values": [
+     32,
+     13
+    ],
+    "gold": "19"
+   },
+   {
+    "step": "swap",
+    "q": "How many kg of flour did Grove and Hill supply altogether?",
+    "doc": "The cafe bought 32 kg of flour from Grove and 24 kg of flour from Hill. It ordered 16 kg of rice from Grove. Hill delivered 13 kg of rice. The invoice went to Paula.",
+    "op": "sum",
+    "values": [
+     32,
+     24
+    ],
+    "gold": "56"
+   },
+   {
+    "step": "distraction",
+    "q": "How many kg of flour did Grove and Hill supply altogether?",
+    "doc": "The cafe bought 16 kg of flour from Grove and 24 kg of flour from Hill. It ordered 32 kg of rice from Grove. Hill delivered 15 kg of rice. The invoice went to Paula.",
+    "op": "sum",
+    "values": [
+     16,
+     24
+    ],
+    "gold": "40"
+   },
+   {
+    "step": "withdrawal",
+    "q": "How many kg of flour did Grove and Hill supply altogether?",
+    "doc": "The cafe bought 16 kg of flour from Grove. It ordered 32 kg of rice from Grove. Hill delivered 13 kg of rice. The invoice went to Paula.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Who received the invoice?",
+    "doc": "The cafe bought 16 kg of flour from Grove and 24 kg of flour from Hill. It ordered 32 kg of rice from Grove. Hill delivered 13 kg of rice. The invoice went to Paula.",
+    "op": "copy",
+    "values": [],
+    "gold": "Paula"
+   }
+  ]
+ },
+ {
+  "title": "Two grants",
+  "turns": [
+   {
+    "step": "original",
+    "q": "How much more did Northside give the garden fund in April than Southbank, in dollars?",
+    "doc": "In April the garden fund received $740 from Northside. Southbank contributed $510 to the garden fund in April. Northside provided $620 in May. A separate school fund got $240 from Southbank in April. Dario signed the receipt.",
+    "op": "gap",
+    "values": [
+     740,
+     510
+    ],
+    "gold": "230"
+   },
+   {
+    "step": "question",
+    "q": "What was the total from Northside in April and May, in dollars?",
+    "doc": "In April the garden fund received $740 from Northside. Southbank contributed $510 to the garden fund in April. Northside provided $620 in May. A separate school fund got $240 from Southbank in April. Dario signed the receipt.",
+    "op": "sum",
+    "values": [
+     740,
+     620
+    ],
+    "gold": "1360"
+   },
+   {
+    "step": "swap",
+    "q": "How much more did Northside give the garden fund in April than Southbank, in dollars?",
+    "doc": "In April the garden fund received $620 from Northside. Southbank contributed $510 to the garden fund in April. Northside provided $740 in May. A separate school fund got $240 from Southbank in April. Dario signed the receipt.",
+    "op": "gap",
+    "values": [
+     620,
+     510
+    ],
+    "gold": "110"
+   },
+   {
+    "step": "distraction",
+    "q": "How much more did Northside give the garden fund in April than Southbank, in dollars?",
+    "doc": "In April the garden fund received $740 from Northside. Southbank contributed $510 to the garden fund in April. Northside provided $620 in May. A separate school fund got $295 from Southbank in April. Dario signed the receipt.",
+    "op": "gap",
+    "values": [
+     740,
+     510
+    ],
+    "gold": "230"
+   },
+   {
+    "step": "withdrawal",
+    "q": "How much more did Northside give the garden fund in April than Southbank, in dollars?",
+    "doc": "In April the garden fund received $740 from Northside. Northside provided $620 in May. A separate school fund got $240 from Southbank in April. Dario signed the receipt.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Who signed the receipt?",
+    "doc": "In April the garden fund received $740 from Northside. Southbank contributed $510 to the garden fund in April. Northside provided $620 in May. A separate school fund got $240 from Southbank in April. Dario signed the receipt.",
+    "op": "copy",
+    "values": [],
+    "gold": "Dario"
+   }
+  ]
+ },
+ {
+  "title": "Port traffic",
+  "turns": [
+   {
+    "step": "original",
+    "q": "What is the difference in pallets unloaded at Pier A versus Pier B at dawn?",
+    "doc": "At dawn, vessels unloaded 48 pallets at Pier A and 31 pallets at Pier B. The Port Authority logged 37 pallets at Pier C. At dusk Pier B took delivery of 26 pallets. The shift report was written by Jun.",
+    "op": "gap",
+    "values": [
+     48,
+     31
+    ],
+    "gold": "17"
+   },
+   {
+    "step": "question",
+    "q": "How many pallets arrived at Pier B in total across dawn and dusk?",
+    "doc": "At dawn, vessels unloaded 48 pallets at Pier A and 31 pallets at Pier B. The Port Authority logged 37 pallets at Pier C. At dusk Pier B took delivery of 26 pallets. The shift report was written by Jun.",
+    "op": "sum",
+    "values": [
+     31,
+     26
+    ],
+    "gold": "57"
+   },
+   {
+    "step": "swap",
+    "q": "What is the difference in pallets unloaded at Pier A versus Pier B at dawn?",
+    "doc": "At dawn, vessels unloaded 37 pallets at Pier A and 31 pallets at Pier B. The Port Authority logged 48 pallets at Pier C. At dusk Pier B took delivery of 26 pallets. The shift report was written by Jun.",
+    "op": "gap",
+    "values": [
+     37,
+     31
+    ],
+    "gold": "6"
+   },
+   {
+    "step": "distraction",
+    "q": "What is the difference in pallets unloaded at Pier A versus Pier B at dawn?",
+    "doc": "At dawn, vessels unloaded 48 pallets at Pier A and 31 pallets at Pier B. The Port Authority logged 37 pallets at Pier C. At dusk Pier B took delivery of 29 pallets. The shift report was written by Jun.",
+    "op": "gap",
+    "values": [
+     48,
+     31
+    ],
+    "gold": "17"
+   },
+   {
+    "step": "withdrawal",
+    "q": "What is the difference in pallets unloaded at Pier A versus Pier B at dawn?",
+    "doc": "At dawn, vessels unloaded 48 pallets at Pier A. The Port Authority logged 37 pallets at Pier C. At dusk Pier B took delivery of 26 pallets. The shift report was written by Jun.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Who wrote the shift report?",
+    "doc": "At dawn, vessels unloaded 48 pallets at Pier A and 31 pallets at Pier B. The Port Authority logged 37 pallets at Pier C. At dusk Pier B took delivery of 26 pallets. The shift report was written by Jun.",
+    "op": "copy",
+    "values": [],
+    "gold": "Jun"
+   }
+  ]
+ },
+ {
+  "title": "Volunteer rota",
+  "turns": [
+   {
+    "step": "original",
+    "q": "How many hours did Sam work in total on Saturday and Sunday?",
+    "doc": "Sam covered 11 hours on Saturday. On Sunday Sam worked 14 hours. Mina worked 8 hours on Saturday. Mina covered 7 hours on Sunday. The rota was approved by Arturo.",
+    "op": "sum",
+    "values": [
+     11,
+     14
+    ],
+    "gold": "25"
+   },
+   {
+    "step": "question",
+    "q": "How many more hours did Sam work than Mina on Saturday?",
+    "doc": "Sam covered 11 hours on Saturday. On Sunday Sam worked 14 hours. Mina worked 8 hours on Saturday. Mina covered 7 hours on Sunday. The rota was approved by Arturo.",
+    "op": "gap",
+    "values": [
+     11,
+     8
+    ],
+    "gold": "3"
+   },
+   {
+    "step": "swap",
+    "q": "How many hours did Sam work in total on Saturday and Sunday?",
+    "doc": "Sam covered 8 hours on Saturday. On Sunday Sam worked 14 hours. Mina worked 11 hours on Saturday. Mina covered 7 hours on Sunday. The rota was approved by Arturo.",
+    "op": "sum",
+    "values": [
+     8,
+     14
+    ],
+    "gold": "22"
+   },
+   {
+    "step": "distraction",
+    "q": "How many hours did Sam work in total on Saturday and Sunday?",
+    "doc": "Sam covered 11 hours on Saturday. On Sunday Sam worked 14 hours. Mina worked 8 hours on Saturday. Mina covered 6 hours on Sunday. The rota was approved by Arturo.",
+    "op": "sum",
+    "values": [
+     11,
+     14
+    ],
+    "gold": "25"
+   },
+   {
+    "step": "withdrawal",
+    "q": "How many hours did Sam work in total on Saturday and Sunday?",
+    "doc": "Sam covered 11 hours on Saturday. Mina worked 8 hours on Saturday. Mina covered 7 hours on Sunday. The rota was approved by Arturo.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Who approved the rota?",
+    "doc": "Sam covered 11 hours on Saturday. On Sunday Sam worked 14 hours. Mina worked 8 hours on Saturday. Mina covered 7 hours on Sunday. The rota was approved by Arturo.",
+    "op": "copy",
+    "values": [],
+    "gold": "Arturo"
+   }
+  ]
+ },
+ {
+  "title": "Service desk",
+  "turns": [
+   {
+    "step": "original",
+    "q": "How many more requests did the east desk close on Friday than the west desk?",
+    "doc": "Of the requests closed on Friday, 91 were handled by the east desk, 57 by the west desk and 75 by the central desk. On Thursday the west desk had closed 43 requests. The team met in Milton.",
+    "op": "gap",
+    "values": [
+     91,
+     57
+    ],
+    "gold": "34"
+   },
+   {
+    "step": "question",
+    "q": "How many requests did the west desk close altogether on Thursday and Friday?",
+    "doc": "Of the requests closed on Friday, 91 were handled by the east desk, 57 by the west desk and 75 by the central desk. On Thursday the west desk had closed 43 requests. The team met in Milton.",
+    "op": "sum",
+    "values": [
+     43,
+     57
+    ],
+    "gold": "100"
+   },
+   {
+    "step": "swap",
+    "q": "How many more requests did the east desk close on Friday than the west desk?",
+    "doc": "Of the requests closed on Friday, 75 were handled by the east desk, 57 by the west desk and 91 by the central desk. On Thursday the west desk had closed 43 requests. The team met in Milton.",
+    "op": "gap",
+    "values": [
+     75,
+     57
+    ],
+    "gold": "18"
+   },
+   {
+    "step": "distraction",
+    "q": "How many more requests did the east desk close on Friday than the west desk?",
+    "doc": "Of the requests closed on Friday, 91 were handled by the east desk, 57 by the west desk and 75 by the central desk. On Thursday the west desk had closed 46 requests. The team met in Milton.",
+    "op": "gap",
+    "values": [
+     91,
+     57
+    ],
+    "gold": "34"
+   },
+   {
+    "step": "withdrawal",
+    "q": "How many more requests did the east desk close on Friday than the west desk?",
+    "doc": "Of the requests closed on Friday, 91 were handled by the east desk and 75 by the central desk. On Thursday the west desk had closed 43 requests. The team met in Milton.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Where did the team meet?",
+    "doc": "Of the requests closed on Friday, 91 were handled by the east desk, 57 by the west desk and 75 by the central desk. On Thursday the west desk had closed 43 requests. The team met in Milton.",
+    "op": "copy",
+    "values": [],
+    "gold": "Milton"
+   }
+  ]
+ },
+ {
+  "title": "Tree nursery",
+  "turns": [
+   {
+    "step": "original",
+    "q": "What was the combined number of oak and birch saplings sold by Willow in June?",
+    "doc": "At the start of June, Willow nursery sold 27 oak saplings. It also sold 38 birch saplings that month. Elm nursery sold 46 oak saplings in June and sold 22 birch saplings. The driver was Beth.",
+    "op": "sum",
+    "values": [
+     27,
+     38
+    ],
+    "gold": "65"
+   },
+   {
+    "step": "question",
+    "q": "How many more oak saplings did Elm sell than Willow in June?",
+    "doc": "At the start of June, Willow nursery sold 27 oak saplings. It also sold 38 birch saplings that month. Elm nursery sold 46 oak saplings in June and sold 22 birch saplings. The driver was Beth.",
+    "op": "gap",
+    "values": [
+     46,
+     27
+    ],
+    "gold": "19"
+   },
+   {
+    "step": "swap",
+    "q": "What was the combined number of oak and birch saplings sold by Willow in June?",
+    "doc": "At the start of June, Willow nursery sold 46 oak saplings. It also sold 38 birch saplings that month. Elm nursery sold 27 oak saplings in June and sold 22 birch saplings. The driver was Beth.",
+    "op": "sum",
+    "values": [
+     46,
+     38
+    ],
+    "gold": "84"
+   },
+   {
+    "step": "distraction",
+    "q": "What was the combined number of oak and birch saplings sold by Willow in June?",
+    "doc": "At the start of June, Willow nursery sold 27 oak saplings. It also sold 38 birch saplings that month. Elm nursery sold 46 oak saplings in June and sold 30 birch saplings. The driver was Beth.",
+    "op": "sum",
+    "values": [
+     27,
+     38
+    ],
+    "gold": "65"
+   },
+   {
+    "step": "withdrawal",
+    "q": "What was the combined number of oak and birch saplings sold by Willow in June?",
+    "doc": "At the start of June, Willow nursery sold 27 oak saplings. Elm nursery sold 46 oak saplings in June and sold 22 birch saplings. The driver was Beth.",
+    "op": "missing",
+    "values": [],
+    "gold": "UNKNOWN"
+   },
+   {
+    "step": "lookup",
+    "q": "Who drove the delivery?",
+    "doc": "At the start of June, Willow nursery sold 27 oak saplings. It also sold 38 birch saplings that month. Elm nursery sold 46 oak saplings in June and sold 22 birch saplings. The driver was Beth.",
+    "op": "copy",
+    "values": [],
+    "gold": "Beth"
+   }
+  ]
+ },
+ {
+  "title": "nfl_1240",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1240",
+    "uid": "6024c14a-c2d9-486c-8402-24c818fa8bed",
+    "doc": " Coming off their divisional home win over the Rams, the 49ers flew to Texas Stadium for a Week 12 game with the throwback-clad Dallas Cowboys.  In the first quarter, the Niners struck first as kicker Joe Nedney got a 23-yard and a 22-yard field goal.  In the second quarter, the Cowboys took the lead as QB Tony Romo completed a 75-yard TD pass to former 49ers WR Terrell Owens.  Dallas continued its domination as LB Carlos Polk blocked punter Andy Lee's punt into the back of the endzone for a safety.  The Cowboys closed out its period of power as kicker Nick Folk got a 48-yard and a 41-yard field goal, along with Romo completing a 1-yard TD pass to TE Martellus Bennett. In the third quarter, Dallas increased its lead with Romo completing a 10-yard TD pass to WR Patrick Crayton.  San Francisco tried to rally as Nedney got a 35-yard field goal.  In the fourth quarter, the Cowboys answered with Folk getting a 47-yard field goal.  The 49ers tried to come back as QB Shaun Hill completed an 18-yard TD pass to WR Isaac Bruce, but Dallas replied with Folk nailing a 42-yard field goal.  The Niners tried to rally as Hill completed a 9-yard TD pass to RB DeShaun Foster, but that would be as close as San Francisco's comeback would get.",
+    "q": "How many field goals were longer than 30 yards and less than 45 yards?",
+    "op": "gap",
+    "gold": "3",
+    "values": [
+     12,
+     9
+    ],
+    "direct": true
+   }
+  ]
+ },
+ {
+  "title": "history_488",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_488",
+    "uid": "b68faa1d-deb1-491e-b12f-35c10e6bc0db",
+    "doc": "Paraguay has a small tourism industry. Total tourism receipts declined annually from 2000 through 2002. In 2003 Paraguay's hotel occupancy rate was 38 percent. It increased by 15 percent in 2004. Small gains in tourism have come from business rather than leisure travellers. For many years, Paraguay served as a central market for trafficable, duty-free goods. However, crackdowns by the governments of Brazil and Argentina have stemmed the flow of shoppers travelling to Paraguay looking for trafficable items. Paraguay is a country that has a lot of different activities for tourism, due to privileged weather and location conditions condensed into a varied geography, an inviting \"warm\" tropical climate and an  interesting history and unmatched folk art that adorn its streets with an identity that enchants anyone who visits the country. As an example, for less than 80 US dollars a visitor can have a personalized trip to a nature reserve area called Eco-Reserva Mbatovi which is located in the Paraguari department, about an hour away from the capital. The trip includes a bunch of different outdoor activities, water, and complete professional guidance during the whole trip.",
+    "q": "How many percent would the Paraguay's total be in 2004 if it increased 15 percent from 38 from the year before?",
+    "op": "sum",
+    "gold": "53",
+    "values": [
+     38,
+     15
+    ],
+    "direct": true
+   }
+  ]
+ },
+ {
+  "title": "nfl_1586",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1586",
+    "uid": "a7315010-8b6e-4435-8802-6a4dde36a3c0",
+    "doc": " The Eagles began their season at Bank of America Stadium for a Week 1 duel with the Carolina Panthers.  Philadelphia trailed early in the first quarter as Panthers running back DeAngelo Williams ran 11 yards for a Carolina touchdown on their first drive.  The Eagles answered with a 49-yard field goal from kicker David Akers. In the second quarter, Philadelphia exploded with points as defensive end Victor Abiamiri returned a fumble 2 yards for a touchdown, wide receiver DeSean Jackson returned a punt 85 yards for a touchdown, and quarterback Donovan McNabb completed a 9-yard TD pass to tight end Brent Celek and a 4-yard touchdown pass to running back Brian Westbrook. Carolina ended the period with kicker John Kasay booting a 22-yard field goal. In the third quarter, the Eagles closed out their scoring with McNabb scoring on a 3-yard touchdown run.  However, he was hit late by several Carolina tacklers who cracked his ribs on the right side, knocking him out of the game. Kevin Kolb came in for McNabb and closed out the game for the victorious Eagles.",
+    "q": "How many yards longer was the longest field goal in the game than the shortest?",
+    "op": "gap",
+    "gold": "27",
+    "values": [
+     49,
+     22
+    ],
+    "direct": true
+   }
+  ]
+ },
+ {
+  "title": "nfl_1240",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1240",
+    "uid": "782083ef-d5b5-4eba-bdb4-585e7731ce19",
+    "doc": " Coming off their divisional home win over the Rams, the 49ers flew to Texas Stadium for a Week 12 game with the throwback-clad Dallas Cowboys.  In the first quarter, the Niners struck first as kicker Joe Nedney got a 23-yard and a 22-yard field goal.  In the second quarter, the Cowboys took the lead as QB Tony Romo completed a 75-yard TD pass to former 49ers WR Terrell Owens.  Dallas continued its domination as LB Carlos Polk blocked punter Andy Lee's punt into the back of the endzone for a safety.  The Cowboys closed out its period of power as kicker Nick Folk got a 48-yard and a 41-yard field goal, along with Romo completing a 1-yard TD pass to TE Martellus Bennett. In the third quarter, Dallas increased its lead with Romo completing a 10-yard TD pass to WR Patrick Crayton.  San Francisco tried to rally as Nedney got a 35-yard field goal.  In the fourth quarter, the Cowboys answered with Folk getting a 47-yard field goal.  The 49ers tried to come back as QB Shaun Hill completed an 18-yard TD pass to WR Isaac Bruce, but Dallas replied with Folk nailing a 42-yard field goal.  The Niners tried to rally as Hill completed a 9-yard TD pass to RB DeShaun Foster, but that would be as close as San Francisco's comeback would get.",
+    "q": "How many yards longer was Tony Romo's longest touchdown over his shortest?",
+    "op": "gap",
+    "gold": "74",
+    "values": [
+     75,
+     1
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1308",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1308",
+    "uid": "c41fb7e6-53ae-401c-89e8-61e1bd3ea2f6",
+    "doc": "Russia admitted that three of its Su-25 strike aircraft and one Tu-22M3 long-range bomber were lost. Georgia at that time claimed it had downed at least 21 Russian aircraft. Moscow Defence Brief provided a higher estimate for air force losses, saying that Russian Air Force total losses during the war were one Tu-22M3 long-range bomber, one Su-24M Fencer fighter-bomber, one Su-24MR Fencer E reconnaissance plane and four Su-25 attack planes. Anton Lavrov listed one Su-25SM, two Su-25BM, two Su-24M and one Tu-22M3 lost. Two helicopters, a Mi-8MTKO and a Mi-24, were wrecked in an accident after the hostilities. While there are no official figures, Russian ground equipment losses in the war are estimated to be three tanks, at least 20 armoured and 32 non-armoured vehicles lost in combat. Several more vehicles were impaired in accidents. During one engagement, Georgian forces destroyed 25 out of 30 vehicles of a Russian military unit commanded by General Anatoly Khrulyov. The Russian military had no losses in the artillery, air defence and naval forces. According to Nezavisimaya Gazeta, the five-day war cost Russia an estimated 12.5 billion rubles, a daily cost of 2.5 billion rubles. South Ossetian forces lost two BMP-2s.",
+    "q": "How many more non-armoured vehicles were lost compared to armoured?",
+    "op": "gap",
+    "gold": "12",
+    "values": [
+     20,
+     32
+    ],
+    "direct": true
+   }
+  ]
+ },
+ {
+  "title": "nfl_1743",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1743",
+    "uid": "4e968686-319f-4d94-b490-652220cf1575",
+    "doc": " Still looking for their first win of the season, the Bills went home, donned their throwback uniforms, and played a Week 4 AFC East duel with the New York Jets.  Buffalo would trail early in the first quarter as Jets running back LaDainian Tomlinson got a 1-yard touchdown run.  New York would add onto their lead in the second quarter as kicker Nick Folk nailed a 19-yard field goal, followed by quarterback Mark Sanchez completing a 41-yard touchdown pass to wide receiver Braylon Edwards.  Buffalo would close out the half as quarterback Ryan Fitzpatrick connected with tight end David Martin on a 4-yard touchdown pass. In the third quarter, the Jets would greatly extend their lead with tight end Dustin Keller catching a 3-yard touchdown pass from wide receiver/quarterback Brad Smith, followed by his 2-yard touchdown reception from Sanchez.  Afterwards, Tomlinson would help secure the win for New York with his 26-yard touchdown run.  The Bills would close out the game in the fourth quarter as Fitzpatrick completed a 13-yard touchdown pass to wide receiver Steve Johnson. With the loss, Buffalo fell to 0-4. Two days later, Marshawn Lynch was traded to the Seattle Seahawks in exchange for a fourth-round draft pick in the 2011 draft and a conditional pick in the 2012 draft, and tackle Jamon Meredith was waived.",
+    "q": "How many total yards were gained on rushing touchdowns by LaDainian Tomlinson?",
+    "op": "sum",
+    "gold": "27",
+    "values": [
+     1,
+     26
+    ],
+    "direct": true
+   }
+  ]
+ },
+ {
+  "title": "nfl_1540",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1540",
+    "uid": "85f3b74f-b08f-4457-a4d7-22d04cd0cdd2",
+    "doc": " Coming off their divisional home win over the Panthers, the Saints flew to the Edward Jones Dome for a Week 10 duel with the St. Louis Rams. After a scoreless first quarter, New Orleans got the game's inaugural points in the second quarter with running back Reggie Bush getting a 3-yard touchdown run. The Rams would respond with quarterback Marc Bulger completing a 29-yard touchdown pass to wide receiver Donnie Avery. New Orleans would answer with quarterback Drew Brees hooking up with Bush on a 15-yard touchdown pass, yet St. Louis would close out the half with a 2-yard touchdown run from running back Steven Jackson. The Saints would begin the third quarter with wide receiver Courtney Roby returning the second half's opening kickoff 97 yards for a touchdown. The Rams would stay close with kicker Josh Brown nailing a 32-yard field goal. New Orleans would extend their lead in the fourth quarter Brees finding wide receiver Robert Meachem on a 27-yard touchdown pass. St. Louis tried to catch up as Bulger found Avery again on a 19-yard touchdown pass (with a failed 2-point conversion), yet the defense prevented the Rams from getting any closer.",
+    "q": "How many is the difference in the number of yards of Bush's TD run and the number of yards of the second pass to Avery?",
+    "op": "gap",
+    "gold": "16",
+    "values": [
+     3,
+     19
+    ],
+    "direct": true
+   }
+  ]
+ },
+ {
+  "title": "history_1773",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1773",
+    "uid": "b8c51c5c-b760-4ce1-80cd-63055787ebac",
+    "doc": "Of those aged 15 or over, 7,857,370 (51.6%) were economically active, 4,199,558 (27.6%) did Homemaking, 1,431,105 (9.4%) were students, 914,934 (6.0%) were unable to work and 346,084 (2.3%) were pensioners. 521,938 (6.6%) of the economically active were unemployed. 604,540 Sri Lankans were living aboard for more than six months but were intending to return to Sri Lanka, mostly in the Arab states of the Persian Gulf (373,050 61.7%).",
+    "q": "How many combined Sri Lankans were living aboard for more than 6 months in addition to those who were economically active pensioners, in total?",
+    "op": "sum",
+    "gold": "950624",
+    "values": [
+     346084,
+     604540
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2179",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2179",
+    "uid": "1628225b-efe7-4282-8066-6a26eb03bfaf",
+    "doc": "Bangkok is one of the worlds top tourist destinations. Of 162 cities worldwide, MasterCard ranked Bangkok as the top destination city by international visitor arrivals in its Global Destination Cities Index 2018, ahead of London, with just over 20 million overnight visitors in 2017. This was a repeat of its 2017 ranking (for 2016). Euromonitor International ranked Bangkok fourth in its Top City Destinations Ranking for 2016. Bangkok was also named \"Worlds Best City\" by Travel + Leisure magazines survey of its readers for four consecutive years, from 2010 to 2013. As the main gateway through which visitors arrive in Thailand, Bangkok is visited by the majority of international tourists to the country. Domestic tourism is also prominent. The Department of Tourism recorded 26,861,095 Thai and 11,361,808 foreign visitors to Bangkok in 2010. Lodgings were made by 15,031,244 guests, who occupied 49.9 percent of the citys 86,687 hotel rooms. Bangkok also topped the list as the worlds most popular tourist destinations in 2017 rankings.",
+    "q": "How many more Thai tourists were there than foreign tourists?",
+    "op": "gap",
+    "gold": "15499287",
+    "values": [
+     26861095,
+     11361808
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2619",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2619",
+    "uid": "095e0c73-b790-4c90-bb47-4f3dfa4bf5d6",
+    "doc": "Northern Europe is home to a large bear population, with an estimated 2,500 (range 2,350-2,900) in Sweden, about 2,200 in Finland, about 700 in Estonia and 70 in Norway, totaling to nearly 5,000 individuals in the wild. Another large and relatively stable population of brown bears in Europe, consisting of 2,500-3,000 individuals, is the Dinaric-Pindos (Balkans) population, with contiguous distribution in northeast Italy, Slovenia, Croatia, Bosnia and Herzegovina, Serbia, Montenegro, Republic of Macedonia, Albania, Bulgaria and Greece. Brown bears inhabited the mountains of Austria until as recently as 2011, after a reintroduction effort failed and the species became extinct again. There is currently no effort to reintroduce the species into Austria. The entire alpine population of brown bears includes about 50 individuals, most of them living in the Adamello-Presanella Alps in Italy. Reintroduction of 10 Slovenian brown bears to the Trentino area in 1998 and 2002 produced occasional visitors to the South Tirol, the Swiss Geography of the Alpss, Bavaria and isolated sightings in the Geography of the Alpss. The small group of bears living in the Carinthian-Slovenian Alps is connected to the larger Dinaric-Pindos population.",
+    "q": "How many more large bears are there in Estonia compared to Norway?",
+    "op": "gap",
+    "gold": "630",
+    "values": [
+     700,
+     70
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_796",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_796",
+    "uid": "7a0ff261-32d5-4f16-a50a-2afc1c4a4b77",
+    "doc": "The First Division under Konishi Yukinaga proceeded northward, and sacked Pyongsan, Sohung, Pungsan, Hwangju, and Chunghwa along the way. At Chunghwa, the Third Division under Kuroda Nagamasa joined the First, and continued to the city of Pyongyang located behind the Taedong River. A total of 10,000 Korean troops guarded the city against the 30,000 advancing Japanese. They were led by various commanders including the Generals Yi Il and Kim Myong-won, and their defense preparations had assured that no boats were available for Japanese use. At night, the Koreans silently crossed the river and launched a successful surprise attack against the Japanese encampment. However, this alerted the rest of the Japanese army, which attacked the rear of the Korean positions and destroyed the remaining reinforcements crossing the river. The remainder of the Korean troops then retreated back to Pyongyang, and the Japanese troops gave up their pursuit of the Koreans to observe the manner in which the Koreans had crossed the river. The next day, using what they had learned from observing the retreating Korean troops, the Japanese began sending troops to the other shore over the shallow points in the river, in a systematic manner, and at this sight the Koreans abandoned the city overnight. On July 20, 1592, the First and Third Divisions entered the deserted city of Pyongyang. In the city, they managed to capture 100,000 tons of military supplies and grain.",
+    "q": "How many more Japanese troops were there compared to Korean troops?",
+    "op": "gap",
+    "gold": "20000",
+    "values": [
+     10000,
+     30000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_1586",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1586",
+    "uid": "41060b06-27f3-4da8-8a3d-9153d574ccd3",
+    "doc": " The Eagles began their season at Bank of America Stadium for a Week 1 duel with the Carolina Panthers.  Philadelphia trailed early in the first quarter as Panthers running back DeAngelo Williams ran 11 yards for a Carolina touchdown on their first drive.  The Eagles answered with a 49-yard field goal from kicker David Akers. In the second quarter, Philadelphia exploded with points as defensive end Victor Abiamiri returned a fumble 2 yards for a touchdown, wide receiver DeSean Jackson returned a punt 85 yards for a touchdown, and quarterback Donovan McNabb completed a 9-yard TD pass to tight end Brent Celek and a 4-yard touchdown pass to running back Brian Westbrook. Carolina ended the period with kicker John Kasay booting a 22-yard field goal. In the third quarter, the Eagles closed out their scoring with McNabb scoring on a 3-yard touchdown run.  However, he was hit late by several Carolina tacklers who cracked his ribs on the right side, knocking him out of the game. Kevin Kolb came in for McNabb and closed out the game for the victorious Eagles.",
+    "q": "How many yards longer was Akers' field goal over Kasay's one?",
+    "op": "gap",
+    "gold": "27",
+    "values": [
+     49,
+     22
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1408",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1408",
+    "uid": "68b2cd13-5bfc-4b76-9f44-8e89dc803ee6",
+    "doc": "From 1623 to 1624 the Dutch had been at war over the Pescadores, and in 1633 clashed with a fleet led by Zheng Zhilong in the Battle of Liaoluo Bay, ending in another Dutch defeat. By 1632 the Dutch had established a post on a peninsula named Tayoan , which was separated from the main part of Formosa by a shallow lagoon historically referred to as the Taikang inland sea . The Dutch fortifications consisted of two forts along the bay: the first and main fortification was the multiple-walled Fort Zeelandia, situated at the entrance to the bay, while the second was the smaller Fort Provintia, a walled administrative office. Frederick Coyett, the governor of Taiwan for the Dutch East India Company, was stationed in Fort Zeelandia with 1,800 men, while his subordinate, Valentyn, was in charge of Fort Provintia and its garrison of 500 men. In 1659, after an unsuccessful attempt to capture Nanjing, Koxinga, son of Zheng Zhilong and leader of the Ming loyalist remnants, felt that the Qing Empire had consolidated their position in China sufficiently, while his troops needed more supplies and manpower. He began searching for a suitable location as his base of operations, and soon a Chinese man named He Bin , who was working for the Dutch East India Company in Formosa , fled to Koxinga's base in Xiamen and provided him with a map of Taiwan.",
+    "q": "How many more men were at Fort Zeelandia than there were at Fort Provintia?",
+    "op": "gap",
+    "gold": "1300",
+    "values": [
+     1800,
+     500
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2412",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2412",
+    "uid": "480ad2be-bf69-423c-bb6d-feefe00d780d",
+    "doc": "Centered on Post Oak Boulevard and Westheimer Road, the Uptown Houston boomed during the 1970s and early 1980s when a collection of midrise office buildings, hotels, and retail developments appeared along Interstate 610 West. Uptown became one of the most prominent instances of an edge city. The tallest building in Uptown is the 64-floor, -tall, Philip Johnson and John Burgee designed landmark Williams Tower (known as the Transco Tower until 1999). At the time of construction, it was believed to be the worlds tallest skyscraper outside a central business district. The new 20-story Skanska building and BBVA Compass Plaza are the newest office buildings built in Uptown after 30 years. The Uptown District is also home to buildings designed by noted architects I. M. Pei, César Pelli, and Philip Johnson. In the late 1990s and early 2000s, a mini-boom of midrise and highrise Tower block construction occurred, with several over 30 stories tall. Since 2000 more than 30 high-rise buildings have gone up in Houston; all told, 72 high-rises tower over the city, which adds up to about 8,300 units. In 2002, Uptown had more than 23 million square feet (2,100,000 m²) of office space with 16 million square feet (1,500,000 m²) of class A office space.",
+    "q": "How many more stories tall is Williams Tower than the Skanska building?",
+    "op": "gap",
+    "gold": "44",
+    "values": [
+     64,
+     20
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_1240",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1240",
+    "uid": "62bb5f72-e359-46c8-b0fb-ca76be5d7818",
+    "doc": " Coming off their divisional home win over the Rams, the 49ers flew to Texas Stadium for a Week 12 game with the throwback-clad Dallas Cowboys.  In the first quarter, the Niners struck first as kicker Joe Nedney got a 23-yard and a 22-yard field goal.  In the second quarter, the Cowboys took the lead as QB Tony Romo completed a 75-yard TD pass to former 49ers WR Terrell Owens.  Dallas continued its domination as LB Carlos Polk blocked punter Andy Lee's punt into the back of the endzone for a safety.  The Cowboys closed out its period of power as kicker Nick Folk got a 48-yard and a 41-yard field goal, along with Romo completing a 1-yard TD pass to TE Martellus Bennett. In the third quarter, Dallas increased its lead with Romo completing a 10-yard TD pass to WR Patrick Crayton.  San Francisco tried to rally as Nedney got a 35-yard field goal.  In the fourth quarter, the Cowboys answered with Folk getting a 47-yard field goal.  The 49ers tried to come back as QB Shaun Hill completed an 18-yard TD pass to WR Isaac Bruce, but Dallas replied with Folk nailing a 42-yard field goal.  The Niners tried to rally as Hill completed a 9-yard TD pass to RB DeShaun Foster, but that would be as close as San Francisco's comeback would get.",
+    "q": "How many yards longer was Romo's longest touchdown pass compared to his shortest?",
+    "op": "gap",
+    "gold": "74",
+    "values": [
+     75,
+     1
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1601",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1601",
+    "uid": "fd0ab58b-8ad0-4408-915b-1cbf3d8bda0e",
+    "doc": "In February 1479, a Portuguese army commanded by Garcia de Meneses, Bishop of Évora, penetrated into Extremadura. His objective was to occupy and reinforce the strongholds of Mérida and Medellín, controlled by Beatriz Pacheco, Countess of Medellin and supporter of Afonso V. According to Palencia, the Portuguese army was composed of about 1,000 Knights , plus infantry. 180 Knights of the Order of Santiago marched alongside him, commanded by their treasurer, Alfonso de Monroy. On February 24, near the hill of Albuera, the army was challenged by Isabellian forces commanded by Alonso de Cárdenas, Master of the Order of Santiago. The army consisted of 500 Knights of the Order, 400 Knights of the Hermandad , and 100 infantrymen. The battle was heavily contested. The Isabellian infantry suffered a severe blow from the Juanist cavalry and became disorganized, but intervention by the Master of Santiago aided the panicked infantry. The Portuguese were forced to retreat, leaving significant spoils of war on the battlefield, as well as around 85 dead Knights. Only 15 Isabellian Knights were killed. The bulk of the Portuguese army was able to take refuge in Mérida and from there continued its march to Medellín, which they occupied. Supporters of King Ferdinand placed Medellín and Mérida under siege.",
+    "q": "How many more Portuguese Knights were killed than Isabellian Knights?",
+    "op": "gap",
+    "gold": "70",
+    "values": [
+     85,
+     15
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_1586",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1586",
+    "uid": "e0af2a90-476d-471d-a2ce-9d75fa346f8c",
+    "doc": " The Eagles began their season at Bank of America Stadium for a Week 1 duel with the Carolina Panthers.  Philadelphia trailed early in the first quarter as Panthers running back DeAngelo Williams ran 11 yards for a Carolina touchdown on their first drive.  The Eagles answered with a 49-yard field goal from kicker David Akers. In the second quarter, Philadelphia exploded with points as defensive end Victor Abiamiri returned a fumble 2 yards for a touchdown, wide receiver DeSean Jackson returned a punt 85 yards for a touchdown, and quarterback Donovan McNabb completed a 9-yard TD pass to tight end Brent Celek and a 4-yard touchdown pass to running back Brian Westbrook. Carolina ended the period with kicker John Kasay booting a 22-yard field goal. In the third quarter, the Eagles closed out their scoring with McNabb scoring on a 3-yard touchdown run.  However, he was hit late by several Carolina tacklers who cracked his ribs on the right side, knocking him out of the game. Kevin Kolb came in for McNabb and closed out the game for the victorious Eagles.",
+    "q": "How many total yards of field goals were made in the game?",
+    "op": "sum",
+    "gold": "71",
+    "values": [
+     49,
+     22
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1233",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1233",
+    "uid": "30c4acad-427e-41b4-a076-326e0da2e210",
+    "doc": "The irony of a Cardinal attacking the troops of a Pope was not lost on Rome, Spain, and ultra-Catholics in France. In 1625 the French marshals François de Bonne, Duke of Lesdiguières and Charles de Blanchefort, Marquis de Créquy, joined the Duke of Savoy, invaded the territories of the dominion of Genoa. An attack on Genoa would cut the southern end of the Spanish Road and knock out Spain's banker. The time seemed opportune, with the apparent convergence of Protestant hostility to the Habsburgs, and explains French participation in the London talks with Mansfeld. Richelieu hoped Britain and the Dutch would send a fleet to assist his own squadron in cutting the seaway between Spain and Genoa, while Venice attacked Milan. François Annibal d'Estrées, Duke of Estrées and 3,500 French troops crossed Protestant Swiss territory to join a similar number of Rhetians levied with French money. More subsidies and troops poured into Savoy, where the French formed a third of the 30,000-strong army that began operations against Genoa in February 1625. The attack caught the Genoese Republic unprepared. Most of the Republic was overrun, while 4,000 reinforcements from Spain were intercepted by French warships in March. By this time Cardinal Richelieu remarked:",
+    "q": "How many more men larger was the army that began operations against Genoa than the reinforcements from Spain that were captured?",
+    "op": "gap",
+    "gold": "26000",
+    "values": [
+     30000,
+     4000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_3692",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_3692",
+    "uid": "565b76a3-62b6-41ca-b933-feae7975f73c",
+    "doc": "Average daily ridership for DART has been in the vicinity of 200,000 riders per day over the last couple decades. In the 1st quarter of 1998, DARTs weekday ridership averaged 211,000 riders per day system-wide.  Ridership has risen and fallen since then; total ridership, including  ridership, has been as high as 248,500 average weekday riders in the 3rd quarter of 2008, and as low as 194,700 average weekday riders in the 1st quarter of 2010.  However, after a year-long study in 2012 that counted passenger counts through both the existing manual method and a new automated counting system, DART concluded it has been underreporting rail ridership by more than 15 percent each year. In the 4th quarter of 2012, DART reported an average weekday ridership of 252,900. In the fourth quarter of 2014, DART reported total ridership had declined to 233,900 weekday riders.",
+    "q": "How many more riders were there on an average weekday in 2012 than in 1998?",
+    "op": "gap",
+    "gold": "41900",
+    "values": [
+     211000,
+     252900
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1167",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1167",
+    "uid": "28a3b3a4-6c9d-45d1-97dd-be5e1d8a28c1",
+    "doc": "Over the next year, however, the Polish forces were subject to attrition, as the Sejm again refused to raise taxes and pay the army, resulting in mass desertions of unpaid soldiery. The Polish problems were further aggravated by the incompetent leadership of hetman Michał Kazimierz Pac, who obstructed Sobieski's leadership, while the Ottomans continued to receive reinforcements. Nonetheless in 1674 the Commonwealth resumed the offensive, taking advantage of a new Muscovy-Ottoman conflict that year, and the Polish-Ottoman war remained undecided.:275 Sobieski's force of 6,000 defeated 20,000 Turks and Tatars under Ibrahim Shyshman in the battle of Lwow in August 1675.:653  Even after the Battle of Trembowla, the Sejm still refused his pleas for more funds and a larger army.:653 In 1676, after Sobieski's 16,000 withstood the two-week siege of Żurawno, by 100,000 men under Ibrahim Pasha, a new peace treaty was signed, the Treaty of Żurawno.:655  The peace treaty partially reversing those from Buczacz: the Ottomans kept approximately two thirds of the territories they gained in 1672, and the Commonwealth no longer was obliged to pay any kind of tribute to the Empire; a large number of Polish prisoners were released by the Ottomans.",
+    "q": "How many more men did Sobieski's force have compared to Turks and Tatars in the battle of Lwow?",
+    "op": "gap",
+    "gold": "14000",
+    "values": [
+     6000,
+     20000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_459",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_459",
+    "uid": "0de78c49-1b9e-46b9-8f7b-6517067a8658",
+    "doc": "The Dutch Reformed Church remained the largest church body in the Netherlands until the middle of the 20th century, when it was overtaken by the Roman Catholic Church. The rapid secularisation of the Netherlands in the 1960s dramatically reduced participation in the mainstream Protestant church. From the '60s onward, a number of attempts were made to effect a reunion with the Reformed Churches in the Netherlands . This led to the two churches uniting with the Evangelical Lutheran Church in the Kingdom of the Netherlands  to establish the Protestant Church in the Netherlands in 2004. The 2004 merger led to a separation in which a number of congregations and members of the Dutch Reformed Church separated to form the Restored Reformed Church . Estimations of their membership vary from 35,000 up to 70,000 in about 120 local congregations served by 88 ministers. The Restored Reformed Church disapproves of the pluralistic nature of the merged church, which they allege contains partly contradicting Reformed and Lutheran confessions. This conservative group also opposes the ordination of women and the blessing of same-sex unions in Christian churches, which have been adopted as practices by the merged church.",
+    "q": "How many are more congregations are there than ministers?",
+    "op": "gap",
+    "gold": "32",
+    "values": [
+     120,
+     88
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1167",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1167",
+    "uid": "6f7c980e-fddc-4242-b65f-60683c58c424",
+    "doc": "Over the next year, however, the Polish forces were subject to attrition, as the Sejm again refused to raise taxes and pay the army, resulting in mass desertions of unpaid soldiery. The Polish problems were further aggravated by the incompetent leadership of hetman Michał Kazimierz Pac, who obstructed Sobieski's leadership, while the Ottomans continued to receive reinforcements. Nonetheless in 1674 the Commonwealth resumed the offensive, taking advantage of a new Muscovy-Ottoman conflict that year, and the Polish-Ottoman war remained undecided.:275 Sobieski's force of 6,000 defeated 20,000 Turks and Tatars under Ibrahim Shyshman in the battle of Lwow in August 1675.:653  Even after the Battle of Trembowla, the Sejm still refused his pleas for more funds and a larger army.:653 In 1676, after Sobieski's 16,000 withstood the two-week siege of Żurawno, by 100,000 men under Ibrahim Pasha, a new peace treaty was signed, the Treaty of Żurawno.:655  The peace treaty partially reversing those from Buczacz: the Ottomans kept approximately two thirds of the territories they gained in 1672, and the Commonwealth no longer was obliged to pay any kind of tribute to the Empire; a large number of Polish prisoners were released by the Ottomans.",
+    "q": "How many more Turks and Tatars were there than the force of Sobieski that defeated them?",
+    "op": "gap",
+    "gold": "14000",
+    "values": [
+     6000,
+     20000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_1914",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1914",
+    "uid": "883cfb1d-1553-4f0f-a81c-6b913df5743f",
+    "doc": " Coming off their win over the Vikings, the Dolphins went home, donned their alternate uniforms, and played their Week 3 home-opener against their AFC East foe, the New York Jets, on Sunday night.  Miami trailed early in the first quarter as Jets quarterback Mark Sanchez completed a 24-yard touchdown pass to tight end Dustin Keller.  The Dolphins' deficit would increase in the second quarter as Sanchez hooked up with Keller again on a 3-yard touchdown pass.  Miami would respond with quarterback Chad Henne completing a 3-yard touchdown pass to tight end Anthony Fasano, followed by kicker Dan Carpenter making a 44-yard field goal. The Dolphins would take the lead in the third quarter as Henne connected with wide receiver Brandon Marshall on an 11-yard touchdown pass, but New York would immediately respond as Sanchez found wide receiver Braylon Edwards on a 67-yard touchdown pass.  Miami would answer with Carpenter's 20-yard field goal.  In the fourth quarter, the Jets would add onto their lead as kicker Nick Folk got a 30-yard field goal.  The Dolphins would chip away as their deficit as Carpenter booted a 50-yard field goal, but New York would pull away as running back LaDainian Tomlinson got a 1-yard touchdown run.  Miami tried to rally, but the Jets' defense held on for the win.",
+    "q": "How many less yard did Henne's 11 yard  touch down compare to Sanchez's 67 yard touch down?",
+    "op": "gap",
+    "gold": "56",
+    "values": [
+     11,
+     67
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1356",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1356",
+    "uid": "1e8905df-eb5f-4962-bf1f-149086e4fe2b",
+    "doc": "As a result of these deaths, Prime Minister Antonio Maura increased the Spanish garrison at Melilla from 5,000 men to 22,000 in preparation for an offensive. All the Spanish forces involved were conscripts; at this stage, Spain had neither professional troops, nor indigenous troops under arms. The Spanish army was poorly trained and equipped and lacked basic maps. The next day, the Spanish troops were shot at by francs-tireurs and skirmishes occurred near Melilla. General Marina decided to post six companies at Ait Aixa, under command of Colonel Álvarez Cabrera. They left Melilla at nightfall but got lost and, in the morning, found themselves in the Alfer Canyon, where they were decimated by gunfire from the heights. Colonel Cabrera and 26 men were killed, and 230 were wounded. On 26 June, the Spanish suffered a second defeat at the Lobo Canyon, when Marina sent another force under General Pintos to protect Segunda Caseta. In this ambush, the Rifians killed General Pintos and 153 men, and wounded some 600 others.",
+    "q": "How many more men did Prime Minister Antonio Maura increase the men from 5,000 to 22,000?",
+    "op": "gap",
+    "gold": "17000",
+    "values": [
+     5000,
+     22000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1408",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1408",
+    "uid": "899567a5-8c41-4f20-95d1-3ed175689ee6",
+    "doc": "From 1623 to 1624 the Dutch had been at war over the Pescadores, and in 1633 clashed with a fleet led by Zheng Zhilong in the Battle of Liaoluo Bay, ending in another Dutch defeat. By 1632 the Dutch had established a post on a peninsula named Tayoan , which was separated from the main part of Formosa by a shallow lagoon historically referred to as the Taikang inland sea . The Dutch fortifications consisted of two forts along the bay: the first and main fortification was the multiple-walled Fort Zeelandia, situated at the entrance to the bay, while the second was the smaller Fort Provintia, a walled administrative office. Frederick Coyett, the governor of Taiwan for the Dutch East India Company, was stationed in Fort Zeelandia with 1,800 men, while his subordinate, Valentyn, was in charge of Fort Provintia and its garrison of 500 men. In 1659, after an unsuccessful attempt to capture Nanjing, Koxinga, son of Zheng Zhilong and leader of the Ming loyalist remnants, felt that the Qing Empire had consolidated their position in China sufficiently, while his troops needed more supplies and manpower. He began searching for a suitable location as his base of operations, and soon a Chinese man named He Bin , who was working for the Dutch East India Company in Formosa , fled to Koxinga's base in Xiamen and provided him with a map of Taiwan.",
+    "q": "How many more men were in Fort Zeelandia than at Fort Provintia?",
+    "op": "gap",
+    "gold": "1300",
+    "values": [
+     1800,
+     500
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_2042",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_2042",
+    "uid": "bac3ed2b-f9d5-439c-8538-35e384fa310a",
+    "doc": " Coming off their overtime win over the Bills, the Steelers flew to M&T Bank Stadium for a Week 13 AFC North rematch with the Baltimore Ravens on Sunday night.  Pittsburgh trailed in the first quarter as Ravens quarterback Joe Flacco completed a 14-yard touchdown pass to wide receiver Anquan Boldin.  After a scoreless second quarter, Pittsburgh answered in the third quarter with a 45-yard field goal from kicker Shaun Suisham.  Baltimore would respond with kicker Billy Cundiff getting a 24-yard field goal.  After adding a 19-yarder from Suisham, the Steelers defense would set up a 1st and Goal after safety Troy Polamalu stripped the ball from Ravens quarterback Joe Flacco with less than three and a half minutes to go, safety Troy Polamalu's sack on Flacco forced a fumble, allowing linebacker LaMarr Woodley to recover the ball and return it to the Baltimore 9, which was followed by quarterback Ben Roethlisberger finding running back Isaac Redman on a 9-yard touchdown pass on third down.  The Ravens tried to rally, but Pittsburgh's defense held on to prevail with the victory. With the win, not only did the Steelers improve to 9-3, but it also allowed them to take the AFC North division lead for the first time since week 4.",
+    "q": "How many yards longer was Shaun Suisham's longest field goal than his shortest?",
+    "op": "gap",
+    "gold": "26",
+    "values": [
+     45,
+     19
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_1540",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1540",
+    "uid": "f2337152-73f4-4f78-bdca-0eacaee91dd5",
+    "doc": " Coming off their divisional home win over the Panthers, the Saints flew to the Edward Jones Dome for a Week 10 duel with the St. Louis Rams. After a scoreless first quarter, New Orleans got the game's inaugural points in the second quarter with running back Reggie Bush getting a 3-yard touchdown run. The Rams would respond with quarterback Marc Bulger completing a 29-yard touchdown pass to wide receiver Donnie Avery. New Orleans would answer with quarterback Drew Brees hooking up with Bush on a 15-yard touchdown pass, yet St. Louis would close out the half with a 2-yard touchdown run from running back Steven Jackson. The Saints would begin the third quarter with wide receiver Courtney Roby returning the second half's opening kickoff 97 yards for a touchdown. The Rams would stay close with kicker Josh Brown nailing a 32-yard field goal. New Orleans would extend their lead in the fourth quarter Brees finding wide receiver Robert Meachem on a 27-yard touchdown pass. St. Louis tried to catch up as Bulger found Avery again on a 19-yard touchdown pass (with a failed 2-point conversion), yet the defense prevented the Rams from getting any closer.",
+    "q": "How many is the difference in the number of yards of Bush's TD run and the number of yards of the pass to Meachem?",
+    "op": "gap",
+    "gold": "24",
+    "values": [
+     3,
+     27
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_796",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_796",
+    "uid": "d718e98c-0f48-4661-8056-6aa58e726e7b",
+    "doc": "The First Division under Konishi Yukinaga proceeded northward, and sacked Pyongsan, Sohung, Pungsan, Hwangju, and Chunghwa along the way. At Chunghwa, the Third Division under Kuroda Nagamasa joined the First, and continued to the city of Pyongyang located behind the Taedong River. A total of 10,000 Korean troops guarded the city against the 30,000 advancing Japanese. They were led by various commanders including the Generals Yi Il and Kim Myong-won, and their defense preparations had assured that no boats were available for Japanese use. At night, the Koreans silently crossed the river and launched a successful surprise attack against the Japanese encampment. However, this alerted the rest of the Japanese army, which attacked the rear of the Korean positions and destroyed the remaining reinforcements crossing the river. The remainder of the Korean troops then retreated back to Pyongyang, and the Japanese troops gave up their pursuit of the Koreans to observe the manner in which the Koreans had crossed the river. The next day, using what they had learned from observing the retreating Korean troops, the Japanese began sending troops to the other shore over the shallow points in the river, in a systematic manner, and at this sight the Koreans abandoned the city overnight. On July 20, 1592, the First and Third Divisions entered the deserted city of Pyongyang. In the city, they managed to capture 100,000 tons of military supplies and grain.",
+    "q": "How many total troops were there in the battle?",
+    "op": "sum",
+    "gold": "40000",
+    "values": [
+     10000,
+     30000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2867",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2867",
+    "uid": "d8d6cf2d-bf1d-46c4-a165-b116ad84143a",
+    "doc": "By the end of 1986, Computer Entertainer claimed the Atari 7800 had sold 100,000 consoles in the United States, less than the Sega Master Systems 125,000 and the Nintendo Entertainment Systems 1.1 million. According to Atari, due to manufacturing problems, it only managed to produce and sell 100,000 units by 1986, including units that had been in a warehouse since 1984. A common complaint in 1986 was a lack of games, including a gap of months between new releases (Galagas release in August was followed by Xevious in November). By the end of 1986, the 7800 had 10 games, compared to Segas 20 and Nintendos 36; nine of the NES games were third-party, whereas the 7800 and Master System had no third-party games. A reason cited for the lack of third-party interest in the 7800 was its small 100,000 install base and low market penetration.",
+    "q": "How many more games did the NES have available compared to the 7800?",
+    "op": "gap",
+    "gold": "26",
+    "values": [
+     10,
+     36
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1167",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1167",
+    "uid": "7e7a5f73-3597-463e-9a1d-68c168861f26",
+    "doc": "Over the next year, however, the Polish forces were subject to attrition, as the Sejm again refused to raise taxes and pay the army, resulting in mass desertions of unpaid soldiery. The Polish problems were further aggravated by the incompetent leadership of hetman Michał Kazimierz Pac, who obstructed Sobieski's leadership, while the Ottomans continued to receive reinforcements. Nonetheless in 1674 the Commonwealth resumed the offensive, taking advantage of a new Muscovy-Ottoman conflict that year, and the Polish-Ottoman war remained undecided.:275 Sobieski's force of 6,000 defeated 20,000 Turks and Tatars under Ibrahim Shyshman in the battle of Lwow in August 1675.:653  Even after the Battle of Trembowla, the Sejm still refused his pleas for more funds and a larger army.:653 In 1676, after Sobieski's 16,000 withstood the two-week siege of Żurawno, by 100,000 men under Ibrahim Pasha, a new peace treaty was signed, the Treaty of Żurawno.:655  The peace treaty partially reversing those from Buczacz: the Ottomans kept approximately two thirds of the territories they gained in 1672, and the Commonwealth no longer was obliged to pay any kind of tribute to the Empire; a large number of Polish prisoners were released by the Ottomans.",
+    "q": "How many more men did Pasha have than Sobieski in the siege of Żurawno?",
+    "op": "gap",
+    "gold": "84000",
+    "values": [
+     16000,
+     100000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1233",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1233",
+    "uid": "f87907dc-5f7e-47af-b0d1-36e5e2c0c6ef",
+    "doc": "The irony of a Cardinal attacking the troops of a Pope was not lost on Rome, Spain, and ultra-Catholics in France. In 1625 the French marshals François de Bonne, Duke of Lesdiguières and Charles de Blanchefort, Marquis de Créquy, joined the Duke of Savoy, invaded the territories of the dominion of Genoa. An attack on Genoa would cut the southern end of the Spanish Road and knock out Spain's banker. The time seemed opportune, with the apparent convergence of Protestant hostility to the Habsburgs, and explains French participation in the London talks with Mansfeld. Richelieu hoped Britain and the Dutch would send a fleet to assist his own squadron in cutting the seaway between Spain and Genoa, while Venice attacked Milan. François Annibal d'Estrées, Duke of Estrées and 3,500 French troops crossed Protestant Swiss territory to join a similar number of Rhetians levied with French money. More subsidies and troops poured into Savoy, where the French formed a third of the 30,000-strong army that began operations against Genoa in February 1625. The attack caught the Genoese Republic unprepared. Most of the Republic was overrun, while 4,000 reinforcements from Spain were intercepted by French warships in March. By this time Cardinal Richelieu remarked:",
+    "q": "How many more men were in the army that began operations against Genoa in 1625 then there were reinforcements from Spain that were intercepted by French warships?",
+    "op": "gap",
+    "gold": "26000",
+    "values": [
+     30000,
+     4000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1601",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1601",
+    "uid": "bae95c03-4f10-4df8-9e91-7eff969f6518",
+    "doc": "In February 1479, a Portuguese army commanded by Garcia de Meneses, Bishop of Évora, penetrated into Extremadura. His objective was to occupy and reinforce the strongholds of Mérida and Medellín, controlled by Beatriz Pacheco, Countess of Medellin and supporter of Afonso V. According to Palencia, the Portuguese army was composed of about 1,000 Knights , plus infantry. 180 Knights of the Order of Santiago marched alongside him, commanded by their treasurer, Alfonso de Monroy. On February 24, near the hill of Albuera, the army was challenged by Isabellian forces commanded by Alonso de Cárdenas, Master of the Order of Santiago. The army consisted of 500 Knights of the Order, 400 Knights of the Hermandad , and 100 infantrymen. The battle was heavily contested. The Isabellian infantry suffered a severe blow from the Juanist cavalry and became disorganized, but intervention by the Master of Santiago aided the panicked infantry. The Portuguese were forced to retreat, leaving significant spoils of war on the battlefield, as well as around 85 dead Knights. Only 15 Isabellian Knights were killed. The bulk of the Portuguese army was able to take refuge in Mérida and from there continued its march to Medellín, which they occupied. Supporters of King Ferdinand placed Medellín and Mérida under siege.",
+    "q": "How many more Portuguese knights were killed than Isabellian knights?",
+    "op": "gap",
+    "gold": "70",
+    "values": [
+     85,
+     15
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2179",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2179",
+    "uid": "b2940de2-45cc-4727-a5df-bff309816c52",
+    "doc": "Bangkok is one of the worlds top tourist destinations. Of 162 cities worldwide, MasterCard ranked Bangkok as the top destination city by international visitor arrivals in its Global Destination Cities Index 2018, ahead of London, with just over 20 million overnight visitors in 2017. This was a repeat of its 2017 ranking (for 2016). Euromonitor International ranked Bangkok fourth in its Top City Destinations Ranking for 2016. Bangkok was also named \"Worlds Best City\" by Travel + Leisure magazines survey of its readers for four consecutive years, from 2010 to 2013. As the main gateway through which visitors arrive in Thailand, Bangkok is visited by the majority of international tourists to the country. Domestic tourism is also prominent. The Department of Tourism recorded 26,861,095 Thai and 11,361,808 foreign visitors to Bangkok in 2010. Lodgings were made by 15,031,244 guests, who occupied 49.9 percent of the citys 86,687 hotel rooms. Bangkok also topped the list as the worlds most popular tourist destinations in 2017 rankings.",
+    "q": "How many more Thai visitors did Bangkok have in 2010 compared to other foreign visitors?",
+    "op": "gap",
+    "gold": "15499287",
+    "values": [
+     26861095,
+     11361808
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_1914",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1914",
+    "uid": "ff3b66cf-74ed-4f48-ad46-1f55b6ee6dc4",
+    "doc": " Coming off their win over the Vikings, the Dolphins went home, donned their alternate uniforms, and played their Week 3 home-opener against their AFC East foe, the New York Jets, on Sunday night.  Miami trailed early in the first quarter as Jets quarterback Mark Sanchez completed a 24-yard touchdown pass to tight end Dustin Keller.  The Dolphins' deficit would increase in the second quarter as Sanchez hooked up with Keller again on a 3-yard touchdown pass.  Miami would respond with quarterback Chad Henne completing a 3-yard touchdown pass to tight end Anthony Fasano, followed by kicker Dan Carpenter making a 44-yard field goal. The Dolphins would take the lead in the third quarter as Henne connected with wide receiver Brandon Marshall on an 11-yard touchdown pass, but New York would immediately respond as Sanchez found wide receiver Braylon Edwards on a 67-yard touchdown pass.  Miami would answer with Carpenter's 20-yard field goal.  In the fourth quarter, the Jets would add onto their lead as kicker Nick Folk got a 30-yard field goal.  The Dolphins would chip away as their deficit as Carpenter booted a 50-yard field goal, but New York would pull away as running back LaDainian Tomlinson got a 1-yard touchdown run.  Miami tried to rally, but the Jets' defense held on for the win.",
+    "q": "How many more yard did Sanchez's 67 yard touch down compare to  Henne's 11 yard touch down?",
+    "op": "gap",
+    "gold": "56",
+    "values": [
+     11,
+     67
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1408",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1408",
+    "uid": "af691816-ba56-457b-9650-e3383b4e044a",
+    "doc": "From 1623 to 1624 the Dutch had been at war over the Pescadores, and in 1633 clashed with a fleet led by Zheng Zhilong in the Battle of Liaoluo Bay, ending in another Dutch defeat. By 1632 the Dutch had established a post on a peninsula named Tayoan , which was separated from the main part of Formosa by a shallow lagoon historically referred to as the Taikang inland sea . The Dutch fortifications consisted of two forts along the bay: the first and main fortification was the multiple-walled Fort Zeelandia, situated at the entrance to the bay, while the second was the smaller Fort Provintia, a walled administrative office. Frederick Coyett, the governor of Taiwan for the Dutch East India Company, was stationed in Fort Zeelandia with 1,800 men, while his subordinate, Valentyn, was in charge of Fort Provintia and its garrison of 500 men. In 1659, after an unsuccessful attempt to capture Nanjing, Koxinga, son of Zheng Zhilong and leader of the Ming loyalist remnants, felt that the Qing Empire had consolidated their position in China sufficiently, while his troops needed more supplies and manpower. He began searching for a suitable location as his base of operations, and soon a Chinese man named He Bin , who was working for the Dutch East India Company in Formosa , fled to Koxinga's base in Xiamen and provided him with a map of Taiwan.",
+    "q": "How many more men were there at Fort Zeelandia than there were at Fort Provintia?",
+    "op": "gap",
+    "gold": "1300",
+    "values": [
+     1800,
+     500
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_796",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_796",
+    "uid": "dcaf2ba7-49b8-4395-bb6b-c2887a75ef8b",
+    "doc": "The First Division under Konishi Yukinaga proceeded northward, and sacked Pyongsan, Sohung, Pungsan, Hwangju, and Chunghwa along the way. At Chunghwa, the Third Division under Kuroda Nagamasa joined the First, and continued to the city of Pyongyang located behind the Taedong River. A total of 10,000 Korean troops guarded the city against the 30,000 advancing Japanese. They were led by various commanders including the Generals Yi Il and Kim Myong-won, and their defense preparations had assured that no boats were available for Japanese use. At night, the Koreans silently crossed the river and launched a successful surprise attack against the Japanese encampment. However, this alerted the rest of the Japanese army, which attacked the rear of the Korean positions and destroyed the remaining reinforcements crossing the river. The remainder of the Korean troops then retreated back to Pyongyang, and the Japanese troops gave up their pursuit of the Koreans to observe the manner in which the Koreans had crossed the river. The next day, using what they had learned from observing the retreating Korean troops, the Japanese began sending troops to the other shore over the shallow points in the river, in a systematic manner, and at this sight the Koreans abandoned the city overnight. On July 20, 1592, the First and Third Divisions entered the deserted city of Pyongyang. In the city, they managed to capture 100,000 tons of military supplies and grain.",
+    "q": "How many more tons of military supplies and grain were seized than Japaneses soldiers fighting in the battle?",
+    "op": "gap",
+    "gold": "70000",
+    "values": [
+     30000,
+     100000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2661",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2661",
+    "uid": "43e99b47-a746-4cd0-acdc-bbadc2c098b9",
+    "doc": "According to , the total population was  in  compared to 6,077,000 in 1950, and around 1,700,000 in 1900. The proportion of children below the age of 15 in 2010 was 42.5%, 54.9% between the ages of 15 and 65, and 2.7% was 65 years or older. Worldometers estimates the total population at 48,466,928 inhabitants, a 29th global rank.",
+    "q": "How many more total population in 1950 than in 1900?",
+    "op": "gap",
+    "gold": "4377000",
+    "values": [
+     6077000,
+     1700000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1416",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1416",
+    "uid": "9794f852-dd26-404f-94f4-40712929bdd8",
+    "doc": "Late in the 18th Century, Qing dynasty set about a momentous task, the creation of the Siku Quanshu. The Qianlong Emperor ordered the creation of the Siku Quanshu in 1772. Local and Provincial officers were in charge of locating and collecting important books. The Qianlong Emperor encouraged owners of rare or valuable books to send them to the capital, however few actually did due to concerns about the Literary Inquisition. Towards the end of 1772, seeing that only a limited number of people actually handed in books, the Qianlong Emperor issued imperial decrees stressing that books would be returned to their owners once the compilation was finished and that owners of the books would not be persecuted if their books contained anti-Manchu sentiment. Less than three months after the issue of this decree, four to five thousand books were handed in. By March of 1773, an editorial board  was created in Beijing to gather and review books brought to them. This board included over 361 scholars, with Ji Yun and Lu Xixiong  as chief editors. There was around 3,826 scribes who copied every word by hand. These copyists were not paid in coinage but in government positions after they had transcribed a set amount of the encyclopedia. It took over a decade until the encyclopedia was completed and all seven copies were distributed.",
+    "q": "How many more scribes than scholars were in the editorial board created in march of 1773?",
+    "op": "gap",
+    "gold": "3465",
+    "values": [
+     361,
+     3826
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_2255",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_2255",
+    "uid": "c77b3167-5164-4713-9769-5a24c506eb00",
+    "doc": " Coming off their win over the Eagles, the Patriots returned home for an AFC duel with the Indianapolis Colts. The Patriots took the early lead, with a 39-yard field goal by Stephen Gostkowski, before placekicker and former Patriots Super Bowl hero Adam Vinateri hit back with a 31-yard field goal of his own early in the second quarter. The Patriots then reeled off 28 unanswered points, starting with quarterback Tom Brady tossing an 11-yard touchdown pass to tight end Rob Gronkowski, a 1-yard touchdown run by running back BenJarvus Green-Ellis just before halftime, then Brady threw two more touchdown passes to Gronkowski in the third quarter - a 21-yarder followed by a 2-yarder. In the fourth quarter, the Patriots were held scoreless and the Colts reeled off 21 unanswered points - a 5-yard touchdown run by running back Donald Brown, followed by two touchdown passes from Dan Orlovsky to wide receiver Pierre Gar&#231;on - a 33-yarder and a 12-yarder - the latter with 36 seconds remaining in regulation. Despite the touchdowns, one of Gar&#231;on's catches in the end zone was accompanied with an angry throw at a sign with a target meant for Gronkowski's trademark spike. A Colts' onside kick attempt near the end of the contest was unsuccessful, sealing the win for the Patriots.",
+    "q": "How many total yards of field goals were there in the first half?",
+    "op": "sum",
+    "gold": "70",
+    "values": [
+     39,
+     31
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_796",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_796",
+    "uid": "ee68b979-1895-4300-9f05-d7d6cc0c7b60",
+    "doc": "The First Division under Konishi Yukinaga proceeded northward, and sacked Pyongsan, Sohung, Pungsan, Hwangju, and Chunghwa along the way. At Chunghwa, the Third Division under Kuroda Nagamasa joined the First, and continued to the city of Pyongyang located behind the Taedong River. A total of 10,000 Korean troops guarded the city against the 30,000 advancing Japanese. They were led by various commanders including the Generals Yi Il and Kim Myong-won, and their defense preparations had assured that no boats were available for Japanese use. At night, the Koreans silently crossed the river and launched a successful surprise attack against the Japanese encampment. However, this alerted the rest of the Japanese army, which attacked the rear of the Korean positions and destroyed the remaining reinforcements crossing the river. The remainder of the Korean troops then retreated back to Pyongyang, and the Japanese troops gave up their pursuit of the Koreans to observe the manner in which the Koreans had crossed the river. The next day, using what they had learned from observing the retreating Korean troops, the Japanese began sending troops to the other shore over the shallow points in the river, in a systematic manner, and at this sight the Koreans abandoned the city overnight. On July 20, 1592, the First and Third Divisions entered the deserted city of Pyongyang. In the city, they managed to capture 100,000 tons of military supplies and grain.",
+    "q": "How many more Japaneses soldiers were there invading than Korean troops guarding?",
+    "op": "gap",
+    "gold": "20000",
+    "values": [
+     10000,
+     30000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1998",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1998",
+    "uid": "992a1196-5aef-4381-8aa7-56446ef9ca4a",
+    "doc": "Howe resupplied in Nova Scotia and headed for New York City with the British fleet, as it was considered the key to securing the continent. The British forces assembled in New York Bay, including more than 100 ships and thousands of troops. Howes army landed unopposed on Staten Island on July 2, and British ships continued to arrive from England and Carolina for a siege of the city.  Howes troop strength totaled 32,000 well-trained soldiers, including 8,000 Hessian (soldier), while Washingtons troop strength consisted of 23,000 soldiers, 19,000 of whom were raw recruits and militia.  On August 22, Howe landed 20,000 troops at Gravesend, Brooklyn and approached Washingtons fortifications. Washington chose to fight despite the objections of his generals, as he had received false information that Howes army had only 8,000 to 9,000 troops. Howe New York and New Jersey campaign on August 27 and inflicted 1,500 Patriot casualties, while the British suffered 400 casualties.  Washington and his generals decided to retreat, and he instructed General William Heath to make available every flat-bottomed riverboat and sloop in the area. General William Alexander, Lord Stirling held off the British Army and covered the retreat, and the army safely crossed the East River under the cover of darkness to Manhattan Island without loss of life or material—although the British captured General Alexander.",
+    "q": "How many more Patriots were casualties than British in the New York and New Jersey campaign?",
+    "op": "gap",
+    "gold": "1100",
+    "values": [
+     1500,
+     400
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1043",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1043",
+    "uid": "f772b0f3-bab4-497b-b8c3-0ecd4f06bb5c",
+    "doc": "The Treaty of Karlowitz, signed in January 1699, confirmed the Venetian possession of Kephalonia, and the Morea with the island of Aigina, which became organized as the \"Kingdom of the Morea\" , divided into four provinces: Romania, with seat at Nafplion , Laconia, with seat at Monemvasia , Messenia, with seat at Navarino, and Achaea, with seat at Patras . The war however had created a demographic and economic crisis in the Peloponnese. According to the first census conducted by the Venetians, there were 86,468 people in the peninsula compared to a pre-war population of around 200,000. Although the Venetians managed to restore some prosperity - the population allegedly rose to some 250,000 by 1708, probably driven by immigration - they failed to win the trust of their Greek Orthodox subjects, who were used to a relative autonomy under the Turks and resented the Venetian bureaucracy. The Venetians also launched a great fortification project throughout the Morea, whose results can still be seen today. Nevertheless, Venice itself was too weakened to effectively assert its authority, and in 1715 a swift Ottoman campaign  reclaimed the Morea.",
+    "q": "How many people  less were there in the peninsula after the war?",
+    "op": "gap",
+    "gold": "113532",
+    "values": [
+     86468,
+     200000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2814",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2814",
+    "uid": "f98cef55-c042-4d97-a738-1e8b15bef610",
+    "doc": "The Census Bureaus 2006-2010 American Community Survey showed that (in 2010 inflation adjustment dollars) median household income was $52,056 (with a margin of error of +/- $3,048) and the median family income was $58,942 (+/- $4,261). Males had a median income of $33,306 (+/- $4,132) versus $37,265 (+/- $3,034) for females. The per capita income for the borough was $23,767 (+/- $1,013). About 12.2% of families and 16.8% of the population were below the poverty line, including 23.5% of those under age 18 and 16.0% of those age 65 or over.",
+    "q": "How many more median income for females than males?",
+    "op": "gap",
+    "gold": "3959",
+    "values": [
+     33306,
+     37265
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_796",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_796",
+    "uid": "29724f51-c2e3-4c93-84f6-f9c83625812e",
+    "doc": "The First Division under Konishi Yukinaga proceeded northward, and sacked Pyongsan, Sohung, Pungsan, Hwangju, and Chunghwa along the way. At Chunghwa, the Third Division under Kuroda Nagamasa joined the First, and continued to the city of Pyongyang located behind the Taedong River. A total of 10,000 Korean troops guarded the city against the 30,000 advancing Japanese. They were led by various commanders including the Generals Yi Il and Kim Myong-won, and their defense preparations had assured that no boats were available for Japanese use. At night, the Koreans silently crossed the river and launched a successful surprise attack against the Japanese encampment. However, this alerted the rest of the Japanese army, which attacked the rear of the Korean positions and destroyed the remaining reinforcements crossing the river. The remainder of the Korean troops then retreated back to Pyongyang, and the Japanese troops gave up their pursuit of the Koreans to observe the manner in which the Koreans had crossed the river. The next day, using what they had learned from observing the retreating Korean troops, the Japanese began sending troops to the other shore over the shallow points in the river, in a systematic manner, and at this sight the Koreans abandoned the city overnight. On July 20, 1592, the First and Third Divisions entered the deserted city of Pyongyang. In the city, they managed to capture 100,000 tons of military supplies and grain.",
+    "q": "How many more Japanese troops were there than Korean troops?",
+    "op": "gap",
+    "gold": "20000",
+    "values": [
+     10000,
+     30000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_317",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_317",
+    "uid": "6f208738-8a3b-411f-b4b9-3de27823b3c8",
+    "doc": " at Lincoln Financial Field, Philadelphia|weather= 60&#160;&#176;F (Clear)Following their dominating road win over the 49ers, the Eagles returned home for a Monday Night match-up with the Green Bay Packers.  Early in the game, the Eagles offense struggled with two goal-line fumbles being recovered by the Packers.  In the first quarter, Packers kicker Dave Rayner nailed a 23-yard field goal for the only score of the period.  In the second quarter, Philadelphia would score on QB Donovan McNabb's 6-yard TD run.  However, Green Bay managed to get two more field goals, as Rayner got a 54-yarder and a 46-yarder to end the half.  In the second half, it was all Eagles, as in the third quarter, kicker David Akers got a 40-yard field goal, while McNabb and WR Greg Lewis connected on two touchdown passes of 45 and 30 yards.  In the fourth quarter, the Philly offense wrapped things up as McNabb got a 15-yard TD run, while the defense ended the game on a goal-line stand.  With their victory, the Eagles managed to get their first home win of the season as the team improved to 3-1.",
+    "q": "How many total yards did Donovan McNabb have in this two touchdown runs?",
+    "op": "sum",
+    "gold": "21",
+    "values": [
+     6,
+     15
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_1962",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_1962",
+    "uid": "109e497b-9bd4-4cae-9161-58625caa45c3",
+    "doc": " Coming off their home win over the Vikings, the Saints flew to Candlestick Park for a Week 2 Monday Night duel with the San Francisco 49ers.  New Orleans would deliver the opening punch in the first quarter as 49ers center David Baas' high snap deep within San Francisco territory went out of the back of the endzone for a safety.  The Saints would add onto their lead as quarterback Drew Brees hooked up with running back Reggie Bush on a 6-yard touchdown pass.  The 49ers would answer in the second quarter as quarterback Alex Smith found running back Frank Gore on a 12-yard touchdown pass. San Francisco would take the lead with running back Anthony Dixon's 2-yard touchdown run, yet New Orleans would respond with Brees' 3-yard touchdown pass to tight end David Thomas.  The Saints would add onto their lead in the fourth quarter as kicker Garrett Hartley made a 46-yard and a 19-yard field goal.  The 49ers would strike back as Gore got a 7-yard touchdown run, followed by Smith's 2-point conversion pass to tight end Vernon Davis.  In the end, New Orleans got the last laugh as Hartley booted the game-ending 37-yard field goal.",
+    "q": "How many yards longer was Hartley's longest field goal over his shortest one?",
+    "op": "gap",
+    "gold": "27",
+    "values": [
+     46,
+     19
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1940",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1940",
+    "uid": "6391c4b5-a47a-415f-b982-89bb1acd0e21",
+    "doc": "As of the census of 2000, there were 71,535 people, 29,466 households, and 18,416 families residing in the county.  The population density was 102 people per square mile (39/km²).  There were 31,939 housing units at an average density of 46 per square mile (18/km²).  The racial makeup of the county was 95.40% Race (United States Census), 0.89% Race (United States Census) or Race (United States Census), 0.29% Race (United States Census), 1.04% Race (United States Census), 0.03% Race (United States Census), 0.75% from Race (United States Census), and 1.61% from two or more races.  1.99% of the population were Race (United States Census) or Race (United States Census) of any race. 16.2% were of English people, 12.2% Irish people, 12.0% polish people, 10.2% French people, 7.0% French Canadian, 6.7% German people, 6.1% Italian people and 6.0% united states ancestry according to Census 2000.  Most of those claiming to be of \"American\" ancestry are actually of English descent, but have family that has been in the country for so long, in many cases since the early seventeenth century that they choose to identify simply as \"American\". 94.5% spoke English language and 1.8% Spanish language as their first language.",
+    "q": "How many more people than households are reported according to the census?",
+    "op": "gap",
+    "gold": "42069",
+    "values": [
+     71535,
+     29466
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1306",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1306",
+    "uid": "d1f1e9af-e72f-469c-b6e0-6f4ae9d1e2ee",
+    "doc": "Russia accused Georgia of committing \"genocide\" in South Ossetia. Russian officials initially claimed that up to 2,000 ethnic Ossetian civilians of Tskhinvali were killed by Georgian forces; according to Russia, the reason for the military intervention in Georgia was this large number of casualties. Public opinion among Ossetians was impacted by claims of high casualties; according to HRW, some Ossetian civilians said in interviews that they approved of burning and looting of Georgian villages because of the \"thousands of civilian casualties in South Ossetia\" reported by Russian television. In December 2008, the figures were revised down to a total of 162 South Ossetian casualties by the Investigative Committee of the Prosecutor's Office of the Russian Federation. Georgia and South Ossetia have filed complaints about alleged war crimes committed by the other side with international courts, including the International Criminal Court, the International Court of Justice, and the European Court of Human Rights. The war displaced a 192,000 people including both Ossetians and Georgians. Many were able to return to their homes after the war, but a year later around 30,000 ethnic Georgians remained displaced. As of May 2014, 20,272 persons remained displaced, with their return being blocked by de facto authorities.",
+    "q": "How many casualties is the difference between the initially claimed number of Ossetian deaths, and the revised official number of deaths?",
+    "op": "gap",
+    "gold": "1838",
+    "values": [
+     2000,
+     162
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_221",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_221",
+    "uid": "a2dada71-f8d9-4702-ae84-997bcd5cad05",
+    "doc": "The Sack of Brescia took place on February 18, 1512 during the War of the League of Cambrai. The city of Brescia had revolted against French control, garrisoning itself with Venetian troops. Gaston de Foix, recently arrived to command the French armies in Italy, ordered the city to surrender; when it refused, he attacked it with around 12,000 men. The French attack took place in a pouring rain, through a field of mud; Foix ordered his men to remove their shoes for better traction. The defenders inflicted heavy casualties on the French, but were eventually overrun, suffering 8,000 - 15,000 casualties. The Gascon infantry and landsknechts then proceeded to thoroughly sack the city, massacring thousands of civilians over the next five days. Following this, the city of Bergamo paid some 60,000 ducats to the French to avoid a similar fate.",
+    "q": "How many is the difference in the number of casualties the defenders were said to have?",
+    "op": "gap",
+    "gold": "7000",
+    "values": [
+     8000,
+     15000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_534",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_534",
+    "uid": "ad032a7a-aaba-4120-88fa-365806237be4",
+    "doc": "The disintegration of Russia offered Finns an historic opportunity to gain national independence. After the October Revolution, the conservatives were eager for secession from Russia in order to control the left and minimise the influence of the Bolsheviks. The socialists were skeptical about sovereignty under conservative rule, but they feared a loss of support among nationalistic workers, particularly after having promised increased national liberty through the \"Law of Supreme Power\". Eventually, both political factions supported an independent Finland, despite strong disagreement over the composition of the nation's leadership. Nationalism had become a \"civic religion\" in Finland by the end of nineteenth century, but the goal during the general strike of 1905 was a return to the autonomy of 1809-1898, not full independence. In comparison to the unitary Swedish regime, the domestic power of Finns had increased under the less uniform Russian rule. Economically, the Grand Duchy of Finland benefited from having an independent domestic state budget, a central bank with national currency, the markka , and customs organisation and the industrial progress of 1860-1916. The economy was dependent on the huge Russian market and separation would disrupt the profitable Finnish financial zone. The economic collapse of Russia and the power struggle of the Finnish state in 1917 were among the key factors that brought sovereignty to the fore in Finland.",
+    "q": "How many years in total did the industrial progress last?",
+    "op": "gap",
+    "gold": "56",
+    "values": [
+     1860,
+     1916
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_447",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_447",
+    "uid": "0559a225-6207-4bec-bbe5-118bcf04227e",
+    "doc": "The Dutch East India Company  fleet from Batavia sailed at the end of 1620. The fleet consisted of 19 ships, 1,655 European troops and 286 Asian auxiliaries, and was led by Governor-General Jan Pieterszoon Coen. On 21 February 1621, The fleet arrived in Fort Nassau, where it was reinforced by the fort's 250-strong garrison and 36 indigenous vessels. After unsuccessfully trying to recruit Englishmen from the nearby Run and Ay islands, Coen began sending scouts to the coastline of Lontor, the main Bandanese island. The reconnaissance took two days, during which some boats came under cannon fire from the native defenders. The scouts found fortified positions along the Southern coast and in the hills and failed to find a possible beachhead. On 7 March, a VOC probing party landed in the island but was repulsed after suffering one dead and four wounded. On 11 March he ordered a decisive assault. He divided his forces into several groups, which attacked different points in the island. The invaders swiftly captured key strongholds, and by the end of the day the island's northern lowlands and southern promontories. The defenders and local population fled to the hills that made up the island's center, with the Dutch forces in pursuit. By the end of 12 March, the Dutch occupied the whole island, suffering six dead and 27 wounded.",
+    "q": "How many total casualties, dead and wounded, did the Dutch suffer after they occupied the whole island?",
+    "op": "sum",
+    "gold": "33",
+    "values": [
+     21,
+     12
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_496",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_496",
+    "uid": "b011fdd0-7ca6-4cfb-980d-f7f69618b85f",
+    "doc": " Coming off their divisional road win over the Saints, the Panthers flew to the University of Phoenix Stadium for a Week 6 throwdown with the Arizona Cardinals With David Carr recovering from injuries, recently signed QB Vinny Testaverde got the start. In the first quarter, Carolina pounced first with kicker John Kasay getting a 33-yard field goal for the only score of the period. In the second quarter, the Panthers increased its lead with Kasay kicking a 43-yard field goal. The Cardinals would get on the board with RB Edgerrin James getting a 23-yard TD run. In the third quarter, Carolina responded with Kasay getting a 24-yard field goal, yet Arizona answered with kicker Neil Rackers getting a 50-yard field goal. In the fourth quarter, Testaverde completed a 65-yard TD pass to WR Steve Smith, increasing his consecutive seasons with a touchdown pass record to 21-straight. Afterwards, the Panthers sealed the win with Kasay nailing a 45-yard field goal, while RB DeAngelo Williams got a 13-yard TD run. With the win, not only did Carolina improve to 4-2 heading into the bye week, but Testaverde became the oldest starting quarterback to win a game (43 years and 335 days), along with the third oldest quarterback to start a game.",
+    "q": "How many more field goals did John Kasay kick compared to Neil Rackers?",
+    "op": "gap",
+    "gold": "3",
+    "values": [
+     24,
+     21
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2179",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2179",
+    "uid": "e9a97fb5-ffde-4877-af7a-b030a8b0bfa2",
+    "doc": "Bangkok is one of the worlds top tourist destinations. Of 162 cities worldwide, MasterCard ranked Bangkok as the top destination city by international visitor arrivals in its Global Destination Cities Index 2018, ahead of London, with just over 20 million overnight visitors in 2017. This was a repeat of its 2017 ranking (for 2016). Euromonitor International ranked Bangkok fourth in its Top City Destinations Ranking for 2016. Bangkok was also named \"Worlds Best City\" by Travel + Leisure magazines survey of its readers for four consecutive years, from 2010 to 2013. As the main gateway through which visitors arrive in Thailand, Bangkok is visited by the majority of international tourists to the country. Domestic tourism is also prominent. The Department of Tourism recorded 26,861,095 Thai and 11,361,808 foreign visitors to Bangkok in 2010. Lodgings were made by 15,031,244 guests, who occupied 49.9 percent of the citys 86,687 hotel rooms. Bangkok also topped the list as the worlds most popular tourist destinations in 2017 rankings.",
+    "q": "How many more Thai visitors were there than foreign visitors to Bangkok in 2010?",
+    "op": "gap",
+    "gold": "15499287",
+    "values": [
+     26861095,
+     11361808
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1233",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1233",
+    "uid": "be8226d3-3893-4b94-9a46-34b9c8b3e9c7",
+    "doc": "The irony of a Cardinal attacking the troops of a Pope was not lost on Rome, Spain, and ultra-Catholics in France. In 1625 the French marshals François de Bonne, Duke of Lesdiguières and Charles de Blanchefort, Marquis de Créquy, joined the Duke of Savoy, invaded the territories of the dominion of Genoa. An attack on Genoa would cut the southern end of the Spanish Road and knock out Spain's banker. The time seemed opportune, with the apparent convergence of Protestant hostility to the Habsburgs, and explains French participation in the London talks with Mansfeld. Richelieu hoped Britain and the Dutch would send a fleet to assist his own squadron in cutting the seaway between Spain and Genoa, while Venice attacked Milan. François Annibal d'Estrées, Duke of Estrées and 3,500 French troops crossed Protestant Swiss territory to join a similar number of Rhetians levied with French money. More subsidies and troops poured into Savoy, where the French formed a third of the 30,000-strong army that began operations against Genoa in February 1625. The attack caught the Genoese Republic unprepared. Most of the Republic was overrun, while 4,000 reinforcements from Spain were intercepted by French warships in March. By this time Cardinal Richelieu remarked:",
+    "q": "How many more reinforcements did Spain have than French troops?",
+    "op": "gap",
+    "gold": "500",
+    "values": [
+     3500,
+     4000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1773",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1773",
+    "uid": "f6464139-9cef-40cf-a894-3cd735d5c1e4",
+    "doc": "Of those aged 15 or over, 7,857,370 (51.6%) were economically active, 4,199,558 (27.6%) did Homemaking, 1,431,105 (9.4%) were students, 914,934 (6.0%) were unable to work and 346,084 (2.3%) were pensioners. 521,938 (6.6%) of the economically active were unemployed. 604,540 Sri Lankans were living aboard for more than six months but were intending to return to Sri Lanka, mostly in the Arab states of the Persian Gulf (373,050 61.7%).",
+    "q": "How many more people were economically active than pensioners?",
+    "op": "gap",
+    "gold": "7511286",
+    "values": [
+     7857370,
+     346084
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_496",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_496",
+    "uid": "0d5def1e-d780-43cd-82ba-12306c20de42",
+    "doc": " Coming off their divisional road win over the Saints, the Panthers flew to the University of Phoenix Stadium for a Week 6 throwdown with the Arizona Cardinals With David Carr recovering from injuries, recently signed QB Vinny Testaverde got the start. In the first quarter, Carolina pounced first with kicker John Kasay getting a 33-yard field goal for the only score of the period. In the second quarter, the Panthers increased its lead with Kasay kicking a 43-yard field goal. The Cardinals would get on the board with RB Edgerrin James getting a 23-yard TD run. In the third quarter, Carolina responded with Kasay getting a 24-yard field goal, yet Arizona answered with kicker Neil Rackers getting a 50-yard field goal. In the fourth quarter, Testaverde completed a 65-yard TD pass to WR Steve Smith, increasing his consecutive seasons with a touchdown pass record to 21-straight. Afterwards, the Panthers sealed the win with Kasay nailing a 45-yard field goal, while RB DeAngelo Williams got a 13-yard TD run. With the win, not only did Carolina improve to 4-2 heading into the bye week, but Testaverde became the oldest starting quarterback to win a game (43 years and 335 days), along with the third oldest quarterback to start a game.",
+    "q": "How many yards longer was Neil Rackers' field goal compared to John Kasay's longest field goal?",
+    "op": "gap",
+    "gold": "5",
+    "values": [
+     50,
+     45
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2417",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2417",
+    "uid": "4debdaf6-03dd-4d45-85ab-a67c32619cc7",
+    "doc": "Hungarian has about 13 million native speakers, of whom more than 9.8 million live in Hungary. According to the 2011 Hungarian census 9,896,333 people (99.6% of the total population) speak Hungarian, of whom 9,827,875 people (98.9%) speak it as a first language, while 68,458 people (0.7%) speak it as a second language. About 2.2 million speakers live in areas that were part of the Kingdom of Hungary before the Treaty of Trianon (1920). Of these, the largest group lives in Transylvania, the western half of present-day Romania, where there are approximately 1.25 million Hungarians in Romania. There are large Hungarian communities also in Hungarians in Slovakia, Hungarians in Vojvodina and Hungarians in Ukraine, and Hungarians can also be found in Austria, Croatia, and Slovenia, as well as about a million additional people scattered in other parts of the world. For example, there are more than one hundred thousand Hungarian speakers in the Hungarian American community and 1.5 million with Hungarian ancestry in the United States.",
+    "q": "How many more people speak Hungarian as first language than a second language in 2011?",
+    "op": "gap",
+    "gold": "9759417",
+    "values": [
+     9827875,
+     68458
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_2417",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_2417",
+    "uid": "bb86df26-a545-45ca-a0da-6173c26449fb",
+    "doc": "Hungarian has about 13 million native speakers, of whom more than 9.8 million live in Hungary. According to the 2011 Hungarian census 9,896,333 people (99.6% of the total population) speak Hungarian, of whom 9,827,875 people (98.9%) speak it as a first language, while 68,458 people (0.7%) speak it as a second language. About 2.2 million speakers live in areas that were part of the Kingdom of Hungary before the Treaty of Trianon (1920). Of these, the largest group lives in Transylvania, the western half of present-day Romania, where there are approximately 1.25 million Hungarians in Romania. There are large Hungarian communities also in Hungarians in Slovakia, Hungarians in Vojvodina and Hungarians in Ukraine, and Hungarians can also be found in Austria, Croatia, and Slovenia, as well as about a million additional people scattered in other parts of the world. For example, there are more than one hundred thousand Hungarian speakers in the Hungarian American community and 1.5 million with Hungarian ancestry in the United States.",
+    "q": "How many more people speak Hungarian as a first language than a second language?",
+    "op": "gap",
+    "gold": "9759417",
+    "values": [
+     9827875,
+     68458
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "nfl_496",
+  "turns": [
+   {
+    "step": "public",
+    "section": "nfl_496",
+    "uid": "bb0ad754-d64d-454c-82f2-157c19dea479",
+    "doc": " Coming off their divisional road win over the Saints, the Panthers flew to the University of Phoenix Stadium for a Week 6 throwdown with the Arizona Cardinals With David Carr recovering from injuries, recently signed QB Vinny Testaverde got the start. In the first quarter, Carolina pounced first with kicker John Kasay getting a 33-yard field goal for the only score of the period. In the second quarter, the Panthers increased its lead with Kasay kicking a 43-yard field goal. The Cardinals would get on the board with RB Edgerrin James getting a 23-yard TD run. In the third quarter, Carolina responded with Kasay getting a 24-yard field goal, yet Arizona answered with kicker Neil Rackers getting a 50-yard field goal. In the fourth quarter, Testaverde completed a 65-yard TD pass to WR Steve Smith, increasing his consecutive seasons with a touchdown pass record to 21-straight. Afterwards, the Panthers sealed the win with Kasay nailing a 45-yard field goal, while RB DeAngelo Williams got a 13-yard TD run. With the win, not only did Carolina improve to 4-2 heading into the bye week, but Testaverde became the oldest starting quarterback to win a game (43 years and 335 days), along with the third oldest quarterback to start a game.",
+    "q": "How many yards longer was Steve Smith's touchdown pass compared to Edgerrin James' touchdown run?",
+    "op": "gap",
+    "gold": "42",
+    "values": [
+     23,
+     65
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1043",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1043",
+    "uid": "16cf3a20-1c2d-4782-a498-cd77377ddf4c",
+    "doc": "The Treaty of Karlowitz, signed in January 1699, confirmed the Venetian possession of Kephalonia, and the Morea with the island of Aigina, which became organized as the \"Kingdom of the Morea\" , divided into four provinces: Romania, with seat at Nafplion , Laconia, with seat at Monemvasia , Messenia, with seat at Navarino, and Achaea, with seat at Patras . The war however had created a demographic and economic crisis in the Peloponnese. According to the first census conducted by the Venetians, there were 86,468 people in the peninsula compared to a pre-war population of around 200,000. Although the Venetians managed to restore some prosperity - the population allegedly rose to some 250,000 by 1708, probably driven by immigration - they failed to win the trust of their Greek Orthodox subjects, who were used to a relative autonomy under the Turks and resented the Venetian bureaucracy. The Venetians also launched a great fortification project throughout the Morea, whose results can still be seen today. Nevertheless, Venice itself was too weakened to effectively assert its authority, and in 1715 a swift Ottoman campaign  reclaimed the Morea.",
+    "q": "How many less people were in the peninsula during the first census compared to the pre-war population?",
+    "op": "gap",
+    "gold": "113532",
+    "values": [
+     86468,
+     200000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1167",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1167",
+    "uid": "532fb2d0-6912-42e6-98a5-3af190d13bd2",
+    "doc": "Over the next year, however, the Polish forces were subject to attrition, as the Sejm again refused to raise taxes and pay the army, resulting in mass desertions of unpaid soldiery. The Polish problems were further aggravated by the incompetent leadership of hetman Michał Kazimierz Pac, who obstructed Sobieski's leadership, while the Ottomans continued to receive reinforcements. Nonetheless in 1674 the Commonwealth resumed the offensive, taking advantage of a new Muscovy-Ottoman conflict that year, and the Polish-Ottoman war remained undecided.:275 Sobieski's force of 6,000 defeated 20,000 Turks and Tatars under Ibrahim Shyshman in the battle of Lwow in August 1675.:653  Even after the Battle of Trembowla, the Sejm still refused his pleas for more funds and a larger army.:653 In 1676, after Sobieski's 16,000 withstood the two-week siege of Żurawno, by 100,000 men under Ibrahim Pasha, a new peace treaty was signed, the Treaty of Żurawno.:655  The peace treaty partially reversing those from Buczacz: the Ottomans kept approximately two thirds of the territories they gained in 1672, and the Commonwealth no longer was obliged to pay any kind of tribute to the Empire; a large number of Polish prisoners were released by the Ottomans.",
+    "q": "How many was the difference beween Sobieski's force and the Turks and Tatars?",
+    "op": "gap",
+    "gold": "14000",
+    "values": [
+     6000,
+     20000
+    ],
+    "direct": false
+   }
+  ]
+ },
+ {
+  "title": "history_1425",
+  "turns": [
+   {
+    "step": "public",
+    "section": "history_1425",
+    "uid": "e1081478-fbed-4fd9-aa68-691b0d800fb5",
+    "doc": "In early 1765, a 20,000-strong Burmese army stationed at Kengtung, led by Gen. Ne Myo Thihapate, left Kengtung for yet another Burmese invasion of Siam. With the main Burmese army gone, Liu used a few minor trade disputes between local Chinese and Burmese merchants as the excuse to order an invasion of Kengtung in December 1765. The invasion force, which consisted of 3,500 Green Standard troops along with Tai-Shan militias, laid siege to Kengtung but could not match battle-hardened Burmese troops at the Kengtung garrison, led by Gen. Ne Myo Sithu. The Burmese lifted the siege and pursued the invaders into Pu'er Prefecture, and defeated them there. Ne Myo Sithu left a reinforced garrison, and returned to Ava in April 1766. Governor Liu, in his embarrassment, first tried to conceal what had happened. When the emperor became suspicious, he ordered Liu's immediate recall and demotion. Instead of complying, Liu committed suicide by slicing his throat with a stationery knife, writing as blood was pouring from his neck: \"There is no way to pay back the emperor's favor. I deserve death with my crime\". While this kind of suicide in the face of bureaucratic failure apparently was not unusual in Qing China, it reportedly enraged the Emperor nonetheless. Sorting out the Mien  was now a matter of imperial prestige. The Emperor now appointed Yang Yingju, an experienced frontier officer with long service in Xinjiang and Guangzhou.",
+    "q": "How many more men were in the Burmese army than Green Standard troops?",
+    "op": "gap",
+    "gold": "16500",
+    "values": [
+     20000,
+     3500
+    ],
+    "direct": false
+   }
+  ]
+ }
+]

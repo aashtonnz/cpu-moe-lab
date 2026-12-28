@@ -191,6 +191,12 @@ The [calculation reader](research/quantities/README.md) used the intended values
 
 In T-103 every withdrawal triggered a calculation. For example, a staff total silently included visitors. Require separate evidence for each requested value. Check entity, attribute, units and time, change the query while keeping the text fixed and delete facts without leaving obvious markers. Report false answers and unnecessary abstentions separately (T-104).
 
+The [source index](research/ledger/README.md) declined all eight on withdrawal but only four had passed originally. Check the whole sequence. On independent public questions, strict matching declined 58/62.
+
+## R-48 Reusing wording can inflate apparent writing speed
+
+A fast edit can copy most of its source or preserve a statement the user asked to change. Count retained spans, novel wording and corrections separately. Charge for building the plan and record start and completion times. Compare with a plain copy and include tasks requiring genuine synthesis (T-105).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

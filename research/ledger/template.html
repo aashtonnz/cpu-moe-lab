@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is there enough evidence? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#193038;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 24px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.4rem,6vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.04em}
+header{max-width:760px;margin-bottom:18px}h2{font-size:1.12rem;line-height:1.25}small,.eyebrow{font-size:.84rem;color:#465f68}.eyebrow{letter-spacing:.15em;font-weight:680;text-transform:uppercase}
+label{font-size:.9rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:7px 12px;max-width:100%}button[aria-pressed=true]{background:#124957;color:white}
+nav,.spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}nav{margin:24px 0 12px}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:18px;border-radius:10px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+section{margin:12px 0}.cards article:first-child{background:#133f45;color:white;border-color:#133f45}.cards article:first-child small{color:#c2d9db}
+big{font:normal 2.25rem/1.4 Georgia,serif}.health{height:7px;background:#e5ebe9;margin:6px 0 12px}
+.health div{height:100%;background:#13806f}.cards article:first-child .health{background:#396164}.cards article:first-child .health div{background:#8ee3cd}
+#summary article div.spread{margin-top:6px}#summary .spread span{font-size:.95rem;font-variant-numeric:tabular-nums}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}#tabs button{flex:auto;font-size:.91rem}
+#status{font-weight:650;color:#8c4d13}#question{font:normal 1.48rem/1.28 Georgia,serif;margin:10px 0}#doc{font-size:1rem;line-height:1.68;white-space:pre-wrap}
+mark{background:#fce5aa;color:#56370a}#doc span.hot{background:#d7efe6}
+#answers article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.reply{font:normal 1.28rem/1.3 Georgia,serif;white-space:pre-wrap;margin:5px 0 12px}
+#answers small{margin-top:auto}.pass,.miss{font-weight:bold;font-size:.84rem;border-radius:5px;padding:3px 7px}
+.pass{color:#1d624c;background:#e1f4ec}.miss{color:#924224;background:#ffe7d9}
+#reason{font-weight:650;margin-bottom:8px}.evidence{display:grid;grid-template-columns:92px 1fr 140px;gap:8px;padding:9px 0;font-size:.88rem;overflow-wrap:anywhere;border-top:1px solid #d7dcd7}
+.evidence b{font-weight:620}.reused{color:#086d58}
+#reference{background:#edf4f2;padding:8px 12px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#145b61;font-weight:600;margin:10px 0}
+footer{color:#465f68;font-size:.83rem;margin-top:20px}footer a{color:#155861}
+@media(max-width:700px){main{padding:20px 12px}.cards{grid-template-columns:1fr;gap:8px}article,section{padding:13px}.evidence{grid-template-columns:1fr}.evidence b{padding-bottom:6px}#tabs button{font-size:.82rem;padding:6px}nav select{width:100%}nav{margin-top:18px}big{font-size:1.8rem}.cards article h2{font-size:1rem;margin-bottom:5px}#question{font-size:1.22rem}}
+#list>div{display:grid;grid-template-columns:8em 1fr 5em 6em;align-items:center;gap:8px;border-top:1px solid #e2e8e5;padding:12px 0}
+#list>div:last-child{padding-bottom:0}.out{font:1.21rem Georgia;overflow-wrap:anywhere}#list time{text-align:right;font-variant-numeric:tabular-nums}
+#list span{justify-self:start}#list small{grid-column:2/-1}.record{display:grid;grid-template-columns:minmax(64px,15%) 1fr;gap:8px;padding:7px 3px;border-top:1px solid #d9dfdc;font-size:.91rem}
+.found{background:#d7efe6}#ref{color:#154f4a;font-weight:620}#why{font-size:1.06rem}
+#task{max-width:min(100%,490px)}
+@media(max-width:650px){#list>div{grid-template-columns:auto auto 1fr}#list .out{grid-column:1/-1;grid-row:2}#list small{grid-column:1/-1}#task{max-width:100%}.record{font-size:.85rem}}
+</style>
+<main>
+<header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 104</p><h1>Is there enough evidence?</h1>
+<p>A fast reader looks up each number separately. Compare its answer with a reader that must choose two numbers, the earlier learned model and Qwen.</p></header>
+<div class="spread"><h2>Measured on a cloud CPU</h2><select id="group" aria-label="Comparison set"><option value="main">48 workplace requests</option><option value="public">62 public questions</option><option value="six">6 public questions with Qwen</option></select></div>
+<label><input type="checkbox" checked id="relaxed"> Count complete, correct equations as answers</label>
+<div class="cards" id="summary"></div>
+<small id="note"></small>
+<nav><label for="task">Explore a document</label><select id="task"></select></nav><div id="tabs"></div>
+<section><div class="spread"><small id="source"></small><small id="reuse"></small></div>
+<h2 id="question"></h2><p id="doc"></p><p id="ref"></p><small id="note2"></small></section>
+<section><h2>What each reader returned</h2><div id="list"></div></section>
+<section><h2>How the index decided</h2><p id="why"></p><p id="detail"></p>
+<details open><summary>Number records and the words linked to them</summary><div id="facts"></div></details></section>
+<footer>Workplace notes are fictional. Public questions and passages from <a href="https://huggingface.co/datasets/ucinlp/drop/tree/95cda593fae71b60b5b19f82de3fcf3298c1239c">DROP</a> by Dua and colleagues (2019), based on Wikipedia. Data and adaptations under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Short answers on a shared cloud CPU do not measure sustained writing on a laptop.</footer>
+</main>
+<script>
+const {items,groups,rows}=__DATA__;
+const el=id=>document.getElementById(id);
+function add(parent,tag,text,cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e}
+const names={index:'Strict index',forced:'Forced pair',previous:'T-103',qwen:'Qwen3 4B',rebuild:'Fresh index'};
+const steps=['Original','New question','Swap','Distraction','Withdrawal','Lookup'];
+const time=ms=>ms>=1000?(ms/1000).toFixed(2)+' s':ms.toFixed(ms<1?3:1)+' ms';
+const pick=(i,j,m)=>rows.find(r=>r.i===i&&r.j===j&&r.m===m);
+function summary(){
+ const key=el('group').value;
+ el('summary').replaceChildren();el('task').replaceChildren();
+ for(const m of ['index','previous',key==='public'?'forced':'qwen']){
+  const s=groups[m][key],a=add(el('summary'),'article','');
+  const credit=el('relaxed').checked?s.relaxed:s.passed; add(a,'h2',names[m]);add(a,'big',credit+' / '+s.n);add(a,'span',' correct');
+  const h=add(a,'div','','health');add(h,'div','').style.width=(100*credit/s.n)+'%';
+  for(const [label,v] of [['Exact only',s.passed+' / '+s.n],['With equations',s.relaxed+' / '+s.n],['Median',time(s.median_ms)],['90th percentile',time(s.p90_ms)],['Total time',time(s.seconds*1000)]]){
+   const p=add(a,'div','','spread');add(p,'span',label);add(p,'span',v)
+  }
+ }
+ el('note').textContent='Times include reading and any updates with the models loaded. '+(key==='main'?'Each document has five arithmetic requests and one ordinary lookup.':'Qwen was tested on six of the public questions. This sample includes questions with coincidental arithmetic matches.');
+ let n=0;
+ items.forEach((s,i)=>{
+  if(key==='main'?i>=8:i<8||key==='six'&&!s.turns[0].direct)return;
+  add(el('task'),'option',i<8?s.title:(++n)+' · '+s.title+' · '+s.turns[0].q.slice(0,42)+'…').value=i
+ });
+ show(0)
+}
+let turn=0;
+function show(j){
+ const i=+el('task').value,s=items[i],t=s.turns[j],r=pick(i,j,'index'),p=r.plan;
+ turn=j;el('tabs').replaceChildren();
+ if(i<8)steps.forEach((label,k)=>{const b=add(el('tabs'),'button',label);b.onclick=()=>show(k);b.setAttribute('aria-pressed',j===k)});
+ el('source').textContent=i<8?'Fictional note · '+steps[j]:'DROP · '+s.title;
+ el('reuse').textContent=r.hits+' of '+r.size+' sentences reused';
+ el('question').textContent=t.q;el('doc').replaceChildren();el('facts').replaceChildren();
+ let start=0;
+ t.rows.forEach(([v,a,b,words],k)=>{
+  const chosen=(r.pair||[]).includes(k);
+  if(chosen){el('doc').append(t.doc.slice(start,a));add(el('doc'),'mark',t.doc.slice(a,b));start=b}
+  const cell=add(el('facts'),'div','','record'+(chosen?' found':''));
+  add(cell,'b',v);add(cell,'span',words.join(' · ')||'No terms')
+ });
+ el('doc').append(t.doc.slice(start));
+ el('ref').textContent='Expected · '+t.gold;
+ el('note2').textContent=i<8?'Highlighted numbers were used by the strict index.':'The accepted answer is the published reference. A numerical match can be accidental.';
+ el('list').replaceChildren();
+ for(const [m,label] of Object.entries(names)){
+  const z=pick(i,j,m);
+  if(!z)continue;
+  const line=add(el('list'),'div','');add(line,'b',label);add(line,'div',z.answer||'∅','out');
+  const ok=el('relaxed').checked?z.relaxed:z.pass;add(line,'span',ok?'Pass':'Miss',ok?'pass':'miss');add(line,'time',time(z.ms));
+  if(z.selected.length)add(line,'small','Selected values · '+z.selected.join(' and '));
+  if(z.relaxed&&!z.pass)add(line,'small','Correct equation. The exact rule requires the number alone.');
+  if(z.cap)add(line,'small','Generation reached the length limit.');
+ }
+ el('why').textContent=p.op==='copy'?'No arithmetic cue. MiniLM read the whole passage.':(p.op==='sum'?'Addition':'Difference')+' · '+r.reason;
+ el('detail').textContent=p.op==='copy'?'':p.labels.map((label,k)=>(label||'No label')+' ('+r.matches[k].length+' matches)').join(' and ')+'. Shared terms include '+(p.shared.join(', ')||'no extra constraints')+'.'+(p.unresolved?' No usable connector.':'');
+}
+el('relaxed').onchange=()=>{const value=el('task').value,j=turn;summary();el('task').value=value;show(j)};
+el('group').onchange=summary;el('task').onchange=()=>show(turn);summary()
+</script></html>

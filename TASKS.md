@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [calculation experiment](research/quantities/README.md) exposed a failure to distinguish missing facts from unrelated numbers. Test a memory that records what each number describes and where the evidence came from.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [source index](research/ledger/README.md) was fast but missed too many answerable questions. Stop tuning arithmetic rules. Return to connected writing and test whether a CPU can expand compact editing instructions while preserving facts.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-104 Build a reusable index of quantities tied to entities, attributes, units and times. Test whether two independently supported requests for facts can replace selecting the best pair of numbers. Permit a missing match for each input. Learn or infer the requested fields from the actual question. Test swapped facts and questions, withdrawals without markers, distractions and unrelated reading. Include initial indexing and edits in costs. Compare with direct generation and the T-103 reader on fresh documents. Stop if factual gains depend on hand-entered fields.
+- T-105 Test a writer that predicts edits and references to source spans, then renders multiple connected sentences on CPU. Use fresh realistic tasks with corrections, role changes and original wording requirements. Compare direct generation on identical inputs. Count planning, failed outputs and time to first visible text. Separate retained source words from new text. Stop if the apparent speed requires copying, or only supplied edit plans succeed.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-104 [Indexed quantity mentions](research/ledger/README.md) and looked up two facts separately. Withheld 8/8 missing answers but also 14/32 complete calculations. Passed 34/48 workplace and 4/62 public requests. Reusing sentence records preserved every decision. Retire strict matching. 2026-12-28.
 
 - T-103 [Trained a reader to choose arithmetic](research/quantities/README.md) from final answers. Passed 33/50 against 9 for extraction and 36 for direct Qwen3 4B. Selected the right operation and numbers on 26/30 calculations. Failed all ten withdrawals. Keep exact execution and retire the standalone decision rule. 2026-12-28.
 
