@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which numbers did it choose? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#193038;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 24px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.4rem,6vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.04em}
+header{max-width:760px;margin-bottom:18px}h2{font-size:1.12rem;line-height:1.25}small,.eyebrow{font-size:.84rem;color:#465f68}.eyebrow{letter-spacing:.15em;font-weight:680;text-transform:uppercase}
+label{font-size:.9rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:7px 12px;max-width:100%}button[aria-pressed=true]{background:#124957;color:white}
+nav,.spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}nav{margin:24px 0 12px}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:18px;border-radius:10px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+section{margin:12px 0}.cards article:first-child{background:#133f45;color:white;border-color:#133f45}.cards article:first-child small{color:#c2d9db}
+big{font:normal 2.25rem/1.4 Georgia,serif}.health{height:7px;background:#e5ebe9;margin:6px 0 12px}
+.health div{height:100%;background:#13806f}.cards article:first-child .health{background:#396164}.cards article:first-child .health div{background:#8ee3cd}
+#summary article div.spread{margin-top:6px}#summary .spread span{font-size:.95rem;font-variant-numeric:tabular-nums}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}#tabs button{flex:auto;font-size:.91rem}
+#status{font-weight:650;color:#8c4d13}#question{font:normal 1.48rem/1.28 Georgia,serif;margin:10px 0}#doc{font-size:1rem;line-height:1.68;white-space:pre-wrap}
+mark{background:#fce5aa;color:#56370a}#doc span.hot{background:#d7efe6}
+#answers article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.reply{font:normal 1.28rem/1.3 Georgia,serif;white-space:pre-wrap;margin:5px 0 12px}
+#answers small{margin-top:auto}.pass,.miss{font-weight:bold;font-size:.84rem;border-radius:5px;padding:3px 7px}
+.pass{color:#1d624c;background:#e1f4ec}.miss{color:#924224;background:#ffe7d9}
+#reason{font-weight:650;margin-bottom:8px}.evidence{display:grid;grid-template-columns:92px 1fr 140px;gap:8px;padding:9px 0;font-size:.88rem;overflow-wrap:anywhere;border-top:1px solid #d7dcd7}
+.evidence b{font-weight:620}.reused{color:#086d58}
+#reference{background:#edf4f2;padding:8px 12px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#145b61;font-weight:600;margin:10px 0}
+footer{color:#465f68;font-size:.83rem;margin-top:20px}footer a{color:#155861}
+@media(max-width:700px){main{padding:20px 12px}.cards{grid-template-columns:1fr;gap:8px}article,section{padding:13px}.evidence{grid-template-columns:1fr}.evidence b{padding-bottom:6px}#tabs button{font-size:.82rem;padding:6px}nav select{width:100%}nav{margin-top:18px}big{font-size:1.8rem}.cards article h2{font-size:1rem;margin-bottom:5px}#question{font-size:1.22rem}}
+#matrix{display:grid;grid-template-columns:minmax(95px,1.55fr) repeat(5,1fr);gap:4px;align-items:stretch;font-size:.86rem;line-height:1.2}
+#matrix button{border:1px solid transparent;font-weight:620;border-radius:4px;padding:7px 1px;min-width:0}
+#matrix button.active{outline:2px solid #133f45;outline-offset:-2px}
+#matrix span{align-self:center}#matrix b{text-align:center;align-self:end;padding-bottom:4px}
+#doc mark{padding:1px 0;border-bottom:2px solid #dfaf40}
+#formula{color:#154b53;font-size:1.4rem;font-weight:500;font-family:Georgia,serif}
+@media(max-width:700px){#matrix{grid-template-columns:88px repeat(5,minmax(0,1fr));font-size:.74rem;gap:3px}#matrix button{font-size:0}#matrix button:after{font-size:.94rem;content:'✓'}#matrix button.miss:after{content:'×'}#matrix b{font-size:.65rem;overflow-wrap:anywhere}}
+</style>
+<main>
+<header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 103</p><h1>Which numbers did it choose?</h1>
+<p>The reader has four choices. It can copy an answer, report missing evidence, add two numbers or find their difference. See whether the answer tracks the right numbers as a document changes.</p></header>
+<div class="spread"><h2>Measured on a cloud CPU</h2><select aria-label="Filter scores" id="group"></select></div>
+<div class="cards" id="summary"></div>
+<small>Scores use exact answers with the study’s accepted forms. Times cover a complete reply with the models loaded. These short answers cannot establish sustained writing speed.</small>
+<section><h2>Explore the learned reader’s decisions</h2>
+<p><small>Choose any cell to see all three answers. Green means a pass. Orange means a miss. The four arithmetic versions start from the same original document.</small></p><div id="matrix"></div></section>
+<nav><label for="task">Document</label><select id="task"></select></nav><div id="tabs"></div>
+<section aria-live="polite"><div class="spread"><small id="section"></small><small id="status"></small></div>
+<h2 id="question"></h2><p id="doc"></p>
+<p id="formula"></p><small id="explain"></small><p id="reference"></p></section>
+<div class="cards" id="answers"></div>
+<section><h2>What happens on a broader sample?</h2><p id="broad"></p>
+<small>320 other DROP questions sampled by ID from 124 passages. No requirement that a sum or difference could solve them. This check compares the two readers only.</small></section>
+<footer>Six public passages and eleven questions from <a href="https://huggingface.co/datasets/ucinlp/drop/tree/95cda593fae71b60b5b19f82de3fcf3298c1239c">DROP</a> by Dua and colleagues (2019), based on Wikipedia. All altered passages and the last four scenarios are fictional. Adapted data under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
+</main>
+<script>
+const {groups,rows,docs,broad}=__DATA__;
+const el=id=>document.getElementById(id);
+function put(parent,tag,text,cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e}
+const methods={learned:'Learned reader',span:'MiniLM alone',qwen:'Qwen3 4B alone'};
+const steps={lookup:'Lookup',original:'Original',changed:'Relevant edit',unrelated:'Other edit',missing:'Missing'};
+const action={gap:'Difference',sum:'Addition',copy:'Copy',missing:'Unknown'};
+const time=ms=>ms>=1000?(ms/1000).toFixed(2)+' s':ms.toFixed(1)+' ms';
+const pick=(i,j,m)=>rows.find(r=>r.i===i&&r.j===j&&r.m===m);
+function summary(){
+ el('summary').replaceChildren();
+ for(const [m,name] of Object.entries(methods)){
+  const s=groups[m][el('group').value],a=put(el('summary'),'article','');
+  put(a,'h2',name);put(a,'big',s.passed+' / '+s.n);put(a,'span',' correct');
+  const h=put(a,'div','','health');put(h,'div','').style.width=(100*s.passed/s.n)+'%';
+  for(const [label,v] of [['Median',time(s.median_ms)],['90th percentile',time(s.p90_ms)],['Total time',s.seconds.toFixed(2)+' s']]){
+   const p=put(a,'div','','spread');put(p,'span',label);put(p,'span',v)
+  }
+ }
+}
+let turn=1;
+function show(j,scroll=false){
+ turn=j;const i=+el('task').value,d=docs[i],t=d.turns[j],l=pick(i,j,'learned');
+ [...el('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+ [...el('matrix').querySelectorAll('button')].forEach((b,k)=>b.classList.toggle('active',k===i*5+j));
+ el('section').textContent=(i<6?'DROP · ':'Lab · ')+d.section+' · '+(j+1)+' of 5';
+ el('status').textContent=j>=2?'Fictional revision':i>=6?'Fictional scenario':'Original passage';
+ el('question').textContent=t.q;
+ const doc=el('doc');doc.replaceChildren();let start=0;
+ for(const [a,b] of l.sources||[]){doc.append(t.doc.slice(start,a));put(doc,'mark',t.doc.slice(a,b));start=b}
+ doc.append(t.doc.slice(start));
+ function formula(k,x){
+  if(k==='copy')return 'Use the reader’s answer';
+  if(k==='missing')return 'Report missing evidence';
+  return k==='gap'?Math.max(...x)+' − '+Math.min(...x):x.join(' + ')
+ }
+ el('formula').textContent='Selected · '+formula(l.action,(l.sources||[]).map(v=>v[2]))+' → '+l.answer;
+ el('explain').textContent=l.sources?'The highlighted numbers are the quantities the model used.':'The model did not run a calculation.';
+ el('reference').textContent='Expected · '+(t.values.length?formula(t.operation,t.values)+' = ':'')+t.answers.join(' / ');
+ el('answers').replaceChildren();
+ for(const [m,name] of Object.entries(methods)){
+  const r=pick(i,j,m),a=put(el('answers'),'article',''),h=put(a,'div','','spread');
+  put(h,'h2',name);put(h,'span',r.pass?'Pass':'Miss',r.pass?'pass':'miss');
+  put(a,'p',r.answer||'∅','reply');put(a,'small',time(r.ms)+(r.cap?' · Hit length limit':''))
+ }
+ if(scroll)el('tabs').scrollIntoView({block:'start'})
+}
+for(const [id,name] of Object.entries({all:'All questions',arithmetic:'Calculations with both inputs',...steps,public:'DROP documents',lab:'Fictional scenarios'}))
+ put(el('group'),'option',name).value=id;
+el('group').onchange=summary;
+put(el('matrix'),'span','');
+Object.values(steps).forEach((name,j)=>{
+ put(el('tabs'),'button',name).onclick=()=>show(j);
+ put(el('matrix'),'b',['Look up','Base','Edit','Other','Omit'][j])
+});
+docs.forEach((d,i)=>{
+ put(el('task'),'option',d.title).value=i;put(el('matrix'),'span',d.title);
+ d.turns.forEach((t,j)=>{
+  const l=pick(i,j,'learned'),b=put(el('matrix'),'button',action[l.action],l.pass?'pass':'miss');
+  b.setAttribute('aria-label',[d.title,steps[t.step],action[l.action],l.pass?'pass':'miss'].join(', '));
+  b.onclick=()=>{el('task').value=i;show(j,true)}
+ })
+});
+el('task').onchange=()=>show(turn);
+el('broad').textContent='The learned reader passed '+broad.learned+' of '+broad.n+' questions. MiniLM alone passed '+broad.span+'. The new decisions recovered '+broad.gain+' answers and lost '+broad.loss+' previously correct ones.';
+summary();show(1);
+</script></html>

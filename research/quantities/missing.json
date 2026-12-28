@@ -1,0 +1,35 @@
+{
+  "trace": "8865fcf36305a42cb2893633239482759f2d4e3c5c82e955f29a78b65b5abd1c",
+  "groups": {
+    "fit": {
+      "n": 320,
+      "explicit": 5,
+      "unknown": 10
+    },
+    "an unspecified number": {
+      "n": 10,
+      "explicit": 0,
+      "unknown": 0
+    },
+    "new": {
+      "n": 40,
+      "explicit": 1,
+      "unknown": 1
+    },
+    "an unknown amount": {
+      "n": 10,
+      "explicit": 0,
+      "unknown": 0
+    },
+    "[redacted]": {
+      "n": 10,
+      "explicit": 0,
+      "unknown": 0
+    },
+    "?": {
+      "n": 10,
+      "explicit": 1,
+      "unknown": 1
+    }
+  }
+}

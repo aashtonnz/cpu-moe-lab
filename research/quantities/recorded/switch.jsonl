@@ -1,0 +1,148 @@
+{"uid": "0.1", "section": "history_1498", "gold": "39", "copy": "UNKNOWN", "action": "gap", "gap": [0, 3, "39"], "sum": [0, 3, "3985"]}
+{"uid": "0.2", "section": "history_1498", "gold": "43", "copy": "UNKNOWN", "action": "gap", "gap": [0, 3, "43"], "sum": [0, 3, "3989"]}
+{"uid": "0.3", "section": "history_1498", "gold": "39", "copy": "UNKNOWN", "action": "gap", "gap": [0, 3, "39"], "sum": [0, 3, "3985"]}
+{"uid": "1.1", "section": "history_539", "gold": "680", "copy": "600 Reds and 80", "action": "sum", "gap": [5, 6, "520"], "sum": [5, 6, "680"]}
+{"uid": "1.2", "section": "history_539", "gold": "630", "copy": "550 Reds and 80", "action": "sum", "gap": [5, 6, "470"], "sum": [5, 6, "630"]}
+{"uid": "1.3", "section": "history_539", "gold": "680", "copy": "600 Reds and 80", "action": "sum", "gap": [5, 6, "520"], "sum": [5, 6, "680"]}
+{"uid": "2.1", "section": "history_325", "gold": "18", "copy": "1783", "action": "gap", "gap": [2, 3, "18"], "sum": [2, 3, "3548"]}
+{"uid": "2.2", "section": "history_325", "gold": "14", "copy": "1783", "action": "gap", "gap": [2, 3, "14"], "sum": [2, 3, "3552"]}
+{"uid": "2.3", "section": "history_325", "gold": "18", "copy": "1783", "action": "gap", "gap": [2, 3, "18"], "sum": [2, 3, "3548"]}
+{"uid": "3.1", "section": "history_424", "gold": "19", "copy": "13", "action": "gap", "gap": [4, 5, "19"], "sum": [4, 5, "45"]}
+{"uid": "3.2", "section": "history_424", "gold": "17", "copy": "15", "action": "gap", "gap": [4, 5, "17"], "sum": [4, 5, "47"]}
+{"uid": "3.3", "section": "history_424", "gold": "19", "copy": "13", "action": "gap", "gap": [4, 5, "19"], "sum": [4, 5, "45"]}
+{"uid": "4.1", "section": "nfl_610", "gold": "42", "copy": "UNKNOWN", "action": "sum", "gap": [10, 13, "58"], "sum": [0, 1, "4"]}
+{"uid": "4.2", "section": "nfl_610", "gold": "38", "copy": "UNKNOWN", "action": "sum", "gap": [10, 13, "58"], "sum": [0, 1, "4"]}
+{"uid": "4.3", "section": "nfl_610", "gold": "42", "copy": "UNKNOWN", "action": "sum", "gap": [10, 13, "63"], "sum": [0, 1, "4"]}
+{"uid": "5.1", "section": "history_460", "gold": "2", "copy": "1640", "action": "gap", "gap": [0, 5, "2"], "sum": [0, 5, "3282"]}
+{"uid": "5.2", "section": "history_460", "gold": "6", "copy": "1636", "action": "gap", "gap": [0, 5, "6"], "sum": [0, 5, "3278"]}
+{"uid": "5.3", "section": "history_460", "gold": "2", "copy": "1640", "action": "gap", "gap": [0, 5, "2"], "sum": [0, 5, "3282"]}
+{"uid": "6.1", "section": "lab_0", "gold": "56", "copy": "37", "action": "sum", "gap": [2, 3, "18"], "sum": [2, 3, "56"]}
+{"uid": "6.2", "section": "lab_0", "gold": "60", "copy": "37", "action": "sum", "gap": [2, 3, "14"], "sum": [2, 3, "60"]}
+{"uid": "6.3", "section": "lab_0", "gold": "56", "copy": "37", "action": "sum", "gap": [2, 3, "18"], "sum": [2, 3, "56"]}
+{"uid": "7.1", "section": "lab_1", "gold": "24", "copy": "58", "action": "gap", "gap": [0, 1, "24"], "sum": [0, 2, "75"]}
+{"uid": "7.2", "section": "lab_1", "gold": "30", "copy": "58", "action": "gap", "gap": [0, 2, "41"], "sum": [0, 2, "75"]}
+{"uid": "7.3", "section": "lab_1", "gold": "24", "copy": "58", "action": "gap", "gap": [0, 1, "24"], "sum": [0, 2, "79"]}
+{"uid": "8.1", "section": "lab_2", "gold": "39", "copy": "21", "action": "sum", "gap": [0, 3, "52"], "sum": [1, 3, "39"]}
+{"uid": "8.2", "section": "lab_2", "gold": "50", "copy": "32", "action": "sum", "gap": [0, 3, "41"], "sum": [1, 3, "50"]}
+{"uid": "8.3", "section": "lab_2", "gold": "39", "copy": "21", "action": "sum", "gap": [0, 3, "43"], "sum": [1, 3, "39"]}
+{"uid": "9.1", "section": "lab_3", "gold": "145", "copy": "$715", "action": "gap", "gap": [0, 1, "145"], "sum": [0, 1, "1575"]}
+{"uid": "9.2", "section": "lab_3", "gold": "230", "copy": "$715", "action": "gap", "gap": [0, 1, "230"], "sum": [0, 1, "1660"]}
+{"uid": "9.3", "section": "lab_3", "gold": "145", "copy": "$715", "action": "gap", "gap": [0, 1, "145"], "sum": [0, 1, "1575"]}
+{"uid": "5d884c19-d9c5-4854-8342-c52f053a5ad3", "section": "history_10", "gold": "11", "copy": "23", "action": "gap", "gap": [4, 5, "11"], "sum": [4, 5, "35"]}
+{"uid": "a0c02482-0031-400d-b6f0-aa089bcf1424", "section": "history_10", "gold": "80", "copy": "12", "action": "sum", "gap": [4, 6, "33"], "sum": [5, 6, "68"]}
+{"uid": "96590b11-eb05-4e81-99e5-58366c63d764", "section": "history_104", "gold": "2", "copy": "1613", "action": "gap", "gap": [0, 3, "17"], "sum": [2, 3, "3228"]}
+{"uid": "7ff6a2e7-5853-4184-b187-19c2d13bd479", "section": "history_104", "gold": "20", "copy": "1630", "action": "gap", "gap": [0, 4, "20"], "sum": [3, 4, "3223"]}
+{"uid": "051483b6-0852-4afb-b26d-a50ec3872348", "section": "history_1065", "gold": "437", "copy": "1163", "action": "gap", "gap": [0, 1, "437"], "sum": [0, 1, "2763"]}
+{"uid": "a097cb28-cd2a-40f8-a860-28b38d0372a8", "section": "history_1065", "gold": "157", "copy": "six", "action": "gap", "gap": [2, 3, "6"], "sum": [2, 3, "3520"]}
+{"uid": "cb4f8363-5782-4e2c-aaa2-727d3e7748b1", "section": "history_107", "gold": "3", "copy": "1918", "action": "gap", "gap": [0, 2, "3"], "sum": [1, 4, "25000"]}
+{"uid": "549e85ad-bdd0-4ad4-95e3-3d4fd7faf422", "section": "history_107", "gold": "4", "copy": "UNKNOWN", "action": "gap", "gap": [0, 2, "3"], "sum": [0, 2, "3833"]}
+{"uid": "06ddbb40-8f15-4ee6-98a0-93da477abddd", "section": "history_1258", "gold": "3", "copy": "23", "action": "gap", "gap": [7, 8, "3"], "sum": [7, 8, "43"]}
+{"uid": "a4901d1d-6f6c-4f5c-a897-3af6d4bc5546", "section": "history_1258", "gold": "4", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "1521"], "sum": [7, 8, "43"]}
+{"uid": "2e2255e3-feba-48ef-b1ef-fd7ce7d786a0", "section": "history_1276", "gold": "26", "copy": "UNKNOWN", "action": "gap", "gap": [0, 2, "1"], "sum": [8, 9, "1020"]}
+{"uid": "b264b13e-f6a9-47ad-acc1-f987d93d7e5b", "section": "history_1276", "gold": "628", "copy": "1,000", "action": "gap", "gap": [3, 6, "7000"], "sum": [6, 12, "9628"]}
+{"uid": "21f4aa60-5fb7-4473-9c2f-53e8dc067d6d", "section": "history_1811", "gold": "3400", "copy": "3,700", "action": "gap", "gap": [1, 2, "2000"], "sum": [0, 2, "4000"]}
+{"uid": "e3909445-323e-4c19-82a8-22693f206843", "section": "history_1811", "gold": "1400", "copy": "1,700", "action": "gap", "gap": [0, 1, "1400"], "sum": [0, 1, "2000"]}
+{"uid": "f5e1c2fb-22ec-4fcf-8c67-55ab538039ea", "section": "history_1853", "gold": "5400", "copy": "6,500", "action": "gap", "gap": [1, 7, "5400"], "sum": [1, 7, "7600"]}
+{"uid": "db684bc7-71fe-4377-9fcb-cce2d20b81be", "section": "history_1853", "gold": "600", "copy": "1,100", "action": "gap", "gap": [5, 7, "600"], "sum": [5, 7, "2800"]}
+{"uid": "8e49f789-c6cd-4e25-98b2-441339691e00", "section": "history_1884", "gold": "151104", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "151104"], "sum": [1, 2, "349478"]}
+{"uid": "488f9533-6d00-45c7-85a0-a10efab82d16", "section": "history_1884", "gold": "38485", "copy": "UNKNOWN", "action": "gap", "gap": [2, 3, "38485"], "sum": [2, 3, "159889"]}
+{"uid": "ab7a5dd0-2b81-4466-8ae3-8c0a5e1a77f0", "section": "history_1887", "gold": "11192", "copy": "4,365", "action": "gap", "gap": [1, 3, "11192"], "sum": [1, 3, "19922"]}
+{"uid": "bc0e0266-b98c-43f3-9066-67326bb4413d", "section": "history_1887", "gold": "1758", "copy": "UNKNOWN", "action": "gap", "gap": [2, 3, "1758"], "sum": [2, 3, "10488"]}
+{"uid": "330add8c-afa8-42c1-a9fe-3a66c7c52795", "section": "history_1891", "gold": "143848", "copy": "1,813", "action": "gap", "gap": [2, 3, "143848"], "sum": [2, 3, "147474"]}
+{"uid": "c8b0e443-f866-47cd-af2b-f2e969d5f7c1", "section": "history_1891", "gold": "20078", "copy": "21,070", "action": "gap", "gap": [4, 5, "20078"], "sum": [4, 5, "22062"]}
+{"uid": "cfca98cf-9105-4aca-9a0f-95d2c9a27a10", "section": "history_1892", "gold": "52363", "copy": "21,922", "action": "gap", "gap": [0, 1, "52363"], "sum": [0, 1, "96207"]}
+{"uid": "88ece6a8-4775-46ad-931f-2dcda4c936a9", "section": "history_1892", "gold": "37556", "copy": "36,729", "action": "gap", "gap": [0, 3, "37556"], "sum": [0, 3, "111014"]}
+{"uid": "7f51b70e-7ab1-4ec6-9cc5-e8c3014cbc68", "section": "history_1943", "gold": "14962", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "14962"], "sum": [1, 2, "30868"]}
+{"uid": "371097d6-b775-41b9-8d28-1ddab4917ff1", "section": "history_1943", "gold": "17167", "copy": "UNKNOWN", "action": "gap", "gap": [1, 3, "17167"], "sum": [1, 3, "28663"]}
+{"uid": "112ae169-c054-4c3d-9bb4-77b8747667c6", "section": "history_1948", "gold": "27350", "copy": "UNKNOWN", "action": "gap", "gap": [1, 6, "27350"], "sum": [1, 6, "70908"]}
+{"uid": "5038ea77-ecbc-48ec-8208-21d31c1444af", "section": "history_1948", "gold": "5249", "copy": "UNKNOWN", "action": "gap", "gap": [2, 3, "5249"], "sum": [2, 3, "32507"]}
+{"uid": "2432e1c8-6c88-40fc-9332-fc532d4f62ce", "section": "history_1952", "gold": "3018", "copy": "7,459", "action": "gap", "gap": [2, 3, "3018"], "sum": [2, 3, "17936"]}
+{"uid": "a152a8d6-b961-443d-932d-82ee43f67ca8", "section": "history_1952", "gold": "1638", "copy": "UNKNOWN", "action": "gap", "gap": [2, 6, "1638"], "sum": [2, 6, "22592"]}
+{"uid": "2a912257-9fa7-4251-bae7-bb985724ad19", "section": "history_1954", "gold": "177", "copy": "UNKNOWN", "action": "gap", "gap": [2, 4, "177"], "sum": [2, 4, "15123"]}
+{"uid": "93c4b261-c567-4f1b-b98d-eace1107aed3", "section": "history_1954", "gold": "11761", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "11761"], "sum": [1, 2, "26707"]}
+{"uid": "be4bfa4f-d23b-4d50-9bdc-975bd3cb22c8", "section": "history_1959", "gold": "22698", "copy": "25,532", "action": "gap", "gap": [2, 3, "22698"], "sum": [2, 3, "28366"]}
+{"uid": "24feb9cb-01a2-424b-a858-fa71539be258", "section": "history_1959", "gold": "191", "copy": "UNKNOWN", "action": "gap", "gap": [2, 8, "24320"], "sum": [2, 8, "26744"]}
+{"uid": "92ab5fba-e415-4635-9007-244503fa6858", "section": "history_2088", "gold": "234467", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "234467"], "sum": [1, 2, "442249"]}
+{"uid": "346034e5-6931-46f4-822d-3a7fddcfb517", "section": "history_2088", "gold": "5703", "copy": "14,298", "action": "gap", "gap": [4, 5, "5703"], "sum": [4, 5, "22893"]}
+{"uid": "a12e5cfa-e874-4117-8e97-26e32bfa02cc", "section": "history_2142", "gold": "276180", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "276180"], "sum": [1, 2, "614504"]}
+{"uid": "58e5f2ac-91f5-435f-a2aa-018fd0c1e23c", "section": "history_2142", "gold": "368", "copy": "615", "action": "gap", "gap": [4, 7, "368"], "sum": [4, 7, "862"]}
+{"uid": "fce11571-7f42-4864-b176-a9c849ba587a", "section": "history_2170", "gold": "39870", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "39870"], "sum": [1, 2, "92400"]}
+{"uid": "cb790666-2290-4222-8003-67adc888ec6a", "section": "history_2170", "gold": "52084", "copy": "UNKNOWN", "action": "gap", "gap": [1, 4, "52084"], "sum": [1, 4, "80186"]}
+{"uid": "0b655c39-a572-4cc0-9f1b-988b16143670", "section": "history_254", "gold": "32", "copy": "five", "action": "gap", "gap": [0, 4, "13"], "sum": [4, 5, "4052"]}
+{"uid": "540f900e-cf7d-4ba1-a655-a630f61c5719", "section": "history_254", "gold": "1", "copy": "five", "action": "gap", "gap": [5, 6, "5"], "sum": [5, 6, "4089"]}
+{"uid": "00aa94d2-4a63-4f3f-9dca-34f74b618f95", "section": "history_2609", "gold": "4636", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "4636"], "sum": [1, 2, "10946"]}
+{"uid": "8624bb8c-fe0e-440a-a59f-3a157e578284", "section": "history_2609", "gold": "1483", "copy": "UNKNOWN", "action": "gap", "gap": [3, 6, "1483"], "sum": [3, 6, "5963"]}
+{"uid": "7e939fb3-6013-4863-9227-9e67adc0e9b1", "section": "history_2626", "gold": "7761", "copy": "$49,570", "action": "gap", "gap": [1, 2, "7761"], "sum": [1, 2, "91379"]}
+{"uid": "b0e3d9da-0abb-4059-92e2-3dad546e854a", "section": "history_2626", "gold": "7878", "copy": "$27,418", "action": "gap", "gap": [3, 4, "7878"], "sum": [3, 4, "62714"]}
+{"uid": "8a612017-cdc6-41a3-bfd7-3a99dd3217a7", "section": "history_2704", "gold": "13479", "copy": "699", "action": "gap", "gap": [7, 9, "13479"], "sum": [7, 9, "14877"]}
+{"uid": "9379a6cb-6cea-4219-9d47-00e3108f40bc", "section": "history_2704", "gold": "302", "copy": "1,001", "action": "gap", "gap": [8, 9, "302"], "sum": [8, 9, "1700"]}
+{"uid": "f080e089-4570-400d-b419-0f222f59c54b", "section": "history_2733", "gold": "36820", "copy": "4900", "action": "gap", "gap": [9, 10, "36820"], "sum": [9, 10, "46620"]}
+{"uid": "0742195b-064f-4173-8e8d-7e6185a38eab", "section": "history_2733", "gold": "6", "copy": "1966 until 1972", "action": "gap", "gap": [2, 3, "6"], "sum": [2, 3, "3938"]}
+{"uid": "14dbfc9f-6c6e-43c4-8452-ba6d5ee0e98e", "section": "history_2737", "gold": "42", "copy": "219", "action": "gap", "gap": [4, 5, "42"], "sum": [4, 5, "396"]}
+{"uid": "2c96c43f-7b54-4620-8ffe-3600437ac7b6", "section": "history_2737", "gold": "197", "copy": "219", "action": "gap", "gap": [3, 5, "197"], "sum": [3, 5, "241"]}
+{"uid": "f99c980c-e75b-4762-a256-b1281a00630e", "section": "history_2771", "gold": "676100", "copy": "55,000 people", "action": "gap", "gap": [1, 12, "1198100"], "sum": [1, 2, "1830100"]}
+{"uid": "e549cbc0-47bd-4264-a0fb-8017c8953720", "section": "history_2771", "gold": "3967", "copy": "UNKNOWN", "action": "gap", "gap": [1, 11, "1202067"], "sum": [9, 10, "129200"]}
+{"uid": "c4cbe0af-7def-4e26-8591-fc3f3b3c1876", "section": "history_2777", "gold": "37735", "copy": "UNKNOWN", "action": "gap", "gap": [1, 3, "37735"], "sum": [1, 3, "62119"]}
+{"uid": "60da4590-2d0f-483c-80e6-1692ba8d8193", "section": "history_2777", "gold": "25422", "copy": "UNKNOWN", "action": "gap", "gap": [1, 6, "25422"], "sum": [1, 6, "74432"]}
+{"uid": "85ec0044-6fa1-4900-9dc2-9c2ebf173f16", "section": "history_2815", "gold": "36931", "copy": "UNKNOWN", "action": "gap", "gap": [2, 4, "36931"], "sum": [2, 4, "58727"]}
+{"uid": "755e4e34-ee65-4748-b5a1-f47657d62a31", "section": "history_2815", "gold": "5282", "copy": "UNKNOWN", "action": "gap", "gap": [4, 5, "5282"], "sum": [4, 5, "27078"]}
+{"uid": "cee937aa-af2c-428c-b7d2-5499b75b0aba", "section": "history_2818", "gold": "6083", "copy": "7,140", "action": "gap", "gap": [8, 9, "6083"], "sum": [8, 9, "8197"]}
+{"uid": "a1353791-c8f6-40ed-9e7f-bf83886d87e5", "section": "history_2818", "gold": "666", "copy": "1,723", "action": "gap", "gap": [2, 9, "666"], "sum": [2, 9, "2780"]}
+{"uid": "6aa8e4be-68b9-46de-b018-4065a7006167", "section": "history_2846", "gold": "8931", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "8931"], "sum": [1, 2, "20473"]}
+{"uid": "b2008920-d54a-499e-ae46-aa2a7968e682", "section": "history_2846", "gold": "3277", "copy": "UNKNOWN", "action": "gap", "gap": [3, 6, "3277"], "sum": [3, 6, "11471"]}
+{"uid": "abfbc003-2b05-4e7d-ade7-3edb69845cd7", "section": "history_2886", "gold": "47", "copy": "Between 1874 and 1921", "action": "gap", "gap": [0, 1, "47"], "sum": [0, 1, "3795"]}
+{"uid": "893753ef-4534-47e0-875d-6d94414b2c34", "section": "history_2886", "gold": "363860", "copy": "between 3,710,107 and 4,073,967", "action": "gap", "gap": [4, 5, "363860"], "sum": [4, 5, "7784074"]}
+{"uid": "ee6c823b-24a7-4850-95fb-790fcd55457e", "section": "history_2892", "gold": "24851", "copy": "2,482", "action": "gap", "gap": [7, 8, "24851"], "sum": [7, 8, "29815"]}
+{"uid": "22ae0e77-3785-49ed-a94e-ad592423f860", "section": "history_2892", "gold": "103207", "copy": "16,824", "action": "gap", "gap": [7, 12, "10509"], "sum": [7, 12, "44157"]}
+{"uid": "89faf4b7-aa75-4520-bf83-29b9d575077d", "section": "history_2944", "gold": "68000", "copy": "UNKNOWN", "action": "gap", "gap": [0, 2, "68000"], "sum": [0, 2, "118000"]}
+{"uid": "8900771e-4cce-4d2a-ba5c-910b4e251325", "section": "history_2944", "gold": "81000", "copy": "93,000", "action": "gap", "gap": [0, 4, "81000"], "sum": [0, 4, "105000"]}
+{"uid": "bcb6ffec-b0dd-4267-98e0-4f229a8feee1", "section": "history_2948", "gold": "17000", "copy": "8,000", "action": "gap", "gap": [10, 11, "17000"], "sum": [10, 11, "33000"]}
+{"uid": "6fb31074-ec7a-47b7-8d66-df4134384f2f", "section": "history_2948", "gold": "70000", "copy": "400,000 in 1997 and fell 330,000", "action": "gap", "gap": [4, 6, "70000"], "sum": [4, 6, "730000"]}
+{"uid": "5094fb87-a173-4cec-b78a-8467b7fdcdc6", "section": "history_3092", "gold": "4482", "copy": "UNKNOWN", "action": "gap", "gap": [3, 4, "4482"], "sum": [3, 4, "19436"]}
+{"uid": "621f6e02-0df7-4cdc-86d3-025eda3583cb", "section": "history_3092", "gold": "449", "copy": "116", "action": "gap", "gap": [5, 6, "449"], "sum": [5, 6, "681"]}
+{"uid": "9273e19c-688e-407d-99a8-4b98cd443460", "section": "history_3105", "gold": "25141", "copy": "14,000", "action": "gap", "gap": [1, 4, "25141"], "sum": [1, 4, "53141"]}
+{"uid": "d0f4ed46-2384-4df8-8f88-be83de0d7a71", "section": "history_3105", "gold": "29141", "copy": "UNKNOWN", "action": "gap", "gap": [1, 5, "29141"], "sum": [4, 5, "24000"]}
+{"uid": "8b61d6cb-1f00-41d3-a575-475928f863c4", "section": "history_3106", "gold": "10364", "copy": "$32,429", "action": "gap", "gap": [4, 5, "10364"], "sum": [4, 5, "54494"]}
+{"uid": "5f7a3431-37a5-400f-8a76-67fb2303ed8b", "section": "history_3106", "gold": "7220", "copy": "UNKNOWN", "action": "gap", "gap": [2, 3, "7220"], "sum": [3, 5, "66934"]}
+{"uid": "ef7268e6-6e90-4762-ad67-e6ca68593b67", "section": "history_3115", "gold": "30123", "copy": "UNKNOWN", "action": "gap", "gap": [3, 4, "30123"], "sum": [3, 4, "92765"]}
+{"uid": "f295ce76-d82f-4bd9-9421-6ebd1f61c2ed", "section": "history_3115", "gold": "106572", "copy": "UNKNOWN", "action": "gap", "gap": [1, 3, "106572"], "sum": [1, 3, "169214"]}
+{"uid": "d710e38e-b505-411e-b653-e19e62409618", "section": "history_3533", "gold": "3464", "copy": "7,824", "action": "gap", "gap": [1, 2, "3464"], "sum": [1, 2, "12184"]}
+{"uid": "d56528db-2feb-4d7d-837b-afd8f5298191", "section": "history_3533", "gold": "6391", "copy": "15,849", "action": "gap", "gap": [3, 4, "6391"], "sum": [3, 4, "25307"]}
+{"uid": "f8134c75-3268-498c-b949-c78b8941e1f6", "section": "history_3628", "gold": "18555", "copy": "UNKNOWN", "action": "gap", "gap": [1, 2, "18555"], "sum": [1, 2, "45159"]}
+{"uid": "1e507704-e02d-4e8a-9007-e51ed9f1a8dd", "section": "history_3628", "gold": "1725", "copy": "39", "action": "gap", "gap": [5, 6, "1725"], "sum": [5, 6, "1803"]}
+{"uid": "3c8a9f23-66dd-4207-bbd4-2214bf792e52", "section": "history_3807", "gold": "5595", "copy": "12,631", "action": "gap", "gap": [1, 3, "7036"], "sum": [1, 3, "32298"]}
+{"uid": "ea519b80-d1b7-44c0-822f-7a7aeb493d96", "section": "history_3807", "gold": "7005", "copy": "UNKNOWN", "action": "gap", "gap": [9, 11, "7005"], "sum": [9, 11, "21727"]}
+{"uid": "024338ff-2a86-484d-b19d-74076c4e4d35", "section": "history_3859", "gold": "11574", "copy": "27.3%", "action": "gap", "gap": [0, 1, "11574"], "sum": [0, 1, "20262"]}
+{"uid": "23633316-0dcc-4d7b-b546-6fedc8eafb72", "section": "history_3859", "gold": "180", "copy": "22.41% of the 232", "action": "gap", "gap": [7, 8, "180"], "sum": [7, 8, "284"]}
+{"uid": "fc0a3299-9b48-4c83-8695-60507c57c813", "section": "history_423", "gold": "117000", "copy": "8,000", "action": "gap", "gap": [4, 7, "117000"], "sum": [4, 7, "133000"]}
+{"uid": "8fcd8504-5dc3-4331-ae46-e299f6df787d", "section": "history_423", "gold": "4", "copy": "2005-2009", "action": "gap", "gap": [1, 2, "4"], "sum": [1, 2, "4014"]}
+{"uid": "e0d54f4a-f416-4726-9caa-e14a73597242", "section": "history_455", "gold": "59500", "copy": "7,500", "action": "gap", "gap": [2, 3, "59500"], "sum": [2, 3, "74500"]}
+{"uid": "8024c237-0652-46dc-9de7-b08b21ce1116", "section": "history_455", "gold": "150", "copy": "1800 and 1950", "action": "gap", "gap": [0, 1, "150"], "sum": [0, 1, "3750"]}
+{"uid": "124ec322-3ea2-4d42-8e59-98c5a027a861", "section": "history_502", "gold": "9", "copy": "2000 and 2009", "action": "gap", "gap": [0, 1, "9"], "sum": [0, 1, "4009"]}
+{"uid": "8720f3e6-24ff-48a6-be71-208de05bea87", "section": "history_502", "gold": "106000", "copy": "15,000", "action": "gap", "gap": [2, 3, "106000"], "sum": [2, 3, "136000"]}
+{"uid": "d375fec1-b6ae-472d-956b-5cd420b942d0", "section": "history_520", "gold": "69", "copy": "75", "action": "gap", "gap": [7, 10, "69"], "sum": [7, 10, "81"]}
+{"uid": "0ac5f23d-ac19-4136-9612-47c60fb28446", "section": "history_520", "gold": "4", "copy": "10", "action": "gap", "gap": [7, 8, "4"], "sum": [7, 8, "16"]}
+{"uid": "f96009f4-a507-489e-9cac-4d47c2e1b2d3", "section": "history_544", "gold": "21", "copy": "1980", "action": "gap", "gap": [2, 3, "16"], "sum": [2, 3, "3976"]}
+{"uid": "5ea8cd2e-b1c5-4901-a815-02f6e98d90fe", "section": "history_544", "gold": "5", "copy": "1996", "action": "gap", "gap": [2, 3, "16"], "sum": [2, 3, "3976"]}
+{"uid": "72b883ac-acdd-4bc7-a182-ebdf76c0fe6e", "section": "history_556", "gold": "7", "copy": "9 November  1912", "action": "gap", "gap": [0, 3, "7"], "sum": [0, 3, "11"]}
+{"uid": "cbaae0ad-5ce6-4ab1-80c9-272796ac76a4", "section": "history_556", "gold": "40", "copy": "70", "action": "gap", "gap": [5, 6, "40"], "sum": [5, 6, "100"]}
+{"uid": "fe3deb94-93fb-40c8-b1ae-e2775902d6c8", "section": "history_632", "gold": "2000", "copy": "3,000", "action": "gap", "gap": [8, 9, "2700"], "sum": [8, 9, "3300"]}
+{"uid": "41fad9dd-b30c-47cf-8f7f-0e7694e5079d", "section": "history_632", "gold": "800", "copy": "1,000", "action": "gap", "gap": [6, 8, "2000"], "sum": [6, 9, "1300"]}
+{"uid": "2e4f4e1e-a240-467e-8a39-38e5af033107", "section": "history_783", "gold": "780", "copy": "900", "action": "gap", "gap": [2, 3, "780"], "sum": [2, 3, "1020"]}
+{"uid": "5fdb3b62-6de7-4517-8d6d-54f58557174d", "section": "history_783", "gold": "530", "copy": "650", "action": "gap", "gap": [0, 1, "2850"], "sum": [1, 2, "770"]}
+{"uid": "eac58deb-5a4b-40a1-8507-1ed7fdb3bfb2", "section": "history_809", "gold": "21", "copy": "between 1928 and 1949", "action": "sum", "gap": [3, 4, "21"], "sum": [3, 4, "3877"]}
+{"uid": "c65618f1-14a4-4a2b-a878-43ac8871fefe", "section": "history_809", "gold": "17", "copy": "entire reign", "action": "gap", "gap": [1, 2, "17"], "sum": [1, 2, "2823"]}
+{"uid": "a588aaaf-070a-4704-8a7d-11e03cc3ada1", "section": "history_920", "gold": "2", "copy": "UNKNOWN", "action": "gap", "gap": [1, 5, "1507"], "sum": [2, 4, "3274"]}
+{"uid": "d4a156e1-f496-46ef-9452-508ec2ea1148", "section": "history_920", "gold": "77", "copy": "UNKNOWN", "action": "gap", "gap": [0, 2, "2"], "sum": [3, 5, "191"]}
+{"uid": "003a529a-d778-4d6f-9d90-61fa3e612eda", "section": "history_936", "gold": "6", "copy": "UNKNOWN", "action": "gap", "gap": [2, 5, "6"], "sum": [2, 5, "4026"]}
+{"uid": "ed01a2a2-51db-4f30-8ce4-fba2981590e2", "section": "history_936", "gold": "5", "copy": "UNKNOWN", "action": "gap", "gap": [2, 3, "5"], "sum": [1, 2, "4011"]}
+{"uid": "17bdcfb1-8ad9-46b5-8a3b-1f9769dfd60a", "section": "nfl_1184", "gold": "3", "copy": "UNKNOWN", "action": "gap", "gap": [3, 4, "3"], "sum": [3, 4, "63"]}
+{"uid": "0aa153e9-057a-4347-acb7-8114cb1d68e8", "section": "nfl_1184", "gold": "51", "copy": "UNKNOWN", "action": "gap", "gap": [1, 7, "9"], "sum": [3, 6, "57"]}
+{"uid": "14112a30-3849-4125-8316-45c2feb52f27", "section": "nfl_1471", "gold": "2", "copy": "UNKNOWN", "action": "sum", "gap": [1, 3, "8"], "sum": [2, 6, "79"]}
+{"uid": "fadb0169-392d-4f10-939d-83e5890bc3f4", "section": "nfl_1471", "gold": "12", "copy": "46", "action": "gap", "gap": [1, 2, "20"], "sum": [2, 6, "79"]}
+{"uid": "a6d76eb4-6736-4404-a69e-477b13f64e05", "section": "nfl_2082", "gold": "5", "copy": "UNKNOWN", "action": "sum", "gap": [7, 8, "2"], "sum": [7, 8, "96"]}
+{"uid": "d2d978ca-e105-4ac1-9458-184fa0bc29be", "section": "nfl_2082", "gold": "39", "copy": "69", "action": "gap", "gap": [1, 6, "39"], "sum": [1, 6, "99"]}
+{"uid": "c5b11880-45f9-4612-9511-18d0dc3ae401", "section": "nfl_2994", "gold": "155", "copy": "505", "action": "sum", "gap": [2, 3, "155"], "sum": [2, 3, "855"]}
+{"uid": "666f1bf1-d030-4bee-9b5a-2d2b94c0a513", "section": "nfl_2994", "gold": "3", "copy": "101", "action": "copy", "gap": [0, 1, "3"], "sum": [0, 1, "101"]}
+{"uid": "db07596e-f0bb-4b71-a094-7d4136bfa0ef", "section": "nfl_987", "gold": "97", "copy": "65", "action": "gap", "gap": [1, 5, "63"], "sum": [4, 8, "2"]}
+{"uid": "99039bd9-45a3-4c74-95ef-adc5dcf17c12", "section": "nfl_987", "gold": "0", "copy": "UNKNOWN", "action": "gap", "gap": [1, 7, "44"], "sum": [4, 5, "3"]}

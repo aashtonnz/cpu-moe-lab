@@ -1,0 +1,21 @@
+{
+  "base": "ce88c59b95b9396516648931b387f06dc24252c4",
+  "qwen": [
+    "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "a06e946bb6b655725eafa393f4a9745d460374c9",
+    "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+  ],
+  "backend": "1580473e45c8774dee9418101b7ec2209d8f575e91f34ca88415fa9a00e9a747",
+  "lock": "94906d3667618ce975b5721706c9d73460ab2f215ed764da251e2574ef6dd340",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "gpu": null,
+  "threads": 4,
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.3",
+  "tokenizers": "0.22.1",
+  "reader_load_ns": 195980173,
+  "startup_warm_ns": 7014147602,
+  "trace": "a072f8ffe01b4ca2f0565ba5e4f8700295533805b9c73786a6f36d1703132a8b"
+}

@@ -1,0 +1,62 @@
+{
+  "sections": 124,
+  "groups": {
+    "all": {
+      "n": 320,
+      "span": 28,
+      "learned": 72,
+      "gain": 45,
+      "loss": 1
+    },
+    "possible": {
+      "n": 48,
+      "span": 0,
+      "learned": 32,
+      "gain": 32,
+      "loss": 0
+    },
+    "gap": {
+      "n": 113,
+      "span": 0,
+      "learned": 45,
+      "gain": 45,
+      "loss": 0
+    },
+    "other": {
+      "n": 110,
+      "span": 0,
+      "learned": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "copy": {
+      "n": 185,
+      "span": 27,
+      "learned": 27,
+      "gain": 0,
+      "loss": 0
+    },
+    "literal": {
+      "n": 162,
+      "span": 28,
+      "learned": 40,
+      "gain": 13,
+      "loss": 1
+    },
+    "sum": {
+      "n": 14,
+      "span": 1,
+      "learned": 0,
+      "gain": 0,
+      "loss": 1
+    },
+    "missing": {
+      "n": 8,
+      "span": 0,
+      "learned": 0,
+      "gain": 0,
+      "loss": 0
+    }
+  },
+  "trace": "fb2dfe60633f1a0417841c760cb33a9ddbdaf64da2b04af7b51c93d03483aae2"
+}

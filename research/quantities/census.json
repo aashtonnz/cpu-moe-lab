@@ -1,0 +1,317 @@
+{
+ "documents": 11,
+ "questions": 22,
+ "hits": 22,
+ "changed": 11,
+ "both": 11,
+ "rows": [
+  {
+   "section": "history_1884",
+   "uid": "8e49f789-c6cd-4e25-98b2-441339691e00",
+   "terms": [
+    "people",
+    "households"
+   ],
+   "values": [
+    250291,
+    99187
+   ],
+   "gold": "151104",
+   "given": "151104"
+  },
+  {
+   "section": "history_1884",
+   "uid": "488f9533-6d00-45c7-85a0-a10efab82d16",
+   "terms": [
+    "households",
+    "families"
+   ],
+   "values": [
+    99187,
+    60702
+   ],
+   "gold": "38485",
+   "given": "38485"
+  },
+  {
+   "section": "history_1887",
+   "uid": "ab7a5dd0-2b81-4466-8ae3-8c0a5e1a77f0",
+   "terms": [
+    "people",
+    "families"
+   ],
+   "values": [
+    15557,
+    4365
+   ],
+   "gold": "11192",
+   "given": "11192"
+  },
+  {
+   "section": "history_1887",
+   "uid": "bc0e0266-b98c-43f3-9066-67326bb4413d",
+   "terms": [
+    "households",
+    "families"
+   ],
+   "values": [
+    6123,
+    4365
+   ],
+   "gold": "1758",
+   "given": "1758"
+  },
+  {
+   "section": "history_1943",
+   "uid": "7f51b70e-7ab1-4ec6-9cc5-e8c3014cbc68",
+   "terms": [
+    "people",
+    "households"
+   ],
+   "values": [
+    22915,
+    7953
+   ],
+   "gold": "14962",
+   "given": "14962"
+  },
+  {
+   "section": "history_1943",
+   "uid": "371097d6-b775-41b9-8d28-1ddab4917ff1",
+   "terms": [
+    "people",
+    "families"
+   ],
+   "values": [
+    22915,
+    5748
+   ],
+   "gold": "17167",
+   "given": "17167"
+  },
+  {
+   "section": "history_1948",
+   "uid": "112ae169-c054-4c3d-9bb4-77b8747667c6",
+   "terms": [
+    "people",
+    "housing units"
+   ],
+   "values": [
+    49129,
+    21779
+   ],
+   "gold": "27350",
+   "given": "27350"
+  },
+  {
+   "section": "history_1948",
+   "uid": "5038ea77-ecbc-48ec-8208-21d31c1444af",
+   "terms": [
+    "households",
+    "families"
+   ],
+   "values": [
+    18878,
+    13629
+   ],
+   "gold": "5249",
+   "given": "5249"
+  },
+  {
+   "section": "history_1952",
+   "uid": "2432e1c8-6c88-40fc-9332-fc532d4f62ce",
+   "terms": [
+    "households",
+    "families"
+   ],
+   "values": [
+    10477,
+    7459
+   ],
+   "gold": "3018",
+   "given": "3018"
+  },
+  {
+   "section": "history_1952",
+   "uid": "a152a8d6-b961-443d-932d-82ee43f67ca8",
+   "terms": [
+    "housing units",
+    "households"
+   ],
+   "values": [
+    12115,
+    10477
+   ],
+   "gold": "1638",
+   "given": "1638"
+  },
+  {
+   "section": "history_1954",
+   "uid": "2a912257-9fa7-4251-bae7-bb985724ad19",
+   "terms": [
+    "housing units",
+    "households"
+   ],
+   "values": [
+    7650,
+    7473
+   ],
+   "gold": "177",
+   "given": "177"
+  },
+  {
+   "section": "history_1954",
+   "uid": "93c4b261-c567-4f1b-b98d-eace1107aed3",
+   "terms": [
+    "people",
+    "households"
+   ],
+   "values": [
+    19234,
+    7473
+   ],
+   "gold": "11761",
+   "given": "11761"
+  },
+  {
+   "section": "history_2609",
+   "uid": "00aa94d2-4a63-4f3f-9dca-34f74b618f95",
+   "terms": [
+    "people",
+    "households"
+   ],
+   "values": [
+    7791,
+    3155
+   ],
+   "gold": "4636",
+   "given": "4636"
+  },
+  {
+   "section": "history_2609",
+   "uid": "8624bb8c-fe0e-440a-a59f-3a157e578284",
+   "terms": [
+    "housing units",
+    "families"
+   ],
+   "values": [
+    3723,
+    2240
+   ],
+   "gold": "1483",
+   "given": "1483"
+  },
+  {
+   "section": "history_2777",
+   "uid": "c4cbe0af-7def-4e26-8591-fc3f3b3c1876",
+   "terms": [
+    "people",
+    "families"
+   ],
+   "values": [
+    49927,
+    12192
+   ],
+   "gold": "37735",
+   "given": "37735"
+  },
+  {
+   "section": "history_2777",
+   "uid": "60da4590-2d0f-483c-80e6-1692ba8d8193",
+   "terms": [
+    "people",
+    "housing units"
+   ],
+   "values": [
+    49927,
+    24505
+   ],
+   "gold": "25422",
+   "given": "25422"
+  },
+  {
+   "section": "history_2815",
+   "uid": "85ec0044-6fa1-4900-9dc2-9c2ebf173f16",
+   "terms": [
+    "people",
+    "families"
+   ],
+   "values": [
+    47829,
+    10898
+   ],
+   "gold": "36931",
+   "given": "36931"
+  },
+  {
+   "section": "history_2815",
+   "uid": "755e4e34-ee65-4748-b5a1-f47657d62a31",
+   "terms": [
+    "housing units",
+    "families"
+   ],
+   "values": [
+    16180,
+    10898
+   ],
+   "gold": "5282",
+   "given": "5282"
+  },
+  {
+   "section": "history_2846",
+   "uid": "6aa8e4be-68b9-46de-b018-4065a7006167",
+   "terms": [
+    "people",
+    "households"
+   ],
+   "values": [
+    14702,
+    5771
+   ],
+   "gold": "8931",
+   "given": "8931"
+  },
+  {
+   "section": "history_2846",
+   "uid": "b2008920-d54a-499e-ae46-aa2a7968e682",
+   "terms": [
+    "housing units",
+    "families"
+   ],
+   "values": [
+    7374,
+    4097
+   ],
+   "gold": "3277",
+   "given": "3277"
+  },
+  {
+   "section": "history_3115",
+   "uid": "ef7268e6-6e90-4762-ad67-e6ca68593b67",
+   "terms": [
+    "housing units",
+    "families"
+   ],
+   "values": [
+    61444,
+    31321
+   ],
+   "gold": "30123",
+   "given": "30123"
+  },
+  {
+   "section": "history_3115",
+   "uid": "f295ce76-d82f-4bd9-9421-6ebd1f61c2ed",
+   "terms": [
+    "people",
+    "families"
+   ],
+   "values": [
+    137893,
+    31321
+   ],
+   "gold": "106572",
+   "given": "106572"
+  }
+ ]
+}

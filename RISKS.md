@@ -185,6 +185,12 @@ The [changing documents trial](research/evidence/README.md) found 11 requests th
 
 Several combinations of operations and quantities can yield the same number. Record the selected inputs, edit a relevant quantity and perturb an unrelated one. Measure whether the answer tracks the right evidence. Remove a required input and require an honest unknown. Also test ordinary reading to detect overuse of calculations (T-103).
 
+The [calculation reader](research/quantities/README.md) used the intended values on all 26 successful calculations. Some training and supplementary references can be reproduced by unrelated operations, including a count of names that equals the difference between two years.
+
+## R-47 A missing fact can be replaced by a nearby value
+
+In T-103 every withdrawal triggered a calculation. For example, a staff total silently included visitors. Require separate evidence for each requested value. Check entity, attribute, units and time, change the query while keeping the text fixed and delete facts without leaving obvious markers. Report false answers and unnecessary abstentions separately (T-104).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

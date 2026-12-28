@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [selective reader](research/evidence/README.md) left 11 questions that neither model passed. Test whether a small reader can identify a calculation and its inputs without generating a chain of text.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [calculation experiment](research/quantities/README.md) exposed a failure to distinguish missing facts from unrelated numbers. Test a memory that records what each number describes and where the evidence came from.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-103 Train a reader to select quantities and operations from questions and final answers. Keep evaluation documents separate from training. Freeze the system before testing ordinary questions, missing facts and edits to relevant or unrelated quantities. Compare with extraction and direct generation. Measure response time and reject shortcuts that fail when numbers change.
+- T-104 Build a reusable index of quantities tied to entities, attributes, units and times. Test whether two independently supported requests for facts can replace selecting the best pair of numbers. Permit a missing match for each input. Learn or infer the requested fields from the actual question. Test swapped facts and questions, withdrawals without markers, distractions and unrelated reading. Include initial indexing and edits in costs. Compare with direct generation and the T-103 reader on fresh documents. Stop if factual gains depend on hand-entered fields.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-103 [Trained a reader to choose arithmetic](research/quantities/README.md) from final answers. Passed 33/50 against 9 for extraction and 36 for direct Qwen3 4B. Selected the right operation and numbers on 26/30 calculations. Failed all ten withdrawals. Keep exact execution and retire the standalone decision rule. 2026-12-28.
 
 - T-102 [Tested sentence evidence and selective calls](research/evidence/README.md) on eight changing DROP documents. Passed 25/40 against 23 for MiniLM and 22 for Qwen3 4B. Saved 15.8% of total time. Reuse preserved all checked decisions. Retire the policy after two unassisted errors and six passes each on changes and withdrawals. 2026-12-28.
 

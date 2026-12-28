@@ -1,0 +1,19 @@
+{
+  "trace": "06d26d4f1c56badf617a28c2132d5a35dbc02bf4673b2662f20dc593550ddc2c",
+  "main": {
+    "n": 30,
+    "correct": 26,
+    "given": 26,
+    "action": 30
+  },
+  "pairs": {
+    "n": 59,
+    "both": 37,
+    "given_both": 39,
+    "switched": 57,
+    "correct": 87,
+    "given": 90,
+    "partner": 3,
+    "overlap": 29
+  }
+}

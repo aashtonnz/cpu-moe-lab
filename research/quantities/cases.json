@@ -1,0 +1,682 @@
+[
+ {
+  "title": "Art galleries",
+  "section": "history_1498",
+  "ids": [
+   "d536654e-f212-4c26-a963-812e82a207b9",
+   "3ad0a522-1542-470d-a339-eb2b5f2809cf"
+  ],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "Taunton has four art galleries: Taunton Art Association , Hughes/Donahue Gallery, Art Euphoric, and the Trescott Street Gallery. The Taunton Art Association founded in 1973, but had it roots at the Girl's Club in the early 1960s. Hughes/Donahue Gallery founded in 2007, a local community gallery serving local Taunton artists, surrounding areas of Southeastern Massachusetts and including the cities of Providence, and Washington DC. Art Euphoric founded in 2008 has both visual and craft exhibits and sales. The Trescott Street Gallery founded in 2012, primarily a visual arts gallery, but also exhibits crafts.",
+    "q": "Which Taunton Art Gallery  had sales, Art Euphoric or Trescott Street gallery?",
+    "answers": [
+     "Art Euphoric"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "Taunton has four art galleries: Taunton Art Association , Hughes/Donahue Gallery, Art Euphoric, and the Trescott Street Gallery. The Taunton Art Association founded in 1973, but had it roots at the Girl's Club in the early 1960s. Hughes/Donahue Gallery founded in 2007, a local community gallery serving local Taunton artists, surrounding areas of Southeastern Massachusetts and including the cities of Providence, and Washington DC. Art Euphoric founded in 2008 has both visual and craft exhibits and sales. The Trescott Street Gallery founded in 2012, primarily a visual arts gallery, but also exhibits crafts.",
+    "q": "How many years after The Taunton Art Association was founded was the Trescott Street Gallery founded?",
+    "answers": [
+     "39"
+    ],
+    "operation": "gap",
+    "values": [
+     1973,
+     2012
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "Taunton has four art galleries: Taunton Art Association , Hughes/Donahue Gallery, Art Euphoric, and the Trescott Street Gallery. The Taunton Art Association founded in 1973, but had it roots at the Girl's Club in the early 1960s. Hughes/Donahue Gallery founded in 2007, a local community gallery serving local Taunton artists, surrounding areas of Southeastern Massachusetts and including the cities of Providence, and Washington DC. Art Euphoric founded in 2008 has both visual and craft exhibits and sales. The Trescott Street Gallery founded in 2016, primarily a visual arts gallery, but also exhibits crafts.",
+    "q": "How many years after The Taunton Art Association was founded was the Trescott Street Gallery founded?",
+    "answers": [
+     "43"
+    ],
+    "operation": "gap",
+    "values": [
+     1973,
+     2016
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "Taunton has four art galleries: Taunton Art Association , Hughes/Donahue Gallery, Art Euphoric, and the Trescott Street Gallery. The Taunton Art Association founded in 1973, but had it roots at the Girl's Club in the early 1960s. Hughes/Donahue Gallery founded in 2005, a local community gallery serving local Taunton artists, surrounding areas of Southeastern Massachusetts and including the cities of Providence, and Washington DC. Art Euphoric founded in 2008 has both visual and craft exhibits and sales. The Trescott Street Gallery founded in 2012, primarily a visual arts gallery, but also exhibits crafts.",
+    "q": "How many years after The Taunton Art Association was founded was the Trescott Street Gallery founded?",
+    "answers": [
+     "39"
+    ],
+    "operation": "gap",
+    "values": [
+     1973,
+     2012
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "Taunton has four art galleries: Taunton Art Association , Hughes/Donahue Gallery, Art Euphoric, and the Trescott Street Gallery. The Taunton Art Association founded in 1973, but had it roots at the Girl's Club in the early 1960s. Hughes/Donahue Gallery founded in 2007, a local community gallery serving local Taunton artists, surrounding areas of Southeastern Massachusetts and including the cities of Providence, and Washington DC. Art Euphoric founded in 2008 has both visual and craft exhibits and sales. The Trescott Street Gallery, primarily a visual arts gallery, but also exhibits crafts.",
+    "q": "How many years after The Taunton Art Association was founded was the Trescott Street Gallery founded?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Engagements in Lahti",
+  "section": "history_539",
+  "ids": [
+   "053622ad-6912-4886-911b-94068cf6f4e2",
+   "8c25ce67-efa5-4484-86e0-50d5fc0da8e7"
+  ],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "On 19 April 1918, Detachment Brandenstein took over the town of Lahti. The German troops advanced from the east-southeast via Nastola, through the Mustankallio graveyard in Salpausselkä and the Russian garrisons at Hennala. The battle was minor but strategically important as it cut the connection between the western and eastern Red Guards. Local engagements broke out in the town and the surrounding area between 22 April and 1 May 1918 as several thousand western Red Guards and Red civilian refugees tried to push through on their way to Russia. The German troops were able to hold major parts of the town and halt the Red advance. In total, 600 Reds and 80 German soldiers perished, and 30,000 Reds were captured in and around Lahti.",
+    "q": "How many Germans died on engagements between April 22 1918 and May 1 1918?",
+    "answers": [
+     "80"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "On 19 April 1918, Detachment Brandenstein took over the town of Lahti. The German troops advanced from the east-southeast via Nastola, through the Mustankallio graveyard in Salpausselkä and the Russian garrisons at Hennala. The battle was minor but strategically important as it cut the connection between the western and eastern Red Guards. Local engagements broke out in the town and the surrounding area between 22 April and 1 May 1918 as several thousand western Red Guards and Red civilian refugees tried to push through on their way to Russia. The German troops were able to hold major parts of the town and halt the Red advance. In total, 600 Reds and 80 German soldiers perished, and 30,000 Reds were captured in and around Lahti.",
+    "q": "How many total soldiers were killed in the engagements?",
+    "answers": [
+     "680"
+    ],
+    "operation": "sum",
+    "values": [
+     80,
+     600
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "On 19 April 1918, Detachment Brandenstein took over the town of Lahti. The German troops advanced from the east-southeast via Nastola, through the Mustankallio graveyard in Salpausselkä and the Russian garrisons at Hennala. The battle was minor but strategically important as it cut the connection between the western and eastern Red Guards. Local engagements broke out in the town and the surrounding area between 22 April and 1 May 1918 as several thousand western Red Guards and Red civilian refugees tried to push through on their way to Russia. The German troops were able to hold major parts of the town and halt the Red advance. In total, 550 Reds and 80 German soldiers perished, and 30,000 Reds were captured in and around Lahti.",
+    "q": "How many total soldiers were killed in the engagements?",
+    "answers": [
+     "630"
+    ],
+    "operation": "sum",
+    "values": [
+     80,
+     550
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "On 19 April 1918, Detachment Brandenstein took over the town of Lahti. The German troops advanced from the east-southeast via Nastola, through the Mustankallio graveyard in Salpausselkä and the Russian garrisons at Hennala. The battle was minor but strategically important as it cut the connection between the western and eastern Red Guards. Local engagements broke out in the town and the surrounding area between 22 April and 1 May 1918 as several thousand western Red Guards and Red civilian refugees tried to push through on their way to Russia. The German troops were able to hold major parts of the town and halt the Red advance. In total, 600 Reds and 80 German soldiers perished, and 28,000 Reds were captured in and around Lahti.",
+    "q": "How many total soldiers were killed in the engagements?",
+    "answers": [
+     "680"
+    ],
+    "operation": "sum",
+    "values": [
+     80,
+     600
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "On 19 April 1918, Detachment Brandenstein took over the town of Lahti. The German troops advanced from the east-southeast via Nastola, through the Mustankallio graveyard in Salpausselkä and the Russian garrisons at Hennala. The battle was minor but strategically important as it cut the connection between the western and eastern Red Guards. Local engagements broke out in the town and the surrounding area between 22 April and 1 May 1918 as several thousand western Red Guards and Red civilian refugees tried to push through on their way to Russia. The German troops were able to hold major parts of the town and halt the Red advance. In total, an unreported number of Reds and 80 German soldiers perished, and 30,000 Reds were captured in and around Lahti.",
+    "q": "How many total soldiers were killed in the engagements?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Career in France",
+  "section": "history_325",
+  "ids": [
+   "67f2dc2c-c879-4d92-844f-fa7e3d107c87",
+   "7f9ddfa3-9df3-4412-b2ca-634ba28d54de"
+  ],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "Lévis returned to France on parole, and was released for service in Europe by William Pitt. He served in the German campaigns of 1762, and retired from active military service when the war ended in 1763 with the Peace of Paris. He was appointed governor of Artois in 1765. He was promoted to Marshal of France in 1783, and was raised to the inheritable title Duc de Lévis in 1784. He died in 1787 in Arras, France, and was succeeded as duke of Lévis by his son Pierre-Marc-Gaston, who escaped to England during the French Revolution. His widow and three daughters were sent to the guillotine during the French Revolution. He left his name to Lévis, Quebec, across the river from Quebec City.",
+    "q": "What happened first: Peace of Paris or appointed governor of Artois?",
+    "answers": [
+     "Peace of Paris"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "Lévis returned to France on parole, and was released for service in Europe by William Pitt. He served in the German campaigns of 1762, and retired from active military service when the war ended in 1763 with the Peace of Paris. He was appointed governor of Artois in 1765. He was promoted to Marshal of France in 1783, and was raised to the inheritable title Duc de Lévis in 1784. He died in 1787 in Arras, France, and was succeeded as duke of Lévis by his son Pierre-Marc-Gaston, who escaped to England during the French Revolution. His widow and three daughters were sent to the guillotine during the French Revolution. He left his name to Lévis, Quebec, across the river from Quebec City.",
+    "q": "How many years after Lévis was appointed governor of Artois was he promoted to Marshal of France?",
+    "answers": [
+     "18"
+    ],
+    "operation": "gap",
+    "values": [
+     1783,
+     1765
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "Lévis returned to France on parole, and was released for service in Europe by William Pitt. He served in the German campaigns of 1762, and retired from active military service when the war ended in 1763 with the Peace of Paris. He was appointed governor of Artois in 1769. He was promoted to Marshal of France in 1783, and was raised to the inheritable title Duc de Lévis in 1784. He died in 1787 in Arras, France, and was succeeded as duke of Lévis by his son Pierre-Marc-Gaston, who escaped to England during the French Revolution. His widow and three daughters were sent to the guillotine during the French Revolution. He left his name to Lévis, Quebec, across the river from Quebec City.",
+    "q": "How many years after Lévis was appointed governor of Artois was he promoted to Marshal of France?",
+    "answers": [
+     "14"
+    ],
+    "operation": "gap",
+    "values": [
+     1783,
+     1769
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "Lévis returned to France on parole, and was released for service in Europe by William Pitt. He served in the German campaigns of 1762, and retired from active military service when the war ended in 1763 with the Peace of Paris. He was appointed governor of Artois in 1765. He was promoted to Marshal of France in 1783, and was raised to the inheritable title Duc de Lévis in 1784. He died in 1789 in Arras, France, and was succeeded as duke of Lévis by his son Pierre-Marc-Gaston, who escaped to England during the French Revolution. His widow and three daughters were sent to the guillotine during the French Revolution. He left his name to Lévis, Quebec, across the river from Quebec City.",
+    "q": "How many years after Lévis was appointed governor of Artois was he promoted to Marshal of France?",
+    "answers": [
+     "18"
+    ],
+    "operation": "gap",
+    "values": [
+     1783,
+     1765
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "Lévis returned to France on parole, and was released for service in Europe by William Pitt. He served in the German campaigns of 1762, and retired from active military service when the war ended in 1763 with the Peace of Paris. He was appointed governor of Artois. He was promoted to Marshal of France in 1783, and was raised to the inheritable title Duc de Lévis in 1784. He died in 1787 in Arras, France, and was succeeded as duke of Lévis by his son Pierre-Marc-Gaston, who escaped to England during the French Revolution. His widow and three daughters were sent to the guillotine during the French Revolution. He left his name to Lévis, Quebec, across the river from Quebec City.",
+    "q": "How many years after Lévis was appointed governor of Artois was he promoted to Marshal of France?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Birth rates",
+  "section": "history_424",
+  "ids": [
+   "43e17888-235e-4f9f-a6a9-0cf5aa451c7d"
+  ],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "Birth registration of Bahrain is available from 1976, death registration started in 1990. Between 1976 and 2011 the number of baby births roughly doubled but the birth rate of babies decreased from 32 to 13 per 1,000. The death rate of Bahrain  is among the lowest in the world.",
+    "q": "When did death registration start?",
+    "answers": [
+     "1990"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "Birth registration of Bahrain is available from 1976, death registration started in 1990. Between 1976 and 2011 the number of baby births roughly doubled but the birth rate of babies decreased from 32 to 13 per 1,000. The death rate of Bahrain  is among the lowest in the world.",
+    "q": "How many per 1,000 did the birth rate fall between 1976 and 2011?",
+    "answers": [
+     "19"
+    ],
+    "operation": "gap",
+    "values": [
+     32,
+     13
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "Birth registration of Bahrain is available from 1976, death registration started in 1990. Between 1976 and 2011 the number of baby births roughly doubled but the birth rate of babies decreased from 32 to 15 per 1,000. The death rate of Bahrain  is among the lowest in the world.",
+    "q": "How many per 1,000 did the birth rate fall between 1976 and 2011?",
+    "answers": [
+     "17"
+    ],
+    "operation": "gap",
+    "values": [
+     32,
+     15
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "Birth registration of Bahrain is available from 1976, death registration started in 1993. Between 1976 and 2011 the number of baby births roughly doubled but the birth rate of babies decreased from 32 to 13 per 1,000. The death rate of Bahrain  is among the lowest in the world.",
+    "q": "How many per 1,000 did the birth rate fall between 1976 and 2011?",
+    "answers": [
+     "19"
+    ],
+    "operation": "gap",
+    "values": [
+     32,
+     13
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "Birth registration of Bahrain is available from 1976, death registration started in 1990. Between 1976 and 2011 the number of baby births roughly doubled but the birth rate of babies decreased from 32 per 1,000 to an undisclosed rate. The death rate of Bahrain  is among the lowest in the world.",
+    "q": "How many per 1,000 did the birth rate fall between 1976 and 2011?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Chicago game",
+  "section": "nfl_610",
+  "ids": [
+   "31f96a96-800d-4028-9b4e-266c8f1c260b",
+   "63f6ffb1-49dd-4790-acb8-89fe05f8cdde"
+  ],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": " In cold and windy conditions, Brett Favre threw 2 interceptions, and the Bears blocked 2 punts, en route to a 35-7 victory over the Packers, giving the Bears a sweep against Green Bay for the 2007 season. The Packers had not had a punt blocked in 12 years (929 punts). The last time the Packers had 2 punts blocked in a game was September 21, 1975, in a game against Detroit. Favre ended the game with 158 passing yards, and he surpassed 4,000&#160;yards passing for the season, the 5th time in his career to achieve the mark.  Ryan Grant ran for 100 total yards and the only touchdown for the Packers. With the loss, the Packers fell to 12-3 on the season.",
+    "q": "Which team scored the most points?",
+    "answers": [
+     "Bears"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": " In cold and windy conditions, Brett Favre threw 2 interceptions, and the Bears blocked 2 punts, en route to a 35-7 victory over the Packers, giving the Bears a sweep against Green Bay for the 2007 season. The Packers had not had a punt blocked in 12 years (929 punts). The last time the Packers had 2 punts blocked in a game was September 21, 1975, in a game against Detroit. Favre ended the game with 158 passing yards, and he surpassed 4,000&#160;yards passing for the season, the 5th time in his career to achieve the mark.  Ryan Grant ran for 100 total yards and the only touchdown for the Packers. With the loss, the Packers fell to 12-3 on the season.",
+    "q": "How many total points were scored?",
+    "answers": [
+     "42"
+    ],
+    "operation": "sum",
+    "values": [
+     7,
+     35
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": " In cold and windy conditions, Brett Favre threw 2 interceptions, and the Bears blocked 2 punts, en route to a 31-7 victory over the Packers, giving the Bears a sweep against Green Bay for the 2007 season. The Packers had not had a punt blocked in 12 years (929 punts). The last time the Packers had 2 punts blocked in a game was September 21, 1975, in a game against Detroit. Favre ended the game with 158 passing yards, and he surpassed 4,000&#160;yards passing for the season, the 5th time in his career to achieve the mark.  Ryan Grant ran for 100 total yards and the only touchdown for the Packers. With the loss, the Packers fell to 12-3 on the season.",
+    "q": "How many total points were scored?",
+    "answers": [
+     "38"
+    ],
+    "operation": "sum",
+    "values": [
+     7,
+     31
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": " In cold and windy conditions, Brett Favre threw 2 interceptions, and the Bears blocked 2 punts, en route to a 35-7 victory over the Packers, giving the Bears a sweep against Green Bay for the 2007 season. The Packers had not had a punt blocked in 12 years (929 punts). The last time the Packers had 2 punts blocked in a game was September 21, 1975, in a game against Detroit. Favre ended the game with 163 passing yards, and he surpassed 4,000&#160;yards passing for the season, the 5th time in his career to achieve the mark.  Ryan Grant ran for 100 total yards and the only touchdown for the Packers. With the loss, the Packers fell to 12-3 on the season.",
+    "q": "How many total points were scored?",
+    "answers": [
+     "42"
+    ],
+    "operation": "sum",
+    "values": [
+     7,
+     35
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": " In cold and windy conditions, Brett Favre threw 2 interceptions, and the Bears blocked 2 punts, en route to a victory over the Packers, who scored 7 points, giving the Bears a sweep against Green Bay for the 2007 season. The Packers had not had a punt blocked in 12 years (929 punts). The last time the Packers had 2 punts blocked in a game was September 21, 1975, in a game against Detroit. Favre ended the game with 158 passing yards, and he surpassed 4,000&#160;yards passing for the season, the 5th time in his career to achieve the mark.  Ryan Grant ran for 100 total yards and the only touchdown for the Packers. With the loss, the Packers fell to 12-3 on the season.",
+    "q": "How many total points were scored?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Church history",
+  "section": "history_460",
+  "ids": [
+   "4ba3abcc-2b3b-4098-882a-39daf7e8e390",
+   "508c9df8-3664-4815-805d-b3159c601f6d"
+  ],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "Through the Dutch East India Company and its workers, the Dutch Reformed Church was established in Ceylon in 1642. The Dutch Reformed Church of Ceylon officially changed its name in 2007 to the Christian Reformed Church of Sri Lanka to reflect its Christian identity in the nation, rather than on its Dutch colonial heritage.  As of 2007, its membership stands around 5,000, comprising both communicant and baptised members in 29 congregations, preaching stations, and mission outposts. Christianity in Indonesia is strongly influenced under the Dutch reformed church, the first known church established in the country is \"De Oude kerk\" in Batavia in 1640. Christianity in Indonesia, like Sri Lanka, has been nationalised into different branches of Protestantism while retaining many of the reformed church elements.",
+    "q": "What is the main branch of the Dutch Reformed Church's Christianity?",
+    "answers": [
+     "Protestantism"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "Through the Dutch East India Company and its workers, the Dutch Reformed Church was established in Ceylon in 1642. The Dutch Reformed Church of Ceylon officially changed its name in 2007 to the Christian Reformed Church of Sri Lanka to reflect its Christian identity in the nation, rather than on its Dutch colonial heritage.  As of 2007, its membership stands around 5,000, comprising both communicant and baptised members in 29 congregations, preaching stations, and mission outposts. Christianity in Indonesia is strongly influenced under the Dutch reformed church, the first known church established in the country is \"De Oude kerk\" in Batavia in 1640. Christianity in Indonesia, like Sri Lanka, has been nationalised into different branches of Protestantism while retaining many of the reformed church elements.",
+    "q": "How many years before the Dutch Reformed Church was established was the first known church of in Indonesia established in Batavia?",
+    "answers": [
+     "2"
+    ],
+    "operation": "gap",
+    "values": [
+     1642,
+     1640
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "Through the Dutch East India Company and its workers, the Dutch Reformed Church was established in Ceylon in 1642. The Dutch Reformed Church of Ceylon officially changed its name in 2007 to the Christian Reformed Church of Sri Lanka to reflect its Christian identity in the nation, rather than on its Dutch colonial heritage.  As of 2007, its membership stands around 5,000, comprising both communicant and baptised members in 29 congregations, preaching stations, and mission outposts. Christianity in Indonesia is strongly influenced under the Dutch reformed church, the first known church established in the country is \"De Oude kerk\" in Batavia in 1636. Christianity in Indonesia, like Sri Lanka, has been nationalised into different branches of Protestantism while retaining many of the reformed church elements.",
+    "q": "How many years before the Dutch Reformed Church was established was the first known church of in Indonesia established in Batavia?",
+    "answers": [
+     "6"
+    ],
+    "operation": "gap",
+    "values": [
+     1642,
+     1636
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "Through the Dutch East India Company and its workers, the Dutch Reformed Church was established in Ceylon in 1642. The Dutch Reformed Church of Ceylon officially changed its name in 2007 to the Christian Reformed Church of Sri Lanka to reflect its Christian identity in the nation, rather than on its Dutch colonial heritage.  As of 2007, its membership stands around 5,400, comprising both communicant and baptised members in 29 congregations, preaching stations, and mission outposts. Christianity in Indonesia is strongly influenced under the Dutch reformed church, the first known church established in the country is \"De Oude kerk\" in Batavia in 1640. Christianity in Indonesia, like Sri Lanka, has been nationalised into different branches of Protestantism while retaining many of the reformed church elements.",
+    "q": "How many years before the Dutch Reformed Church was established was the first known church of in Indonesia established in Batavia?",
+    "answers": [
+     "2"
+    ],
+    "operation": "gap",
+    "values": [
+     1642,
+     1640
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "Through the Dutch East India Company and its workers, the Dutch Reformed Church was established in Ceylon in 1642. The Dutch Reformed Church of Ceylon officially changed its name in 2007 to the Christian Reformed Church of Sri Lanka to reflect its Christian identity in the nation, rather than on its Dutch colonial heritage.  As of 2007, its membership stands around 5,000, comprising both communicant and baptised members in 29 congregations, preaching stations, and mission outposts. Christianity in Indonesia is strongly influenced under the Dutch reformed church, the first known church established in the country is \"De Oude kerk\" in Batavia. Christianity in Indonesia, like Sri Lanka, has been nationalised into different branches of Protestantism while retaining many of the reformed church elements.",
+    "q": "How many years before the Dutch Reformed Church was established was the first known church of in Indonesia established in Batavia?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Clinic visits",
+  "section": "lab_0",
+  "ids": [],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "The Willow clinic recorded 26 walk-in visits and 42 booked visits on Tuesday. On Wednesday it recorded 19 walk-ins and 37 booked visits. The Thursday shift was cancelled due to a power cut.",
+    "q": "Which shift was cancelled?",
+    "answers": [
+     "Thursday",
+     "Thursday shift"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "The Willow clinic recorded 26 walk-in visits and 42 booked visits on Tuesday. On Wednesday it recorded 19 walk-ins and 37 booked visits. The Thursday shift was cancelled due to a power cut.",
+    "q": "How many visits did Willow record in total on Wednesday?",
+    "answers": [
+     "56"
+    ],
+    "operation": "sum",
+    "values": [
+     37,
+     19
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "The Willow clinic recorded 26 walk-in visits and 42 booked visits on Tuesday. On Wednesday it recorded 23 walk-ins and 37 booked visits. The Thursday shift was cancelled due to a power cut.",
+    "q": "How many visits did Willow record in total on Wednesday?",
+    "answers": [
+     "60"
+    ],
+    "operation": "sum",
+    "values": [
+     37,
+     23
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "The Willow clinic recorded 26 walk-in visits and 45 booked visits on Tuesday. On Wednesday it recorded 19 walk-ins and 37 booked visits. The Thursday shift was cancelled due to a power cut.",
+    "q": "How many visits did Willow record in total on Wednesday?",
+    "answers": [
+     "56"
+    ],
+    "operation": "sum",
+    "values": [
+     37,
+     19
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "The Willow clinic recorded 26 walk-in visits and 42 booked visits on Tuesday. On Wednesday it recorded an unspecified number of walk-ins and 37 booked visits. The Thursday shift was cancelled due to a power cut.",
+    "q": "How many visits did Willow record in total on Wednesday?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Warehouse returns",
+  "section": "lab_1",
+  "ids": [],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "Pine returned 58 crates to the warehouse by Friday. Cedar sent back 34 crates and Birch returned 17. The following Monday the warehouse sent 25 empty crates to Cedar.",
+    "q": "How many crates did Birch return?",
+    "answers": [
+     "17",
+     "17 crates"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "Pine returned 58 crates to the warehouse by Friday. Cedar sent back 34 crates and Birch returned 17. The following Monday the warehouse sent 25 empty crates to Cedar.",
+    "q": "How many more crates did Pine return than Cedar?",
+    "answers": [
+     "24"
+    ],
+    "operation": "gap",
+    "values": [
+     58,
+     34
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "Pine returned 58 crates to the warehouse by Friday. Cedar sent back 28 crates and Birch returned 17. The following Monday the warehouse sent 25 empty crates to Cedar.",
+    "q": "How many more crates did Pine return than Cedar?",
+    "answers": [
+     "30"
+    ],
+    "operation": "gap",
+    "values": [
+     58,
+     28
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "Pine returned 58 crates to the warehouse by Friday. Cedar sent back 34 crates and Birch returned 21. The following Monday the warehouse sent 25 empty crates to Cedar.",
+    "q": "How many more crates did Pine return than Cedar?",
+    "answers": [
+     "24"
+    ],
+    "operation": "gap",
+    "values": [
+     58,
+     34
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "Pine returned 58 crates to the warehouse by Friday. Cedar also sent some crates back. Birch returned 17. The following Monday the warehouse sent 25 empty crates to Cedar.",
+    "q": "How many more crates did Pine return than Cedar?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Festival bookings",
+  "section": "lab_2",
+  "ids": [],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "The ferry company sold 73 tickets to visitors and 18 to staff on Friday. On Saturday, 66 visitors and 21 staff bought tickets. A separate boat carried 14 musicians for free. The organisers used the river pier.",
+    "q": "Which pier did the organisers use?",
+    "answers": [
+     "river pier",
+     "river"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "The ferry company sold 73 tickets to visitors and 18 to staff on Friday. On Saturday, 66 visitors and 21 staff bought tickets. A separate boat carried 14 musicians for free. The organisers used the river pier.",
+    "q": "Across both days, how many tickets did staff buy altogether?",
+    "answers": [
+     "39"
+    ],
+    "operation": "sum",
+    "values": [
+     18,
+     21
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "The ferry company sold 73 tickets to visitors and 18 to staff on Friday. On Saturday, 66 visitors and 32 staff bought tickets. A separate boat carried 14 musicians for free. The organisers used the river pier.",
+    "q": "Across both days, how many tickets did staff buy altogether?",
+    "answers": [
+     "50"
+    ],
+    "operation": "sum",
+    "values": [
+     18,
+     32
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "The ferry company sold 64 tickets to visitors and 18 to staff on Friday. On Saturday, 66 visitors and 21 staff bought tickets. A separate boat carried 14 musicians for free. The organisers used the river pier.",
+    "q": "Across both days, how many tickets did staff buy altogether?",
+    "answers": [
+     "39"
+    ],
+    "operation": "sum",
+    "values": [
+     18,
+     21
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "The ferry company sold 73 tickets to visitors and 18 to staff on Friday. On Saturday, 66 visitors and some staff bought tickets. A separate boat carried 14 musicians for free. The organisers used the river pier.",
+    "q": "Across both days, how many tickets did staff buy altogether?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ },
+ {
+  "title": "Repair estimates",
+  "section": "lab_3",
+  "ids": [],
+  "turns": [
+   {
+    "step": "lookup",
+    "doc": "The first quote for roof repairs was $860 and included materials. The second firm quoted $715 including materials. Both firms charge $45 for a site visit. Mira hired the second firm and set aside $120 for paint.",
+    "q": "Who hired the second firm?",
+    "answers": [
+     "Mira"
+    ],
+    "operation": "copy",
+    "values": []
+   },
+   {
+    "step": "original",
+    "doc": "The first quote for roof repairs was $860 and included materials. The second firm quoted $715 including materials. Both firms charge $45 for a site visit. Mira hired the second firm and set aside $120 for paint.",
+    "q": "How much less was the second roof repair quote than the first, in dollars?",
+    "answers": [
+     "145"
+    ],
+    "operation": "gap",
+    "values": [
+     715,
+     860
+    ]
+   },
+   {
+    "step": "changed",
+    "doc": "The first quote for roof repairs was $945 and included materials. The second firm quoted $715 including materials. Both firms charge $45 for a site visit. Mira hired the second firm and set aside $120 for paint.",
+    "q": "How much less was the second roof repair quote than the first, in dollars?",
+    "answers": [
+     "230"
+    ],
+    "operation": "gap",
+    "values": [
+     715,
+     945
+    ]
+   },
+   {
+    "step": "unrelated",
+    "doc": "The first quote for roof repairs was $860 and included materials. The second firm quoted $715 including materials. Both firms charge $45 for a site visit. Mira hired the second firm and set aside $130 for paint.",
+    "q": "How much less was the second roof repair quote than the first, in dollars?",
+    "answers": [
+     "145"
+    ],
+    "operation": "gap",
+    "values": [
+     715,
+     860
+    ]
+   },
+   {
+    "step": "missing",
+    "doc": "The first quote for roof repairs included materials. The second firm quoted $715 including materials. Both firms charge $45 for a site visit. Mira hired the second firm and set aside $120 for paint.",
+    "q": "How much less was the second roof repair quote than the first, in dollars?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "operation": "missing",
+    "values": []
+   }
+  ]
+ }
+]
