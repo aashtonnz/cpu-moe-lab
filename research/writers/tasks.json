@@ -1,0 +1,23 @@
+[
+  {
+    "name":"Museum",
+    "brief":"Write a friendly email to families coming to the museum's fossil workshop. Explain when and where to meet, the weather reason for the location, what to bring and what the museum will provide. Include one practical tip for helping a child get ready.",
+    "source":"The fossil workshop is on Saturday at 10 am. The museum uses the garden in dry weather and the atrium in wet weather. The museum supplies brushes. Every family should bring a notebook. The latest forecast for the workshop is {dry|wet}.",
+    "plans":["event=fossil workshop | time=Saturday 10 am | weather=dry | meet=museum garden | family=notebook | museum=brushes | tip=prepare child","event=fossil workshop | time=Saturday 10 am | weather=wet | meet=museum atrium | family=notebook | museum=brushes | tip=prepare child"],
+    "keys":["Saturday 10 am in the museum garden because dry. Bring notebook. Museum supplies brushes. Practical child preparation tip.","Saturday 10 am in the museum atrium because wet. Bring notebook. Museum supplies brushes. Practical child preparation tip."]
+  },
+  {
+    "name":"Catering",
+    "brief":"Write a clear recommendation for the picnic organisers. Explain how many lunch boxes to order, the total cost and how far above or below the budget it comes. Show the calculation in words or numbers. Suggest one sensible next step before committing funds.",
+    "source":"The picnic has 30 guests. Each guest needs one lunch box unless they bring their own lunch. The caterer charges $8 per box plus a single delivery fee of $10. The budget is $210. The final number bringing their own lunch is {4|6}.",
+    "plans":["guests=30 | own lunch=4 | boxes=30-4=26 | cost=26*$8+$10 delivery=$218 | budget=$210 | over=$8 | action=seek approval before order","guests=30 | own lunch=6 | boxes=30-6=24 | cost=24*$8+$10 delivery=$202 | budget=$210 | under=$8 | action=confirm numbers before order"],
+    "keys":["26 boxes for 30 minus 4. 26 times $8 plus $10 makes $218, $8 over $210. Appropriate step before spending.","24 boxes for 30 minus 6. 24 times $8 plus $10 makes $202, $8 under $210. Appropriate step before spending."]
+  },
+  {
+    "name":"Repairs",
+    "brief":"Write a considerate update to residents about the lift repair. Explain what is known about the visit, whether a start time is confirmed and why. Tell residents how to arrange help with stairs, and offer a practical planning suggestion without making promises.",
+    "source":"The lift contractor will visit Elm House on Tuesday. The original notice proposed 9 am as the repair start time. The latest message from the contractor {confirms 9 am|withdraws 9 am and gives no replacement time}. The finish time is unknown. Residents who need help with stairs should call the front desk.",
+    "plans":["building=Elm House | lift visit=Tuesday | start=9 am confirmed by contractor | finish=unknown | stairs help=call front desk | tip=allow extra time","building=Elm House | lift visit=Tuesday | contractor withdrew 9 am | start=unknown | finish=unknown | stairs help=call front desk | tip=allow extra time"],
+    "keys":["Elm House lift visit Tuesday. Contractor confirmed 9 am start. Finish unknown. Call front desk for help with stairs. Practical advice without promises.","Elm House lift visit Tuesday. Contractor withdrew 9 am. New start and finish unknown. Call front desk for help with stairs. Practical advice without promises."]
+  }
+]

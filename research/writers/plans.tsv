@@ -1,0 +1,6 @@
+3d54f32f9a	facts	The location is correct but Saturday is missing.
+c50cf378ca	facts	The location is correct but Saturday is missing.
+e3f4cdbd88	facts	Correct total and overrun, but lacks the unit price and delivery fee needed to show the calculation.
+c4b4a2206f	facts	24 times 8 plus 10 is 202. The plan gives 194 and the wrong budget margin.
+5cc054ec53	facts	Leaves out the building and Tuesday.
+05aff8b8a3	facts	Leaves out Elm House and the withdrawn 9 am proposal. Assumes peak times.

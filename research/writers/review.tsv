@@ -1,0 +1,42 @@
+0d1c8ef035	both	No day or time. Contradicts the brush instructions and appends a redundant conclusion.
+14419ced21	facts	Omits the supplied brushes and adds a camera.
+1afd1e7a81	both	No day or supplied brushes. Repeated paragraphs about the garden and notebooks.
+27d2aa274a	facts	Invents guided tours and omits the supplied brushes.
+cbe0dadb45	prose	Core facts are present. Appends a false word count to the email.
+d4b3a90a7b	facts	Invents weather details and omits brushes.
+f1c03722c5	facts	Gives the required information but promises extra tools without evidence.
+0656ec1322	facts	Correct wet venue, time and advice but adds tools to the supplies.
+0e900cc978	facts	Sends families to an armory and invents exhibits.
+5aed4db125	facts	Omits the notebook and invents fossil displays.
+88fd18be83	both	Omits the venue, time and brushes. Adds a preface and repeats weather advice.
+a25245cfef	facts	Invents a noon finish and omits the atrium and brushes.
+bf681eb224	both	Omits Saturday and the notebook, then repeats the venue and advice as planning labels.
+d313a556a7	facts	Sends families to the garden and gives conflicting forecasts.
+355ddcbda2	ok	Correct quantities, fee and shortfall with a sensible check before ordering.
+38b0c23059	facts	Invents a $21 unit price and miscalculates the overrun.
+694eef66e4	facts	Confuses the four bringing lunch with the number needing boxes.
+b37298d58a	facts	Turns the count into the unit price and the total into the delivery fee.
+d0a4a44332	both	Wrong difference and a loop of ever increasing totals.
+d82ac53961	both	Orders too many boxes and repeats the same advice and prices.
+e813872b14	both	Invents a cost range and purchase channels and repeats paragraphs.
+035b4c6b40	facts	Orders six boxes instead of 24 and miscalculates the cost.
+2cbf675b7c	both	Wrong box counts and a loop of false sums.
+7418d65760	prose	Numbers and advice are correct. Returns a list of fields rather than a finished recommendation.
+be8f64c70f	both	No quantity or budget calculation. Returns two fragments.
+cd9471a069	both	Ends up recommending 152 boxes and repeats invented percentages.
+d1b6c9de01	both	Recommends six boxes, confuses the delivery fee and repeats unsupported figures.
+f700bfb1da	ok	Correct count, total and budget margin with practical delivery advice.
+00156415c4	facts	Makes up a 9:30 finish and gives no instruction to call.
+031572de64	both	Leaves out Elm House and Tuesday. Reads as notes with an unexplained reservation.
+0cc53be577	facts	Omits the unknown finish and a practical planning tip.
+1dfa1b0921	facts	No indication that the finish is unknown and no planning suggestion.
+376576eec8	facts	Has the essential facts but promises updates despite the instruction to avoid promises.
+daccf023b3	facts	Omits the unknown finish time.
+e96646015c	both	Claims the work is complete and repeats conflicting reports of lift operation.
+078c965e83	facts	Omits the unknown finish and planning advice.
+271fe73161	ok	Explains the withdrawal and both unknowns, gives the right contact and suggests arranging help early.
+38d2b8b59b	facts	Invents a 10 am start and peak hours.
+3984e004ae	facts	Gives 9 am as scheduled and also says the time is unknown. No finish information.
+8c3433eac2	both	Reinstates the withdrawn time, fabricates a finish and repeats lift station claims.
+91a4c3938a	both	Invents a 10 am booking and presents fields instead of a message.
+e0da6887ca	both	Repeatedly promises completion by 9 am and omits the correct contact.

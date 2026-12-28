@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [block generation trial](research/blocks/README.md) found that aggressive parallel filling broke sentence coherence. Test how much model capacity is needed to turn a sound plan into faithful prose.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [small writers](research/writers/README.md) lost facts even when given correct plans. Test whether a learned writer can preserve relationships by keeping references to its input while composing sentences.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-98 Test a CPU architecture with a small, fast writer and a separate planner. First compare tiny pretrained writers with and without supplied, structured plans on new long-form requests with changed facts. Measure useful sustained speed, first text, faithfulness, repetition and length compliance. Treat supplied plans as a diagnostic only. Compare with a larger model and charge for producing the plan in any live system. Stop if even correct plans cannot produce useful fast writing.
+- T-99 Train a CPU writer to learn wording and relation order from paired facts and descriptions. Bind the actual values from the input during output. Compare with direct neural generation and a plain list on held-out topics, changed values, swapped roles and missing fields. Score factual relationships, omissions, original prose and latency. Keep supplied structured inputs separate from general assistant claims. Stop if only memorised patterns work.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-98 [Compared two tiny writers](research/writers/README.md) with Qwen3 4B on six changed-fact requests. Smol direct reached a median 128.12 visible tokens/s but gave no factually complete messages. Neither small writer passed with correct supplied plans or live planning. Stopped this design. 2026-12-28.
 
 - T-97 [Ran a pretrained block model](research/blocks/README.md) against its serial parent. Filling every position saved 12% of elapsed time and failed all 12 requests. Careful filling committed just 1.20 positions per pass. A longer baseline recovered three answers. Stopped the tested design. 2026-12-28.
 

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of a plan · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#142c36;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:38px 26px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.2rem,6vw,3.8rem)/1.1 Georgia,serif;letter-spacing:-.04em}
+header{max-width:780px;margin-bottom:22px}h2{font-size:1.13rem;line-height:1.26}small,.eyebrow{font-size:.84rem;color:#415d66}.eyebrow{letter-spacing:.15em;font-weight:680;text-transform:uppercase}
+label{font-size:.91rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:7px 12px;max-width:100%}button[aria-pressed=true]{background:#124957;color:white}
+nav,.spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}nav{margin:25px 0 12px}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:20px;border-radius:10px;min-width:0}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;align-items:start}
+#grid article{min-width:0} .line{display:grid;grid-template-columns:155px 1fr 88px 82px 74px 66px 72px;gap:12px;align-items:center;font-variant-numeric:tabular-nums;margin:7px 0}
+.line span{text-align:right}.line:first-child{font-size:.8rem;color:#425d68}.line strong{font-weight:610}
+.bar{height:11px;background:#edf0ec;position:relative}.bar div{height:100%;background:#1a7875}.given .bar div{background:#998344}.q .bar div{background:#5b7099}.bar i{position:absolute;top:-4px;height:19px;width:1px;background:#182d38}
+.bad,.ok{display:inline-block;font-weight:650;border-radius:4px;padding:2px 8px;font-size:.85rem}
+.bad{background:#f9e6da;color:#80320a}.ok{background:#dff1df;color:#21543e}
+.reply{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;font:1.05rem/1.55 Georgia,serif}
+#grid p{margin:5px 0;color:#3f535c;font-size:.93rem}#source{background:#f4f2e8;padding:10px 12px;border-radius:6px}
+#key{color:#395b67;margin-bottom:0}summary{cursor:pointer;color:#166268}
+details{margin:10px 0}details div{white-space:pre-line;overflow-wrap:anywhere;padding:10px;background:#f3f6f5;margin-top:6px}
+#grid h2{margin:0}.numbers{padding:9px 0;border-bottom:1px solid #e0e5df}.lead{margin-bottom:8px}
+@media(max-width:770px){main{padding:20px 10px}section,article{padding:13px}#grid{grid-template-columns:1fr}.line{grid-template-columns:minmax(92px,1fr) 54px 54px 45px 45px;gap:5px;font-size:.81rem}.line:first-child{font-size:.73rem}.line>:nth-child(2),.line>:nth-child(6){display:none}.line>strong{line-height:1.1}button,select{padding:6px 8px}nav label{width:100%}nav select{min-width:61%}}
+@media(max-width:370px){.line{grid-template-columns:1fr 49px 43px 36px 36px;font-size:.74rem;gap:3px}}
+</style>
+<main><header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 98</p>
+<h1>The cost of a plan</h1>
+<p>Can a tiny writer keep the facts straight at 100 tokens per second? Compare its own work, a supplied plan and a plan produced by a larger model on the same CPU.</p></header>
+<section>
+<h2>Six writing requests per method</h2>
+<div id="summary"></div>
+<small>Speed is the median visible tokens/s after first text, errors included. The vertical mark is 100. Wait is median seconds to first text, including live planning. Facts counts correct and complete information. Length requires 100–160 words and at least 128 tokens. Pass also requires useful, finished writing. Gold bars use hand-checked plans and cannot qualify.</small>
+</section>
+<nav><label for="task">Scenario &nbsp;<select id="task"></select></label>
+<div><button id="a">Version A</button> <button id="b">Version B</button></div>
+<div><button id="s">SmolLM2 135M</button> <button id="l">Liquid 350M</button></div></nav>
+<section>
+<p id="brief"></p><p id="source"></p><p id="key"></p>
+<details><summary>Inspect the supplied plan</summary><div id="given"></div></details>
+<details open><summary id="pname"></summary><div id="plan"></div><small id="check"></small></details>
+</section>
+<div id="grid"></div>
+<small>Experimental replies with outer whitespace removed. One reviewer graded distinct messages with the methods hidden. All runs used a four-thread cloud CPU. These short tests cannot establish sustained laptop performance.</small>
+</main>
+<script>
+const {groups,rows,tasks}=__DATA__;
+const el=id=>document.getElementById(id);
+const fmt=x=>(x/1000).toFixed(2)+' s';
+function put(p,tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;p.append(n);return n}
+const name=m=>m==='q'?'Qwen 4B':(m[0]==='s'?'Smol':'Liquid')+' · '+(m.split('+')[1]||'direct');
+const header=put(el('summary'),'div','','line');
+for(const t of ['Method','','Speed','Wait','Facts','Length','Pass'])put(header,header.childElementCount<2?'div':'span',t);
+const maxSpeed=Math.ceil(Math.max(120,...Object.values(groups).map(g=>g.median_raw))/20)*20;
+for(const [id,g] of Object.entries(groups)){
+ const line=put(el('summary'),'div','','line '+(id.split('+')[1]||id));
+ put(line,'strong',name(id));const track=put(line,'div','','bar');
+ put(track,'div').style.width=g.median_raw*100/maxSpeed+'%';put(track,'i').style.left=10000/maxSpeed+'%';
+ for(const x of [g.median_raw.toFixed(1),fmt(g.median_first),g.facts+'/6',g.length+'/6',g.accepted+'/6'])put(line,'span',x)
+}
+tasks.forEach((t,i)=>{if(i%2===0)put(el('task'),'option',t.name).value=i/2});
+let writer='l',variant='b';
+function show(){
+ const i=2*Number(el('task').value)+(variant==='b'?1:0),task=tasks[i];
+ for(const id of ['a','b','l','s'])el(id).setAttribute('aria-pressed',String(id===writer||id===variant));
+ el('brief').textContent=task.brief+' Use 100 to 160 words. Write only the finished message. Use the facts below and do not invent details.';
+ el('source').textContent=task.source;el('key').textContent='Expected · '+task.key;el('given').textContent=task.given;
+ el('grid').replaceChildren();
+ for(const id of [writer,writer+'+given',writer+'+live','q']){
+  const r=rows.find(r=>r.i===i&&r.method===id);
+  if(r.plan){
+   el('pname').textContent='Live Qwen plan for '+name(writer).split(' ·')[0]+' · '+fmt(r.plan.ms);
+   el('plan').textContent=r.plan.text||'[empty]';
+   el('check').textContent=(r.plan.valid?'Plan passed. ':'Plan missed. ')+r.plan.reason+(r.plan.stop==='cap'?' Planner limit reached.':'');
+  }
+  const card=put(el('grid'),'article'),h=put(card,'div','','spread');
+  put(h,'h2',name(id));put(h,'span',r.full?'Pass':'Miss',r.full?'ok':'bad');
+  const stats=put(card,'div','','numbers');
+  put(stats,'strong',r.raw.toFixed(1)+' tokens/s · '+fmt(r.first_ms)+' wait · '+fmt(r.end_ms)+' total');
+  put(stats,'div',r.words+' words · '+r.visible+' tokens'+(!r.length?' · outside length':'')+(r.stop==='cap'?' · limit reached':''));
+  put(card,'p',r.reason);put(card,'div',r.text||'[empty]','reply');
+  put(card,'small','Including reading and any planning · '+r.whole.toFixed(1)+' tokens/s');
+ }
+}
+for(const id of ['s','l'])el(id).onclick=()=>{writer=id;show()};
+for(const id of ['a','b'])el(id).onclick=()=>{variant=id;show()};
+el('task').onchange=show;show();
+</script></html>

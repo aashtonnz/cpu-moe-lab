@@ -157,6 +157,10 @@ A model filling blanks together can make mutually inconsistent choices. Counting
 
 Keep the plan structured, with no ready-made prose. Test changed and missing details, and grade original writing, fidelity and repetitions together. Label supplied plans as privileged and time the complete system separately when it must infer the plan (T-98).
 
+## R-42 Correct words can hide a reversed relationship
+
+A writer can include every required name and number while giving the wrong party credit, swapping prices and quantities or reviving an obsolete fact. Test both directions of a relationship, separate unfamiliar subjects from familiar training patterns and score meaning independently of value coverage (T-99).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
