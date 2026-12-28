@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic before a decision · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#122f3b;--line:#c6d0ce;--teal:#056555;--pale:#dfefea;--red:#942f1e;color:var(--ink);background:#f8f7f2;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1010px;margin:26px auto;padding:0 20px}
+header,section{padding:23px 0;border-top:1px solid var(--line)}header{border-top:5px solid var(--ink)}
+h1,h2{font:500 2rem/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 14px}h1{font-size:clamp(2.4rem,5vw,3.7rem)}
+p{margin:10px 0;max-width:81ch}.label{font:700 13px ui-monospace,monospace;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 12px}
+small,.note{font-size:14px;color:#455d65}
+nav,.choices{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.choices{justify-content:space-between;margin:14px 0}
+button,select{padding:8px 11px;background:white;border:1px solid var(--line);border-radius:6px;max-width:100%;font:inherit;cursor:pointer;color:inherit}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:14px 0}th,td{border-bottom:1px solid var(--line);text-align:right;padding:8px 6px}
+th:first-child,td:first-child{text-align:left}th{font-size:14px}tr.main{background:var(--pale);font-weight:650}
+meter{margin-right:10px;width:90px;accent-color:var(--teal)}.tag{font-weight:650;font-size:14px;padding:4px 8px;border-radius:6px;background:#f9e2dc;color:var(--red)}
+.good{background:var(--pale);color:var(--teal)}.partial{background:#fff1ce;color:#674500}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+article{min-width:0;border:1px solid var(--line);background:#fff;padding:18px;border-radius:9px}
+.box{padding:12px;background:#f3f5f1;border-left:3px solid var(--teal);font:15px/1.55 ui-monospace,monospace;margin:12px 0;overflow-wrap:anywhere}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere}.context{padding:11px 0;border-top:1px solid var(--line)}label{max-width:100%}
+@media(max-width:660px){main{margin:12px auto;padding:0 6px}button,select{font-size:14px;padding:6px 8px}table{table-layout:fixed}th,td{font-size:13px;padding:7px 2px;overflow-wrap:anywhere}th:first-child{width:32%}meter{display:none}.cards{grid-template-columns:1fr}article{padding:12px}section{padding:18px 0}}
+</style></head>
+<body><main>
+<header><div class="label">CPU MoE Lab &nbsp; / &nbsp; Study 94</div>
+<h1>Can a calculator help a small AI?</h1>
+<p>We asked a compact model to show its work before deciding. A CPU helper found quantities and supplied a calculation. Watch what happens when the quantities are right but their meaning changes.</p>
+<small>24 short requests · 12 pairs · Four CPU threads · Cloud AMD EPYC 9V74</small></header>
+<section>
+<h2>Compare the methods</h2>
+<nav id="mode" aria-label="Prompt style"></nav>
+<table><thead><tr><th>Method</th><th>Right choice</th><th>Full reply</th><th>Both in pair</th><th>Total time</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="modeNote"></p>
+<p class="note">A full reply needs an accurate explanation and a clear, correct conclusion. A pair requires two full replies. Times include all attempts. Supplied notes are diagnostic controls. They use advance information and earn no speed credit.</p>
+</section>
+<section>
+<h2>Inspect the evidence</h2>
+<div class="choices"><label>Situation <select id="case"></select></label><label>Compare CPU help with <select id="other"></select></label></div>
+<nav id="side" aria-label="Changed question"></nav>
+<p id="question"></p><b id="expected"></b>
+<div class="cards" id="cards"></div>
+<p id="rubric" class="note"></p>
+</section>
+<section><h2>Reading the results</h2>
+<p>We accepted a clear comparison even if the model also repeated the list of answer options. A stricter check removes answers repeating “Yes, No” or mentioning a work note.</p>
+<p id="strict"></p>
+<small>LFM2.5-1.2B-Instruct Q4_0 and Qwen3-4B-Instruct-2507 Q4_K_M · One analyst · Greedy generation up to 96 tokens · No GPU. This study cannot establish sustained performance on consumer hardware.</small>
+</section></main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id);
+const names={S:'Small alone',A:'CPU calculation',B:'Large alone',G:'Correct note',X:'Swapped note',D:'Decision supplied'};
+const label={Y:'Yes',N:'No',U:'Unknown','?':'Unclear'};
+let plain=false,side=0;
+function add(p,t,s,c=''){let e=document.createElement(t);e.textContent=s;e.className=c;p.appendChild(e);return e}
+function choose(id,j){Array.from(el(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===j))}
+function mode(p){
+ plain=p;choose('mode',Number(p));el('rows').replaceChildren();el('other').replaceChildren();
+ for(const m of p?'sag':'SABGXD'){
+  let upper=m.toUpperCase(),stats=data.groups.all[m];
+  if(upper!=='A')add(el('other'),'option',names[upper]).value=m;
+  const row=add(el('rows'),'tr','',upper==='A'?'main':'');
+  add(row,'td',names[upper]);add(row,'td',stats.choices+'/24');
+  const cell=add(row,'td',''),meter=add(cell,'meter','');meter.max=24;meter.value=stats.full;meter.setAttribute('aria-label','Full replies');
+  add(cell,'span',stats.full+'/24');add(row,'td',stats.pairs+'/12');
+  add(row,'td','SAB'.includes(upper)?stats.seconds.toFixed(1)+' s':'—');
+ }
+ el('modeNote').textContent=p?'Exploratory check on the same questions. The revised instruction requests two sentences and omits the list of choices.':'Main study. The instruction requests a reason followed by Yes, No or Unknown.';
+ el('strict').textContent='Under that check, the small model alone passes '+data.groups.all[p?'s':'S'].strict+' requests and the CPU version passes '+data.groups.all[p?'a':'A'].strict+'.';
+ el('other').selectedIndex=0;show();
+}
+function show(){
+ const i=2*Number(el('case').value)+side,r=data.records[i];
+ choose('side',side);el('cards').replaceChildren();
+ el('question').textContent=r.q;el('expected').textContent='Expected answer · '+label[r.answer];
+ el('rubric').textContent='Review criterion · '+r.rubric;
+ for(const m of [plain?'a':'A',el('other').value]){
+  const x=r.methods[m],upper=m.toUpperCase(),c=add(el('cards'),'article','');
+  add(c,'div',names[upper],'label');add(c,'small',x.note?'Additional input':'Question only');
+  add(c,'div',x.note||'No work note','box');
+  add(c,'span',x.full?'Full answer':x.decision?'Choice only':x.choice==='?'?'Unclear':'Wrong choice','tag '+(x.full?'good':x.decision?'partial':'bad'));
+  add(c,'p',x.text.trim()||'[empty]','answer');add(c,'div',x.comment,'context note');
+  add(c,'small',(x.stop==='cap'?'Length limit · ':'')+('SAB'.includes(upper)?(x.elapsed/1000).toFixed(2)+' s':'Supplied input'));
+ }
+}
+for(const [j,name] of ['Original instruction','Plain wording'].entries())add(el('mode'),'button',name).onclick=()=>mode(Boolean(j));
+for(const [j,name] of ['Version A','Version B'].entries())add(el('side'),'button',name).onclick=()=>{side=j;show()};
+data.records.forEach((r,i)=>{if(!(i%2))add(el('case'),'option',r.name).value=i/2});
+el('case').onchange=el('other').onchange=show;mode(false);
+</script></body></html>

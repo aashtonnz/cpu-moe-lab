@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [transfer study](research/transfer/README.md) found that a correct opening cannot ensure a sound explanation. Test whether a small writer can reason from verifiable work before committing.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. In the [arithmetic study](research/workpad/README.md) a stronger model substantially outperformed the compact writer. Investigate how much neural computation it needs for each new token.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-94 Test intermediate evidence before commitment. Build a CPU calculation path that supplies quantities, units and a checkable relationship to a lightweight writer. Compare no support, decision alone, correct or corrupted intermediate evidence, and actual extraction on new changed facts, calculations and unsupported requests. Charge all inference and compare with the larger model. Stop if accurate evidence fails to improve full explanations.
+- T-95 Measure when a stronger model first settles on its final next token. Use separate unseen prose, code and reasoning requests, account for scoring and detection costs, and distinguish a hindsight limit from a usable stopping policy. Keep model kernels unchanged. Stop if even ideal opportunities cannot close enough of the speed gap.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-94 [Tested automatic evidence](research/workpad/README.md) on 24 requests and a wording check. Automatic calculations raised full answers from eight to ten in both trials and failed on all four unknown outcomes. Retired this design. 2026-12-28.
 
 - T-93 [Tested a learned decision channel](research/transfer/README.md) on 24 requests. Transfer improved the small model from 10 to 13 acceptable answers but the larger model gave 17. Even the supplied correct decision reached only 16. Stopped one-bit transfer. 2026-12-28.
 

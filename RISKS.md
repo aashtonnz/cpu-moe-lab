@@ -141,6 +141,10 @@ A stronger reader can add cost without improving decisions. Separate whole situa
 
 The [decision study](research/transfer/README.md) found no complete numerical pairs in any live method. When testing intermediate evidence, change one input or unit, compare with a plausible wrong relation and include missing facts. Track incorrect acceptance of supplied evidence separately from arithmetic and writing errors (T-94).
 
+## R-38 An early prediction can look correct only in hindsight
+
+A later layer can reverse a confident prediction. Measuring when the final token first appeared overstates the usable savings if finding it requires repeated scoring or completing the model. Measure reversals, detection overhead, effects on subsequent state and the difference between fixed-prefix and free generation (T-95).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

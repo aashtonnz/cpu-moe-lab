@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
+In the [arithmetic trial](research/workpad/README.md), the small model passed 8 of 24 requests alone, 10 with automatic calculations and 15 with hand-written evidence. The large model passed 21. The automatic system failed all four requests with missing facts. [Inspect the calculations](research/workpad/lab.html).
+
 In the [decision transfer trial](research/transfer/README.md), a large reader passed one yes-or-no decision to a smaller writer. Correct decisions rose from 16 to 20 of 24, but just 13 answers also had sound explanations. Even a perfect starting choice left eight unacceptable explanations. [Compare both versions](research/transfer/lab.html).
 
 In the [parallel prediction trial](research/parallel/README.md), a small model guessed up to three tokens ahead. Checking those guesses preserved all 15 replies but took 42% longer overall. The only run above 100 tokens/s after the first token used answers supplied in advance. [Inspect each guess](research/parallel/lab.html).

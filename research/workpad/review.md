@@ -1,0 +1,7 @@
+# Reading an answer
+
+Several early answers ended by echoing the list of options. During masked review I treated an unselected list as boilerplate. For example, saying a load is within its limit is a clear Yes even if followed by a list of alternatives. An unselected list alone does not answer the question. A genuine conflict between conclusions fails. The review follows meaning, including clear phrases such as insufficient or over the limit. A bare total or two numbers without a comparison need a clear decision elsewhere. General comments about checking a note do not earn credit. The primary review covers the calculation and decision, with supplied notes hidden. It cannot check every claim about the note itself.
+
+Choice is Y, N, U for unknown, or ? for unclear. The reason column records whether the visible explanation supports the correct decision and meets the rubric. Order R means the reply gives a reason before its conclusion or states a comparison after computing the relevant quantity. D means the conclusion comes first. A dash means there is no clear ordering. The scorer enforces the cutoff rule and the decision label in addition to this review.
+
+Report a stricter sensitivity analysis that rejects every answer echoing Yes, No and every answer mentioning a work note. This addresses visible noise and unsupported discussion of notes without changing the primary decision. This additional check was specified during the run after seeing early replies.

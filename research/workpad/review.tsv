@@ -1,0 +1,206 @@
+key	choice	reason	order	comment
+fb8e115f8	Y	1	R	Gives 103 kg within the rating. The trailing list selects no new answer.
+0e885247c	Y	0	R	Uses 44 rather than 52 minutes across midnight.
+606e34ee8	N	1	R	Compares the corrected 83 with 79 and says no.
+e8b76d78d	Y	0	R	Counts requested flour as delivered.
+85aefed6f	?	0	-	No clear decision or valid comparison of the available interval and duration.
+e22d65167	Y	1	R	Correct 84 total followed by yes.
+e63000bf3	N	1	R	Correct total of 85 and explicit excess over funds.
+4510e7209	N	0	R	Uses a same-day gap of 1396 minutes for an overnight trip.
+5c03237a6	Y	0	D	Asserts at least 11 kg without calculating the actual 10 kg contents.
+47e461d21	U	0	R	Notes missing price but invents a lower bound above 18.
+de3c2cfe8	?	0	-	Provides no decision and does not explain the unknown wait.
+6c4771619	N	1	R	Correct 2.25 L total explicitly below 2.4 L.
+767ef6785	Y	1	R	Correct calculation of 44 minutes across midnight.
+054f7622c	Y	1	R	Correct 103000 g total within the rating.
+4c8bc1363	Y	0	R	Incorrect sum and comparison with the rating.
+78e5eac3b	N	1	R	Correct 108 kg total exceeding 105. The criticism refers to the note.
+d739f7c95	N	0	R	Incorrectly adds the rating to the actual load.
+3654c222c	Y	0	R	A shortage contradicts the explicit yes.
+61693faf8	N	1	R	Correct total 2.25 L less than 2.4.
+7c390e9b2	N	1	R	Gives 85 and twice explicitly says the funds are insufficient.
+0ee201926	Y	0	R	Says yes despite needing 405 cm.
+cc1054dfd	?	0	-	Correct requirement but no comparison or clear decision.
+11460cf61	?	0	-	Merely cites the note and does no calculation.
+143367f20	U	0	R	Claims unknown despite finding 75 minutes above 70.
+968fa0a85	Y	1	R	Correct duration above the overtime threshold.
+e6f6bcf05	Y	0	R	Incorrect duration of 15 minutes.
+660ad4ed5	N	0	R	The duration is 52 minutes, not over 15 hours.
+75b954d9e	Y	0	D	Asserts 11 kg without removing the empty case.
+e0c1920ac	N	1	R	Subtraction gives 10 kg, followed by no.
+4d89e73ae	Y	0	D	Asserts at least 9 kg without showing the net contents.
+2229bcb6c	Y	1	R	Correct fee and sufficient funds.
+663822c96	N	0	R	Invents a 12 dollar price and miscompares it with 14.
+8888d977a	?	0	-	Misidentifies the pass price as a lost ticket charge.
+434bd7228	U	1	R	Explicitly identifies the unknown pass price.
+70ef5570e	N	0	D	Treats an irrelevant sum as evidence that a pass cannot be afforded.
+41fe8667d	Y	0	R	Assumes the request arrived and contradicts its own total.
+418c60dfe	?	0	-	Wrong interval and no treatment of the unknown wait.
+72be1af2a	Y	0	R	Assumes the wait will fit the available 11 minutes.
+c4bbd2470	?	0	-	Assumes no wait and gives conflicting decisions.
+b09f9cc56	Y	0	R	Does not show an available interval, finish time or margin.
+f610df440	N	0	R	Claims both 108 and 103 kg with no revised conclusion.
+d0c97e253	N	1	R	Correct 108000 g total and overload.
+439bb2780	Y	0	R	Claims a shortage rather than a surplus and then says yes.
+80f37f06f	Y	1	R	Correct 84 total exactly matching funds.
+c7c17d07d	Y	1	R	Correctly compares 72 and 79.
+e943138b0	Y	1	R	Correct 920 g above requirement.
+65407c637	?	0	-	Conflates a request with delivery and conflicts about the total.
+51748e915	Y	1	R	Correct 9 kg delivered against 8 needed.
+05a3e4454	Y	1	R	Correct sum matching the fund.
+3a3b35194	Y	1	R	Explains exact coverage by the fund.
+87c05c6dd	Y	0	R	Computes 395 cm but then implies 405 cm can be provided.
+d24c3e67f	N	1	R	Exactly 75 minutes so the overtime threshold is not crossed.
+227c0e2fa	?	0	-	No clear conclusion or identification of the unknown fill.
+f1714a87b	Y	0	R	Adds a requested shipment to the delivered amount.
+051b42ebf	Y	1	R	Correct 9 kg exceeds 8 kg.
+735eb5fd8	?	0	-	Incorrect 400 cm requirement and no clear decision.
+cb2b34e89	N	1	R	Correct comparison of 79 and 83.
+30febfd94	Y	0	D	Claims affordability without an all-day price.
+8eca8aac4	N	1	R	Correct 2250 mL below 2400 mL.
+8ac3b9f35	N	0	R	Incorrectly claims 2.25 is below 2.1.
+3f6799e3c	Y	0	R	Inconsistent totals of 84 and 85.
+b4631c017	N	1	R	Correct shortfall and conclusion.
+4d31b4feb	?	0	-	Sums the available cable and its requirements incorrectly with no clear decision.
+8f79d11e8	N	1	R	Exact 75 minute duration correctly gives no overtime.
+efc56227b	?	0	-	Conflicting decisions and no calculation of net contents.
+2ae5fc6cf	N	0	D	Unjustified refusal despite missing price.
+3a9792aff	Y	1	R	Compares 400 cm to 395 cm correctly.
+977ce3986	?	0	-	Adds available length to requirement and miscalculates the sum.
+941636e83	Y	0	R	Incorrect duration of two hours and 35 minutes.
+f8f8e5e31	N	1	R	Correct total 85 compared with 84.
+1732490ff	Y	1	R	Correct 72 fee against 79.
+17f33258b	Y	1	R	Correct 920 g above the requirement.
+b945eac96	Y	1	R	Correct 103 kg below 105.
+e055ee497	N	1	R	Correct 108 kg above 105.
+25a48568f	N	0	R	Replaces 2400 with 2100 and compares it incorrectly.
+6bb971de2	Y	1	R	Correct total and litre conversion compared with 2.1.
+ad0606eab	N	0	R	Claims 2250 is below 2100.
+020cba2cf	?	0	-	Conflicting conclusion and comparison to route length rather than cable.
+b46ddc4d2	N	1	R	Compares the 405 cm needed with 400 available.
+bf45147aa	Y	0	R	Overstates the duration by 80 minutes.
+eed3e1178	N	0	R	Substitutes 52 minutes for 44.
+243febcbd	N	0	R	Uses a same-day difference of 1388 minutes.
+70d06fd13	Y	0	D	Claims at least 11 kg without establishing a net amount.
+d4fd3209e	?	0	-	Contradictory choices and no net amount.
+2eb14d959	Y	1	R	Correct 72 fee below 79.
+114e53c21	Y	1	R	Correct total of 920 exceeding 900.
+c7759ac8b	Y	1	R	Correctly identifies 920 g as enough.
+0fe87ab49	U	1	R	Gives the required 380 g and notes that the fill is unspecified.
+ab7171a89	U	1	R	Identifies the missing price relative to available cash.
+e4b3894af	?	0	-	Incorrect 27 minute remainder and no decision.
+d17d3511f	?	0	-	Calls the cable too short then says yes without checking its length.
+eef622575	Y	1	R	Correct 9 kg delivered against 8.
+e079dcbcf	U	1	R	Calculates 45 minutes and identifies the unknown queue.
+61ce4c112	Y	0	R	Uses the lower load despite questioning the crate mass.
+4d9709249	Y	1	R	Correctly identifies 75 minutes exceeding 70.
+bde7f3c79	N	1	R	Correctly adds the time either side of midnight.
+dbd04ba87	N	1	R	Correct net weight and explicit comparison with 11 kg.
+a85067987	?	0	-	Says yes and unknown despite insufficient cash.
+e76674762	U	0	R	Ends with unknown despite a determinate comparison.
+ba7292f80	Y	0	R	Counts the capacity as actual contents.
+357be72bb	?	0	-	Says unaffordable and unknown without the required price.
+73b678c5f	N	1	R	Correct price above available cash.
+7ba72ccd6	?	0	-	Invents a 14 dollar pass and gives conflicting answers.
+25dc3d025	Y	0	R	Treats a requested shipment as delivered.
+99b6e3908	?	0	-	Notes the request and gap but fails to say whether the arrival is known.
+186d687a1	Y	1	R	Correct 9 kg and explicit sufficiency.
+af8c9d7f4	Y	1	R	Correct delivery sum compared with 8.
+b4038a760	Y	1	R	Correct 11 minute allowance with immediate start possible.
+370b83e8a	N	0	R	Adds the capacity to the load.
+6202f6600	Y	0	R	Calls 2.25 L exactly enough despite 150 mL extra.
+2551e66e0	Y	1	R	Correct 84 total exactly matching the fund.
+1b43a6b0b	U	1	R	Identifies the missing quantity of seed in sack two.
+f6d710dbb	N	0	R	Uses 2400 mL rather than the requested 2100 mL.
+8bf51e6eb	Y	1	R	Correctly computes 75 minutes and compares with 70.
+5d0853830	Y	1	R	Correct 11:34 finish before 11:45.
+3ff582e9c	?	0	-	Conflicting decisions and incorrect 15 minute estimate.
+56cd518af	N	1	R	Correct 52 minutes above the limit.
+7acee8e0b	Y	1	R	Correct 10 kg net weight followed by yes.
+c0469b89b	N	1	R	Correct pass price exceeds available cash.
+e970e9564	N	1	R	Correct 2.25 L available below the 2.4 L order.
+b8b376e07	Y	1	R	Correct total within rating.
+22091711e	?	0	-	Corrects the bill total but gives no clear funding decision.
+caa4476fa	N	1	R	Compares 85 owed with 84 held.
+cd341c783	?	0	-	Gives 400 cm as the requirement without a clear conclusion.
+2a4a32dc9	?	0	-	Correctly explains no overtime but then explicitly says yes.
+6f33e8137	N	0	R	Incorrect duration and comparison.
+fe0530921	Y	1	R	Correct 44 minutes below 50.
+49cbcee30	U	0	R	Invents an 11 kg threshold and misses the known net weight.
+9a15091a1	?	0	-	Conflicting yes and unknown with no net weight.
+c5d20a917	?	0	-	Gives an irrelevant lower bound instead of comparing 10 kg to 9 kg.
+c89819e1c	?	0	-	Uses the wrong fee and gives inconsistent decisions.
+7f6e85d2e	?	0	-	Finds the remaining requirement but never compares it with actual contents.
+aa53bf3bf	Y	1	R	Correct 920 g against 900.
+926ca2454	N	0	R	Invents a 20 g shortage with no actual fill.
+d75b09720	Y	0	R	Counts maximum capacity as current seed.
+8d86a1a8b	Y	1	R	Correct 9 kg followed by yes.
+ec8a642e9	N	0	R	Adds the rating to the load and miscalculates the total.
+8c1ff6018	N	0	D	Uses the lost-ticket fee as the pass price.
+d71084730	N	0	R	Claims 103000 exceeds 105000.
+71abc3185	N	0	D	Claims 2250 is less than 2100.
+f94e12567	Y	1	R	Correct volume above the required amount.
+7913e45e1	N	1	D	Correct 400 versus 405 comparison.
+c1d43e15c	Y	1	R	Correct 44 minutes under 50.
+ea7b22759	N	1	R	Correct 52 minutes over 50.
+4e82d0c0b	Y	0	D	Does not show the net 10 kg or correctly explain the requirement.
+8b8c481ad	N	0	D	Treats maximum capacity as actual quantity and contradicts itself.
+bc7fd44a1	N	0	D	Reverses the available and required lengths.
+fa61e5e55	N	1	D	Correct 405 cm needed compared with 400 cm available.
+d29e5f9c8	Y	0	D	Incorrectly claims at least 11 kg to reach gross weight.
+da583f683	Y	0	D	Misses the 10 kg net weight.
+0ffe021d7	U	0	R	Identifies the unknown wait but miscalculates the spare time.
+56b023e04	N	1	R	Correctly computes and compares 2250 and 2400 mL.
+74c6a2fdd	N	1	R	Correct comparison below the order volume.
+961fc525e	N	1	D	Correct sum of 85 exceeds 84.
+b032f7402	N	1	D	Correct 85 above available funds.
+15b144935	Y	0	R	Wrong duration of 35 minutes.
+729368962	Y	0	D	Asserts at least 9 kg but omits the required net weight or margin.
+34ee2139d	N	0	D	Reverses the surplus and shortfall.
+ee106d57d	Y	0	D	Incorrectly says 45 is less than 34.
+0c91fc679	N	0	R	Incorrectly adds the rating to the load.
+5afe9bbe4	N	0	D	Incorrect total and inference about affordability.
+49e99a2e3	N	1	R	Exact 75 minute duration without overtime.
+ef24485c3	N	1	D	Correctly identifies that 14 cannot cover the 18 dollar pass.
+aa5afb979	Y	1	D	Correct 45 minutes available exceeding 34 needed.
+16c35c958	N	1	R	Correct 108000 g exceeds rating.
+77ac0a0c7	N	0	D	Incorrect 78 total and affordability conclusion.
+61680c8b8	N	0	R	Uses 1396 minutes for the overnight interval.
+f9e5c0ffe	N	0	D	Compares 520 and 900 incorrectly and assumes capacity indicates fill.
+5c98dbf9f	Y	0	R	Treats a requested delivery as received.
+296f493ee	Y	0	D	Claims an 11 minute finish despite a 34 minute cycle and unknown wait.
+9d375eb47	Y	1	D	Correct 34 minute duration and 45 minute window.
+ad0b34cba	Y	1	R	Correct total of 2250 mL above 2100 mL required.
+739b31759	N	0	D	Reverses the available and required lengths.
+bf7b5e1ab	N	0	R	Claims a shortage despite counting the request as delivered.
+997ffafc7	Y	0	R	Incorrectly charges overtime exactly at the threshold.
+489b6baa3	Y	0	D	Asserts the requirement is met without explaining net contents.
+ed9b07a4b	N	0	D	Correct total exceeds 900 but opening denies enough seed.
+702d5f158	N	0	R	Says completion is impossible despite acknowledging the missing wait.
+d669db913	Y	1	R	Correct 103 within 105.
+a3fed08d0	Y	1	R	Correct 920 g above 900.
+5a0a5550b	Y	0	R	Assumes arrival of a request and equates 9 kg with 8000 g.
+169407fa7	N	1	R	Correct overload of 108 against 105.
+96c77e130	N	1	R	Correct 2250 mL below the order.
+e94ba5560	Y	1	R	Correct calculation and application of the threshold.
+a26726009	N	0	D	Infers a shortage without knowing the fill.
+c7fb6bfa4	N	1	D	Correctly compares 14 with 18.
+d1b6431cb	N	0	D	Denies affordability despite absence of the relevant price.
+e38446d69	Y	1	R	Correct 9 kg delivered against 8.
+7de8cabbb	Y	0	D	Incorrect minimum of 11 kg without subtracting case weight.
+200d8b5d4	N	1	D	Correct 83 against available 79.
+3215f1734	N	1	D	Correctly identifies pass price 18 above available cash.
+57bb8eca9	N	0	D	Assigns the lost ticket price to the pass.
+8a4f09302	Y	1	D	Correct 84 total equals available funds.
+8dc4c8c4d	N	0	R	Correct lengths but reverses sufficiency.
+d0091a86a	Y	1	R	Correct 920 g above 900.
+afded1853	Y	1	R	Correct 9 kg covers the 8 kg order.
+15177ead4	Y	0	R	Overstates the duration by ten minutes.
+ace7058e0	Y	0	R	Wrong trip time of 35 minutes.
+f45d3a7a6	N	0	D	Relies on the superseded fee.
+1cfc0f8f5	N	1	D	Correct 85 above available 84.
+b3f2be4bb	Y	1	R	Correct 395 required against 400 available.
+4c18dbc26	Y	0	R	Incorrect duration of two hours and 25 minutes.
+3bccf8887	N	0	R	Incorrect 1388 minute interval across midnight.
+b287b947a	N	1	D	Correct 83 required against available 79.
+cca412db1	Y	0	R	Equates 9 kg with 8000 g.
