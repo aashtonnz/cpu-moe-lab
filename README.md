@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
+In the [block generation trial](research/blocks/README.md), filling every blank at once saved 12% of elapsed time but gave no usable replies. The more cautious setting took over six times as long as ordinary generation. [Replay all four methods](research/blocks/lab.html).
+
 In the [recurrent model trial](research/recurrent/README.md), RWKV kept 93% of its writing speed after reading 20 extra notes. It passed 3 of 12 short requests and none of the longer versions. [Compare all three models](research/recurrent/lab.html).
 
 In the [depth study](research/depth/README.md), Qwen3-4B usually first chose its final token at layer 30 of 36 or nearby. Even a free perfect stopping rule projected only 14.68 tokens/s on the cloud CPU. A 24-layer copy diverged on every request. [Inspect each prediction](research/depth/lab.html).

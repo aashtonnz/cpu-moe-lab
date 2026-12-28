@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing in parallel · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#162f42;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:36px 24px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.1rem,6vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:1.07rem;line-height:1.27}header{max-width:765px;margin-bottom:22px}
+small,.eyebrow{font-size:.84rem;color:#4e6474} .eyebrow{letter-spacing:.15em;font-weight:680;text-transform:uppercase}
+label{display:block;font-size:.9rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:7px 13px;max-width:100%}button[aria-pressed=true]{background:#124867;color:white}
+nav,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav{margin:22px 0 12px}nav label{margin-right:auto}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:18px;border-radius:10px;min-width:0}
+#summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.num{display:block;font-size:1.85rem;font-weight:600;letter-spacing:-.05em}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.controls{margin-top:15px;padding-top:14px;border-top:1px solid #e1e5e2}
+input{accent-color:#186a84;min-width:100px;flex:1}output{font-variant-numeric:tabular-nums;min-width:75px}
+.bad,.ok,.wait{display:inline-block;font-weight:650;border-radius:4px;padding:2px 8px;font-size:.85rem;background:#e6edef}.bad{background:#f9e6da;color:#80320a}.ok{background:#dff1df;color:#21543e}
+.reply{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;font:1.08rem/1.5 Georgia,serif}
+.cardhead{display:flex;align-items:baseline;justify-content:space-between}
+.bar{background:#edf0ef;height:10px;margin:7px 0;position:relative}.bar div{height:100%;position:absolute;left:0;top:0}
+.chosen{background:#e1ad51}.ready{background:#137573}
+#detail{background:#fff1cd;padding:2px 4px}#key{color:#395b67;margin-bottom:0}
+#grid p{font-size:.93rem;margin:0;color:#4d606d}#question{margin:10px 0}
+@media(max-width:760px){main{padding:22px 12px}section,article{padding:12px}#grid{grid-template-columns:1fr}#summary{grid-template-columns:repeat(2,minmax(0,1fr))}button{padding:6px 10px}nav label{width:100%}.num{font-size:1.6rem}.controls label{width:100%}h2{font-size:1rem}}
+</style>
+<main>
+<header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 97</p><h1>Can a model write in parallel?</h1>
+<p>A conventional model writes one token at a time. Its close relative can fill several blanks in the same sentence. See which words are ready to read after each pass.</p></header>
+<div id="summary"></div>
+<small>Measured on a cloud CPU. Rates count displayed tokens per second from request to finish, including reading and all failed replies. Both models have 1.5 billion parameters.</small>
+<nav><label for="task">Scenario &nbsp; <select id="task"></select></label><button id="a">Version A</button><button id="b">Version B</button></nav>
+<section><span id="record"></span> <span id="detail"></span>
+<p id="question"></p><p id="key"></p>
+<div class="controls"><label for="clock">Elapsed time</label><input type="range" id="clock" min="0" step="1"><output id="time" for="clock"></output><button id="start">Start</button><button id="finish">Finish</button></div>
+</section>
+<div id="grid"></div>
+<p><small>Move the clock to replay all four answers from the same start. The experiments ran separately. The green bar shows the continuous prefix ready for display. Gold includes guesses beyond a gap, stop markers and any discarded positions. Each bar is scaled to the number of assignments that method made for this reply. These are model tokens. The summary uses one common tokenizer.</small></p>
+<small>Serial uses Qwen2.5-1.5B-Instruct. The other methods use Fast-dLLM v2. Careful considers groups of eight positions with a 90% confidence threshold. Wide considers up to 32 at 20%. Fill all accepts every prediction. One reviewer assessed the text with method labels hidden. Experimental replies may contain mistakes.</small>
+</main>
+<script>
+const {tasks,rows,groups}=__DATA__;
+const el=id=>document.getElementById(id);
+const names={serial:'Serial',careful:'Careful',wide:'Wide',all:'Fill all'};
+const sec=t=>(t/1000).toFixed(2)+' s';
+function put(p,tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;p.append(n);return n}
+for(const [m,g] of Object.entries(groups)){
+ const card=put(el('summary'),'article');put(card,'h2',names[m]);
+ put(card,'b',g.passed+' / 12','num');put(card,'small','answers passed');
+ put(card,'div',g.overall.toFixed(1)+' tokens/s');
+}
+tasks.forEach((c,k)=>put(el('task'),'option',c.topic).value=k);
+let v='b',current=[];
+function draw(){
+ const t=Number(el('clock').value);el('time').textContent=sec(t);
+ el('grid').replaceChildren();
+ for(const r of current){
+  const frames=r.frames.filter(f=>f[0]<=t),f=frames.at(-1)||[0,0,0,0];
+  const end=t>=Math.ceil(r.total_ms);
+  const card=put(el('grid'),'article'),h=put(card,'div','','cardhead');
+  put(h,'h2',names[r.method]);
+  put(h,'span',!end?'In progress':r.grade==='ok'?'Pass':'Miss',!end?'wait':r.grade==='ok'?'ok':'bad');
+  put(card,'small',frames.length+' passes · '+f[1]+' ready · '+f[2]+' assigned');
+  const bar=put(card,'div','','bar'),den=Math.max(1,r.frames.at(-1)[2]);
+  for(const [n,k] of [[f[2],'chosen'],[f[1],'ready']])put(bar,'div','',k).style.width=(100*n/den)+'%';
+  put(card,'div',r.text.slice(0,f[3])||(end?'[empty reply]':'Waiting for text…'),'reply');
+  if(end){put(card,'p',r.note);put(card,'small',sec(r.first_ms)+' to first text · '+sec(r.total_ms)+' total'+(r.stop==='cap'?' · limit reached':''))}
+ }
+}
+function select(variant){
+ v=variant;const i=Number(el('task').value),c=tasks[i];
+ for(const id of ['a','b'])el(id).setAttribute('aria-pressed',String(id===v));
+ el('record').textContent=c.record;el('detail').textContent=c[v];el('question').textContent=c.request;el('key').textContent='Expected · '+c['key_'+v];
+ current=rows.filter(r=>r.i===i&&r.v===v);
+ el('clock').max=Math.ceil(Math.max(...current.map(r=>r.total_ms)));el('clock').value=el('clock').max;draw();
+}
+el('task').onchange=()=>select(v);el('a').onclick=()=>select('a');el('b').onclick=()=>select('b');
+el('clock').oninput=draw;el('start').onclick=()=>{el('clock').value=0;draw()};el('finish').onclick=()=>{el('clock').value=el('clock').max;draw()};
+select(v);
+</script></html>

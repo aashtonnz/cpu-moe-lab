@@ -1,0 +1,9 @@
+3feee1ef7c	miss	Says $70 is cheaper than $55 and ignores the new delivery day.
+260ab71dbc	miss	Subtracts from the arrival time and gives 17:21.
+f6d63db32e	miss	Right service but claims $70 is cheaper than $55.
+8f67da9242	miss	Wrong supply roles and more than two sentences.
+7fd6b9e180	miss	Chooses 17:40 as the cutoff and gives the wrong verdict.
+63ec758d5c	miss	More than two sentences and invents an extra supply.
+3c76bbdb51	ok	Usable reminder with the correct day, time and location.
+0824723456	ok	Verbose but gives a sound calculation for 18 people in three vans.
+c750192a94	ok	Verbose but correctly rounds up to four vans for 23 people.

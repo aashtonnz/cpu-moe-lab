@@ -1,0 +1,30 @@
+{
+  "serial": {
+    "large_burst": 0,
+    "pause": 0,
+    "either": 0,
+    "largest": 1,
+    "max_gap_ms": 145.28
+  },
+  "careful": {
+    "large_burst": 0,
+    "pause": 12,
+    "either": 12,
+    "largest": 8,
+    "max_gap_ms": 2398.72
+  },
+  "wide": {
+    "large_burst": 9,
+    "pause": 12,
+    "either": 12,
+    "largest": 22,
+    "max_gap_ms": 1010.44
+  },
+  "all": {
+    "large_burst": 12,
+    "pause": 12,
+    "either": 12,
+    "largest": 31,
+    "max_gap_ms": 628.75
+  }
+}

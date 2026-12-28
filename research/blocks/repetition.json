@@ -1,0 +1,22 @@
+{
+  "serial": {
+    "early": 0,
+    "any_run": 0,
+    "max_run": 1
+  },
+  "careful": {
+    "early": 0,
+    "any_run": 0,
+    "max_run": 1
+  },
+  "wide": {
+    "early": 2,
+    "any_run": 3,
+    "max_run": 6
+  },
+  "all": {
+    "early": 12,
+    "any_run": 12,
+    "max_run": 44
+  }
+}

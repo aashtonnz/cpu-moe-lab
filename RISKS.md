@@ -153,6 +153,10 @@ A fixed state may preserve the old answer after a correction or forget the origi
 
 A model filling blanks together can make mutually inconsistent choices. Counting all guesses as output inflates speed. Record each pass, how many positions it finalises, the first stable text and how often changes to the prompt produce the right new explanation (T-97).
 
+## R-41 A supplied plan can hide the cost and errors of reasoning
+
+Keep the plan structured, with no ready-made prose. Test changed and missing details, and grade original writing, fidelity and repetitions together. Label supplied plans as privileged and time the complete system separately when it must infer the plan (T-98).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

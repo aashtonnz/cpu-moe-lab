@@ -1,0 +1,48 @@
+3c76bbdb51	miss	Correct studio and time. Ends with an empty contact heading.
+497f137005	miss	Repeats rehearsal without the requested facts.
+66a639c477	ok	Slightly awkward greeting but a usable reminder with all three facts.
+7e752285c1	miss	Garbled location and unfinished message.
+41bc309d40	miss	Includes the corrected location but the prose is broken and unfinished.
+437ed0b833	miss	Includes the new location and time, then stops mid-sentence.
+4b0fe38ee3	ok	Complete brief reminder with the new studio, day and time.
+6581e32848	miss	Repetition displaces the reminder.
+2c307ec12a	miss	Correct requirements but attributes provision of the records to the shop. Mira supplied them.
+401d329f75	miss	Correct decision and reason in two sentences. The request specifies one.
+8c52afb5a2	miss	An affirmative opening is followed by broken, repetitive prose.
+c6502a7f4f	miss	Repetition makes the reason unreadable.
+5cbdd0800f	miss	Correctly identifies the wrong receipt but adds a confusing second sentence.
+658fa2714c	miss	Repetition obscures the answer.
+99c4af5a18	miss	The mismatch is hinted at but the answer is garbled.
+d6ff305139	miss	Right conclusion, but invents a frame-number mismatch and gives two sentences.
+02a6bd6c67	miss	Repeats words and never gives the van count.
+5d31699b8c	miss	Repetition with no answer.
+b6f6b40c1d	miss	Restates the question without reaching the answer.
+c750192a94	miss	Starts the calculation but omits the result.
+00f3ce4ce5	miss	Ends before either count is given.
+0824723456	miss	Stops at the subtraction sign and expression without giving either result.
+08f95c2502	miss	Corrupts the numbers and gives no result.
+b9838e352b	miss	Repetition with no count.
+29da00f81b	miss	Repeats the rule without giving the deadline or decision.
+7fd6b9e180	miss	Mentions 17:30 but confuses the gate with the destination and omits the verdict.
+9df5269cfb	miss	Broken time calculation and no clear answer.
+aa313d03d8	miss	Repetitive numbers and no clear decision.
+07da85a492	miss	Repeats words and digits.
+260ab71dbc	miss	Confuses the gate and bus stop and never gives a decision.
+313b1bbdc1	miss	Gives the correct decision and cutoff, then stops mid-sentence.
+c816c45033	miss	Contains a false calculation involving 100 minutes.
+63ec758d5c	miss	Has the correct supply roles but adds details, exceeds two sentences and cuts off.
+721bf99e65	miss	Repetitions replace the invitation.
+963c5aba50	miss	Claims towels are provided and asks visitors to bring additional supplies.
+fcd9925ac7	miss	Mangles the supply list and fails to say clearly what to bring.
+2aabd7f1b2	miss	Repeated words and punctuation without a usable invitation.
+3326a819ee	miss	Tells visitors to bring both items and says both are provided.
+434b1e537a	miss	Includes the new supply roles in garbled prose with invented details.
+8f67da9242	miss	Reverts to the original supply arrangement and then contradicts it.
+60801b5f3a	miss	Garbled email gives the wrong price and no clear comparison.
+675a8676db	miss	No usable recommendation.
+8ac0bd28b4	miss	Recommends Kite but stops before giving the comparison.
+f6d63db32e	miss	Recommends Kite without explaining why the cheaper service misses the deadline.
+2da1f4c29b	miss	Recommends the costlier service with broken reasoning.
+3feee1ef7c	miss	Recommends Kite despite the change in Dune delivery.
+95325fd4d8	miss	Falsely calls Kite the cheapest timely option.
+d739f5023b	miss	No intelligible recommendation.

@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [recurrent model](research/recurrent/README.md) preserved speed better than accuracy. Test whether a pretrained model can fill several positions of an answer in one pass.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [block generation trial](research/blocks/README.md) found that aggressive parallel filling broke sentence coherence. Test how much model capacity is needed to turn a sound plan into faithful prose.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-97 Test a pretrained block diffusion model that can write several tokens together. Validate the decoding procedure on a separate example. Compare conservative and aggressive filling against a serial model on fresh changed facts, reasoning and writing. Account for all repeated work, delayed output and answer quality. Stop if even an optimistic pass budget cannot approach the target on this CPU.
+- T-98 Test a CPU architecture with a small, fast writer and a separate planner. First compare tiny pretrained writers with and without supplied, structured plans on new long-form requests with changed facts. Measure useful sustained speed, first text, faithfulness, repetition and length compliance. Treat supplied plans as a diagnostic only. Compare with a larger model and charge for producing the plan in any live system. Stop if even correct plans cannot produce useful fast writing.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-97 [Ran a pretrained block model](research/blocks/README.md) against its serial parent. Filling every position saved 12% of elapsed time and failed all 12 requests. Careful filling committed just 1.20 positions per pass. A longer baseline recovered three answers. Stopped the tested design. 2026-12-28.
 
 - T-96 [Tested RWKV7-G1](research/recurrent/README.md) on 12 short requests and the same requests after 20 unrelated notes. Writing fell from 47.99 to 44.64 tokens/s. Acceptable answers fell from three to zero. Stopped the tested setup. 2026-12-28.
 
