@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [guided writer](research/guidance/README.md) learned to repeat practice material. Test whether one pretrained model can write multiple parts of one answer together, while preserving meaning and delivery order.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. [Concurrent paragraphs](research/sections/README.md) saved computation but delivered text in bursts and failed the writing checks. Study the work needed for one ordered prediction in a pretrained model.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-107 Test independent sections of a single answer written together in a batch on CPU. Compare ordinary generation, serial sections and concurrent sections with the same instructions. Use unfamiliar scenarios with shared constraints and changes that affect several sections. Include all planning and context handling. Record time to first usable text, agreement between sections, repetition, stalls and the full delivery trace in reading order. Reject gains that depend on counting hidden text, unrelated requests or supplied plans.
+- T-108 Test whether a pretrained CPU model can use a small fraction of its feed-forward channels for each token. Measure the best selection with hindsight and compare it with selections using only the prompt or earlier tokens on unfamiliar requests. Include unavoidable weights, selection costs and real output changes. Separate projected traffic from measured rates. Stop before optimized implementation if the opportunity is too small or quality collapses.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-107 [Wrote four paragraphs in one CPU batch](research/sections/README.md). Concurrent writing took 36.65 s versus 61.62 s in sequence. All six responses were incomplete. Fixed-history replay saved 37.4% of inference time and reproduced all ten first divergences. Retire independent sections. 2026-12-28.
 
 - T-106 [Trained a recurrent writer](research/guidance/README.md) guided by Qwen every 16 tokens. It passed 0/8 at a median 136.5 tokens/s after first text and 66.3 pooled including the wait. It matched 37/2,968 late predictions with or without the state when using its own preceding text. Retire this design. 2026-12-28.
 

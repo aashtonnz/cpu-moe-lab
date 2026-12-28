@@ -1,0 +1,3 @@
+# Can the model compute enough positions per second?
+
+Use an unrelated instruction, sharing the request prefix between branches. Require a change to the third colour to leave all other branches unchanged. Use a fixed-length diagnostic, suppressing stop decisions for 33 positions. Measure from delivery of round one through round 33 at widths 1, 2, 4, 8 and 16. Record three passes in shuffled order. Count the median rate in native tokens per second across all branches before ordering. This is a computational diagnostic only. Test four paragraphs in the live experiment regardless of the outcome. Do not select an answer or grading threshold from the calibration results.

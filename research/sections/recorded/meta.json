@@ -1,0 +1,14 @@
+{
+  "base": "215d17ec3da584b6066e9592af16f77b330d1b7b",
+  "lock": "9da7072603081d0097478749c03c88cebd6952d136a0ee1f591281b7b93d850f",
+  "binary": "bd50afba0e85cb6f3474c06a799c9bddc2aa5d809f50ecaf9e4f58c23f3eca3a",
+  "small": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "large": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "threads": 4,
+  "accelerator": null,
+  "verify_load_ns": 8034990481,
+  "warm_ns": 14025681628,
+  "trace": "81d510f7f9c2b9e0db6e34f670f4a000b4c851960908b1a4af5e51dd66ce5943"
+}

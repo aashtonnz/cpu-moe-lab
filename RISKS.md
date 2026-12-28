@@ -209,6 +209,12 @@ The [guided writer](research/guidance/README.md) matched 80.9% of late training 
 
 A CPU batch can finish a later section before the opening paragraph. Hidden words, conflicting recommendations and repeated introductions can inflate the apparent speed. Count only visible deliveries in reading order, including every delay, and grade the assembled answer. Compare direct writing, serial sections and simultaneous sections from a single request (T-107).
 
+In [Trial 107](research/sections/README.md), 1,114 of 1,600 generated tokens waited for an earlier section. The longest wait was 4.83 seconds. The same preceding text produced different choices at ten positions under the two schedules. Verify text alongside timing.
+
+## R-51 Important channels may be expensive to identify
+
+Choosing the largest activations after computing them can overstate how much work is avoidable. Compare with selections available before the next prediction and include selection, indexing, unavoidable matrix reads and poor cache locality. Track decision errors over a full reply. A reduction in estimated bytes does not establish actual speed (T-108).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

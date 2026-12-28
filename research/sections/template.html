@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing four paragraphs at once · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#132e37;font:16px/1.52 system-ui,sans-serif}main{max-width:1110px;padding:36px 24px;margin:auto}
+h1,h2,p{margin:0 0 12px}h1{font:normal clamp(36px,5.6vw,60px)/1.12 Georgia;letter-spacing:-.03em;margin-top:14px}h2{font-size:21px}
+header>b{color:#3e676b;letter-spacing:2px;font-size:13px}header p{max-width:840px;font-size:18px;margin-bottom:22px}
+section{background:#fff;padding:22px;border:1px solid #d3dad7;border-radius:12px;margin-bottom:18px}
+.grid,.options{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-bottom:12px}.options{grid-template-columns:1fr 1fr}
+label,small,.note{font-size:14px;color:#455e66}label{font-weight:600;min-width:0}
+select,button{font:inherit;color:inherit;border:1px solid #9fb3b4;background:white;padding:9px 10px;border-radius:6px;cursor:pointer}select{display:block;margin-top:5px;width:100%;font-size:16px}
+.grid div{background:#edf4f2;border-radius:7px;padding:10px 14px}.grid div:last-child{background:#fff1dd}.grid b{font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.flex{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.controls{display:flex;align-items:center;gap:12px;margin:12px 0}
+button{background:#133f47;color:white;min-width:86px}input{accent-color:#07685a;flex:1;min-width:0}
+#time{font-variant-numeric:tabular-nums;font-size:14px}
+canvas{width:100%;height:205px;display:block}.key{height:12px;width:12px;display:inline-block;margin-right:5px}
+#answer{border-left:3px solid #14776f;white-space:pre-wrap;font:18px/1.48 Georgia;min-height:85px;overflow-wrap:anywhere;background:#f6f9f8;padding:14px;margin:12px 0}
+#grade{font-weight:600;padding:6px 0}summary{cursor:pointer;font-weight:600;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:0 0 12px;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}th{font-size:13px;color:#465e65}td,th{padding:9px 4px;border-bottom:1px solid #dfe6e5}td:first-child,th:first-child{text-align:left}
+#cal div{display:grid;grid-template-columns:75px 1fr 56px;gap:12px;align-items:center;font-size:14px;margin:5px 0}#cal span{background:#e0ebe9}#cal i{display:block;background:#206a66;height:17px}
+@media(max-width:670px){main{padding:18px 9px}section{padding:14px}.options{grid-template-columns:1fr;gap:8px}.grid{gap:5px}.grid div{padding:6px}.grid b{font-size:22px}small,.note{font-size:13px}td,th{font-size:12px;padding:6px 2px}select{font-size:14px}.controls{flex-wrap:wrap;gap:6px}#time{font-size:12px}button{min-width:63px;padding:8px;font-size:14px}#answer{font-size:17px}.flex{gap:8px}}
+</style>
+<main><header><b>CPU MOE LAB &nbsp; / &nbsp; TRIAL 107</b>
+<h1>Writing four paragraphs at once</h1>
+<p>One CPU can work on several parts of a message together. How much of that work can a reader see while the first paragraph is still being written?</p></header>
+<section><h2>Follow one reply</h2><div class="options"><label>Request<select id="task"></select></label><label>Writing method<select id="method"></select></label></div>
+<p id="edit"></p><details><summary>Full brief and expected answer</summary><p id="brief"></p><p id="expected"></p></details>
+<div class="grid"><div><small>Generated</small><b id="made"></b></div><div><small>Released</small><b id="sent"></b></div><div><small>Waiting</small><b id="waiting"></b></div></div>
+<div class="flex"><small><i class="key" style="background:#b96620"></i>Generated</small><small><i class="key" style="background:#0c7067"></i>Released in order</small><small>Model tokens · elapsed seconds</small></div>
+<canvas id="plot" role="img" aria-label="Total generated and released model tokens by elapsed time"></canvas>
+<div class="controls"><button id="play">Replay</button><input id="slider" type="range" min="0" max="10000" value="10000" aria-label="Time through response"><span id="time"></span></div>
+<p class="note" id="lag"></p><div id="answer"></div>
+<div id="grade"></div><p id="why"></p><small id="criteria"></small>
+</section>
+<section><h2>Measured across six requests</h2>
+<table><thead><tr><th>Method</th><th>Pass</th><th>Total<br>s</th><th>Stream<br>tok/s</th><th>Whole<br>tok/s</th><th>Smooth</th></tr></thead><tbody id="table"></tbody></table>
+<p id="matches"></p>
+<small>Stream is the median rate after first text. Whole divides all reference tokens by total seconds, including the wait. Both include mistakes. Smooth requires multiple deliveries, at most eight reference tokens at once and no gap over 250 ms after first text.</small>
+</section>
+<section><h2>How much work can the CPU share?</h2><p>In a separate fixed-length test, the small model generated the following model tokens per second across all branches together.</p><div id="cal"></div>
+<small>Median of three runs after the first round. This counts unfinished text, excludes the initial wait and does not test correctness.</small></section>
+<small>AMD EPYC 9V74 cloud VM · Four CPU threads · No GPU · One live run per request and method. One AI designed and graded these tasks with method names hidden. This screen cannot establish laptop performance.</small></main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v;
+const names={batch:'Together',serial:'In sequence',direct:'Direct 0.6B',large:'Direct 4B'};
+const add=(p,t,v)=>{let a=document.createElement(t);a.textContent=v;p.append(a);return a};
+const seconds=n=>(n/1000).toFixed(2),rate=n=>n.toFixed(1);
+let row,frame=0;
+function plot(t){
+ const canvas=el('plot'),w=canvas.clientWidth,h=canvas.clientHeight,scale=window.devicePixelRatio||1;
+ canvas.width=w*scale;canvas.height=h*scale;
+ const c=canvas.getContext('2d');c.scale(scale,scale);c.font='12px system-ui';
+ const ceil=Math.max(10,Math.ceil(row.native/20)*20),x=ms=>36+(w-65)*ms/row.end_ms,y=n=>h-27-(h-43)*n/ceil;
+ c.fillStyle='#47636b';c.strokeStyle='#d8e2df';c.textAlign='right';
+ for(let j=0;j<=4;j++){const v=ceil*j/4;c.fillText(v,30,y(v)+4);c.beginPath();c.moveTo(36,y(v));c.lineTo(w-29,y(v));c.stroke()}
+ c.textAlign='center';for(let j=0;j<=4;j++)c.fillText(seconds(row.end_ms*j/4),x(row.end_ms*j/4),h-6);
+ for(let k=1;k<=2;k++){
+  c.strokeStyle=k===1?'#b96620':'#0c7067';c.lineWidth=k===1?4:2;
+  c.beginPath();c.moveTo(x(0),y(0));let last=0;
+  for(const e of row.timeline){c.lineTo(x(e[0]),y(last));last=e[k];c.lineTo(x(e[0]),y(last))}
+  c.lineTo(x(row.end_ms),y(last));c.stroke()
+ }
+ c.beginPath();c.lineWidth=1.4;c.strokeStyle='#183b46';c.moveTo(x(t),6);c.lineTo(x(t),h-25);c.stroke();
+}
+function paint(){
+ const t=el('slider').value/10000*row.end_ms,e=row.timeline.filter(v=>v[0]<=t).at(-1)||[0,0,0,0];
+ set('made',e[1]);set('sent',e[2]);set('waiting',e[1]-e[2]);set('time',seconds(t)+' / '+seconds(row.end_ms)+' s');
+ set('answer',e[3]?[...row.text].slice(0,e[3]).join(''):'Waiting for the first words…');plot(t)
+}
+function pause(){cancelAnimationFrame(frame);frame=0;set('play','Replay')}
+function replay(){
+ if(frame){pause();return}
+ const slider=el('slider');if(+slider.value===10000)slider.value=0;
+ const start=performance.now()-row.end_ms*slider.value/10000;set('play','Pause');
+ function run(){slider.value=Math.floor((performance.now()-start)/row.end_ms*10000);paint();if(+slider.value<10000)frame=requestAnimationFrame(run);else pause()}
+ run()
+}
+function render(){
+ pause();const i=+el('task').value,c=data.items[Math.floor(i/2)],m=el('method').value;
+ row=data.rows.find(r=>r.i===i&&r.m===m);
+ set('edit',c.updates[i%2]);set('brief',c.source);set('expected',c.answers[i%2].join(' '));
+ set('grade',(row.accepted?'Passed':'Failed')+' · '+row.words+' words · '+row.visible+' reference tokens · '+(row.finished?'Natural ending':'Incomplete'));
+ set('why',row.why);
+ set('criteria',['Choice','Logistics','Duties','Fallback','Consistency','Prose'].map((v,j)=>v+(row.bits[j]==='1'?' ✓':' ×')).join(' · ')+' · '+row.paragraphs+' paragraphs');
+ set('lag',row.held+' of '+row.native+' model tokens waited for a later round. The largest queue held '+row.backlog+'. The largest delivery contained '+row.largest+' reference tokens.');
+ el('slider').value=10000;paint()
+}
+for(let i=0;i<data.items.length*2;i++)add(el('task'),'option',data.items[Math.floor(i/2)].title+' · '+(i%2?'B':'A')).value=i;
+for(const [m,label] of Object.entries(names)){
+ add(el('method'),'option',label+(m==='batch'||m==='serial'?' · Qwen 0.6B':'')).value=m;
+ const tr=add(el('table'),'tr',''),g=data.groups[m];
+ for(const value of [label,g.accepted+'/6',rate(g.seconds),rate(g.median_raw),rate(g.whole),g.smooth+'/6'])add(tr,'td',value)
+}
+set('matches','The two paragraph methods produced identical text on '+data.comparison.filter(v=>v.same).length+' of six requests. Each used the same shared prompt and section instructions.');
+for(const [n,v] of Object.entries(data.calibration)){const a=add(el('cal'),'div','');add(a,'b',n+' '+(n==='1'?'branch':'branches'));add(add(a,'span',''),'i','').style.width=100*v.median/Math.max(...Object.values(data.calibration).map(r=>r.median))+'%';add(a,'b',rate(v.median))}
+el('play').onclick=replay;el('slider').oninput=()=>{pause();paint()};el('method').onchange=render;el('task').onchange=render;
+window.onresize=paint;render();
+</script></html>

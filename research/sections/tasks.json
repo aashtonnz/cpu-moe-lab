@@ -1,0 +1,29 @@
+[
+  {
+    "title":"Community film night",
+    "source":"Tell the film club volunteers what to do on Friday. We prefer the courtyard for an outdoor screening, but must use the hall if rain is forecast. The courtyard screening starts at seven in the evening. The hall screening starts at eight. For an outdoor show, Maya sets out chairs and Theo checks the projector. Indoors they swap jobs. If the projector fails, hold a discussion in the chosen venue at the chosen start time instead.",
+    "updates":["Friday's forecast is now dry all evening.","The earlier dry forecast has changed to rain on Friday evening."],
+    "answers":[
+      ["Choose courtyard because dry.","Friday, courtyard, 7 pm.","Maya chairs and Theo projector.","Projector failure means discussion at the same place and time."],
+      ["Choose hall because rain.","Friday, hall, 8 pm.","Theo chairs and Maya projector.","Projector failure means discussion at the same place and time."]
+    ]
+  },
+  {
+    "title":"Youth group travel",
+    "source":"Update the youth group leaders for Saturday. Count every passenger, including the two leaders. Use our minibus if everyone fits in its 16 passenger seats. Otherwise take the train. The minibus leaves the school gate at nine in the morning. The train leaves Central Station at ten. On the minibus Pat drives and Lin checks the register. On the train Pat checks the register and Lin buys tickets. If the selected service is cancelled, call the parents and postpone the trip.",
+    "updates":["Fourteen children are coming with the two leaders.","The final number of children has risen from fourteen to fifteen. Both leaders are still travelling."],
+    "answers":[
+      ["Choose minibus because 14 children and 2 leaders fit 16 seats.","Saturday, school gate, 9 am.","Pat drives, Lin register.","Cancellation means call parents and postpone."],
+      ["Choose train because 15 children and 2 leaders exceed 16 seats.","Saturday, Central Station, 10 am.","Pat register, Lin tickets.","Cancellation means call parents and postpone."]
+    ]
+  },
+  {
+    "title":"Museum launch",
+    "source":"Brief the museum team for Wednesday. Open the new gallery to the public only with written clearance. Verbal approval is insufficient. With clearance, greet visitors at the main entrance at noon. Noor welcomes guests and Evan checks tickets. Without clearance, hold a private rehearsal in the studio at eleven in the morning. Evan leads the rehearsal and Noor takes notes. If the building loses power, cancel whichever event is planned and notify reception.",
+    "updates":["The inspector phoned to say yes but nothing has arrived in writing.","The inspector has followed up the phone call with signed written clearance."],
+    "answers":[
+      ["Only verbal approval, so hold a private rehearsal and do not open.","Wednesday, studio, 11 am.","Evan leads and Noor takes notes.","Power failure means cancel the rehearsal and notify reception."],
+      ["Written clearance allows public opening.","Wednesday, main entrance, noon.","Noor welcomes, Evan checks tickets.","Power failure means cancel the opening and notify reception."]
+    ]
+  }
+]

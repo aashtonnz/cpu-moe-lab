@@ -1,0 +1,132 @@
+[
+  {
+    "i": 0,
+    "serial_s": 9.861675228,
+    "batch_s": 6.956576981,
+    "positions": 273,
+    "changes": [
+      {
+        "lane": 1,
+        "j": 17,
+        "serial_margin": 0.04908561707,
+        "batch_margin": -0.1167354584,
+        "reproduced": true
+      },
+      {
+        "lane": 2,
+        "j": 6,
+        "serial_margin": 0.002418518066,
+        "batch_margin": -0.03464508057,
+        "reproduced": true
+      }
+    ],
+    "serial_different": 0,
+    "batch_different": 2
+  },
+  {
+    "i": 1,
+    "serial_s": 9.571020563,
+    "batch_s": 5.973219924,
+    "positions": 268,
+    "changes": [
+      {
+        "lane": 2,
+        "j": 8,
+        "serial_margin": 0.199546814,
+        "batch_margin": -0.2209510803,
+        "reproduced": true
+      }
+    ],
+    "serial_different": 0,
+    "batch_different": 1
+  },
+  {
+    "i": 2,
+    "serial_s": 9.024060943,
+    "batch_s": 5.651876415,
+    "positions": 242,
+    "changes": [
+      {
+        "lane": 1,
+        "j": 40,
+        "serial_margin": 0.1326351166,
+        "batch_margin": -0.1064567566,
+        "reproduced": true
+      },
+      {
+        "lane": 3,
+        "j": 20,
+        "serial_margin": 0.03792762756,
+        "batch_margin": -0.214963913,
+        "reproduced": true
+      }
+    ],
+    "serial_different": 0,
+    "batch_different": 2
+  },
+  {
+    "i": 3,
+    "serial_s": 8.612892299,
+    "batch_s": 5.42229274,
+    "positions": 232,
+    "changes": [
+      {
+        "lane": 3,
+        "j": 53,
+        "serial_margin": 0.0921497345,
+        "batch_margin": -0.004039764404,
+        "reproduced": true
+      }
+    ],
+    "serial_different": 0,
+    "batch_different": 1
+  },
+  {
+    "i": 4,
+    "serial_s": 9.587480489,
+    "batch_s": 5.707392531,
+    "positions": 267,
+    "changes": [
+      {
+        "lane": 1,
+        "j": 3,
+        "serial_margin": 0.1815509796,
+        "batch_margin": -0.01084136963,
+        "reproduced": true
+      }
+    ],
+    "serial_different": 0,
+    "batch_different": 1
+  },
+  {
+    "i": 5,
+    "serial_s": 11.188485879,
+    "batch_s": 6.520373288,
+    "positions": 320,
+    "changes": [
+      {
+        "lane": 1,
+        "j": 3,
+        "serial_margin": 0.07311058044,
+        "batch_margin": -0.0172958374,
+        "reproduced": true
+      },
+      {
+        "lane": 2,
+        "j": 25,
+        "serial_margin": 0.06388092041,
+        "batch_margin": -0.1573696136,
+        "reproduced": true
+      },
+      {
+        "lane": 3,
+        "j": 51,
+        "serial_margin": 0.2303142548,
+        "batch_margin": -0.09086227417,
+        "reproduced": true
+      }
+    ],
+    "serial_different": 0,
+    "batch_different": 3
+  }
+]
