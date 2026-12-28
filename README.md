@@ -4,6 +4,10 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 ## Stage 2 · CPU benchmark
 
+[Run Stage 2 in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage2-cpu-benchmark/stage2_cpu_colab.ipynb) with a high-RAM CPU runtime. The notebook verifies the benchmark source, downloads the weights, builds the CPU backend, runs 27 trials and downloads the results ZIP. No local installation or Stage 1 outputs are required. A high-memory runtime may use Colab compute units.
+
+### Optional local run
+
 [Run the IQ3 benchmark](bench/README.md) on a laptop with Python 3.10+, CMake 3.20+ and a C++17 toolchain. The first run downloads about 12.46 GiB of model weights and builds the pinned llama.cpp CPU backend.
 
 ```sh

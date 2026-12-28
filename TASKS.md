@@ -7,11 +7,11 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The cloud trial is complete. Laptop validation is pending.
+- T-06 Run 64-token comparisons remotely, keeping the [Colab notebook](stage2_cpu_colab.ipynb) available for independent repeats.
 
 ## Waiting on you
 
-- T-06 Run the [IQ3 comparison](bench/README.md) on a representative laptop and share stage2_results.zip with the power mode. Compare the measured drafting cost and overall speed with the forecast. Raised 2026-12-28.
+Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
@@ -22,6 +22,8 @@ The cloud trial is complete. Laptop validation is pending.
 - T-08 Decide whether quality, locality and end-to-end speed warrant a custom kernel. If inconclusive, revise the experiment first.
 
 ## Later / ideas
+
+- Validate laptop-specific forecasts on representative hardware if available. Cloud results cover the assigned VM only.
 
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 

@@ -2,7 +2,13 @@
 
 The benchmark compares greedy decoding with two and four draft tokens on the same three prompts used by the Stage 1 draft probe. It uses llama.cpp on CPU with no GPU layers. It never runs the text the model generates.
 
-## Run on a laptop
+## Run in a browser
+
+[Open the Stage 2 notebook in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage2-cpu-benchmark/stage2_cpu_colab.ipynb). Select a CPU runtime with high system RAM. Run all cells. The first checks require at least 16 GiB total RAM, 14 GiB available and space for missing weights plus 3 GiB for the build. No GPU, Drive access, account token or local installation is needed. Colab may charge compute units for high-memory sessions.
+
+The notebook verifies four source files from the [pinned CPU benchmark](https://github.com/aashtonnz/cpu-moe-lab/tree/bc444bedfbde66283e0574beafe947a3c05af15a). It uses up to four threads, limited by the runtime's CPU quota. If a weight download stops, rerun the benchmark cell in the same session. If the browser misses the final ZIP, rerun just the results cell. Cloud measurements characterise the assigned VM.
+
+## Optional local run
 
 Use Python 3.10 or later, CMake 3.20 or later, a C++17 toolchain and a native build tool. On macOS use Xcode Command Line Tools, on Linux use GCC or Clang with Make, and on Windows use Visual Studio with the C++ workload. Run from the repository root. Allow 16 GiB of free disk and preferably at least 16 GiB of available RAM. The model files alone total 12.46 GiB. Close memory-intensive applications and keep the machine plugged in.
 
