@@ -11,7 +11,7 @@ No active GPU run.
 
 ## Waiting on you
 
-- T-03 Colab Pro validation. Run the [notebook](stage1_cpu_llm_validation.ipynb) on an A100 if available and share stage1_results.zip with the GPU name. Start with the default preliminary run. Raised 2026-12-28.
+- T-03 Colab Pro validation. Retry the [notebook](stage1_cpu_llm_validation.ipynb) on an A100 if available and share stage1_results.zip with the GPU name. Start with the default preliminary run. Raised 2026-12-28.
 
 ## Next
 
@@ -26,6 +26,8 @@ No active GPU run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-09 Fixed busy-port startup and preserved downloads after failures. Seven [offline tests](test_stage1.py) passed on 2026-12-28.
 
 - T-02 Corrected the [forecast](stage1_cpu_llm_validation.ipynb) and passed five [offline checks](test_stage1.py) on 2026-12-28.
 - T-01 Set up [project instructions](AGENTS.md), this board and the [risk list](RISKS.md) on 2026-12-28.

@@ -25,4 +25,6 @@ The Pro run loads a large target and a drafter. Check free disk and GPU memory i
 
 ## Settled
 
+- R-7 Colab port 8080 was unavailable. An occupied-port test confirmed automatic fallback and a successful health check on 2026-12-28.
+
 - R-6 The Pro router and GGUF profiles named different models. Both now use Instruct 2507 and the forecast rejects mismatched cached model IDs. 2026-12-28.

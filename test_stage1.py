@@ -75,3 +75,41 @@ class Stage1(unittest.TestCase):
         with zipfile.ZipFile(archive) as z:
             self.assertEqual(len(z.namelist()), 3)
             self.assertEqual(json.loads(z.read("stage1_verdict.json"))["meta"]["tokens_per_pass"], 3)
+
+    def test_busy_port(self):
+        import socket
+        import sys
+        # Stand-in for llama-server. Serve health on the port passed by the notebook.
+        binary = self.ns["RESULTS_DIR"] / "fake-server"
+        binary.write_text(f"#!{sys.executable}\n" + """
+import sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200 if self.path == '/health' else 404)
+        self.end_headers()
+HTTPServer(('127.0.0.1', int(sys.argv[-1])), Handler).serve_forever()
+""")
+        binary.chmod(0o700)
+        with socket.socket() as busy:
+            busy.bind(("127.0.0.1", 0))
+            busy.listen()
+            port = busy.getsockname()[1]
+            ctx = self.ns["LlamaServerContext"](str(binary), "dummy", port=port)
+            ctx.log_path = binary.with_suffix(".log")
+            with ctx as server:
+                self.assertNotEqual(server.port, port)
+                self.assertIsNone(server.proc.poll())
+            self.assertIsNotNone(ctx.proc.poll())
+            self.assertTrue(ctx._log_fh.closed)
+
+    def test_failed_start_keeps_weights(self):
+        directory = self.ns["RESULTS_DIR"]
+        weights = directory / "test.gguf"
+        weights.write_bytes(b"test")
+        self.ns.update(HF_TOKEN="", LLAMA_SERVER_BIN=str(directory / "missing"), SERVER_PORT=0,
+                       CLEANUP_GGUF_AFTER_RUN=True,
+                       resolve_gguf_files=lambda *a, **kw: (str(weights), [str(weights)], 4, 4, "Q4", "stub"))
+        with self.assertRaises(FileNotFoundError):
+            self.ns["run_test_1"]()
+        self.assertTrue(weights.exists())
