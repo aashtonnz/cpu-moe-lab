@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One pass, two roles · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#193038;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 24px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.4rem,6vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.04em}
+header{max-width:760px;margin-bottom:18px}h2{font-size:1.12rem;line-height:1.25}small,.eyebrow{font-size:.84rem;color:#465f68}.eyebrow{letter-spacing:.15em;font-weight:680;text-transform:uppercase}
+label{font-size:.9rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:7px 12px;max-width:100%}button[aria-pressed=true]{background:#124957;color:white}
+nav,.spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}nav{margin:24px 0 12px}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:18px;border-radius:10px;min-width:0}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.line{display:grid;grid-template-columns:180px 1fr 88px 76px 82px 100px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.line span{text-align:right}.line:first-child{font-size:.8rem;color:#425d68}
+.bar{height:12px;position:relative;background:#e9edeb}.bar div{height:100%;position:absolute;top:0;left:0}
+.bar .facts{background:#dcae52}.bar .passed{background:#126961}
+.bad,.ok,.part{display:inline-block;font-weight:650;border-radius:4px;padding:2px 8px;font-size:.84rem}
+.bad{background:#f9e6da;color:#80320a}.ok{background:#dff1df;color:#21543e}.part{background:#fff0ce;color:#77510e}
+.reply{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;font:1.13rem/1.5 Georgia,serif}
+#grid p{margin:5px 0;color:#455d66;font-size:.93rem}#grid h2{margin:0}
+summary{cursor:pointer;color:#166268}details{margin-top:8px}details div{font-size:.9rem;white-space:pre-line;overflow-wrap:anywhere;padding:10px;background:#f3f6f5;margin-top:6px}
+#facts div{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e6e8e7;padding:6px 0;gap:10px;overflow-wrap:anywhere}
+#facts div:first-child{color:#526a73;font-size:.84rem;border:0}mark{background:#fae9b9;color:inherit}
+@media(max-width:750px){main{padding:20px 10px}section,article{padding:12px}#grid{grid-template-columns:1fr}.line{grid-template-columns:minmax(86px,1fr) 54px 48px 78px;gap:4px;font-size:.8rem}.line:first-child{font-size:.7rem}.line>:nth-child(2),.line>:nth-child(5){display:none}button,select{padding:6px 8px}nav label{width:100%}nav select{min-width:60%}#facts{font-size:.88rem}h2{font-size:1rem}}
+</style>
+<style>
+#note{font:1.2rem/1.5 Georgia,serif;margin:12px 0}#truth{padding:10px 12px;background:#edf4f3}
+#grid article:last-child{background:#f5f6f5;border:1px dashed #7b9295}.line:last-child{border-top:1px dashed #acbcc0;padding-top:8px}
+#grid article{display:flex;flex-direction:column}#grid small{margin-top:auto;padding-top:8px}h2 small{font-weight:400}
+</style>
+<style>
+mark,.first{color:#153f42;background:#bee8de}.second{color:#59401d;background:#ffe1ae}.both{background:#eed0ec;color:#552c51}
+#tags span{display:inline-block;margin:4px 8px 6px 0;padding:3px 7px;border-radius:4px;font-size:.88rem}
+#focus{font-size:.9rem}#truth{margin-top:12px}#note{overflow-wrap:anywhere}#group{font-size:.95rem}
+</style>
+<main>
+<header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 101</p><h1>One pass, two roles</h1>
+<p>Can a small reader track two people’s jobs as the facts change? Inspect the words it chose from each note, then switch versions to see whether it followed the change.</p></header>
+<section><div class="spread"><h2>Accuracy and response time</h2>
+<select id="group" aria-label="Select group"><option value="all">All requests</option><option value="familiar">Trained roles</option><option value="new">New roles</option><option value="roles">Swapped roles</option><option value="order">Reordered notes</option><option value="correction">Corrections</option><option value="withdrawal">Withdrawals</option></select></div>
+<div id="summary"></div>
+<small>Green shows full passes. Gold shows correct facts with a writing or completion problem. A pair needs two passes. Times are median full replies on a cloud CPU. The supplied control receives the correct answers.</small>
+</section>
+<nav><label>Case &nbsp; <select id="task"></select></label><div><button id="a">Version A</button> <button id="b">Version B</button></div></nav>
+<section><div class="spread"><h2 id="request"></h2><select id="focus" aria-label="Highlight choices from"><option value="joint">One pass</option><option value="qa">Two questions</option><option value="order">First two names</option></select></div>
+<p id="note"></p><div id="tags"></div><small id="reversed"></small><div id="truth"></div></section>
+<div id="grid"></div>
+<small>The single-pass reader and the two-question control use deepset MiniLM, CC BY 4.0. The shared writer used WebNLG+ from GEM by Castro Ferreira and colleagues (2020), CC BY-NC 4.0. Qwen writes freely. The examples are fictional and the reviewer saw each reply without method labels. Role labels described as new were withheld from supervised training. Short replies on a server cannot establish sustained laptop speed.</small>
+</main>
+<script>
+const {groups,inputs,rows}=__DATA__;
+const el=id=>document.getElementById(id);
+const names={joint:'One pass',qa:'Two questions',q:'Qwen 4B',order:'First two names',given:'Supplied control'};
+const time=x=>x<1?(x*1000).toFixed(1)+' µs':x<1000?x.toFixed(1)+' ms':(x/1000).toFixed(2)+' s';
+function put(p,tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;p.append(n);return n}
+function loadGroup(){
+ const g=el('group').value;el('task').replaceChildren();el('summary').replaceChildren();
+ const header=put(el('summary'),'div','','line');
+ for(const t of ['Method','','Facts','Pass','Pairs','Time'])put(header,header.childElementCount<2?'div':'span',t);
+ for(const [m,title] of Object.entries(names)){
+  const stats=groups[m][g],line=put(el('summary'),'div','','line');
+  put(line,'b',title);const bar=put(line,'div','','bar');
+  for(const [cls,n] of [['facts',stats.faithful],['passed',stats.passed]])put(bar,'div','',cls).style.width=100*n/stats.n+'%';
+  for(const t of [stats.faithful+'/'+stats.n,stats.passed+'/'+stats.n,stats.pairs+'/'+(stats.n/2),time(stats.median_ms)])put(line,'span',t)
+ }
+ inputs.forEach((c,i)=>{if(i%2===0&&(g==='all'||c.group===g||c.kind===g))put(el('task'),'option',c.name).value=i});
+ show(0)
+}
+const values=vs=>vs.map(x=>x??'unknown').join('  /  ');
+let current=0;
+function show(v){
+ const i=Number(el('task').value)+v,c=inputs[i];
+ current=i;
+ for(const [j,id] of ['a','b'].entries())el(id).setAttribute('aria-pressed',String(j===v));
+ el('request').textContent=c.request;
+ el('truth').textContent='Expected · '+c.roles.map((l,x)=>l+' — '+(c.key[x]??'unknown')).join('   /   ');
+ highlight();
+ el('grid').replaceChildren();
+ for(const [m,title] of Object.entries(names)){
+  const r=rows.find(x=>x.m===m&&x.i===i);
+  const card=put(el('grid'),'article'),h=put(card,'div','','spread');
+  put(h,'h2',title);put(h,'span',r.passed?'Pass':r.faithful?'Facts only':'Miss',r.passed?'ok':r.faithful?'part':'bad');
+  put(card,'div',r.text,'reply');put(card,'p',r.note);
+  put(card,'small',time(r.ms)+(r.reverse?' · '+(r.exact?'Both fields exact':'Extraction error'):m==='given'?' · Supplied values':' · Direct reply')+(r.stop==='cap'?' · limit reached':''))
+ }
+}
+function highlight(){
+ const c=inputs[current],r=rows.find(x=>x.m===el('focus').value&&x.i===current);
+ const cuts=new Set([0,c.source.length]);
+ for(const {span} of r.picks)if(span)span.forEach(x=>cuts.add(x));
+ const edge=[...cuts].sort((a,b)=>a-b);
+ el('note').replaceChildren();el('tags').replaceChildren();
+ for(let i=1;i<edge.length;i++){
+   const bits=r.picks.reduce((acc,{span},j)=>acc+((span&&span[0]<=edge[i-1]&&span[1]>=edge[i])?(1<<j):0),0);
+   put(el('note'),bits?'mark':'span',c.source.slice(edge[i-1],edge[i]),['','first','second','both'][bits]);
+ }
+ c.roles.forEach((name,j)=>put(el('tags'),'span',name+' · '+(r.values[j]??'unknown'),j?'second':'first'));
+ el('reversed').textContent='Asked in reverse order, shown in the original order · '+values(r.reverse)+' · '+(r.reverse.every((v,j)=>v===r.values[j])?'Same answer':'Answer changed');
+}
+el('focus').onchange=highlight;el('group').onchange=loadGroup;el('task').onchange=()=>show(0);el('a').onclick=()=>show(0);el('b').onclick=()=>show(1);loadGroup();
+</script></html>

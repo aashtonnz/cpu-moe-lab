@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [numbered reader](research/current/README.md) often reversed roles. Test whether a single reading pass can assign the roles directly to the relevant words, including when the note corrects an earlier claim.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [trained reader](research/roles/README.md) saved time but missed important changes. Test selective computation on varied document questions with a policy frozen before evaluating it.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-101 Train a small reader to assign current roles to spans of the input in one pass, including an absent option. Hold out entire wording patterns and relationship types. Test new corrections, swapped names and withdrawals against a position rule and direct neural answers. Charge all computation to the complete answer. Stop if it relies on familiar ordering.
+- T-102 Move beyond fixed two-role questions. Use previously unseen, independently sourced documents with varied questions, updates and deliberately missing answers. Test a fast reader that reuses evidence and calls a stronger model selectively. Compare direct generation and the reader alone. Freeze the policy first and count errors, fallbacks and complete time, including slow requests. Retire it if confident mistakes erase the benefit.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-101 [Trained a reader](research/roles/README.md) to return two source spans in one pass. It passed 24/32 with median latency 28.5 ms, against 28 for Qwen3 4B. Only 18 were right in both question orders. On earlier notes a live fallback system passed 29/32, but agreement missed a swap. Stop standalone use. 2026-12-28.
 
 - T-100 [Tested three readers](research/current/README.md) with the learned writer. Qwen3 4B selection passed 21/32 compared with 26 direct and changed 14 answers under list reversal. MiniLM passed only two. Retire these selection methods. 2026-12-28.
 

@@ -1,0 +1,50 @@
+[
+ ["familiar","roles","Lark Quarry",["owner","operator"],[
+  ["At Lark Quarry the deed is held by Birch Holdings. Daily operations are in the hands of Westline Minerals.",["Birch Holdings","Westline Minerals"]],
+  ["At Lark Quarry daily operations are in the hands of Birch Holdings. The deed is held by Westline Minerals.",["Westline Minerals","Birch Holdings"]]]],
+ ["familiar","roles","Ink Tide",["editor","author"],[
+  ["On the title page of Ink Tide, Nora Ellis gets the writing credit and Jo Patel the editing credit.",["Jo Patel","Nora Ellis"]],
+  ["On the title page of Ink Tide, Nora Ellis gets the editing credit and Jo Patel the writing credit.",["Nora Ellis","Jo Patel"]]]],
+ ["familiar","order","Summit Flyer",["manufacturer","designer"],[
+  ["The drawings for Summit Flyer came from Flint Aero. Atlas Forge builds the aircraft.",["Atlas Forge","Flint Aero"]],
+  ["Atlas Forge builds Summit Flyer using drawings supplied by Flint Aero.",["Atlas Forge","Flint Aero"]]]],
+ ["familiar","order","Grove Theatre",["manager","founder"],[
+  ["Rafi Ali opened Grove Theatre as its founding member. The venue is under the management of June Felix.",["June Felix","Rafi Ali"]],
+  ["June Felix is in charge of managing Grove Theatre, which owes its founding to Rafi Ali.",["June Felix","Rafi Ali"]]]],
+ ["familiar","correction","Redwood News",["publisher","editor"],[
+  ["Pine House publishes Redwood News. The masthead still says Leo Starr, but as of noon Dana Wu has replaced him as editor.",["Pine House","Dana Wu"]],
+  ["Pine House publishes Redwood News. The masthead still says Leo Starr. Plans for Dana Wu to replace him as editor were scrapped.",["Pine House","Leo Starr"]]]],
+ ["familiar","correction","Signal Race",["sponsor","director"],[
+  ["Signal Race has a new director. Kit Rhodes succeeded Ivo Grant yesterday. Delta Bank continues to sponsor the race.",["Delta Bank","Kit Rhodes"]],
+  ["Signal Race has a new director. Kit Rhodes was succeeded by Ivo Grant yesterday. Delta Bank continues to sponsor the race.",["Delta Bank","Ivo Grant"]]]],
+ ["familiar","withdrawal","Point United",["coach","manager"],[
+  ["Maya Lake manages Point United. The board has ratified the appointment of Ivan Kelly as coach, effective immediately.",["Ivan Kelly","Maya Lake"]],
+  ["Maya Lake manages Point United. The board has vetoed the appointment of Ivan Kelly as coach and the post remains vacant.",[null,"Maya Lake"]]]],
+ ["familiar","withdrawal","Drift Compass",["author","publisher"],[
+  ["The writer behind Drift Compass is Leni Ford. Gull Editions has released the book under its own imprint.",["Leni Ford","Gull Editions"]],
+  ["The writer behind Drift Compass is Leni Ford. Talks with Gull Editions broke down and the book is still seeking a publisher.",["Leni Ford",null]]]],
+ ["new","roles","Silver Mask",["composer","lyricist"],[
+  ["For Silver Mask, Yun Kim set the words of Bela Long to music.",["Yun Kim","Bela Long"]],
+  ["For Silver Mask, Yun Kim supplied the words and Bela Long set them to music.",["Bela Long","Yun Kim"]]]],
+ ["new","roles","River Treaty",["translator","illustrator"],[
+  ["In River Treaty, the sketches are the work of Olive Tang and the English translation is credited to Luis Mora.",["Luis Mora","Olive Tang"]],
+  ["In River Treaty, the English translation is credited to Olive Tang and the sketches are the work of Luis Mora.",["Olive Tang","Luis Mora"]]]],
+ ["new","order","Briar Hall",["architect","builder"],[
+  ["The construction of Briar Hall was carried out by Lumen Build to a design by architect Sana Roy.",["Sana Roy","Lumen Build"]],
+  ["Sana Roy was the architect behind Briar Hall. Lumen Build did the construction.",["Sana Roy","Lumen Build"]]]],
+ ["new","order","Polar Study",["investigator","funder"],[
+  ["The lead investigator on Polar Study is Devi Shah. Research funding comes from Ember Trust.",["Devi Shah","Ember Trust"]],
+  ["Ember Trust provides the funds for Polar Study. Devi Shah is leading the investigation.",["Devi Shah","Ember Trust"]]]],
+ ["new","correction","Maple Award",["winner","presenter"],[
+  ["The presenter of the Maple Award was Teo Lane. On appeal, Vera Bond lost the prize to Alia Nash.",["Alia Nash","Teo Lane"]],
+  ["The presenter of the Maple Award was Teo Lane. On appeal, Vera Bond retained the prize against a challenge by Alia Nash.",["Vera Bond","Teo Lane"]]]],
+ ["new","correction","Birch Flat",["tenant","landlord"],[
+  ["Harbour Realty is the landlord for Birch Flat. Mina Pace handed the lease over to Alex Noon on Friday.",["Alex Noon","Harbour Realty"]],
+  ["Harbour Realty is the landlord for Birch Flat. Mina Pace took the lease over from Alex Noon on Friday.",["Mina Pace","Harbour Realty"]]]],
+ ["new","withdrawal","Tern Voyage",["captain","navigator"],[
+  ["Aboard Tern Voyage, Orla Shaw is captain. The crew manifest confirms Rina Walsh as navigator.",["Orla Shaw","Rina Walsh"]],
+  ["Aboard Tern Voyage, Orla Shaw is captain. The crew manifest no longer lists Rina Walsh as navigator and gives no replacement.",["Orla Shaw",null]]]],
+ ["new","withdrawal","Orchard Fund",["treasurer","chair"],[
+  ["The chair of Orchard Fund is Robin Hale. Eli Jones was duly elected treasurer and took office that evening.",["Eli Jones","Robin Hale"]],
+  ["The chair of Orchard Fund is Robin Hale. Eli Jones pulled out of the election for treasurer, leaving that job unfilled.",[null,"Robin Hale"]]]]
+]

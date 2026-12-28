@@ -1,0 +1,5 @@
+# Exploratory transfer of the agreement rule
+
+The main evaluation showed that the trained reader was correct on all 18 cases where asking in both orders gave the same values. This observation motivated a separate live experiment after looking at T-101. Use the full set of T-100 notes without changing the reader or thresholds. These are earlier development cases, familiar to the researcher. The T-101 synthetic generator was informed by the earlier study. This is a check for counterexamples and cannot certify accuracy on new tasks.
+
+For each request, run the trained reader in both question orders with the same note. Use the first answer if both extracted values agree after realignment, including unknowns. Otherwise generate with Qwen. Count accepted mistakes, fallbacks, competent final answers and full elapsed time. An accepted wrong record defeats the hypothesis that agreement can be trusted unconditionally. Compare to prior direct outputs and timings only as historical context. No retries, answer-key checks at inference or adapting to failures.

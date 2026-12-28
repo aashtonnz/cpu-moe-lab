@@ -173,6 +173,12 @@ The [note study](research/current/README.md) saw eight complete reversals among 
 
 A learner may rely on where names appear or which properties tend to come first. Compare against a simple position rule. Keep source order fixed while changing who did what and change the order while preserving meaning. Evaluate previously unseen relationships separately and charge the cost of handling unknowns (T-101).
 
+The [one-pass reader](research/roles/README.md) passed ten pairs versus zero for the position rule. Changing question order changed 14 answers. The follow-up caught a wrong answer repeated in both orders.
+
+## R-45 Agreement can hide a shared error
+
+A reader can give the same obsolete answer twice. Measure incorrect agreements, failures of the stronger model, how often fallback is needed and the elapsed time of slow requests. Compare all methods on the same fresh inputs. A historical cost comparison on previously seen examples is exploratory (T-102).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

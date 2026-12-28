@@ -1,0 +1,65 @@
+{
+  "groups": {
+    "familiar_plain_joint": {
+      "n": 64,
+      "both": 64,
+      "unknown": 32
+    },
+    "familiar_plain_qa": {
+      "n": 64,
+      "both": 44,
+      "unknown": 25
+    },
+    "familiar_plain_order": {
+      "n": 64,
+      "both": 32,
+      "unknown": 16
+    },
+    "familiar_different_joint": {
+      "n": 64,
+      "both": 60,
+      "unknown": 28
+    },
+    "familiar_different_qa": {
+      "n": 64,
+      "both": 33,
+      "unknown": 1
+    },
+    "familiar_different_order": {
+      "n": 64,
+      "both": 16,
+      "unknown": 0
+    },
+    "new_plain_joint": {
+      "n": 64,
+      "both": 64,
+      "unknown": 32
+    },
+    "new_plain_qa": {
+      "n": 64,
+      "both": 54,
+      "unknown": 31
+    },
+    "new_plain_order": {
+      "n": 64,
+      "both": 32,
+      "unknown": 16
+    },
+    "new_different_joint": {
+      "n": 64,
+      "both": 59,
+      "unknown": 27
+    },
+    "new_different_qa": {
+      "n": 64,
+      "both": 31,
+      "unknown": 1
+    },
+    "new_different_order": {
+      "n": 64,
+      "both": 16,
+      "unknown": 0
+    }
+  },
+  "trace": "5d2adfd7cc4784b91183839c71780e3507ad0429d6e91e2a167a433b973a887a"
+}

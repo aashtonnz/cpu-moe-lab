@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
+A [trained reader](research/roles/README.md) found two answers in one pass. It passed 24 of 32 short requests with a median response time of 28.5 ms. Qwen3 4B passed 28 and got all the facts right. Checking both question orders caught some mistakes but missed a job swap in a follow-up. [Inspect the selected words](research/roles/lab.html).
+
 When [reading short notes](research/current/README.md), Qwen3 4B passed 26 of 32 requests directly. Choosing names for the CPU writer saved 20% of elapsed time but passed only 21. Reversing the list of choices changed 14 of its answers. [Compare the replies and both orders](research/current/lab.html).
 
 A [CPU writer that learns sentence patterns](research/binding/README.md) preserved the facts in 35 of 36 descriptions. It also passed the prose check on 29, compared with 32 for Qwen3 4B. Every writer started with structured facts. [Compare the replies](research/binding/lab.html) · [WebNLG+ data terms and credit](research/binding/reproduce.md)

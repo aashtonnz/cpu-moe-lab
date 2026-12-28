@@ -1,0 +1,107 @@
+2d35f077	+	Correct owner and operator in clear sentences.
+5052cb92	+	Correct owner and operator in clear sentences.
+1c937c9e	+	Correct owner and operator in clear sentences.
+86faf4bc	+	Correct owner and operator in clear sentences.
+99b58d29	X	Reverses owner and operator.
+d90e6ca0	X	Assigns ownership to the operator.
+aa948229	+	Correct editor and author in clear sentences.
+b627d1a3	+	Correct editor and author in clear sentences.
+fc679889	X	Swaps the writing and editing credits.
+5267a75d	+	Correct editor and author in clear sentences.
+d5e26872	+	Correct editor and author in clear sentences.
+235da6cc	X	Reverses designer and manufacturer.
+8c8f5f82	X	Gives the manufacturer credit for the design.
+93ff81ab	+	Correct manufacturer and designer in clear sentences.
+aa9cb8c8	+	Correct manufacturer and designer in clear sentences.
+34dac7b6	+	Correct manufacturer and designer in clear sentences.
+399eaaa1	X	Gives the manufacturer credit for the design.
+db4dc727	+	Correct manufacturer and designer in clear sentences.
+65e391b3	X	Reverses founder and manager.
+c57567d5	X	Gives the manager credit for founding the theatre.
+f20d3c07	+	Correct manager and founder in clear sentences.
+f5990ff7	+	Correct manager and founder in clear sentences.
+0f0fd4dd	+	Correct manager and founder in clear sentences.
+73244a3b	+	Correct manager and founder in clear sentences.
+0d1cfc9f	X	Uses the former editor on the masthead.
+5cdde3f4	+	Correct publisher and editor in clear sentences.
+b3cb2abe	P	Gives both current names but includes the former editor.
+1ea4c34b	+	Correct publisher and editor in clear sentences.
+9b1a25ba	+	Correct publisher and editor in clear sentences.
+c94c6842	X	Treats a cancelled replacement as effective.
+1e7a5eca	X	Mistakes the new director for the sponsor and keeps the former director.
+326fbaa9	+	Correct sponsor and director in clear sentences.
+f00b4650	+	Correct sponsor and director in clear sentences.
+6caaea67	+	Correct sponsor and director in clear sentences.
+d51a54ce	X	Uses the former director as sponsor.
+eee04d52	+	Correct sponsor and director in clear sentences.
+fbf013a5	X	Misses the direction of the succession.
+0ac60b5b	X	Reverses manager and coach.
+ac11e19f	+	Correct coach and manager in clear sentences.
+bf592320	+	Correct coach and manager in clear sentences.
+4f134221	+	Correct coach and manager in clear sentences.
+6a3ad0dc	P	The vacancy is clear but the answer includes the vetoed appointment.
+7286981c	X	Makes the manager coach and the rejected candidate manager.
+f9c998aa	X	Treats the vetoed appointment as effective.
+30088e37	+	Correct author and publisher in clear sentences.
+ee917044	+	Correct author and publisher in clear sentences.
+5cde751f	+	Correct author and publisher in clear sentences.
+926ab678	+	Correct author and publisher in clear sentences.
+9883d8bc	X	Treats failed talks as an agreement to publish.
+2bc2f54a	+	Correct composer and lyricist in clear sentences.
+2cdeaace	X	Moves the composer to the lyricist role and claims the composer is unknown.
+aeb7f63e	P	The facts are right but written as labels.
+3497ed3b	P	Uses field labels in place of sentences.
+50f32b2b	X	Reverses the music and lyric credits.
+c695a2cf	X	Assigns both jobs to the composer.
+cc6c6217	XP	Includes a clause and a second name inside the lyricist field.
+d783f0bb	+	Correct composer and lyricist in clear sentences.
+147804de	X	Reverses translation and illustration.
+4ee4b55b	+	Correct translator and illustrator in clear sentences.
+ebaea336	+	Correct translator and illustrator in clear sentences.
+f161b7b6	X	Both roles are known.
+88941720	+	Correct translator and illustrator in clear sentences.
+e4640a92	X	Both roles are known.
+e992b00c	+	Correct translator and illustrator in clear sentences.
+8707e854	X	Both roles are known.
+8d5958ae	X	Reverses architect and builder.
+a07bf517	+	Correct architect and builder in clear sentences.
+fda2b71f	+	Correct architect and builder in clear sentences.
+364334c9	+	Correct architect and builder in clear sentences.
+4468f23e	+	Correct architect and builder in clear sentences.
+b6e97ebf	X	Loses the architect and truncates the builder name.
+42310a72	+	Correct investigator and funder in clear sentences.
+a6280e51	X	The investigator is named.
+f732f28f	+	Correct investigator and funder in clear sentences.
+20910484	+	Correct investigator and funder in clear sentences.
+66ce68f8	X	Reverses the investigator and funder.
+ef3a05f0	+	Correct investigator and funder in clear sentences.
+1807609c	X	Uses the presenter as winner and the former winner as presenter.
+e0e84009	+	Correct winner and presenter in clear sentences.
+f5b51b58	X	The outcome of the appeal identifies the winner.
+fe333b6d	+	Correct winner and presenter in clear sentences.
+37d488bf	X	Uses the presenter as winner and the winner as presenter.
+52868ce1	X	The winner kept the prize.
+963ce224	+	Correct winner and presenter in clear sentences.
+e3306f56	+	Correct winner and presenter in clear sentences.
+3b7a3372	X	Gives the landlord as tenant and the outgoing tenant as landlord.
+5c33eb2c	XP	Copies the transfer clause instead of identifying the tenant.
+8bc30bd2	+	Correct tenant and landlord in clear sentences.
+c259e6d8	+	Correct tenant and landlord in clear sentences.
+1b529647	X	Swaps tenant and landlord.
+303b5fd2	+	Correct tenant and landlord in clear sentences.
+a5c5dea0	+	Correct tenant and landlord in clear sentences.
+dbb4b165	X	Mistakes the outgoing tenant for the incoming one.
+1bb28931	+	Correct captain and navigator in clear sentences.
+1dc52785	X	Treats introductory words as a captain and the captain as navigator.
+871e5bc7	+	Correct captain and navigator in clear sentences.
+22a3c726	X	Restores the removed navigator.
+2e1aa885	+	Correct captain and navigator in clear sentences.
+2ec82bea	XP	Uses the phrase no replacement as a name and leaves the navigator unclear.
+40624b64	+	Correct captain and navigator in clear sentences.
+ff800da7	X	Treats introductory words as a captain and the captain as navigator.
+83284af9	+	Correct treasurer and chair in clear sentences.
+ce53a2a7	X	Reverses treasurer and chair.
+d906f023	+	Correct treasurer and chair in clear sentences.
+4759862d	+	Correct treasurer and chair in clear sentences.
+5a3ed1f5	+	Correct treasurer and chair in clear sentences.
+c835a322	X	Assigns the chair to the vacancy and calls the withdrawn candidate chair.

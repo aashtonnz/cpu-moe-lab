@@ -1,0 +1,42 @@
+{
+  "encoder": "934656cdda79824eabf503ed56e15c01ddbdbe3f",
+  "seed": 10101,
+  "n": 1536,
+  "dev": 144,
+  "epochs": [
+    {
+      "epoch": 1,
+      "loss": 0.7848542747087777,
+      "correct": 136,
+      "fields": 279,
+      "seconds": 42.85610007800278
+    },
+    {
+      "epoch": 2,
+      "loss": 0.05758384525688598,
+      "correct": 144,
+      "fields": 288,
+      "seconds": 86.6208482639995
+    },
+    {
+      "epoch": 3,
+      "loss": 0.009638797697022028,
+      "correct": 144,
+      "fields": 288,
+      "seconds": 129.959246876002
+    },
+    {
+      "epoch": 4,
+      "loss": 0.012375042254177515,
+      "correct": 144,
+      "fields": 288,
+      "seconds": 172.0013301049985
+    }
+  ],
+  "torch": "2.8.0+cpu",
+  "tune": 7296512,
+  "parameters": 33410816,
+  "corpus": "f6dbd7178f552abb0b7c835e52aabc5ebf081110307acc310120217621ceeeba",
+  "lock": "25ce34fafdcd78cedf517c5411ad876e6bdd6af0938e766f1f25c019a7e19846",
+  "sha": "93a553c871024d2c3e57cb210b7f43fa202e19d73c99fbc56b0cd9a5f19943fa"
+}
