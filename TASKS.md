@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [question selection study](concepts/questions/README.md) improved decisions at equal cost on structured problems. A strong assumption about the kind of rule helps there but can lead to errors on arbitrary rules. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
+The [assumption test](concepts/switch/README.md) exposed incompatible rules by deliberately testing them. Route-specific obstacles account for most missed contradictions. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-80 Test whether the learner can detect when its assumptions fail and choose another reasoning method from teaching evidence alone. Include unfamiliar rule types and separate thresholds for rare exceptions by type.
+- T-82 Test whether varying one route at a time while holding obstacles fixed can identify route-specific blocks earlier. Keep the same budget and measure false switches, mistakes, withheld answers and exceptions by type.
 
 ## Later / ideas
 
@@ -36,6 +36,9 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-81 Replicated 41 of 48 detections on fresh unfamiliar rules. Changing questions after proof recovered 675 more correct decisions and added one error. The separate error criterion failed. 2026-12-28.
+- T-80 Detected 41 of 48 unfamiliar rules and made no false switches on 72 compatible problems. Replaying the previous predictor on the active evidence reproduced the answers. 2026-12-28.
 
 - T-79 Tested a missing-route check with the fixed solver when consistent. The new approach cut errors from 129 to 70 on fresh harder problems but missed the familiar exception threshold. Ranking tied random shortlist selection on harder errors. 2026-12-28.
 - T-78 Compared six question policies and replayed the previous evidence on the new predictor. Both ranked and random shortlist selection resolved 75 of 115 structured exceptions at 32 attempts. 2026-12-28.

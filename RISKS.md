@@ -101,6 +101,10 @@ In the [rule learning study](concepts/growth/README.md), the combined learner ga
 
 The [question selection study](concepts/questions/README.md) gave the new learner the assumption that routes can be blocked by sets of obstacles. On three-route problems it caught two of 20 actual exceptions at 32 attempts. Errors on arbitrary five-fact rules rose from 253 to 420. Compare methods on unfamiliar rules and test whether the learner can reject its own assumptions without seeing the test answers (T-80).
 
+## R-28 A missing contradiction can hide a faulty assumption
+
+The [assumption test](concepts/switch/README.md) missed 11 of 24 route-specific rules across two draws. In the second draw, 93 of 94 errors on the four unfamiliar types came from the seven problems with no detected contradiction. A wrong teacher reply could also force a false switch. Check each type separately and retain the proof for each switch (T-82).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
