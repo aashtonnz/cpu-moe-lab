@@ -25,3 +25,11 @@ target_compile_features(cpu-read PRIVATE cxx_std_17)
 target_link_libraries(cpu-read PRIVATE Threads::Threads)
 set_target_properties(cpu-read PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/out/$<0:>")
 add_dependencies(cpu-moe cpu-read)
+
+# The Colab speculation notebook downloads only the files for its own target.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/prefix.cpp")
+    add_executable(cpu-prefix prefix.cpp)
+    target_compile_features(cpu-prefix PRIVATE cxx_std_17)
+    target_link_libraries(cpu-prefix PRIVATE llama)
+    set_target_properties(cpu-prefix PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/out/$<0:>")
+endif()

@@ -78,12 +78,12 @@ def prepare(folder, spec, download):
     return path
 
 
-def build():
+def build(target="cpu-moe"):
     subprocess.run(["cmake", "-S", ROOT / "bench", "-B", BUILD,
                     "-DCMAKE_BUILD_TYPE=Release"], check=True)
     subprocess.run(["cmake", "--build", BUILD, "--config", "Release",
-                    "--target", "cpu-moe", "--parallel", "4"], check=True)
-    return BUILD / "out" / ("cpu-moe.exe" if os.name == "nt" else "cpu-moe")
+                    "--target", target, "--parallel", "4"], check=True)
+    return BUILD / "out" / (target + (".exe" if os.name == "nt" else ""))
 
 
 def read_probe(exe, threads):
@@ -238,7 +238,8 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     run = dict(host=host_info(), threads=args.threads, tokens=args.tokens, repeats=args.repeats,
                models=MODELS, llama_cpp="b8180", context=2048, sampling="greedy, EOG suppressed",
-               executable_sha256=digest(exe), source_sha256=digest(ROOT / "bench/main.cpp"))
+               executable_sha256=digest(exe), source_sha256=digest(ROOT / "bench/main.cpp"),
+               header_sha256=digest(ROOT / "bench/model.hpp"))
     (dest / "run.json").write_text(json.dumps(run, indent=2))
     print(f"Writing {dest}", flush=True)
     with (dest / "trials.csv").open("w", newline="") as out:
