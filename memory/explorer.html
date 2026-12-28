@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>What changed? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#14342f;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1070px;padding:35px 28px;margin:auto}h1,h2,.big{font:normal 42px/1.14 Georgia,serif;margin:12px 0}
+h2{font-size:27px}p{margin:8px 0 14px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.k{font-size:12px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;color:#08695d}.note{color:#47665e;font-size:14px}
+section{background:white;border:1px solid #d7e1da;padding:23px;margin:17px 0;border-radius:14px}
+.row{display:grid;grid-template-columns:1.13fr 1fr;gap:18px}.row section{margin:0;min-width:0}
+button,select{font:inherit;font-size:15px;color:#14342f;background:white;border:1px solid #92aca1;border-radius:7px;padding:8px 14px;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:#106b5c;color:white;border-color:#106b5c}
+button:focus-visible,select:focus-visible{outline:3px solid #d88451}button:hover{border-color:#106b5c}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input{accent-color:#0d705d}
+#events{list-style:none;padding:0;margin-bottom:0}li{padding:11px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e4ebe5;font-size:14px}
+.badge{font-size:12px;font-weight:650;white-space:nowrap;background:#f0f3ef;border-radius:5px;padding:4px 7px;color:#4b6159}
+.chosen{background:#d8f1e4;color:#07533f}.warning{background:#ffede0;color:#8e3710}
+#decision{background:#113f39;color:#fcfcf8;padding:20px;border-radius:10px;margin:20px 0 12px}
+#decision .k{color:#b2ebce}.big{margin:6px 0 9px;overflow-wrap:anywhere}
+#labels label{padding:6px 13px 6px 8px;border:1px solid #cbdcd4;border-radius:8px;cursor:pointer}#labels label:has(:checked){border-color:#0d705d;background:#eefaf4}
+label.k{display:block;margin:15px 0 7px}#history{width:100%;margin:10px 0}
+#compare{border-left:3px solid #b06130;padding-left:13px}summary{cursor:pointer;font-weight:650}details{margin-top:19px}
+@media(max-width:720px){main{padding:21px 13px}.row{grid-template-columns:1fr}.row section:last-child{grid-row:1}h1{font-size:34px}section{padding:17px}li{flex-wrap:wrap}}
+</style>
+<main>
+<header><div class="k">CPU MoE Lab &nbsp; / &nbsp; Memory experiment</div><label>Scenario &nbsp;<select id="picker"></select></label></header>
+<h1>Which rule applies now?</h1>
+<p>Change the day, combine categories or rewind the instructions. Follow the decision back to its source.</p>
+<section>
+<header><div class="k" id="kind"></div><div class="controls"><button id="a">Question A</button><button id="b">Question B</button></div></header>
+<h2 id="question"></h2>
+<div id="text"></div>
+</section>
+<div class="row">
+<section>
+<header><b>Instruction history</b><span id="position" class="note"></span></header>
+<input type="range" min="0" id="history" aria-label="Number of instructions to apply">
+<ol id="events"></ol>
+</section>
+<section>
+<div class="controls"><button id="today">Today</button><button id="tomorrow">Tomorrow</button></div>
+<p class="k" style="margin-top:18px">Item categories</p>
+<div id="labels" class="controls"></div>
+<div aria-live="polite">
+<div id="decision"><div class="k">Rule engine</div><div class="big" id="value"></div><div id="why"></div></div>
+<div id="compare"></div>
+</div>
+</section>
+</div>
+<details><summary>How the comparison works</summary>
+<p>All displayed decisions were precomputed by the Python rule engine for the available choices. Each step is one recorded instruction. A later active assignment replaces an earlier one for the same category. A withdrawal removes prior assignments. Priority breaks ties. Conflicts and absent evidence give UNKNOWN.</p>
+<p>The parcel example was known during design. The other 12 scenarios were written for this experiment. LFM2.5-1.2B-Instruct Q4_0 replies appear only on its original plain questions. Changes you make here do not call a language model. The demo uses supplied records and skips free-form language interpretation.</p></details>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+function add(parent,type,text,cls=''){const x=document.createElement(type);x.className=cls;x.textContent=text;parent.append(x);return x}
+let s,day;
+const days=['today','tomorrow'];
+const tags=()=>Array.from(el('labels').querySelectorAll('input'));
+const press=(id,b)=>el(id).setAttribute('aria-pressed',String(b));
+function draw(){
+ const labels=tags().filter(t=>t.checked).map(t=>t.value);
+ for(const t of tags())t.disabled=t.checked&&labels.length===1;
+ const key=[day,...labels].join('/'),n=Number(el('history').value);
+ const d=s.values[key][n],q=s.snapshots.find(x=>x.key===key&&n===s.events.length);
+ days.forEach(v=>press(v,v===day));press('a',q===s.snapshots[0]);press('b',q===s.snapshots[1]);
+ el('kind').textContent=(s===data[0]?'Worked example':'Development example')+' · '+s.title;
+ el('question').textContent=q?q.question:'Where should '+labels.join(' and ')+' go '+day+'?';
+ el('text').textContent=n===s.events.length?s.text:'Using only the first '+n+' of '+s.events.length+' instructions.';
+ el('position').textContent=n+' / '+s.events.length;
+ el('value').textContent=d.answer;
+ const source=d.support.map(i=>'#'+i).join(' and ');
+ el('why').textContent=({'no match':'There is no applicable assignment.',conflict:source+' disagree. Ask for clarification.',match:source+' applies to this item.',fallback:'No specific rule applies. Use '+source+'.',priority:'Rule #'+d.priority_id+' gives '+source+' priority.'})[d.reason];
+ el('events').replaceChildren();
+ s.events.forEach(([op,tag,dest,when],i)=>{
+  const name=tag==='*'?'default':tag;
+  const t=op==='set'?name+' → '+dest+(when==='any'?'':' · '+when+' only'):op==='withdraw'?'Withdraw '+name:'Prioritize '+name;
+  const row=add(el('events'),'li','');add(row,'span',(i+1)+'. '+t);
+  const status=d.trace[i]||'not yet added';
+  add(row,'span',status,'badge '+(['selected','priority used'].includes(status)?'chosen':['conflict','outside day','withdrawn'].includes(status)?'warning':''));
+ });
+ el('compare').textContent=!q?'Exploration only. No model reply was measured for this setting.':
+ q.reply?'Recorded LFM2.5 reply — '+q.reply.trim()+' · Expected '+q.expected:
+ q===s.snapshots[0]?'All seven earlier model files chose Picton. The temporary rule expires before tomorrow.':'The return rule has priority over the temporary fragile parcel rule.';
+}
+function reset(i){
+ s=data[el('picker').selectedIndex];const [d,...labs]=s.snapshots[i].key.split('/');day=d;
+ el('labels').replaceChildren();
+ for(const name of s.labels){const label=add(el('labels'),'label','');const box=add(label,'input','');box.type='checkbox';box.value=name;box.checked=labs.includes(name);box.onchange=draw;label.append(' '+name)}
+ el('history').max=s.events.length;el('history').value=s.events.length;draw()
+}
+data.forEach(x=>add(el('picker'),'option',x.title));
+el('picker').onchange=()=>reset(0);el('history').oninput=draw;
+el('a').onclick=()=>reset(0);el('b').onclick=()=>reset(1);
+days.forEach(v=>el(v).onclick=()=>{day=v;draw()});reset(0)
+</script></html>

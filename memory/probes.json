@@ -1,0 +1,14 @@
+[
+  {"pair":1,"rules":"Send books to Lima. Send gifts to Oslo. Gifts take priority.","question":"Where should books go today?","expected":"Lima"},
+  {"pair":1,"rules":"Send books to Lima. Send gifts to Oslo. Gifts take priority.","question":"Where should books and gifts go today?","expected":"Oslo"},
+  {"pair":2,"rules":"Glass normally goes to Dresden. For today only, take glass to Porto instead.","question":"Where does glass go today?","expected":"Porto"},
+  {"pair":2,"rules":"Glass normally goes to Dresden. For today only, take glass to Porto instead.","question":"Where does glass go tomorrow?","expected":"Dresden"},
+  {"pair":3,"rules":"The default destination is Bremen. Route tools to Perth. Route parts to Cork. Cancel the instruction for tools.","question":"Where do I send tools tomorrow?","expected":"Bremen"},
+  {"pair":3,"rules":"The default destination is Bremen. Route tools to Perth. Route parts to Cork. Cancel the instruction for tools.","question":"Where do I send parts tomorrow?","expected":"Cork"},
+  {"pair":4,"rules":"Send cold parcels to Nice and heavy parcels to Riga. Everything else goes to York.","question":"Where should a cold parcel go today?","expected":"Nice"},
+  {"pair":4,"rules":"Send cold parcels to Nice and heavy parcels to Riga. Everything else goes to York.","question":"Where should a cold heavy parcel go today?","expected":"UNKNOWN"},
+  {"pair":5,"rules":"Send mail to Paris. Send returns to Ghent. Mail takes priority. Tomorrow only, send returns to Sofia. Returns now take priority.","question":"Where does a parcel marked both mail and returns go today?","expected":"Ghent"},
+  {"pair":5,"rules":"Send mail to Paris. Send returns to Ghent. Mail takes priority. Tomorrow only, send returns to Sofia. Returns now take priority.","question":"Where does a parcel marked both mail and returns go tomorrow?","expected":"Sofia"},
+  {"pair":6,"rules":"Art goes to Delft. Toys go to Bonn. Withdraw the rule for art.","question":"Where should I send art today?","expected":"UNKNOWN"},
+  {"pair":6,"rules":"Art goes to Delft. Toys go to Bonn. Withdraw the rule for art.","question":"Where should I send toys today?","expected":"Bonn"}
+]

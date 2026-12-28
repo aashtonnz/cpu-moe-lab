@@ -1,0 +1,74 @@
+[
+  {
+    "pair": 1,
+    "rules": "Send books to Birch. Today only, send books to Maple.",
+    "question": "Where do books go today?",
+    "expected": "Maple"
+  },
+  {
+    "pair": 1,
+    "rules": "Send books to Birch. Today only, send books to Maple.",
+    "question": "Where do books go tomorrow?",
+    "expected": "Birch"
+  },
+  {
+    "pair": 2,
+    "rules": "Send toys to Ash. Tomorrow only, send toys to Pine.",
+    "question": "Where do toys go today?",
+    "expected": "Ash"
+  },
+  {
+    "pair": 2,
+    "rules": "Send toys to Ash. Tomorrow only, send toys to Pine.",
+    "question": "Where do toys go tomorrow?",
+    "expected": "Pine"
+  },
+  {
+    "pair": 3,
+    "rules": "By default, send everything to Cedar. Send bulbs to Elm. Send seeds to Oak. Cancel the rule for bulbs.",
+    "question": "Where do bulbs go today?",
+    "expected": "Cedar"
+  },
+  {
+    "pair": 3,
+    "rules": "By default, send everything to Cedar. Send bulbs to Elm. Send seeds to Oak. Cancel the rule for bulbs.",
+    "question": "Where do seeds go today?",
+    "expected": "Oak"
+  },
+  {
+    "pair": 4,
+    "rules": "Send tools to Lake. Send drills to Hill. Drills take priority over tools.",
+    "question": "Where do tools go today?",
+    "expected": "Lake"
+  },
+  {
+    "pair": 4,
+    "rules": "Send tools to Lake. Send drills to Hill. Drills take priority over tools.",
+    "question": "Where do tools and drills go today?",
+    "expected": "Hill"
+  },
+  {
+    "pair": 5,
+    "rules": "Send fruit to Grove. Send pears to Vale.",
+    "question": "Where do fruit and pears go today?",
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 5,
+    "rules": "Send fruit to Grove. Send pears to Vale.",
+    "question": "Where do pears go today?",
+    "expected": "Vale"
+  },
+  {
+    "pair": 6,
+    "rules": "By default, send everything to Bay. Cancel the default. Send cloth to Park.",
+    "question": "Where does cloth go today?",
+    "expected": "Park"
+  },
+  {
+    "pair": 6,
+    "rules": "By default, send everything to Bay. Cancel the default. Send cloth to Park.",
+    "question": "Where does silk go today?",
+    "expected": "UNKNOWN"
+  }
+]

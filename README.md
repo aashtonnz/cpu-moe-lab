@@ -6,6 +6,10 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [architecture review](research/README.md) compares laptop measurements, our cloud results and three ways to reduce the work per answer. The proposed [372-case benchmark](research/benchmark/README.md) requires the same assistant to pass quality checks and sustain 100 visible reference tokens per second. In a [60-question screen](research/screen/README.md), none of seven configurations cleared the minimum for changed instructions and facts. All seven applied an expired address. A separate review found that the large Qwen model often got the conclusion right while missing the requested format. No model has taken the full test.
 
+## Is explicit memory useful?
+
+The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.
+
 ## Designing a model for CPUs
 
 The [reading test](reader/README.md) used 96 real questions. A small CPU extractor matched 28 human reference answers. Qwen3-0.6B matched 30 after sentence retrieval and 26 with the full text. The confidence rule for choosing between them missed its target. Neither reader handled missing facts reliably.

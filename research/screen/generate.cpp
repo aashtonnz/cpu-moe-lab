@@ -3,7 +3,11 @@
 #include <fstream>
 
 int main(int argc, char **argv) try {
-    if (argc != 4) throw std::runtime_error("Expected MODEL INPUT OUTPUT");
+    if (argc != 4 && argc != 5) throw std::runtime_error("Expected MODEL INPUT OUTPUT [CAP]");
+    const std::string limit = argc == 5 ? argv[4] : "512";
+    const auto cap = std::stoul(limit);
+    if (cap < 1 || cap > 512 || std::to_string(cap) != limit)
+        throw std::runtime_error("Expected a cap from 1 to 512");
     llama_backend_init();
     Model m(argv[1], 4);
     std::ifstream in(argv[2], std::ios::binary);
@@ -26,7 +30,7 @@ int main(int argc, char **argv) try {
         Tokens generated;
         std::vector<double> emitted;
         std::string reason = "length";
-        while (generated.size() < 512) {
+        while (generated.size() < cap) {
             float *row = llama_get_logits_ith(m.ctx.get(), -1);
             if (!row) throw std::runtime_error("Missing logits");
             auto best = std::max_element(row, row + m.size);
@@ -40,7 +44,7 @@ int main(int argc, char **argv) try {
             answer.append(buf, count);
             generated.push_back(id);
             emitted.push_back(ms(start));
-            if (generated.size() < 512) m.decode(&id, 1);
+            if (generated.size() < cap) m.decode(&id, 1);
         }
         auto elapsed = ms(start);
         out << std::setprecision(12) << key << '\t' << n << '\t' << reason << '\t'

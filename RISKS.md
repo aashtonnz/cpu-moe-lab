@@ -57,6 +57,10 @@ A fast laptop run and a strong score on another model build cannot establish the
 
 On six missing facts, Qwen3 30B recognized the missing information six times and gave zero exact UNKNOWN replies. Record conclusions and format separately on fresh development scenarios, preserve the [original grades](research/screen/summary.csv) and check whether the explanation invents facts (T-37).
 
+## R-17 Familiar phrasing can hide reading failures
+
+The [routing reader](memory/README.md) handled every developer example and only half of the second independent set. Guessing through a model fallback added four wrong answers. Preserve clarification for unsupported syntax. Require fresh independent cases and measure false actions before changing that behavior (T-42).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

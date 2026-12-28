@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [first remote screen](research/screen/README.md) found a shared failure on expired instructions. Keep the [joint target](research/benchmark/README.md) and separate correctness from format compliance when diagnosing errors.
+The [routing experiment](memory/README.md) identified language coverage as a limitation. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-37 Compare a raw conversation, verified structured records and explicit rule evaluation on fresh expiry and priority scenarios. Measure decision accuracy, support, format compliance and user wait separately.
+- T-42 Test learned extraction of source-linked rule records on new independent examples. Check negation, expiry and cancellation. Compare unsupported actions, clarifications, coverage and latency with the fixed grammar.
 
 ## Later / ideas
 
@@ -36,6 +36,12 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-41 Rejected ambiguous destination pronouns after the second review and rechecked all decisions. 2026-12-28.
+- T-40 Tightened option grading to reject negated or ambiguous mentions. All 72 model decisions were unchanged. 2026-12-28.
+- T-39 Rejected vague withdrawals and unknown withdrawal labels. Added regressions. 2026-12-28.
+- T-38 Corrected default cancellation and verified that the stale destination disappears. 2026-12-28.
+- T-37 Compared English, supplied records and explicit evaluation with [two independent reviews](memory/reproduce.md). The revised reader handled six of twelve fresh questions. 2026-12-28.
 
 - T-36 Completed the [60-case remote screen](research/screen/README.md) across seven files. All missed necessary conditions. The other 312 cases and laptop verification remain unrun. 2026-12-28.
 
