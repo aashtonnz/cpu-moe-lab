@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [session trial](research/reuse/README.md) reduced repeated input work. Focus next on how much useful output one model decision can produce.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [writing trial](research/spans/README.md) ruled out the tested sentence shortcut. Focus on producing several new tokens from a shared computation.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-91 Compare direct writing with a compact plan that selects source spans and hands text assembly to the CPU. Use fresh corrections, unrelated material and requests for original explanation. Charge all planning and rendering time, check factual accuracy and useful output, and measure how much serial generation can actually be removed. Stop the approach if gains require templated answers or leaked reference text.
+- T-92 Test whether lightweight learned predictors can reuse one model state to propose several new tokens at once. Hold out prose, code and numerical work. Compare consecutive correct predictions and measured total cost, including verification, against generating one token at a time. Stop if the savings depend on repetition or disappear after checking.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-91 [Tested sentence selection](research/spans/README.md) on 24 requests. It took 5.2% longer and reduced accepted replies from 17 to four. Retired this approach for general writing. 2026-12-28.
 
 - T-90 Reusing full identical 32-token blocks reduced time by 47% on 30 short questions across six fictional sessions. All outputs matched both controls and no withdrawn or superseded value was returned. This only addresses repeated input. 2026-12-28.
 

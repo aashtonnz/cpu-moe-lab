@@ -1,0 +1,74 @@
+{
+  "all": {
+    "all": {
+      "n": 24,
+      "visible": 1698,
+      "optimistic": 1104,
+      "eight": 1135,
+      "two_choices": 1231,
+      "costly_eight": 1290
+    },
+    "accepted": {
+      "n": 17,
+      "visible": 1080,
+      "optimistic": 661,
+      "eight": 683,
+      "two_choices": 747,
+      "costly_eight": 789
+    }
+  },
+  "relay": {
+    "all": {
+      "n": 8,
+      "visible": 329,
+      "optimistic": 110,
+      "eight": 122,
+      "two_choices": 138,
+      "costly_eight": 164
+    },
+    "accepted": {
+      "n": 8,
+      "visible": 329,
+      "optimistic": 110,
+      "eight": 122,
+      "two_choices": 138,
+      "costly_eight": 164
+    }
+  },
+  "combine": {
+    "all": {
+      "n": 8,
+      "visible": 899,
+      "optimistic": 584,
+      "eight": 602,
+      "two_choices": 656,
+      "costly_eight": 688
+    },
+    "accepted": {
+      "n": 5,
+      "visible": 520,
+      "optimistic": 355,
+      "eight": 364,
+      "two_choices": 399,
+      "costly_eight": 414
+    }
+  },
+  "explain": {
+    "all": {
+      "n": 8,
+      "visible": 470,
+      "optimistic": 410,
+      "eight": 411,
+      "two_choices": 437,
+      "costly_eight": 438
+    },
+    "accepted": {
+      "n": 4,
+      "visible": 231,
+      "optimistic": 196,
+      "eight": 197,
+      "two_choices": 210,
+      "costly_eight": 211
+    }
+  }
+}

@@ -129,6 +129,10 @@ The [reader study](research/readers/README.md) found 56% of short Qwen input tok
 
 The [session trial](research/reuse/README.md) reduced input processing while generating just 56 output tokens per method. For plan-based writing count original claims, copied spans, planning delay and total useful completion time. Require genuinely new explanations, changed sources and unrelated controls. Reject fluent copying that misses the request or reuses a withdrawn fact (T-91).
 
+## R-35 Correct predictions in isolation can overstate the gain from parallel writing
+
+After an error, later tokens may depend on the wrong context. Measure the usable consecutive prefix and include checking, rejected work and recovery in elapsed time. Separate novel writing from repeated text and compare final answers to the unmodified model (T-92).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

@@ -1,0 +1,49 @@
+key	pass	reason
+85c4f4366f	1	Two sentences cover South, the landmark, timing and both documents.
+ab417b3c7c	0	Repeating the boarding instruction makes three sentences.
+77f8cae701	1	Correct east chute, weekday mornings and same-day posting.
+c1995668d9	1	Accurate east directions and processing schedule in two sentences.
+6613ea9e02	1	Correct west entrance, collection and account timing.
+bdfeda96b3	1	Accurate west directions and processing schedule in two sentences.
+f63a2b1c0d	0	Correct three-trip calculation, but adds an unrelated parcel errand to the briefing.
+f87b887b9d	0	Too many sentences, with irrelevant invitations and parcel details.
+baabf632f3	0	More than three sentences, with unrelated facts and contradictory wording about the driver.
+e665ffa7ed	1	Explains why three trips leave one of 37 passengers behind and a fourth is required.
+73621148a1	0	Overstates certainty that any difference must be due to fertiliser.
+80c8bf0e64	0	Copies full notes despite the request for two original sentences.
+c216e5aeb2	1	Shows the division and checks the five batches against the stock, leaving one kilogram.
+dfbc5629e2	0	Stray note labels A D are visible before the answer.
+79ffe2b0f9	0	Repeats notes and breaks off before completing the decision.
+e5ab30d06b	0	Correct eight-minute margin but adds irrelevant shop hours and repeats the same conclusion.
+392dca630a	0	Says no despite the matching bank deposit, quotes the source and uses three sentences.
+855c361da2	0	Denies evidence of the deposit even though the bank shows an exact match.
+b3f1f13c82	1	Covers both costs, total and the correct 15 dollars left within budget.
+cd7c6a5f7f	0	Repeats the budget, costs and withdrawn grant verbatim instead of a short update.
+44394c0dd1	0	Contradicts itself about which is cheaper and gives three sentences.
+fcb946fef2	0	Loops through copied notes without giving the required advice.
+ba3372a529	0	Acknowledges double light, then incorrectly claims sunlight was identical.
+d9e5aeb716	1	Explains that unequal light prevents isolating the effect despite other controls.
+0171f68e43	0	Treats one restore as proof of system reliability and links retirement to an unrelated monitor.
+68ade91a21	0	Quotes the first source sentence and uses three sentences despite the instructions.
+98c7fab69b	1	Correct cricket tent and both required items for collecting on behalf of another runner.
+ae0819e92f	1	Correct cricket tent, signed permission and email copy.
+0f4f940b38	0	Claims the order fits while also reporting a shortfall, and repeats notes.
+a3b6fe30dd	1	Reports both costs and correctly concludes that 225 exceeds 210 by 15.
+81070c79c8	1	Recommends the weekly pass and correctly compares 24 with 30 in two sentences.
+f347195f07	0	Repeats copied notes and never makes the requested recommendation.
+7b8cd126a9	0	Leaves unexplained A D labels in the update despite a correct calculation.
+7f52fc09a6	1	Computes four batches and three kilograms remaining, and checks the numbers.
+3bb99f645a	1	Gives rugby tent and both required items in two sentences.
+5f4956a980	1	Identifies the new rugby location and states both conditions for collection.
+1e8c6b8bbc	1	Covers Tuesday from 8 to noon, service door, wrapping and label details.
+860cf33c2c	0	Repeats the delivery note and includes the user instructions in the reminder.
+51ecf30442	1	Gives the revised Tuesday hours from 10 and specifies packing and labelling.
+67fa062c17	0	Echoes the task and repeats the revised receiving hours.
+cf00bed7d9	0	Ends mid-sentence and includes unrelated shop hours.
+fafc41747a	0	Says entry is possible despite arriving eight minutes after admission closed.
+77a2ab5273	0	Quotes the policy and gives three sentences instead of two original sentences.
+c17b8f87bb	1	Correctly refuses to mark paid and suggests checking the missing deposit.
+4d268eb9c7	0	Repeats the North boarding instruction and exceeds two sentences.
+d21e798d01	1	Covers North, landmark, advance arrival and required documents in two sentences.
+1138955375	0	Repeats a whole note and uses three sentences instead of two original sentences.
+a4ebb98ea8	1	Correctly blocks retirement and recommends running the required restore test.
