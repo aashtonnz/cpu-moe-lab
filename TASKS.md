@@ -11,7 +11,7 @@ No active GPU run.
 
 ## Waiting on you
 
-- T-03 Colab Pro validation. Retry the [notebook](stage1_cpu_llm_validation.ipynb) on an A100 if available and share stage1_results.zip with the GPU name. Start with the default preliminary run. Raised 2026-12-28.
+- T-03 Colab Pro validation. Resume [Cell 6](README.md#resume-after-a-test-2-loading-failure) in the existing runtime and share stage1_results.zip with the GPU name. Start with the default preliminary run. Raised 2026-12-28.
 
 ## Next
 
@@ -26,6 +26,8 @@ No active GPU run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-10 Isolated the Test 2 loader, checked 4-bit expert conversion and tested a small CPU Qwen MoE with a drafter. Nine [offline tests](test_stage1.py) passed on 2026-12-28.
 
 - T-09 Fixed busy-port startup and preserved downloads after failures. Seven [offline tests](test_stage1.py) passed on 2026-12-28.
 

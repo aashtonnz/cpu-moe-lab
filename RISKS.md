@@ -21,7 +21,7 @@ A weak Q4 baseline can make relative thresholds easy to meet. Inspect absolute s
 
 ## R-5 GPU memory or disk may run out
 
-The Pro run loads a large target and a drafter. Check free disk and GPU memory in the hardware summary, prefer an A100 and monitor the first model load (T-03).
+The first Pro attempt stopped during device placement after downloading the target. The pinned loader checks memory before loading and verifies quantisation. Confirm 18,432 four-bit expert projections on the full target and check whether the drafter fits (T-03).
 
 ## Settled
 

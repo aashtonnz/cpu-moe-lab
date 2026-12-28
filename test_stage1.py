@@ -113,3 +113,25 @@ HTTPServer(('127.0.0.1', int(sys.argv[-1])), Handler).serve_forever()
         with self.assertRaises(FileNotFoundError):
             self.ns["run_test_1"]()
         self.assertTrue(weights.exists())
+
+    def test_memory_before_loading(self):
+        check = self.ns["check_router_memory"]
+        with self.assertRaisesRegex(RuntimeError, "18 GiB"):
+            check(self.ns["ACTIVE_PROFILE"], 13.5)
+        check(self.ns["ACTIVE_PROFILE"], 21.0)
+        check(self.ns["PROFILES"]["t4_free"], 13.5)
+
+    def test_detect_unconverted_expert(self):
+        from types import SimpleNamespace as Obj
+        class FourBit:
+            pass
+
+        def layer():
+            return Obj(mlp=Obj(experts=[Obj(gate_proj=FourBit(), up_proj=FourBit(), down_proj=FourBit())]))
+
+        target = Obj(config=Obj(num_experts=1), model=Obj(layers=[layer(), layer()]))
+        check = self.ns["check_qwen_experts"]
+        self.assertEqual(check(target, FourBit), 6)
+        target.model.layers[-1].mlp.experts[0].down_proj = object()
+        with self.assertRaisesRegex(RuntimeError, "down_proj"):
+            check(target, FourBit)

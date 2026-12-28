@@ -10,6 +10,12 @@ Use a fresh runtime and run all cells. Keep the downloaded `stage1_results.zip` 
 
 **Generated Python is off by default.** The preliminary run uses 15 prompts. The full 20-prompt run executes generated code with access to the runtime. Only enable `ALLOW_GENERATED_PYTHON` in a disposable, isolated environment without secrets or mounted storage. The subprocess timeout does not provide security isolation.
 
+## Resume after a Test 2 loading failure
+
+Keep the original runtime connected. Copy the updated Cell 6 into the existing notebook and run it, followed by Cells 7 and 8. This reuses Test 1 and the Hugging Face cache. If the kernel restarted but the files survived, set `RUN_TEST_1 = False` in Cell 2, run it, then run Cells 5–8. Check that Cell 5 reports cached results.
+
+Cell 6 runs Transformers 4.57.6 in a separate process. This version exposes Qwen's expert projections as individual linear layers that bitsandbytes can quantise. The worker uses the runtime's PyTorch and bitsandbytes. It checks free GPU memory before loading and verifies the expert projections before tracing. The Pro estimate of 18 GiB free is a starting point. Peak usage depends on the runtime. If only the drafter runs out of GPU memory, the notebook keeps the traces and labels the forecast's acceptance rate as assumed.
+
 ## Interpret the results
 
 - Compare each quantisation with Q4. A candidate must retain at least 85% of the Q4 pass rate with at most 10% loops. Check absolute scores too.
