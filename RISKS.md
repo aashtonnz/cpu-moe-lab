@@ -37,6 +37,10 @@ Fixed histories give each setting the same input. A live reply can diverge after
 
 The [next-byte pilot](multirate/README.md) resets every 64 inputs and trains on one author. Simple smoothing beat suffix matches on the Python sample at the same mixing weight. Test fresh domains, matched storage, longer context and actual generation before drawing conclusions about general language ability or laptop performance (T-26).
 
+## R-12 Memory can repeat mistakes and overwrite useful associations
+
+The [local memory test](multirate/gate/README.md) uses true text histories. Generated mistakes could reinforce themselves. All three missed literal keys in the count control were overwritten. Keep document state separate, test generated continuations and include the cost of skipping or resuming the network (T-29).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The initial CPU comparisons are complete. Ordinary decoding remains the default.
+CPU-native language models are the main research direction. Ordinary Qwen decoding remains the reference for answering questions.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-26 Test when to trust sequence lookup on new books and code. Compare a learned blend against fixed blends and a strong count model at matched memory and latency. Test longer dependencies before scaling.
+- T-29 Test whether a decision based on recent memory can skip the neural network for whole blocks. Compare both prediction loss and elapsed time with continuous neural and memory-only baselines on fresh files and generated continuations.
 
 - T-24 Test eight, six and four active experts on a larger held-out set with room for full answers. Separate correctness, instruction following and truncation. Compare elapsed time per correct answer.
 
@@ -34,6 +34,10 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-28 Added a full byte check of the saved artificial inputs after review, with a modified filler byte regression. 2026-12-28.
+- T-27 Added four competing keys to remove the single-delimiter shortcut. A second reviewer independently reproduced the 253/256 count result and checked the three evictions. 2026-12-28.
+- T-26 Compared [adaptive memory](multirate/gate/README.md) with fixed blends and count models across six fresh files. The learned blend improved loss within the 10% timing allowance in both domains. 2026-12-28.
 
 - T-25 Trained [four small models](multirate/README.md) with two seeds each, checked CPU inference, measured 44 paired timings per comparison and tested transfer to prose and source code. 2026-12-28.
 
