@@ -21,7 +21,7 @@ A weak Q4 baseline can make relative thresholds easy to meet. Inspect absolute s
 
 ## R-8 Timing and token mismatches can distort comparisons
 
-CPU sharing, power limits and different greedy tokens can change the result. Check exact output IDs, per-prompt spread and paired timings, then repeat on a separate cloud CPU if available (T-12, T-06).
+CPU sharing, power limits and different greedy tokens can change the result. Check exact output IDs, per-prompt spread and paired timings, then repeat on a separate cloud CPU if available (T-12, T-06, T-15).
 
 ## Settled
 

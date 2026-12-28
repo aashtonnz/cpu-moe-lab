@@ -50,3 +50,13 @@ class Colab(unittest.TestCase):
             (scope["work"] / "stage2.py").write_text("unexpected")
             with self.assertRaisesRegex(RuntimeError, "Unexpected contents"):
                 exec(CELLS["source"], scope)
+
+    def test_exact_pairs_only(self):
+        scope = {}
+        exec(CELLS["matches"], scope)
+        rows = [dict(domain="code", repeat="1", k=k, token_ids=ids,
+                     prefill_ms="10", decode_ms=ms)
+                for k, ids, ms in [("0","1 2","40"), ("2","1 2","80"), ("4","1 9","20")]]
+        table = scope["matched_comparison"](rows)
+        self.assertIn("| 2 | 1/1 | 0 | 0.500 | 0.556 |", table)
+        self.assertIn("| 4 | 0/1 |", table)

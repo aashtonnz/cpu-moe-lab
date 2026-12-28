@@ -7,13 +7,15 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-- T-06 Run 64-token comparisons remotely, keeping the [Colab notebook](stage2_cpu_colab.ipynb) available for independent repeats.
+The remote 64-token comparison is complete.
 
 ## Waiting on you
 
 Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
+
+- T-15 Diagnose divergent token IDs across batch sizes before relying on any mismatched timing pairs.
 
 - T-13 Record full responses and stop reasons in a larger reasoning test before choosing a quality floor.
 - T-05 Validate the full coding suite in an isolated disposable environment.
@@ -28,6 +30,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-06 Completed 27 longer [CPU trials](bench/cloud.md#longer-cloud-run--64-tokens) and added a [Colab CPU runner](stage2_cpu_colab.ipynb). Ordinary decoding won all nine exact pairs. 2026-12-28.
 
 - T-12 Ran 27 [cloud CPU trials](bench/cloud.md). All token sequences matched and ordinary decoding won 17 of 18 paired comparisons. 2026-12-28.
 

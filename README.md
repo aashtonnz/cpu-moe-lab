@@ -16,7 +16,7 @@ python stage2.py --download --threads 4 --tokens 64 --repeats 3
 
 The benchmark measures ordinary decoding and two speculative draft lengths, checks token IDs and saves per-trial timings. For a short comparison use 16 tokens. Each run saves a `stage2_results.zip` under `stage2-runs/`. Check the paired speed ratios and token matches before choosing a mode.
 
-In the [first cloud CPU trial](bench/cloud.md), ordinary decoding was fastest. A laptop comparison is still pending.
+Ordinary decoding won all nine exact-output pairs in the [64-token cloud CPU trial](bench/cloud.md#longer-cloud-run--64-tokens). These results describe a Linux cloud VM.
 
 ## Stage 1 · Run on Colab Pro
 
