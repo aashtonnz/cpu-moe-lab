@@ -20,9 +20,11 @@ Ordinary decoding won all nine exact-output pairs in the [64-token cloud CPU tri
 
 A [separate CPU experiment](bench/prefix.md) checks whether the model can start answering sooner when several questions share the same instructions. It tests output changes from splitting the prompt as well as the time saved by reuse.
 
+The [worker and compiler comparison](bench/workers.md) found no consistent generation gain on the cloud CPU. The revised Stage 1 forecast uses the pinned IQ3 reference and leaves laptop speed unverified.
+
 ## Stage 1 · Run on Colab Pro
 
-[Open the Pro validation branch in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage1-colab-pro/stage1_cpu_llm_validation.ipynb) or [open main](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/main/stage1_cpu_llm_validation.ipynb). Prefer an A100 for memory headroom. An L4 also selects the Pro profile. Check the hardware summary for Qwen3-30B-A3B-Instruct-2507 and Qwen3-0.6B. A T4 selects the smaller OLMoE profile without a neural drafter.
+[Open the Pro validation branch in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage2-cpu-benchmark/stage1_cpu_llm_validation.ipynb) or [open main](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/main/stage1_cpu_llm_validation.ipynb). Prefer an A100 for memory headroom. An L4 also selects the Pro profile. Check the hardware summary for Qwen3-30B-A3B-Instruct-2507 and Qwen3-0.6B. A T4 selects the smaller OLMoE profile without a neural drafter.
 
 Use a fresh runtime and run all cells. Keep the downloaded `stage1_results.zip` with the commit ID and GPU name. The archive contains compression and routing data, a forecast CSV, a dashboard and a verdict.
 
@@ -39,8 +41,9 @@ On an L4, a load can run out of memory even when PyTorch reports several GiB res
 ## Interpret the results
 
 - Compare each quantisation with Q4. A candidate must retain at least 85% of the Q4 pass rate with at most 10% loops. Check absolute scores too.
-- The router trace estimates expert reads over five and seven positions for four and six draft tokens respectively. Actual speculative branches can differ.
-- Scenario A uses observed output tokens per pass when available. Otherwise it assumes 55% conditional acceptance. Scenario B assumes 80% acceptance, 1.6 bits per expert weight and projected pruning savings. Both omit draft latency. GPU reference lines are illustrative.
+- The router trace counts distinct expert selections over five and seven positions for four and six draft tokens respectively. Actual speculative branches can differ.
+- The Qwen projection uses the pinned IQ3_XS inventory independently of the quality screen. Ordinary and four-draft estimates assume 82% bandwidth utilisation and 256 MB of context traffic. A separate sensitivity column includes the cloud draft cost. The T4 profile uses approximate sizes.
+- The notebook saves complete model replies and stop reasons for review. Check the archive before sharing. An aggregate pass can hide a weak category. A category below 85% of the Q4 rate triggers review for an otherwise green result.
 
 ## Offline checks
 

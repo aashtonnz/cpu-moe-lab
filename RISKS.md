@@ -9,7 +9,7 @@ The Python subprocess shares filesystem and network access. Keep execution disab
 
 ## R-2 The forecast may overstate laptop performance
 
-Draft latency, cache traffic and achievable bandwidth can dominate. The target assumes 1.6 bits per expert weight and 80% conditional acceptance. The [CPU benchmark](bench/README.md) records the cost of drafting, verification and rollback. Check paired ratios on the available CPU and keep laptop extrapolations provisional (T-06, T-14).
+Draft latency, cache traffic and achievable bandwidth can dominate. The old 1.6-bit, 80% acceptance scenario is retired. The revised sensitivity combines a cloud draft cost with a GPU trace and assumed bandwidth. The [CPU benchmark](bench/README.md) records the cost of drafting, verification and rollback. Check paired ratios on the available CPU and keep laptop extrapolations provisional (T-14, T-20).
 
 ## R-3 Router traces may misrepresent verification
 
@@ -17,7 +17,7 @@ The trace uses greedy tokens and NF4 weights. Rejected drafts and GGUF weights m
 
 ## R-4 Small samples can hide quality loss
 
-A weak Q4 baseline can make relative thresholds easy to meet. Inspect absolute scores and failed prompts per category before accepting any bit width (T-13, T-05).
+A weak Q4 baseline can make relative thresholds easy to meet. Archived previews cannot be fully rescored. The updated notebook retains complete replies and flags weak categories. Inspect absolute scores and failed prompts per category before accepting any bit width (T-13, T-05).
 
 ## R-8 Timing and token mismatches can distort comparisons
 

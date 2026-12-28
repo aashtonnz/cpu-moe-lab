@@ -19,11 +19,9 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 - T-15 Diagnose divergent token IDs across batch sizes before relying on any mismatched timing pairs.
 
-- T-13 Record full responses and stop reasons in a larger reasoning test before choosing a quality floor.
+- T-13 Run a larger reasoning test and inspect full answers and stop reasons before choosing a quality floor.
 - T-05 Validate the full coding suite in an isolated disposable environment.
-- T-14 Revise forecast inputs to reflect actual expert tensor sizes and include measured draft costs.
-- T-07 Have an independent reviewer check the results, model assumptions and decision criteria.
-- T-08 Decide whether quality, locality and end-to-end speed warrant a custom kernel. If inconclusive, revise the experiment first.
+- T-20 Measure actual IQ3 memory traffic on representative hardware. Compare expert selections against a shuffled control that preserves popularity.
 
 ## Later / ideas
 
@@ -32,6 +30,13 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-21 Addressed follow-up review findings on incomplete answers, balanced formatting, the draft timing sample and the fan-out axis. Added scoring regressions. 2026-12-28.
+
+- T-19 Ran [12 worker trials and five compiler configurations](bench/workers.md). All six generation pairs matched. Keep current defaults. 2026-12-28.
+- T-18 Corrected final-answer scoring, retained full responses and stop reasons and added category warnings to the [notebook](stage1_cpu_llm_validation.ipynb). Added regression tests. 2026-12-28.
+- T-14 Recomputed the [IQ3 projection](bench/workers.md#corrected-projection-for-the-archived-run) using tensor sizes and a separate cloud draft sensitivity. Laptop speed remains unverified. 2026-12-28.
+- T-07 and T-08 Completed an [independent review](bench/workers.md#independent-review-and-decision) and deferred a custom kernel pending stronger evidence. 2026-12-28.
 
 - T-16 Ran 27 [shared instruction trials](bench/prefix.md) on the cloud CPU. Reuse matched all nine two-part reference outputs and reduced median paired session time by 31.8%. Only three outputs matched the single-batch method. 2026-12-28.
 

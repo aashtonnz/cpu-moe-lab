@@ -42,7 +42,52 @@ class Stage1(unittest.TestCase):
         self.assertEqual(meta["tokens_per_pass"], 3)
         self.assertEqual((meta["f5"], meta["f7"]), (5, 7))
         self.assertEqual(len(rows), 4)
-        self.assertAlmostEqual(rows[0]["Scen A GB/pass"], 3.3*(.1*4.5 + .9*5*3.2)/8 + .256, places=4)
+        self.assertAlmostEqual(rows[0]["Scen A GB/pass"], .819181568 + 5*.736100352 + .256, places=4)
+        self.assertAlmostEqual(rows[0]["Ordinary GB/token"], 1.81128192, places=4)
+        self.assertAlmostEqual(rows[1]["With VM draft cost (tok/s)"], 3 / ((.819181568 + 5*.736100352 + .256)/82 + .094659808), places=2)
+        self.assertEqual(self.ns["compute_verdict"](self.a,self.b,meta)["ultrabook_speed_target"]["status"], "UNVERIFIED")
+
+    def test_unrelated_model_never_uses_qwen_costs(self):
+        profile = self.ns["PROFILES"]["t4_free"]
+        self.a.update(profile_key=profile["profile_key"], model_name=profile["model_name"])
+        self.b["model_id"] = profile["hf_model_id"]
+        rows, meta = self.ns["build_roofline_forecast"](self.a, self.b, profile)
+        self.assertIsNone(rows[0]["With VM draft cost (tok/s)"])
+        self.assertIsNone(meta["reference_gguf"])
+
+    def test_low_reasoning_score_needs_review(self):
+        self.a["quants"].insert(0, dict(matched_quant="Q4", category_rates={"logic_math": .8}))
+        self.a["quants"][1]["category_rates"] = {"logic_math": .4}
+        self.a["safe_quant_name"] = "IQ3_XS"
+        result = self.ns["compute_verdict"](self.a, self.b, self.forecast()[1])
+        self.assertEqual(result["compression_viability"]["status"], "REVIEW")
+
+    def test_strict_answers(self):
+        def passes(answer, expected="2"):
+            return self.ns["score_response"](dict(scorer="final_answer", expected=expected), answer)["passed"]
+        for bad in ["So far I have:\n2", "FINAL_ANSWER: 2*", "FINAL_ANSWER: 2.5", "2.2", "FINAL_ANSWER: 2/3", "FINAL_ANSWER: 12 or 2",
+                    "FINAL_ANSWER: 2\nFINAL_ANSWER: 3", "FINAL_ANSWER: 3\n2"]:
+            self.assertFalse(passes(bad), bad)
+        self.assertTrue(passes("Work here.\nFINAL_ANSWER: **2**."))
+        self.assertTrue(passes("FINAL_ANSWER: Ada", "ada"))
+        self.assertFalse(passes("It cannot be Ada", "ada"))
+
+    def test_truncated_answer(self):
+        spec = dict(scorer="final_answer", expected="2")
+        scored = self.ns["score_response"](spec, "FINAL_ANSWER: 2", finish_reason="length")
+        self.assertFalse(scored["passed"])
+        self.assertEqual(scored["score"], 0)
+        self.assertIn("length", scored["reason"])
+
+    def test_stop_reason(self):
+        from unittest.mock import patch
+        from unittest.mock import Mock
+        post = Mock()
+        with patch.dict("sys.modules", requests=Mock(post=post)):
+            post.return_value.json.return_value = {
+                "choices": [{"message": {"content": "a" * 400}, "finish_reason": "length"}],
+                "timings": {"predicted_per_second": 42}}
+            self.assertEqual(self.ns["query_llama_server"](1, "hello", 200), ("a" * 400, 42, "length"))
 
     def test_assumed(self):
         self.b["real_draft_acceptance"] = None
