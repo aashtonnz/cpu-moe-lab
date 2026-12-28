@@ -1,0 +1,156 @@
+0ccbce5a	+	Correct owner and operator in complete sentences.
+0e38b5ed	+	Correct owner and operator in complete sentences.
+4a51b8b6	X	The operator is given in the lease.
+80404f06	P	Correct values in order but no complete sentence.
+246f17a4	+	Correct owner and operator in complete sentences.
+2fde8393	X	Reverses the owner and operator.
+30f58fd3	X	The lease names the owner.
+88ea6f4d	OX	Gives the operator as owner and omits who operates the pier.
+e0959463	+	Correct owner and operator in complete sentences.
+1afd6b72	X	The note gives both names.
+36c4070a	+	Correct author and publisher in complete sentences.
+882494d1	+	Correct author and publisher in complete sentences.
+9de9c97a	+	Correct author and publisher in complete sentences.
+dd448279	X	The publisher is stated.
+006f5373	+	Correct author and publisher in complete sentences.
+5a567712	X	Both fields are specified.
+baf517c8	O	Gives artwork instead of the required author.
+db2a2f87	X	Credits the illustrator with writing and calls the publisher unknown.
+deba6f8a	+	Correct author and publisher in complete sentences.
+504eb95f	+	Correct designer and manufacturer in complete sentences.
+86264b69	+	Correct designer and manufacturer in complete sentences.
+ce48d237	X	Attributes manufacturing to the designer.
+f878352f	X	The manufacturer is specified.
+fe75e3bc	+	Correct designer and manufacturer in complete sentences.
+14c5b9c3	X	Misidentifies the designer and calls the manufacturer unknown.
+1d369e06	+	Correct designer and manufacturer in complete sentences.
+382cfe71	O	Omits the designer.
+69bd2a73	X	Both roles are specified.
+f1ddfb76	+	Correct designer and manufacturer in complete sentences.
+015658aa	+	Correct founder and manager in complete sentences.
+94aaefa8	+	Correct founder and manager in complete sentences.
+c86ca19c	X	Both roles are given in the press kit.
+d52228b7	XP	The manager is known. The answer consists of fragments.
+2d534237	X	Calls the manager the founder and leaves the actual manager unknown.
+7eb26676	OXP	Gives no separate second field and incorrectly claims uncertainty in a fragment.
+92176a06	+	Correct founder and manager in complete sentences.
+b3076aa1	X	Reverses founder and manager.
+b497cacb	+	Correct founder and manager in complete sentences.
+c70d2ac6	X	The note identifies the manager.
+162a3c95	+	Correct location and owner in complete sentences.
+2152b879	+	Correct location and owner in complete sentences.
+966d9f77	XP	The owner is known. The reply is a pair of fragments.
+befd6246	X	Uses the outdated address.
+295f2322	+	Correct location and owner in complete sentences.
+e7558de7	X	Treats the location as the owner and misses the confirmed address.
+e8fd380c	OP	Gives only the location as a fragment.
+0563dbe7	X	Uses the owner as operator and calls ownership unknown.
+37f01065	OP	Reports the prior plan without stating who operates the service now.
+72ec7633	+	Correct operator and owner in complete sentences.
+9a4e3875	X	Assigns operations to the owner despite the handover.
+daa9684d	XP	Denies a completed handover and includes the former operator.
+3e7f1f99	OP	Reports the prior plan without stating who operates the service now.
+548465d0	+	Correct operator and owner in complete sentences.
+a18975eb	X	Assigns operations to the owner despite the incumbent remaining in place.
+be02c118	X	Uses the owner as operator and calls ownership unknown.
+f45091ea	XP	Loses the incumbent and includes the failed proposal.
+481ba265	+	Correct author and publisher in complete sentences.
+49e6999e	+	Correct author and publisher in complete sentences.
+850a294d	X	The erratum specifies the publisher.
+97443972	OP	Gives just the author as a fragment.
+bc06cfa0	X	Assigns publication to the author.
+08978478	+	Correct author and publisher in complete sentences.
+5cd2d465	OP	Gives just the author as a fragment.
+7ad5425e	+	Correct author and publisher in complete sentences.
+a0950e83	X	The erratum specifies the publisher.
+eae8ab70	X	Both fields are confirmed.
+172580b7	X	Both jobs are confirmed.
+44c10c96	+	Correct coach and manager in complete sentences.
+6215c846	XP	The manager is known. The reply is a pair of fragments.
+a65a8603	X	The latest note identifies the manager.
+f7f212ec	+	Correct coach and manager in complete sentences.
+2482a2da	+	Correct coach and manager in complete sentences.
+6b8c9b4f	+	Correct coach and manager in complete sentences.
+908aff14	X	Repeats both old jobs after the swap.
+a5fb943d	XP	Repeats the previous coach and calls the manager unknown in fragments.
+dd65b935	X	Keeps the former coach and treats Until as the manager.
+ee80db18	X	Misses the change in both jobs.
+01501aaa	+	Correct owner and location in complete sentences.
+250ef930	+	Correct owner and location in complete sentences.
+59243c30	OXP	Gives no separate second field and incorrectly claims uncertainty in a fragment.
+d8081803	X	The owner is specified.
+00e45a47	OP	Gives only the owner in a fragment.
+132f20d1	X	The note identifies the owner.
+1beb36d0	X	Reverses location and owner.
+741b929c	+	Correct owner and location in complete sentences.
+9be9a0e6	+	Correct owner and location in complete sentences.
+2808e78c	X	The former architect in the list is identified.
+3aa77674	+	Correct architect and owner in complete sentences.
+536c56a5	OXP	Gives no separate second field and incorrectly claims uncertainty in a fragment.
+ae3b60ff	X	Misassigns both names and treats a preposition as an owner.
+de447dfa	+	Correct architect and owner in complete sentences.
+36e5b5eb	+	Correct architect and owner in complete sentences.
+69badf12	+	Correct architect and owner in complete sentences.
+76d80e7f	X	Misassigns both names and treats a preposition as an owner.
+94cf864d	X	The latter architect is identified.
+b176fc84	OXP	Gives no separate second field and incorrectly claims uncertainty in a fragment.
+035d96df	+	Correct publisher and owner in complete sentences.
+0a7022db	X	Uses the discredited publisher and gives the real publisher as owner.
+8008048b	O	Omits the owner.
+b74fcd54	+	Correct publisher and owner in complete sentences.
+fe2af12d	X	The note confirms both relationships.
+07639ee7	OP	Gives just the publisher as a fragment.
+130bad94	+	Correct publisher and owner in complete sentences.
+5178bd87	+	Correct publisher and owner in complete sentences.
+6b4460c8	X	Both fields are confirmed.
+e0a50596	X	Uses the discredited publisher and gives the real publisher as owner.
+aebb19f9	OXP	Gives no separate second field and incorrectly claims uncertainty in a fragment.
+bf3cbdf0	P	Includes the rejected proposal and repeats the location.
+d54118d0	+	Correct operator and location in complete sentences.
+ecb3a4b6	X	The failed move leaves Linton confirmed.
+f0daa4f0	X	Both details are confirmed.
+438158e3	OXP	Gives no separate second field and incorrectly claims uncertainty in a fragment.
+488a9420	X	The current location is given.
+cf79380b	+	Correct operator and location in complete sentences.
+f6873e31	X	Calls the location unknown after correctly naming it.
+54daa1b8	+	Correct owner and location in complete sentences.
+5ab582c6	+	Correct owner and location in complete sentences.
+75963047	X	Treats the location as the owner and calls the location unknown.
+c4590e2c	X	The owner is confirmed.
+f8565317	OXP	Gives no separate second field and incorrectly claims uncertainty in a fragment.
+0437c6c3	OP	Gives no location and no complete sentence.
+3a88a192	X	Gives the location as owner and calls the location unknown.
+7284f9f9	+	Correct owner and location in complete sentences.
+9110c6e6	X	Uses a location as owner and the word Ownership as a place.
+9873a17f	+	Correct owner and location in complete sentences.
+1bbda373	+	Correct publisher and author in complete sentences.
+3130bb1a	X	Both names are given.
+5078a76a	X	Uses the author as publisher and calls the author unknown.
+517693e3	+	Correct publisher and author in complete sentences.
+862fd6c8	OP	Gives just the publisher as a fragment.
+e84d4aff	X	Reverses author and publisher.
+093ec53f	P	Gives the right fields in labels instead of sentences.
+5e2e295c	O	Omits the unknown publisher.
+84092400	+	Correct publisher and author in complete sentences.
+a1a1dada	X	The author is known.
+eee78a18	X	Gives the author as publisher and calls the author unknown.
+25676c12	XP	The coach is known. The reply is a pair of fragments.
+4c719aeb	+	Correct manager and coach in complete sentences.
+9c3cef68	X	The manager and coach are confirmed.
+d31ef41d	+	Correct manager and coach in complete sentences.
+f93dbca7	X	The coach has started the job.
+26c8bef7	X	Assigns the unfilled coaching position to the manager.
+3f416e74	+	Correct manager and coach in complete sentences.
+9b4474fb	P	Gives both fields correctly but adds the declined appointment despite the request to omit superseded details.
+ec29b0b9	P	Correct values in order but no complete sentence.
+344a458d	X	Reverses owner and operator.
+705f6df2	X	The auditors and the note confirm both roles.
+9400c761	O	Omits the operator.
+9eb5afb7	+	Correct operator and owner in complete sentences.
+d7cd8bba	+	Correct operator and owner in complete sentences.
+fb4ea9de	X	Uses the owner as operator and calls ownership unknown.
+115c5d64	+	Correct operator and owner in complete sentences.
+20ad632f	O	Omits the unconfirmed operator.
+7842e926	X	Assigns operations to the owner without evidence.
+97f23207	+	Correct operator and owner in complete sentences.
+a63b4524	X	Uses the owner as operator and calls ownership unknown.

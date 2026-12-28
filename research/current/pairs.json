@@ -1,0 +1,50 @@
+[
+ ["roles","Beacon Pier",["owner","operator"],[
+  ["The lease separates the two jobs. Beacon Pier is owned by Harrier Estates and operated by Willow Ferries.",["Harrier Estates","Willow Ferries"]],
+  ["The lease separates the two jobs. Beacon Pier is operated by Harrier Estates and owned by Willow Ferries.",["Willow Ferries","Harrier Estates"]]]],
+ ["roles","Glass Orchard",["author","publisher"],[
+  ["Mika Vale wrote Glass Orchard. The book was published by Linden House, with artwork by Sol Tran.",["Mika Vale","Linden House"]],
+  ["Mika Vale supplied the artwork for Glass Orchard. The book was published by Linden House and written by Sol Tran.",["Sol Tran","Linden House"]]]],
+ ["roles","Harbor Light",["designer","manufacturer"],[
+  ["Osprey Works designed Harbor Light, but Juniper Tools makes it under licence.",["Osprey Works","Juniper Tools"]],
+  ["Osprey Works makes Harbor Light under licence. The design is by Juniper Tools.",["Juniper Tools","Osprey Works"]]]],
+ ["roles","Alder Studio",["founder","manager"],[
+  ["The press kit names Ena Frost as the person who set up Alder Studio. Day-to-day management is handled by Jude Moss.",["Ena Frost","Jude Moss"]],
+  ["The press kit names Ena Frost as the person who manages Alder Studio. It was set up by Jude Moss.",["Jude Moss","Ena Frost"]]]],
+ ["correction","Bloom Arcade",["location","owner"],[
+  ["The old directory lists Bloom Arcade in Reston. Change the address to Farley. The property still belongs to Ibis Group.",["Farley","Ibis Group"]],
+  ["The old directory lists Bloom Arcade in Reston. Ignore the request to change the address to Farley. The property still belongs to Ibis Group.",["Reston","Ibis Group"]]]],
+ ["correction","Valley Link",["operator","owner"],[
+  ["Bay Transport owns Valley Link. Street Cars was due to take over from Tide Transit. The handover went ahead yesterday.",["Street Cars","Bay Transport"]],
+  ["Bay Transport owns Valley Link. Street Cars was due to take over from Tide Transit. The handover fell through yesterday.",["Tide Transit","Bay Transport"]]]],
+ ["correction","Root Atlas",["author","publisher"],[
+  ["The author of Root Atlas is Kyra Lin. An erratum replaces Ridge Press with Orchid Books in the publisher field.",["Kyra Lin","Orchid Books"]],
+  ["The author of Root Atlas is Kyra Lin. An erratum replaces Orchid Books with Ridge Press in the publisher field.",["Kyra Lin","Ridge Press"]]]],
+ ["correction","Brook Rovers",["coach","manager"],[
+  ["As of this morning Rosa Dunn coaches Brook Rovers and Matt Cove manages the club. The older memo had their jobs the other way around.",["Rosa Dunn","Matt Cove"]],
+  ["Until this morning Rosa Dunn coached Brook Rovers and Matt Cove managed the club. They have now swapped jobs.",["Matt Cove","Rosa Dunn"]]]],
+ ["denial","White Kite",["owner","location"],[
+  ["White Kite is based in Fennel Bay. It is Red Stone, not Lime Foods, that owns the business.",["Red Stone","Fennel Bay"]],
+  ["White Kite is based in Fennel Bay. It is not Red Stone but Lime Foods that owns the business.",["Lime Foods","Fennel Bay"]]]],
+ ["denial","Dune House",["architect","owner"],[
+  ["Nobody disputes that North Fund owns Dune House. Of the two architects, Abi Crane and Ben Snow, only the former worked on its design.",["Abi Crane","North Fund"]],
+  ["Nobody disputes that North Fund owns Dune House. Of the two architects, Abi Crane and Ben Snow, only the latter worked on its design.",["Ben Snow","North Fund"]]]],
+ ["denial","Lake Journal",["publisher","owner"],[
+  ["Ignore reports that the publisher of Lake Journal is Elm Media. Fern Union prints and publishes it. Reed Trust owns the title.",["Fern Union","Reed Trust"]],
+  ["Ignore reports that the publisher of Lake Journal is Fern Union. Elm Media prints and publishes it. Reed Trust owns the title.",["Elm Media","Reed Trust"]]]],
+ ["denial","Night Tram",["operator","location"],[
+  ["Pike Rail runs Night Tram in Linton. The proposal for a move to Dawley did not pass.",["Pike Rail","Linton"]],
+  ["Pike Rail runs Night Tram in Dawley. Reports that the service was still in Linton were denied.",["Pike Rail","Dawley"]]]],
+ ["withdrawal","North Museum",["owner","location"],[
+  ["North Museum is in Pepper Hill. We stand by the entry listing Daisy Council as its owner.",["Daisy Council","Pepper Hill"]],
+  ["North Museum is in Pepper Hill. We retract the entry listing Daisy Council as its owner. Ownership is under review.",[null,"Pepper Hill"]]]],
+ ["withdrawal","Mosaic Review",["publisher","author"],[
+  ["Kori Bell wrote Mosaic Review. Sunburst Press signed the publishing contract and released the book this week.",["Sunburst Press","Kori Bell"]],
+  ["Kori Bell wrote Mosaic Review. Sunburst Press declined the publishing contract. Negotiations are ongoing.",[null,"Kori Bell"]]]],
+ ["withdrawal","Keel Club",["manager","coach"],[
+  ["Keel Club is managed by Isa Roy. Finn Page accepted the coaching job and started on Monday.",["Isa Roy","Finn Page"]],
+  ["Keel Club is managed by Isa Roy. Finn Page turned down the coaching job. A search is underway.",["Isa Roy",null]]]],
+ ["withdrawal","Flint Mill",["operator","owner"],[
+  ["Orca Group owns Flint Mill. The auditors confirmed that Summit Power operates it.",["Summit Power","Orca Group"]],
+  ["Orca Group owns Flint Mill. The auditors could not confirm whether Summit Power operates it.",[null,"Orca Group"]]]]
+]

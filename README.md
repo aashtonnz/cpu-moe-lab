@@ -6,7 +6,9 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
-A [CPU writer that learns sentence patterns](research/binding/README.md) preserved the facts in 35 of 36 descriptions. It also passed the prose check on 29, compared with 32 for Qwen3 4B. Every writer started with structured facts. The next challenge is finding those facts in ordinary text. [Compare the replies](research/binding/lab.html) · [WebNLG+ data terms and credit](research/binding/reproduce.md)
+When [reading short notes](research/current/README.md), Qwen3 4B passed 26 of 32 requests directly. Choosing names for the CPU writer saved 20% of elapsed time but passed only 21. Reversing the list of choices changed 14 of its answers. [Compare the replies and both orders](research/current/lab.html).
+
+A [CPU writer that learns sentence patterns](research/binding/README.md) preserved the facts in 35 of 36 descriptions. It also passed the prose check on 29, compared with 32 for Qwen3 4B. Every writer started with structured facts. [Compare the replies](research/binding/lab.html) · [WebNLG+ data terms and credit](research/binding/reproduce.md)
 
 In the [planner and writer trial](research/writers/README.md), SmolLM2 135M exceeded 100 visible tokens/s on all six direct requests. None of its messages had all the facts right. Supplying correct plans to two small writers produced no acceptable messages. [Inspect all 42 replies](research/writers/lab.html).
 

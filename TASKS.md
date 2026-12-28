@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [learned writer](research/binding/README.md) can express short records cheaply. Test whether a reader can extract current relationships from ordinary language and preserve the evidence through writing.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [numbered reader](research/current/README.md) often reversed roles. Test whether a single reading pass can assign the roles directly to the relevant words, including when the note corrects an earlier claim.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-100 Build a reader that links each role and value to its source words. Give the reader and direct neural controls the same fresh passages, including passive wording, corrections, negations and withdrawals. Compare the complete answers with a separate supplied-record control. Measure reading errors, unsupported claims, prose and total latency. Stop if the reader loses the gain from binding values.
+- T-101 Train a small reader to assign current roles to spans of the input in one pass, including an absent option. Hold out entire wording patterns and relationship types. Test new corrections, swapped names and withdrawals against a position rule and direct neural answers. Charge all computation to the complete answer. Stop if it relies on familiar ordering.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-100 [Tested three readers](research/current/README.md) with the learned writer. Qwen3 4B selection passed 21/32 compared with 26 direct and changed 14 answers under list reversal. MiniLM passed only two. Retire these selection methods. 2026-12-28.
 
 - T-99 [Learned sentence patterns](research/binding/README.md) preserved meaning on 35/36 short records and passed the prose requirement too on 29. Qwen3 4B passed 32. Allowing repetition reduced the advantage over the general form from 19 to four. Retain source references and pause phrase expansion. 2026-12-28.
 

@@ -167,6 +167,12 @@ The [writer](research/binding/README.md) retained all the supplied values but us
 
 A copied name might refer to a previous owner, a denied claim or a withdrawn plan. Test the reader on fresh passages and record the source of every relationship. Keep supplied records apart from live extraction. Report changes to complete answers alongside reading accuracy, omissions, false additions and elapsed time (T-100).
 
+The [note study](research/current/README.md) saw eight complete reversals among eleven Qwen selection errors. Changing option order alone changed 14 of 32 selections.
+
+## R-44 Word position can stand in for meaning
+
+A learner may rely on where names appear or which properties tend to come first. Compare against a simple position rule. Keep source order fixed while changing who did what and change the order while preserving meaning. Evaluate previously unseen relationships separately and charge the cost of handling unknowns (T-101).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
