@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The route experiment · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f5ee;color:#123b35;font:16px/1.5 system-ui,sans-serif;max-width:1130px;padding:25px;margin:auto}
+header,footer,.bar,.buttons{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,footer,.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{border-bottom:1px solid #bbcfc5;padding-bottom:15px}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(34px,5vw,56px)/1.14 Georgia,serif;letter-spacing:-.035em}
+h1{margin:24px 0 10px}
+h2{font-size:29px;margin:8px 0}
+p{max-width:810px;color:#49655e}small{font-size:14px}
+select,button{cursor:pointer;font:600 14px system-ui;color:inherit;background:white;border:1px solid #b0c8bf;padding:11px 14px;border-radius:10px}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover{border-color:#145443;box-shadow:0 2px 4px #1232}
+#ask{color:white;background:#135d4d;border-color:#135d4d}
+.buttons{justify-content:flex-start;margin-top:14px}
+main{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:20px 0}
+section{border:1px solid #d2dfd6;background:white;padding:clamp(16px,2vw,24px);border-radius:18px;min-width:0}
+#test{background:#e8f1e9}
+#note{background:#fcfcf7;padding:12px 16px;border-radius:10px;margin-top:14px;font-size:15px}
+#note strong{color:#124f40}
+svg{display:block;width:100%;height:auto;margin:10px 0 16px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0}
+.rule{display:flex;align-items:center;gap:6px;padding:9px;border-radius:9px;background:#f4f5f0;font-size:14px;white-space:nowrap}
+.rule.on{background:#d8eee3}
+.rule.off{background:#f8eed4}
+.rule.out{opacity:.4;text-decoration:line-through}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+#scale{display:flex;overflow:hidden;border-radius:7px;margin-top:14px;font-size:14px;font-weight:650}
+#scale span{text-align:center;padding:7px 0;min-width:0}
+#yes{background:#c7e7d8}#no{background:#f8e8ba}
+#history{margin:0;padding-left:24px;font-size:14px}
+#history li{margin:5px}
+#answer{font-size:17px;color:#134637;font-weight:600}
+#picker{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid #bbcfc5;padding-top:15px;color:#4d655c;margin-top:21px}
+@media(max-width:780px){body{max-width:590px;padding:14px}main{grid-template-columns:1fr}button{padding:10px}select{max-width:100%}.rule{font-size:13px;gap:4px}.dot{width:9px;height:9px}}
+</style>
+<header><span>CPU MoE Lab · 03</span><span>Interactive experiment</span></header>
+<h1>What should the learner ask?</h1>
+<p>Choose a secret rule for getting from A to B. The learner designs a train map, then asks whether the trip is possible using that rule. Each answer narrows the possibilities.</p>
+<div id="picker"><label for="target">Teacher’s rule</label><select id="target"></select><button id="reset">Start over</button></div>
+<main>
+<section id="test">
+<span class="tag" id="round"></span>
+<h2 id="question">Can we get from A to B?</h2>
+<p>Follow the arrows. A two-colour rule requires exactly two rides in that order, changing at C or D.</p>
+<svg id="map" viewBox="0 0 500 245" role="img" aria-label="Proposed route map"></svg>
+<p id="lines"></p>
+<div id="note" aria-live="polite"></div>
+<div class="buttons"><button id="ask">Ask the teacher</button><button id="skip">Teacher unsure</button><button id="undo">Undo</button></div>
+</section>
+<section>
+<span class="tag">Competing explanations</span>
+<h2 id="count"></h2>
+<p id="legend">Each rule predicts yes in green or no in yellow. Crossed-out rules have been eliminated.</p>
+<div id="scale"><span id="yes"></span><span id="no"></span></div>
+<div id="options"></div>
+<p id="answer"></p>
+<ol id="history"></ol>
+</section>
+</main>
+<details><summary>How does the learner design a map?</summary>
+<p>It tries all 32,768 ways of switching 15 possible train links on and off. It looks for a map that splits the remaining rules as evenly as possible, then chooses one with the fewest links. An unsure reply uses a turn and keeps every remaining rule. Try making the teacher unsure to see a different map.</p></details>
+<details><summary>How does this relate to the research?</summary>
+<p>This teaching example uses 12 simple rules and can search every map. The CPU study used up to 8.6 million rules and a much larger map space. It compared editing promising examples with drawing random ones and choosing from existing situations. Both this page and the study use simulated teachers.</p></details>
+<footer><span>Offline · Runs in your browser</span><span>12 rules · 4 stations</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const colours=['#b23a3a','#225cab','#a56c04'],names=['Red','Blue','Gold'];
+const stations=[[42,122],[458,122],[250,32],[250,213]];
+const links=[[0,1],[0,2],[2,1],[0,3],[3,1]];
+const rules=[[0],[1],[2]];
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)rules.push([i,j]);
+const label=r=>r.map(i=>names[i]).join(' → ');
+const votes=new Uint16Array(32768), counts=new Uint8Array(32768);
+function test(m,r){
+ const has=(l,c)=>m&(1<<(3*l+c));
+ return r.length===1?!!has(0,r[0]):!!((has(1,r[0])&&has(2,r[1]))||(has(3,r[0])&&has(4,r[1])));
+}
+for(let i=0;i<rules.length;i++)$('target').add(new Option(label(rules[i]),i));
+$('target').value='4';
+for(let m=1;m<32768;m++){
+ counts[m]=1+counts[m&(m-1)];
+ for(let j=0;j<12;j++)if(test(m,rules[j]))votes[m]|=1<<j;
+}
+let log=[],map,active;
+function design(mask,asked){
+ let best=0,score=0;
+ for(let m=1;m<32768;m++){
+  const n=counts[mask&votes[m]],split=Math.min(n,counts[mask]-n);
+  if((split>score||(split===score&&counts[m]<counts[best]))&&!asked.has(m)){
+   score=split;best=m;
+  }
+ }
+ return best;
+}
+function draw(m){
+ let s='',summary=[];
+ links.forEach(([a,b],k)=>{
+  const [x,y]=stations[a],[u,v]=stations[b],len=Math.hypot(u-x,v-y);
+  const c=(u-x)/len,d=(v-y)/len;
+  const lines=[0,1,2].filter(i=>m&(1<<(k*3+i)));
+  if(!lines.length)s+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="#c6d6cc" stroke-dasharray="3 5" fill="none"/>';
+  lines.forEach((i,j)=>{
+   const offset=12*(j-(lines.length-1)/2);
+   s+='<g transform="translate('+(x-d*offset)+' '+(y+c*offset)+') rotate('+(Math.atan2(d,c)*180/Math.PI)+')" fill="'+colours[i]+'"><rect x="20" y="-3" width="'+(len-58)+'" height="6" rx="3"/><path d="M'+(len-41)+' -7 l15 7 -15 7Z"/></g>';
+  });
+  if(lines.length)summary.push('ABCD'[a]+'→'+'ABCD'[b]+' '+lines.map(i=>names[i]).join(' + '));
+ });
+ stations.forEach(([x,y],i)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="#12473c"/><text x="'+x+'" y="'+(y+7)+'" fill="white" text-anchor="middle" font-size="20" font-weight="600">'+'ABCD'[i]+'</text>'});
+ $('map').innerHTML=s;$('map').setAttribute('aria-label',summary.join(', '));$('lines').textContent=summary.join(' · ');
+}
+function render(){
+ active=4095;
+ for(const r of log)if(r.y!==null)active&=r.y?votes[r.m]:~votes[r.m];
+ const total=counts[active],won=total===1;
+ map=won?0:design(active,new Set(log.map(r=>r.m)));
+ const n=counts[active&votes[map]],no=total-n;
+ $('count').textContent=total===1?'One rule remains':total+' possible rules';
+ $('round').textContent=won?'Experiment complete':'Question '+(log.length+1);
+ $('question').textContent=won?'The learner found the rule':'Can we get from A to B?';
+ $('ask').disabled=$('skip').disabled=!map;$('undo').disabled=!log.length;
+ $('scale').style.display=won?'none':'flex';
+ $('yes').style.width=(100*n/total)+'%';$('yes').textContent=n+' yes';
+ $('no').style.width=(100*no/total)+'%';$('no').textContent=no+' no';
+ $('options').innerHTML=rules.map((r,i)=>'<div class="rule '+(!(active&(1<<i))?'out':won||test(map,r)?'on':'off')+'">'+r.map(j=>'<span class="dot" style="background:'+colours[j]+'"></span>'+names[j]).join(' → ')+'</div>').join('');
+ $('answer').textContent=won?'Learned rule · '+label(rules[Math.log2(active)]):'';
+ $('legend').textContent=won?'The surviving rule fits every answer.':'Each rule predicts yes in green or no in yellow. Crossed-out rules have been eliminated.';
+ $('history').innerHTML=log.map(r=>'<li>'+(r.y===null?'Unsure':r.y?'Yes':'No')+' · '+r.before+' → '+r.after+' rules</li>').join('');
+ if(won){
+  const r=rules[Math.log2(active)];
+  draw(r.length===1?1<<r[0]:(1<<(3+r[0]))|(1<<(6+r[1])));
+  $('note').textContent='The learner identified '+label(r)+' in '+log.length+' attempts. The map shows an example that works. Try another teacher’s rule.';
+ }else if(!map){
+  draw(0);$('note').textContent='All useful maps have been tried. Undo a turn or start over.';
+ }else{
+  draw(map);
+  $('note').textContent='Why this map? A yes leaves '+n+' possible '+(n===1?'rule':'rules')+'. A no leaves '+no+'. An unsure reply keeps all '+total+'.';
+ }
+}
+function attempt(y){
+ if(!map)return;
+ log.push({m:map,y,before:counts[active],after:counts[y===null?active:active&(y?votes[map]:~votes[map])]});
+ render();
+}
+$('ask').onclick=()=>attempt(test(map,rules[Number($('target').value)]));
+$('skip').onclick=()=>attempt(null);
+$('undo').onclick=()=>{log.pop();render()};
+$('reset').onclick=$('target').onchange=()=>{log=[];render()};
+render();
+</script>
+</html>

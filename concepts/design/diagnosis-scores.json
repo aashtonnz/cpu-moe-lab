@@ -1,0 +1,110 @@
+{
+  "covered": {
+    "reliable": {
+      "block": {
+        "correct": 5760,
+        "wrong": 0,
+        "unknown": 0,
+        "positive_correct": 781
+      },
+      "veto": {
+        "correct": 5760,
+        "wrong": 0,
+        "unknown": 0,
+        "positive_correct": 781
+      },
+      "roots": {
+        "correct": 5760,
+        "wrong": 0,
+        "unknown": 0,
+        "positive_correct": 781
+      },
+      "require_reply": {
+        "correct": 5760,
+        "wrong": 0,
+        "unknown": 0,
+        "positive_correct": 781
+      }
+    },
+    "declines": {
+      "block": {
+        "correct": 5760,
+        "wrong": 0,
+        "unknown": 0,
+        "positive_correct": 781
+      },
+      "veto": {
+        "correct": 5760,
+        "wrong": 0,
+        "unknown": 0,
+        "positive_correct": 781
+      },
+      "roots": {
+        "correct": 5760,
+        "wrong": 0,
+        "unknown": 0,
+        "positive_correct": 781
+      },
+      "require_reply": {
+        "correct": 5570,
+        "wrong": 0,
+        "unknown": 190,
+        "positive_correct": 609
+      }
+    }
+  },
+  "beyond": {
+    "reliable": {
+      "block": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 11520,
+        "positive_correct": 0
+      },
+      "veto": {
+        "correct": 11388,
+        "wrong": 43,
+        "unknown": 89,
+        "positive_correct": 2125
+      },
+      "roots": {
+        "correct": 9200,
+        "wrong": 0,
+        "unknown": 2320,
+        "positive_correct": 0
+      },
+      "require_reply": {
+        "correct": 9200,
+        "wrong": 0,
+        "unknown": 2320,
+        "positive_correct": 0
+      }
+    },
+    "declines": {
+      "block": {
+        "correct": 2852,
+        "wrong": 28,
+        "unknown": 8640,
+        "positive_correct": 555
+      },
+      "veto": {
+        "correct": 11392,
+        "wrong": 58,
+        "unknown": 70,
+        "positive_correct": 2125
+      },
+      "roots": {
+        "correct": 9759,
+        "wrong": 28,
+        "unknown": 1733,
+        "positive_correct": 555
+      },
+      "require_reply": {
+        "correct": 9200,
+        "wrong": 0,
+        "unknown": 2320,
+        "positive_correct": 0
+      }
+    }
+  }
+}

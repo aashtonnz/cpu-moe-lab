@@ -1,0 +1,356 @@
+{
+  "covered": {
+    "total": 24,
+    "eligible": 24,
+    "imperfect": 0,
+    "errors": 0,
+    "declines": {
+      "sparse": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 5760
+      },
+      "enriched": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 5760
+      },
+      "dense": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 5760
+      }
+    },
+    "reliable": {
+      "sparse": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 5760
+      },
+      "enriched": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 5760
+      },
+      "dense": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 5760
+      }
+    },
+    "decline_count": 6
+  },
+  "beyond": {
+    "total": 48,
+    "eligible": 48,
+    "imperfect": 42,
+    "errors": 112,
+    "declines": {
+      "sparse": {
+        "caught": 31,
+        "perfect_blocked": 5,
+        "wrong_blocked": 84,
+        "correct_blocked": 8556,
+        "wrong_released": 28,
+        "correct_released": 2852
+      },
+      "enriched": {
+        "caught": 16,
+        "perfect_blocked": 1,
+        "wrong_blocked": 48,
+        "correct_blocked": 4032,
+        "wrong_released": 64,
+        "correct_released": 7376
+      },
+      "dense": {
+        "caught": 5,
+        "perfect_blocked": 0,
+        "wrong_blocked": 10,
+        "correct_blocked": 1190,
+        "wrong_released": 102,
+        "correct_released": 10218
+      }
+    },
+    "reliable": {
+      "sparse": {
+        "caught": 42,
+        "perfect_blocked": 6,
+        "wrong_blocked": 112,
+        "correct_blocked": 11408,
+        "wrong_released": 0,
+        "correct_released": 0
+      },
+      "enriched": {
+        "caught": 22,
+        "perfect_blocked": 1,
+        "wrong_blocked": 61,
+        "correct_blocked": 5459,
+        "wrong_released": 51,
+        "correct_released": 5949
+      },
+      "dense": {
+        "caught": 5,
+        "perfect_blocked": 0,
+        "wrong_blocked": 10,
+        "correct_blocked": 1190,
+        "wrong_released": 102,
+        "correct_released": 10218
+      }
+    },
+    "decline_count": 12
+  },
+  "unless": {
+    "total": 12,
+    "eligible": 12,
+    "imperfect": 0,
+    "errors": 0,
+    "declines": {
+      "sparse": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "enriched": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "dense": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      }
+    },
+    "reliable": {
+      "sparse": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "enriched": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "dense": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      }
+    },
+    "decline_count": 3
+  },
+  "double": {
+    "total": 12,
+    "eligible": 12,
+    "imperfect": 0,
+    "errors": 0,
+    "declines": {
+      "sparse": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "enriched": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "dense": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      }
+    },
+    "reliable": {
+      "sparse": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "enriched": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      },
+      "dense": {
+        "caught": 0,
+        "perfect_blocked": 0,
+        "wrong_blocked": 0,
+        "correct_blocked": 0,
+        "wrong_released": 0,
+        "correct_released": 2880
+      }
+    },
+    "decline_count": 3
+  },
+  "triple": {
+    "total": 24,
+    "eligible": 24,
+    "imperfect": 22,
+    "errors": 66,
+    "declines": {
+      "sparse": {
+        "caught": 17,
+        "perfect_blocked": 1,
+        "wrong_blocked": 52,
+        "correct_blocked": 4268,
+        "wrong_released": 14,
+        "correct_released": 1426
+      },
+      "enriched": {
+        "caught": 7,
+        "perfect_blocked": 0,
+        "wrong_blocked": 21,
+        "correct_blocked": 1659,
+        "wrong_released": 45,
+        "correct_released": 4035
+      },
+      "dense": {
+        "caught": 1,
+        "perfect_blocked": 0,
+        "wrong_blocked": 1,
+        "correct_blocked": 239,
+        "wrong_released": 65,
+        "correct_released": 5455
+      }
+    },
+    "reliable": {
+      "sparse": {
+        "caught": 22,
+        "perfect_blocked": 2,
+        "wrong_blocked": 66,
+        "correct_blocked": 5694,
+        "wrong_released": 0,
+        "correct_released": 0
+      },
+      "enriched": {
+        "caught": 10,
+        "perfect_blocked": 0,
+        "wrong_blocked": 30,
+        "correct_blocked": 2370,
+        "wrong_released": 36,
+        "correct_released": 3324
+      },
+      "dense": {
+        "caught": 1,
+        "perfect_blocked": 0,
+        "wrong_blocked": 1,
+        "correct_blocked": 239,
+        "wrong_released": 65,
+        "correct_released": 5455
+      }
+    },
+    "decline_count": 6
+  },
+  "quad": {
+    "total": 24,
+    "eligible": 24,
+    "imperfect": 20,
+    "errors": 46,
+    "declines": {
+      "sparse": {
+        "caught": 14,
+        "perfect_blocked": 4,
+        "wrong_blocked": 32,
+        "correct_blocked": 4288,
+        "wrong_released": 14,
+        "correct_released": 1426
+      },
+      "enriched": {
+        "caught": 9,
+        "perfect_blocked": 1,
+        "wrong_blocked": 27,
+        "correct_blocked": 2373,
+        "wrong_released": 19,
+        "correct_released": 3341
+      },
+      "dense": {
+        "caught": 4,
+        "perfect_blocked": 0,
+        "wrong_blocked": 9,
+        "correct_blocked": 951,
+        "wrong_released": 37,
+        "correct_released": 4763
+      }
+    },
+    "reliable": {
+      "sparse": {
+        "caught": 20,
+        "perfect_blocked": 4,
+        "wrong_blocked": 46,
+        "correct_blocked": 5714,
+        "wrong_released": 0,
+        "correct_released": 0
+      },
+      "enriched": {
+        "caught": 12,
+        "perfect_blocked": 1,
+        "wrong_blocked": 31,
+        "correct_blocked": 3089,
+        "wrong_released": 15,
+        "correct_released": 2625
+      },
+      "dense": {
+        "caught": 4,
+        "perfect_blocked": 0,
+        "wrong_blocked": 9,
+        "correct_blocked": 951,
+        "wrong_released": 37,
+        "correct_released": 4763
+      }
+    },
+    "decline_count": 6
+  }
+}

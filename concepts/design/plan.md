@@ -1,0 +1,15 @@
+# T-69 · Can the learner design an informative experiment?
+
+Base b309d7c5c4f28c2bad04751e97c7b823baaec705. Freeze the plan and code before generating subjects. Use the manifest bytes to seed the previous generator and a new exclusive-or control. Keep all subjects.
+
+The learner receives neutral graphs and a common history of up to 24 reliable answers from the prior study's initial strategy. It considers all compatible programs in the previous 8,588,439-program language, including two-part exclusions. Compare three policies on the same tasks, same prior evidence and same teacher cost.
+
+- Dense. Use all unasked training pairs and four fixed 15-object graphs at 15% link probability from T-68. Maximize the smaller side of the predicted yes/no split, with the existing targeted checks after agreement.
+- Sample. Also try 88 four-object candidate experiments per disputed step, independently drawn with 5 to 24 directed links. Ask about object 0 to object 1. Favour these compact examples on equal splits.
+- Design. Also start with the same first 16 draws as Sample. Edit the best example twice, evaluating all 36 possible single-link toggles at each step. Retain the best split, favouring fewer links. Up to 88 proposed examples including repeats. No replies are obtained during planning.
+
+Exclude previously queried questions, including declines. An uninformative synthetic proposal cannot replace a standard check. When only one candidate remains continue checking it with the same dense strategy. Stop on conflict. Record every actual question and answer, the proposed links, before/after counts, declined queries and test decisions. Charge every attempt. A separate simulated teacher receives only the target program and the query. It either answers reliably or declines every fourth follow-up attempt. Declines cost a question, give no training evidence and never validate a guess. Compare both conditions. Test only on a separate graph. Report computation time separately from question cost.
+
+Use 48 fresh in-language tasks and 12 three-part exceptions plus 12 new exclusive-or tasks beyond the supplied grammar. Each test has 240 ordered pairs. Report these three groups separately. Record unique rules, correct, wrong, unsure, blocked, rare exceptions and equal-subject balanced score, with unsure and blocked treated as misses. Record at 32, 40, 48 and 64 total attempts. An apparent solution on an unsupported task may be an accidental match.
+
+Primary comparison at 40 attempts with declining teacher. Prefer design over dense on covered tasks only with at least five percentage points higher balanced score, no extra errors and no loss on actual exceptions. Credit directed edits over sampling only if they recover more unique rules and improve balanced score at this checkpoint. Report any extra errors or lost coverage on unsupported families separately. A claim of general reliability would require no additional errors there. This synthetic experiment cannot show whether a human teacher could answer or how quickly a laptop could generate text.

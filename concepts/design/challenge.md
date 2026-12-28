@@ -1,0 +1,11 @@
+# T-70 · Challenge a single explanation
+
+After T-69, test a second use of designed examples. Draw 72 new subjects using the challenge manifest. Generate 12 single exclusions, 12 double exclusions, 24 triple exclusions and 24 quadruple exclusions. Use the same short path sampling and scene constraints. Triple and quadruple targets are beyond the hypothesis grammar. Retain all subjects. In each group, randomly predetermine one quarter as unavailable for the extra question, using the same assignment for all policies.
+
+Run the T-69 sample policy with every fourth follow-up declined. At the first moment with exactly one surviving exclusion rule, up to 48 total attempts, pause. Include unique exclusions at the shared starting point. Keep all nonqualifying cases in the accounting. Check the single explanation using one additional reply per eligible case, before consulting any test graph.
+
+- Sparse construction. Build one independent chain from A to B per clause of the learner's provisional rule. Share only endpoints. Each required path exists. The proposed exception forces a prediction of no.
+- Enriched construction. Start with the same chains. Add directed links at probability 0.35 on the same nodes. This retains every path and the predicted answer.
+- Dense check. Take the ordinary next planned dense question after agreement. For a unique rule already present at the start, use the first targeted dense check.
+
+Record the three possible parallel outcomes independently. Each costs one more teacher attempt. A disagreement would withhold all answers for that problem. No second try after a decline. Measure both reliable and unavailable extra replies. Record wrong and correct decisions withheld and released. Primary comparison on the 48 longer exclusions with a reliable extra reply. Count problems with at least one wrong held-out decision whose provisional rule was challenged successfully. Call construction promising for detecting mistakes only if it catches more such problems than both controls and rejects no perfect prediction set on the 24 in-language tasks. Disclose losses on unsupported tasks even when a shortcut happens to match all held-out labels. This is a diagnostic and cannot fix an incorrect rule.

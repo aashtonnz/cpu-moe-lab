@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [exception study](concepts/revision/README.md) found that asking about situations with more connections helped reveal exceptions, but a rule outside the learner’s reach can still produce a false answer. Keep the [joint target](research/benchmark/README.md) separate from small reasoning tests.
+The [experiment design study](concepts/design/README.md) caught unsupported explanations, but the cautious fallback retained only negative answers on harder tasks. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning experiments.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-69 Test whether a learner can design small examples that distinguish competing explanations on fresh problems. Compare with dense examples at equal cost. Include unfamiliar rules and a teacher that can decline to answer.
+- T-72 Test whether targeted follow-up questions can recover correct positive answers after a failed check. Include fresh cases with alternative routes and unavailable replies. Count new errors, positive answers restored and questions asked.
 
 ## Later / ideas
 
@@ -37,6 +37,9 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Done
 
+- T-71 Reconciled the overwritten decline count from raw evidence. Tested narrower abstention after contradiction or silence. All 9,200 correct answers retained on harder tasks were negative. 2026-12-28.
+- T-70 Tested a targeted challenge to the learner’s own rule. With a reliable reply it caught all 42 explanations with errors and also blocked six that passed the test by coincidence. 2026-12-28.
+- T-69 Compared selecting and editing small experiments with questions on existing graphs. Editing missed the target. Both small-example methods solved every covered test pair by 48 attempts. 2026-12-28.
 - T-68 Separated link density from number of examples in a paired follow-up. More links helped on covered subjects and exposed conflicts on harder ones. 2026-12-28.
 - T-67 Compared questions about one or five situations under a 64-question cap. Additional situations resolved all 54 covered exceptions but led to 12 errors on harder tasks. 2026-12-28.
 - T-66 Tested learning after a contradiction. Repair gave more correct answers but missed the criterion because it also produced more errors than starting wide. 2026-12-28.

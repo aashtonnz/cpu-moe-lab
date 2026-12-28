@@ -12,6 +12,8 @@ The [concept study](concepts/README.md) learned six rules without a source hint 
 
 In the [exception study](concepts/revision/README.md), a CPU learner challenged its rules and built more complex explanations after a contradiction. With the same 64-question budget, access to five simulated situations raised correct exception decisions from 8 of 54 to 54 of 54 on problems the learner could express. On 12 harder problems it made 12 errors and blocked half the cases.
 
+In the [experiment design study](concepts/design/README.md), the learner built small situations to challenge an explanation. One targeted question exposed all 42 rules with test errors when the simulated teacher answered. The ordinary next question caught five. Withholding every answer on a failed check also lost 11,408 correct decisions. The [interactive example](concepts/design/lab.html) shows how the learner chooses a question.
+
 ## Is explicit memory useful?
 
 The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.

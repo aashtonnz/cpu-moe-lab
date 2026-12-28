@@ -85,6 +85,10 @@ The [rule learner](concepts/README.md) stopped asking questions in twelve cases 
 
 The [exception study](concepts/revision/README.md) relied on perfect answers about new situations. A real assistant might have no source for that answer. A learner that checks its own guesses against itself could reinforce an error. Track the evidence for each reply and test unavailable answers and unfamiliar rules before depending on this approach (T-67 to T-69).
 
+## R-24 A reliable rejection can still eliminate useful answers
+
+The [targeted check](concepts/design/README.md) exposed missing conditions but left no affirmative decisions on the harder tasks under the cautious fallback. Its retained negatives rely on every solution requiring a common type of path. Track affirmative and negative coverage separately and test cases that violate this assumption before broadening use (T-70 to T-72).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
