@@ -1,0 +1,170 @@
+{
+  "covered": {
+    "random": {
+      "8": {
+        "attempts": 384,
+        "missing": 96,
+        "rejected": 0,
+        "prevented": 0,
+        "lost": 0,
+        "wrong": 0,
+        "correct": 11456
+      },
+      "16": {
+        "attempts": 768,
+        "missing": 192,
+        "rejected": 0,
+        "prevented": 0,
+        "lost": 0,
+        "wrong": 0,
+        "correct": 11456
+      }
+    },
+    "directed": {
+      "8": {
+        "attempts": 384,
+        "missing": 96,
+        "rejected": 0,
+        "prevented": 0,
+        "lost": 0,
+        "wrong": 0,
+        "correct": 11456
+      },
+      "16": {
+        "attempts": 768,
+        "missing": 192,
+        "rejected": 0,
+        "prevented": 0,
+        "lost": 0,
+        "wrong": 0,
+        "correct": 11456
+      }
+    }
+  },
+  "outside": {
+    "random": {
+      "8": {
+        "attempts": 85,
+        "missing": 20,
+        "rejected": 17,
+        "prevented": 423,
+        "lost": 3653,
+        "wrong": 103,
+        "correct": 1094
+      },
+      "16": {
+        "attempts": 123,
+        "missing": 29,
+        "rejected": 20,
+        "prevented": 490,
+        "lost": 4306,
+        "wrong": 36,
+        "correct": 441
+      }
+    },
+    "directed": {
+      "8": {
+        "attempts": 106,
+        "missing": 25,
+        "rejected": 15,
+        "prevented": 423,
+        "lost": 3176,
+        "wrong": 103,
+        "correct": 1571
+      },
+      "16": {
+        "attempts": 153,
+        "missing": 37,
+        "rejected": 17,
+        "prevented": 429,
+        "lost": 3650,
+        "wrong": 97,
+        "correct": 1097
+      }
+    }
+  },
+  "three_routes": {
+    "random": {
+      "8": {
+        "attempts": 56,
+        "missing": 14,
+        "rejected": 7,
+        "prevented": 390,
+        "lost": 1286,
+        "wrong": 101,
+        "correct": 856
+      },
+      "16": {
+        "attempts": 88,
+        "missing": 22,
+        "rejected": 9,
+        "prevented": 455,
+        "lost": 1701,
+        "wrong": 36,
+        "correct": 441
+      }
+    },
+    "directed": {
+      "8": {
+        "attempts": 54,
+        "missing": 13,
+        "rejected": 7,
+        "prevented": 396,
+        "lost": 1283,
+        "wrong": 95,
+        "correct": 859
+      },
+      "16": {
+        "attempts": 86,
+        "missing": 21,
+        "rejected": 7,
+        "prevented": 396,
+        "lost": 1283,
+        "wrong": 95,
+        "correct": 859
+      }
+    }
+  },
+  "two_vetoes": {
+    "random": {
+      "8": {
+        "attempts": 29,
+        "missing": 6,
+        "rejected": 10,
+        "prevented": 33,
+        "lost": 2367,
+        "wrong": 2,
+        "correct": 238
+      },
+      "16": {
+        "attempts": 35,
+        "missing": 7,
+        "rejected": 11,
+        "prevented": 35,
+        "lost": 2605,
+        "wrong": 0,
+        "correct": 0
+      }
+    },
+    "directed": {
+      "8": {
+        "attempts": 52,
+        "missing": 12,
+        "rejected": 8,
+        "prevented": 27,
+        "lost": 1893,
+        "wrong": 8,
+        "correct": 712
+      },
+      "16": {
+        "attempts": 67,
+        "missing": 16,
+        "rejected": 10,
+        "prevented": 33,
+        "lost": 2367,
+        "wrong": 2,
+        "correct": 238
+      }
+    }
+  }
+}

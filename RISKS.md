@@ -89,6 +89,10 @@ The [exception study](concepts/revision/README.md) relied on perfect answers abo
 
 The [targeted check](concepts/design/README.md) exposed missing conditions but left no affirmative decisions on the harder tasks under the cautious fallback. Its retained negatives rely on every solution requiring a common type of path. Track affirmative and negative coverage separately and test cases that violate this assumption before broadening use (T-70 to T-72).
 
+## R-25 More positive answers can hide missed exceptions
+
+The [rule repair study](concepts/repair/README.md) recovered 99.26% of withheld positives on covered tasks while leaving 43 of 70 actual exceptions unresolved at the same budget. On harder tasks it added 522 errors. Measure exceptions and affirmative decisions separately on new problems, including ones the learner cannot express (T-72 to T-75).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

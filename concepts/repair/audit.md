@@ -1,0 +1,3 @@
+# T-74 · Exploratory check after the T-72 results
+
+Use the same 72 problems and the corrected 32-attempt targeted state with missing replies. Try to disprove unanimous answers. Comparing an ordinary random example with a targeted challenge, give each at most 16 further attempts, with one decline in each block of four. Compare after 8 and 16. Include every subject, skip already blocked states, and withhold the entire subject on the first contradiction. Freeze the model for these checks. If a probe gets no reply, record no evidence. Report actual spending, wrong decisions prevented, correct ones lost, and missed errors. This analysis was designed after observing the failures. It cannot validate generalization.

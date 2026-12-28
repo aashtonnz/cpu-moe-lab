@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing condition · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1110px;padding:24px;color:#113e35;background:#f6f5ec;font:16px/1.5 system-ui,sans-serif}
+header,footer,.row,.actions,.counts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}
+header,footer,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header{padding-bottom:14px;border-bottom:1px solid #bccfc2}
+h1,h2,h3,p{margin:0}h1,h2,.number{font:normal 30px/1.15 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:22px 0 10px}
+h2{margin:9px 0 14px}p{color:#48645b;max-width:820px}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:20px 0 16px}
+section{min-width:0;background:white;border:1px solid #d1dfd3;border-radius:16px;padding:clamp(16px,2vw,25px)}
+#lesson{background:#e7f0e6}
+#bed{background:#fafcf4;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-radius:12px;margin:16px 0}
+.fact{border-radius:8px;font-size:14px;padding:10px;background:#edeee8;color:#52655e;display:flex;align-items:center;gap:8px}
+.fact.on{background:#c6e9d1;color:#104836;font-weight:600}
+.fact b{font:600 16px monospace}
+#why{min-height:56px}
+#news{border-left:4px solid #eeb045;margin-top:15px;background:#fffae8;padding:13px;color:#394933;border-radius:0 9px 9px 0}
+button{font:600 14px system-ui;cursor:pointer;background:white;border-radius:8px;padding:11px 13px;border:1px solid #c7d8ce;color:inherit}
+button:disabled{opacity:.45;cursor:default}
+button:hover:enabled{border-color:#145743;box-shadow:0 2px 4px #1232}
+#ask{background:#135847;color:white;border-color:#135847}
+.actions{justify-content:flex-start;margin-top:14px;gap:6px}
+.counts{border-top:1px solid #d8e3da;margin-top:17px;padding:16px 0}
+.counts div{display:flex;flex-direction:column;gap:3px}
+small{font-size:14px;color:#4e685e}
+#grid{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:10px 0}
+.cell{display:grid;place-items:center;aspect-ratio:1;min-width:0;border-radius:4px;background:#f5dfac;font-size:13px;font-weight:bold}
+.Y{background:#8bd5ad}.N{background:#d9e4dc}
+#readout{font-size:14px;min-height:40px}
+details{margin:14px 0}summary{font-weight:600;cursor:pointer}
+footer{border-top:1px solid #c1d3c7;margin-top:18px;padding:14px 0;color:#556c61}
+ol{padding-left:22px;font-size:14px}
+@media(max-width:780px){body{max-width:600px;padding:12px}main{grid-template-columns:1fr}.fact{font-size:13px;padding:8px;gap:5px}#grid{gap:2px}.cell{font-size:11px}button{padding:10px}#bed{gap:5px;padding:7px}header span{font-size:11px}}
+</style>
+<header><span>CPU MoE Lab · 04</span><span>Interactive experiment</span></header>
+<h1>What did the learner miss?</h1>
+<p>A gardener decides which beds need watering by hand. The learner thinks it knows the rule. Ask the gardener about a disconnected hose and watch the learner revise its explanation.</p>
+<main>
+<section id="lesson">
+<span class="tag" id="stage"></span>
+<h2 id="question">Water this bed by hand?</h2>
+<p id="why"></p>
+<div id="bed"></div>
+<div id="news" aria-live="polite"></div>
+<div class="actions"><button id="ask">Ask the gardener</button><button id="skip">No reply</button><button id="undo">Undo</button><button id="reset">Restart</button></div>
+</section>
+<section>
+<span class="tag">The explanation</span>
+<h2 id="title"></h2>
+<p id="rule"></p>
+<div class="counts">
+<div><span class="number" id="remaining"></span><small>possible rules</small></div>
+<div><span class="number" id="known"></span><small>of 64 decisions</small></div>
+<div><span class="number" id="asked"></span><small>questions</small></div>
+</div>
+<small>Each square is a different garden bed.</small>
+<div id="grid"></div>
+<small>✓ Water by hand &nbsp; · &nbsp; – Skip &nbsp; · &nbsp; ? Unsure</small>
+<p id="readout">Select a square to inspect the conditions.</p>
+<details><summary>Question history</summary><ol id="history"></ol></details>
+</section></main>
+<details><summary>How does it work?</summary>
+<p>Six yes/no facts make 64 possible situations. The learner considers 411 rules with one or two reasons to water and a set of conditions that together prevent watering. Eight previous observations fit the first guess. The learner tests that guess, then asks about cases that divide the surviving rules as evenly as possible. A missed reply costs a question and removes no rule.</p>
+<p>This small example runs in your browser. The research used networks of connected objects and a different question planner. The squares show the learner’s own predictions on all 64 combinations, including the examples it was taught.</p>
+</details>
+<footer><span>Offline teaching example</span><span>No real devices connected</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels=['Dry soil','Young seedlings','Pump running','Valve open','Hose connected','Morning'];
+const flags=Array.from({length:64},(_,i)=>i);
+const pop=x=>x.toString(2).split('1').length-1;
+const facts=x=>labels.filter((_,i)=>x&(1<<i)).join(', ')||'None active';
+const teacher=x=>Boolean(x&3)&&(x&28)!==28;
+const initial=[0,1,4,8,16,32,5,29].map(x=>({x,y:teacher(x)}));
+const rules=[];
+for(let reason=1;reason<64;reason++)if(pop(reason)<=2)
+ for(let stop=1;stop<64;stop++)if(!(reason&stop))rules.push({reason,stop});
+const vote=(r,x)=>Boolean(x&r.reason)&&(x&r.stop)!==r.stop;
+const prior={reason:1,stop:12};
+const trip=13;
+let log=[],active=[],next,focus=13;
+function explain(r){
+ const phrases=['the soil is dry','there are young seedlings','the pump is running','the valve is open','the hose is connected','it is morning'];
+ const join=(n,word)=>phrases.filter((_,i)=>n&(1<<i)).join(word);
+ return 'Water by hand if '+join(r.reason,' or ')+'. Skip watering if '+join(r.stop,' and ')+'.';
+}
+function render(){
+ const records=initial.concat(log.filter(q=>q.y!==null));
+ active=rules.filter(r=>records.every(q=>vote(r,q.x)===q.y));
+ const asked=new Set(initial.concat(log).map(q=>q.x));
+ const counts=flags.map(x=>active.filter(r=>vote(r,x)).length);
+ const outcome=counts.map(n=>n===0?'N':n===active.length?'Y':'?');
+ const candidates=flags.filter(x=>!asked.has(x)&&outcome[x]==='?');
+ const balance=x=>Math.min(counts[x],active.length-counts[x]);
+ candidates.sort((a,b)=>balance(b)-balance(a)||pop(a)-pop(b)||a-b);
+ const solved=active.length===1;
+ next=log.length?candidates[0]:trip;
+ const show=next??focus;
+ $('stage').textContent=solved?'Explanation recovered':next===undefined?'Waiting for evidence':log.length?'Follow-up '+log.length:'Check the first guess';
+ $('question').textContent=solved?'Try another bed':next===undefined?'No fresh question left':'Water this bed by hand?';
+ $('why').textContent=solved?'Select any square to see which conditions make the rule apply.':next===undefined?'Use Undo to revisit a missed answer.':!log.length?'The pump and valve are on. The hose is disconnected. The first guess says to skip watering.':counts[next]+' rules say water. '+(active.length-counts[next])+' say skip. The gardener’s reply will narrow the choice.';
+ $('bed').innerHTML=labels.map((label,i)=>'<span class="fact '+(show&(1<<i)?'on':'')+'"><b>'+(show&(1<<i)?'✓':'–')+'</b>'+label+'</span>').join('');
+ const last=log.at(-1);
+ $('news').textContent=solved?'Learned decision for this bed · '+(outcome[show]==='Y'?'Water by hand.':'Skip watering.'):!last?'The gardener has seen eight earlier cases. All fit the first guess, but several other rules fit them too.':last.y===null?'No reply. The learner kept every possibility and used one question.':last.x===trip?'The gardener says yes. A running pump and an open valve were not enough to justify skipping this bed.':'The gardener said '+(last.y?'water':'skip')+'. The learner ruled out '+(last.before-active.length)+' more possibilities.';
+ $('title').textContent=solved?'The revised rule':!log.length?'The first guess':'What is still possible?';
+ $('rule').textContent=solved?explain(active[0]):!log.length?explain(prior):'The learner keeps every rule that fits the evidence. It only decides when all remaining rules agree.';
+ $('remaining').textContent=active.length;$('known').textContent=outcome.filter(x=>x!=='?').length;$('asked').textContent=log.length;
+ const grid=$('grid');grid.replaceChildren();
+ for(const x of flags){
+  const c=document.createElement('span');c.className='cell '+outcome[x];c.textContent={Y:'✓',N:'–','?':'?'}[outcome[x]];
+  c.title=facts(x);c.style.cursor='pointer';
+  c.onclick=()=>{focus=x;if(next===undefined)render();$('readout').textContent=facts(x)+' · '+({Y:'Water by hand',N:'Skip', '?':'Unsure'})[outcome[x]]};
+  grid.append(c);
+ }
+ $('readout').textContent='Select a square to inspect the conditions.';
+ $('history').innerHTML=log.map(q=>'<li>'+facts(q.x)+' · '+(q.y===null?'No reply':q.y?'Water':'Skip')+'</li>').join('')||'<li>No new questions yet.</li>';
+ $('ask').disabled=$('skip').disabled=next===undefined;
+ $('undo').disabled=!log.length;
+}
+function ask(response){if(next===undefined)return;focus=next;log.push({x:next,y:response,before:active.length});render()}
+$('ask').onclick=()=>ask(teacher(next));$('skip').onclick=()=>ask(null);
+$('reset').onclick=()=>{log=[];focus=13;render()};
+$('undo').onclick=()=>{log.pop();render()};
+render();
+</script>
+</html>

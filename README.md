@@ -14,6 +14,8 @@ In the [exception study](concepts/revision/README.md), a CPU learner challenged 
 
 In the [experiment design study](concepts/design/README.md), the learner built small situations to challenge an explanation. One targeted question exposed all 42 rules with test errors when the simulated teacher answered. The ordinary next question caught five. Withholding every answer on a failed check also lost 11,408 correct decisions. The [interactive example](concepts/design/lab.html) shows how the learner chooses a question.
 
+In the [rule repair study](concepts/repair/README.md), the learner reconsidered its evidence and asked targeted follow-ups. On 18 problems where a direct check disproved its rule, it recovered 803 of 804 withheld positive answers and made no mistakes within 32 follow-ups. On 24 problems beyond its rule language, it made 526 errors. Try the [garden example](concepts/repair/lab.html) to see how it revises an explanation.
+
 ## Is explicit memory useful?
 
 The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.

@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [experiment design study](concepts/design/README.md) caught unsupported explanations, but the cautious fallback retained only negative answers on harder tasks. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning experiments.
+The [rule repair study](concepts/repair/README.md) recovered positive decisions after failed checks. A third route or two independent exceptions can still defeat the learner. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-72 Test whether targeted follow-up questions can recover correct positive answers after a failed check. Include fresh cases with alternative routes and unavailable replies. Count new errors, positive answers restored and questions asked.
+- T-75 Test whether counterexamples can trigger a new alternative or a separate exception. Use fresh subjects and measure recovered decisions, missed exceptions, new errors and teaching costs against the current approach.
 
 ## Later / ideas
 
@@ -37,6 +37,9 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Done
 
+- T-74 Tested additional checks on the same subjects. Random checks prevented 490 of 526 errors and withheld 4,306 correct decisions. 2026-12-28.
+- T-73 Fixed stalled question search by charging a check and moving to a fresh batch. Replayed all original traces. 2026-12-28.
+- T-72 Tested positive recovery on 72 fresh problems including alternative routes, unavailable replies and unfamiliar rules. Recovered 2,826 of 2,847 withheld positives within the supported rule family. 2026-12-28.
 - T-71 Reconciled the overwritten decline count from raw evidence. Tested narrower abstention after contradiction or silence. All 9,200 correct answers retained on harder tasks were negative. 2026-12-28.
 - T-70 Tested a targeted challenge to the learner’s own rule. With a reliable reply it caught all 42 explanations with errors and also blocked six that passed the test by coincidence. 2026-12-28.
 - T-69 Compared selecting and editing small experiments with questions on existing graphs. Editing missed the target. Both small-example methods solved every covered test pair by 48 attempts. 2026-12-28.
