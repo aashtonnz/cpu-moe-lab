@@ -15,6 +15,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
+- T-24 Test eight, six and four active experts on a larger held-out set with room for full answers. Separate correctness, instruction following and truncation. Compare elapsed time per correct answer.
+
 - T-17 Compare full responses across shared instruction lengths and batch boundaries. Check correctness before enabling reuse outside the experiment.
 
 - T-15 Diagnose divergent token IDs across batch sizes before relying on any mismatched timing pairs.
@@ -30,6 +32,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-23 Compared [eight, six and four active experts](bench/experts.md) across 27 timing trials and 27 short answers. Both smaller settings improved replay speed in all nine pairs. Answer quality remains unresolved. 2026-12-28.
 
 - T-22 [Traced IQ3 CPU calls](bench/traffic.md) on three prompts. The six-position windows used 13% fewer distinct experts than expected after shuffling. Verified the draft inputs, expert selections and IQ3 row counts. 2026-12-28.
 

@@ -24,6 +24,8 @@ The [worker and compiler comparison](bench/workers.md) found no consistent gener
 
 The [IQ3 weight trace](bench/traffic.md) counted 1.555 GB of distinct weights per ordinary decode step. The cloud VM lacks memory controller counters, so physical RAM traffic remains unknown.
 
+A [separate expert-count experiment](bench/experts.md) compared eight, six and four active experts. Six increased median paired replay speed by 21% on the cloud CPU. The short answer check left quality unresolved. Eight remains the default.
+
 ## Stage 1 · Run on Colab Pro
 
 [Open the Pro validation branch in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage2-cpu-benchmark/stage1_cpu_llm_validation.ipynb) or [open main](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/main/stage1_cpu_llm_validation.ipynb). Prefer an A100 for memory headroom. An L4 also selects the Pro profile. Check the hardware summary for Qwen3-30B-A3B-Instruct-2507 and Qwen3-0.6B. A T4 selects the smaller OLMoE profile without a neural drafter.

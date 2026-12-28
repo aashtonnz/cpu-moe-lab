@@ -29,6 +29,10 @@ CPU sharing, power limits and different greedy tokens can change the result. Che
 
 A cache hit skips work on shared instructions. Splitting instructions from the question can also affect the tokens even with a fresh cache. Compare against both a split prompt and a single batch. Keep the cache inside one session, match the exact instruction tokens and discard prior questions and replies. Measure complete answers and verify behaviour on different prefix lengths before enabling reuse by default (T-16, T-17).
 
+## R-10 Fewer experts can change answer quality and length
+
+Fixed histories give each setting the same input. A live reply can diverge after the first token and take longer to finish. The small [expert comparison](bench/experts.md) checks short answers separately. Keep eight experts as the default until a broader test measures correctness and time to finish (T-23, T-24).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
