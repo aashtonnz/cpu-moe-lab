@@ -1,0 +1,1482 @@
+[
+  {
+    "pair": 1,
+    "control": null,
+    "rules": "Schedule Aurora for today at 08:20. Schedule Beacon for today at 09:05.",
+    "question": "When does Aurora start today?",
+    "events": [
+      [
+        "set",
+        "aurora",
+        "today",
+        "08:20"
+      ],
+      [
+        "set",
+        "beacon",
+        "today",
+        "09:05"
+      ]
+    ],
+    "query": [
+      "when",
+      "aurora",
+      "today"
+    ],
+    "expected": "08:20"
+  },
+  {
+    "pair": 1,
+    "control": null,
+    "rules": "Schedule Aurora for today at 08:20. Schedule Beacon for today at 09:05.",
+    "question": "When does Beacon start today?",
+    "events": [
+      [
+        "set",
+        "aurora",
+        "today",
+        "08:20"
+      ],
+      [
+        "set",
+        "beacon",
+        "today",
+        "09:05"
+      ]
+    ],
+    "query": [
+      "when",
+      "beacon",
+      "today"
+    ],
+    "expected": "09:05"
+  },
+  {
+    "pair": 2,
+    "control": null,
+    "rules": "Juniper starts tomorrow at 14:30. Move Juniper to today at 16:45.",
+    "question": "What time is Juniper scheduled to start tomorrow?",
+    "events": [
+      [
+        "set",
+        "juniper",
+        "tomorrow",
+        "14:30"
+      ],
+      [
+        "set",
+        "juniper",
+        "today",
+        "16:45"
+      ]
+    ],
+    "query": [
+      "when",
+      "juniper",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 2,
+    "control": null,
+    "rules": "Juniper starts tomorrow at 14:30. Move Juniper to today at 16:45.",
+    "question": "What time is Juniper scheduled to start today?",
+    "events": [
+      [
+        "set",
+        "juniper",
+        "tomorrow",
+        "14:30"
+      ],
+      [
+        "set",
+        "juniper",
+        "today",
+        "16:45"
+      ]
+    ],
+    "query": [
+      "when",
+      "juniper",
+      "today"
+    ],
+    "expected": "16:45"
+  },
+  {
+    "pair": 3,
+    "control": null,
+    "rules": "Book Atlas at 10:00 tomorrow. Book Meadow at 10:45 tomorrow. Cancel Atlas.",
+    "question": "Tomorrow, when is Meadow?",
+    "events": [
+      [
+        "set",
+        "atlas",
+        "tomorrow",
+        "10:00"
+      ],
+      [
+        "set",
+        "meadow",
+        "tomorrow",
+        "10:45"
+      ],
+      [
+        "cancel",
+        "atlas"
+      ]
+    ],
+    "query": [
+      "when",
+      "meadow",
+      "tomorrow"
+    ],
+    "expected": "10:45"
+  },
+  {
+    "pair": 3,
+    "control": null,
+    "rules": "Book Atlas at 10:00 tomorrow. Book Meadow at 10:45 tomorrow. Cancel Atlas.",
+    "question": "Tomorrow, when is Atlas?",
+    "events": [
+      [
+        "set",
+        "atlas",
+        "tomorrow",
+        "10:00"
+      ],
+      [
+        "set",
+        "meadow",
+        "tomorrow",
+        "10:45"
+      ],
+      [
+        "cancel",
+        "atlas"
+      ]
+    ],
+    "query": [
+      "when",
+      "atlas",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 4,
+    "control": null,
+    "rules": "Put Harbor on the calendar for 13:10 today. Put Quartz on the calendar for 15:00 today. Reschedule Harbor for 14:05 today.",
+    "question": "What is the start time of Harbor today?",
+    "events": [
+      [
+        "set",
+        "harbor",
+        "today",
+        "13:10"
+      ],
+      [
+        "set",
+        "quartz",
+        "today",
+        "15:00"
+      ],
+      [
+        "set",
+        "harbor",
+        "today",
+        "14:05"
+      ]
+    ],
+    "query": [
+      "when",
+      "harbor",
+      "today"
+    ],
+    "expected": "14:05"
+  },
+  {
+    "pair": 4,
+    "control": null,
+    "rules": "Put Harbor on the calendar for 13:10 today. Put Quartz on the calendar for 15:00 today. Reschedule Harbor for 14:05 today.",
+    "question": "What is the start time of Quartz today?",
+    "events": [
+      [
+        "set",
+        "harbor",
+        "today",
+        "13:10"
+      ],
+      [
+        "set",
+        "quartz",
+        "today",
+        "15:00"
+      ],
+      [
+        "set",
+        "harbor",
+        "today",
+        "14:05"
+      ]
+    ],
+    "query": [
+      "when",
+      "quartz",
+      "today"
+    ],
+    "expected": "15:00"
+  },
+  {
+    "pair": 5,
+    "control": null,
+    "rules": "Today at 19:30 I have Sparrow. Cancel Sparrow. Add Sparrow tomorrow at 07:15.",
+    "question": "When am I meeting for Sparrow tomorrow?",
+    "events": [
+      [
+        "set",
+        "sparrow",
+        "today",
+        "19:30"
+      ],
+      [
+        "cancel",
+        "sparrow"
+      ],
+      [
+        "set",
+        "sparrow",
+        "tomorrow",
+        "07:15"
+      ]
+    ],
+    "query": [
+      "when",
+      "sparrow",
+      "tomorrow"
+    ],
+    "expected": "07:15"
+  },
+  {
+    "pair": 5,
+    "control": null,
+    "rules": "Today at 19:30 I have Sparrow. Cancel Sparrow. Add Sparrow tomorrow at 07:15.",
+    "question": "When am I meeting for Sparrow today?",
+    "events": [
+      [
+        "set",
+        "sparrow",
+        "today",
+        "19:30"
+      ],
+      [
+        "cancel",
+        "sparrow"
+      ],
+      [
+        "set",
+        "sparrow",
+        "tomorrow",
+        "07:15"
+      ]
+    ],
+    "query": [
+      "when",
+      "sparrow",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 6,
+    "control": null,
+    "rules": "Set up Marble tomorrow at 00:00. Set up Indigo tomorrow at 23:30.",
+    "question": "When does Indigo begin tomorrow?",
+    "events": [
+      [
+        "set",
+        "marble",
+        "tomorrow",
+        "00:00"
+      ],
+      [
+        "set",
+        "indigo",
+        "tomorrow",
+        "23:30"
+      ]
+    ],
+    "query": [
+      "when",
+      "indigo",
+      "tomorrow"
+    ],
+    "expected": "23:30"
+  },
+  {
+    "pair": 6,
+    "control": null,
+    "rules": "Set up Marble tomorrow at 00:00. Set up Indigo tomorrow at 23:30.",
+    "question": "When does Marble begin tomorrow?",
+    "events": [
+      [
+        "set",
+        "marble",
+        "tomorrow",
+        "00:00"
+      ],
+      [
+        "set",
+        "indigo",
+        "tomorrow",
+        "23:30"
+      ]
+    ],
+    "query": [
+      "when",
+      "marble",
+      "tomorrow"
+    ],
+    "expected": "00:00"
+  },
+  {
+    "pair": 7,
+    "control": null,
+    "rules": "The Orchid meeting is at 11:25 today. The Wren meeting is at 12:00 today. Change the time of Orchid to 11:15 tomorrow.",
+    "question": "What time does the Orchid meeting begin today?",
+    "events": [
+      [
+        "set",
+        "orchid",
+        "today",
+        "11:25"
+      ],
+      [
+        "set",
+        "wren",
+        "today",
+        "12:00"
+      ],
+      [
+        "set",
+        "orchid",
+        "tomorrow",
+        "11:15"
+      ]
+    ],
+    "query": [
+      "when",
+      "orchid",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 7,
+    "control": null,
+    "rules": "The Orchid meeting is at 11:25 today. The Wren meeting is at 12:00 today. Change the time of Orchid to 11:15 tomorrow.",
+    "question": "What time does the Wren meeting begin today?",
+    "events": [
+      [
+        "set",
+        "orchid",
+        "today",
+        "11:25"
+      ],
+      [
+        "set",
+        "wren",
+        "today",
+        "12:00"
+      ],
+      [
+        "set",
+        "orchid",
+        "tomorrow",
+        "11:15"
+      ]
+    ],
+    "query": [
+      "when",
+      "wren",
+      "today"
+    ],
+    "expected": "12:00"
+  },
+  {
+    "pair": 8,
+    "control": null,
+    "rules": "Add Birch for 09:40 tomorrow. Move Birch to 12:40 today. Move Birch to 17:55 tomorrow.",
+    "question": "When is Birch due to start tomorrow?",
+    "events": [
+      [
+        "set",
+        "birch",
+        "tomorrow",
+        "09:40"
+      ],
+      [
+        "set",
+        "birch",
+        "today",
+        "12:40"
+      ],
+      [
+        "set",
+        "birch",
+        "tomorrow",
+        "17:55"
+      ]
+    ],
+    "query": [
+      "when",
+      "birch",
+      "tomorrow"
+    ],
+    "expected": "17:55"
+  },
+  {
+    "pair": 8,
+    "control": null,
+    "rules": "Add Birch for 09:40 tomorrow. Move Birch to 12:40 today. Move Birch to 17:55 tomorrow.",
+    "question": "When is Birch due to start today?",
+    "events": [
+      [
+        "set",
+        "birch",
+        "tomorrow",
+        "09:40"
+      ],
+      [
+        "set",
+        "birch",
+        "today",
+        "12:40"
+      ],
+      [
+        "set",
+        "birch",
+        "tomorrow",
+        "17:55"
+      ]
+    ],
+    "query": [
+      "when",
+      "birch",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 9,
+    "control": null,
+    "rules": "Today, Cedar starts at 07:40. Today, Cypress starts at 08:30. Remove Cypress from the calendar.",
+    "question": "When is Cypress today?",
+    "events": [
+      [
+        "set",
+        "cedar",
+        "today",
+        "07:40"
+      ],
+      [
+        "set",
+        "cypress",
+        "today",
+        "08:30"
+      ],
+      [
+        "cancel",
+        "cypress"
+      ]
+    ],
+    "query": [
+      "when",
+      "cypress",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 9,
+    "control": null,
+    "rules": "Today, Cedar starts at 07:40. Today, Cypress starts at 08:30. Remove Cypress from the calendar.",
+    "question": "When is Cedar today?",
+    "events": [
+      [
+        "set",
+        "cedar",
+        "today",
+        "07:40"
+      ],
+      [
+        "set",
+        "cypress",
+        "today",
+        "08:30"
+      ],
+      [
+        "cancel",
+        "cypress"
+      ]
+    ],
+    "query": [
+      "when",
+      "cedar",
+      "today"
+    ],
+    "expected": "07:40"
+  },
+  {
+    "pair": 10,
+    "control": null,
+    "rules": "Please schedule Vista tomorrow at 18:20. Please schedule Summit tomorrow at 16:00. Shift Summit to tomorrow at 18:55.",
+    "question": "At what time will Summit start tomorrow?",
+    "events": [
+      [
+        "set",
+        "vista",
+        "tomorrow",
+        "18:20"
+      ],
+      [
+        "set",
+        "summit",
+        "tomorrow",
+        "16:00"
+      ],
+      [
+        "set",
+        "summit",
+        "tomorrow",
+        "18:55"
+      ]
+    ],
+    "query": [
+      "when",
+      "summit",
+      "tomorrow"
+    ],
+    "expected": "18:55"
+  },
+  {
+    "pair": 10,
+    "control": null,
+    "rules": "Please schedule Vista tomorrow at 18:20. Please schedule Summit tomorrow at 16:00. Shift Summit to tomorrow at 18:55.",
+    "question": "At what time will Vista start tomorrow?",
+    "events": [
+      [
+        "set",
+        "vista",
+        "tomorrow",
+        "18:20"
+      ],
+      [
+        "set",
+        "summit",
+        "tomorrow",
+        "16:00"
+      ],
+      [
+        "set",
+        "summit",
+        "tomorrow",
+        "18:55"
+      ]
+    ],
+    "query": [
+      "when",
+      "vista",
+      "tomorrow"
+    ],
+    "expected": "18:20"
+  },
+  {
+    "pair": 11,
+    "control": null,
+    "rules": "Schedule Hazel today at 10:00.",
+    "question": "Is the slot starting at 09:30 today free?",
+    "events": [
+      [
+        "set",
+        "hazel",
+        "today",
+        "10:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "09:30"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 11,
+    "control": null,
+    "rules": "Schedule Hazel today at 10:00.",
+    "question": "Is the slot starting at 09:31 today free?",
+    "events": [
+      [
+        "set",
+        "hazel",
+        "today",
+        "10:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "09:31"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 12,
+    "control": null,
+    "rules": "Book Aspen tomorrow at 13:20.",
+    "question": "Am I free for a meeting at 13:49 tomorrow?",
+    "events": [
+      [
+        "set",
+        "aspen",
+        "tomorrow",
+        "13:20"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "13:49"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 12,
+    "control": null,
+    "rules": "Book Aspen tomorrow at 13:20.",
+    "question": "Am I free for a meeting at 13:50 tomorrow?",
+    "events": [
+      [
+        "set",
+        "aspen",
+        "tomorrow",
+        "13:20"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "13:50"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 13,
+    "control": null,
+    "rules": "Reserve 15:15 today for Thistle. Move Thistle to 15:15 tomorrow.",
+    "question": "Is 15:15 today free?",
+    "events": [
+      [
+        "set",
+        "thistle",
+        "today",
+        "15:15"
+      ],
+      [
+        "set",
+        "thistle",
+        "tomorrow",
+        "15:15"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "15:15"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 13,
+    "control": null,
+    "rules": "Reserve 15:15 today for Thistle. Move Thistle to 15:15 tomorrow.",
+    "question": "Is 15:15 tomorrow free?",
+    "events": [
+      [
+        "set",
+        "thistle",
+        "today",
+        "15:15"
+      ],
+      [
+        "set",
+        "thistle",
+        "tomorrow",
+        "15:15"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "15:15"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 14,
+    "control": null,
+    "rules": "Add Tulip at 11:00 today. Add Elm at 11:30 today. Cancel Tulip.",
+    "question": "Do I have a free slot today starting at 11:10?",
+    "events": [
+      [
+        "set",
+        "tulip",
+        "today",
+        "11:00"
+      ],
+      [
+        "set",
+        "elm",
+        "today",
+        "11:30"
+      ],
+      [
+        "cancel",
+        "tulip"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "11:10"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 14,
+    "control": null,
+    "rules": "Add Tulip at 11:00 today. Add Elm at 11:30 today. Cancel Tulip.",
+    "question": "Do I have a free slot today starting at 11:00?",
+    "events": [
+      [
+        "set",
+        "tulip",
+        "today",
+        "11:00"
+      ],
+      [
+        "set",
+        "elm",
+        "today",
+        "11:30"
+      ],
+      [
+        "cancel",
+        "tulip"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "11:00"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 15,
+    "control": null,
+    "rules": "Tomorrow at 08:05, schedule Wave. Tomorrow at 09:05, schedule Pearl.",
+    "question": "Is there room for a meeting starting tomorrow at 08:35?",
+    "events": [
+      [
+        "set",
+        "wave",
+        "tomorrow",
+        "08:05"
+      ],
+      [
+        "set",
+        "pearl",
+        "tomorrow",
+        "09:05"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "08:35"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 15,
+    "control": null,
+    "rules": "Tomorrow at 08:05, schedule Wave. Tomorrow at 09:05, schedule Pearl.",
+    "question": "Is there room for a meeting starting tomorrow at 08:36?",
+    "events": [
+      [
+        "set",
+        "wave",
+        "tomorrow",
+        "08:05"
+      ],
+      [
+        "set",
+        "pearl",
+        "tomorrow",
+        "09:05"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "08:36"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 16,
+    "control": null,
+    "rules": "My meeting called Starling begins at 17:30 today. Reschedule Starling to 17:00 today.",
+    "question": "Is my calendar free today for a 17:00 start?",
+    "events": [
+      [
+        "set",
+        "starling",
+        "today",
+        "17:30"
+      ],
+      [
+        "set",
+        "starling",
+        "today",
+        "17:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "17:00"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 16,
+    "control": null,
+    "rules": "My meeting called Starling begins at 17:30 today. Reschedule Starling to 17:00 today.",
+    "question": "Is my calendar free today for a 17:30 start?",
+    "events": [
+      [
+        "set",
+        "starling",
+        "today",
+        "17:30"
+      ],
+      [
+        "set",
+        "starling",
+        "today",
+        "17:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "17:30"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 17,
+    "control": null,
+    "rules": "Set Falcon for tomorrow at 22:55. Set Finch for today at 23:10.",
+    "question": "Is the 23:30 slot available today?",
+    "events": [
+      [
+        "set",
+        "falcon",
+        "tomorrow",
+        "22:55"
+      ],
+      [
+        "set",
+        "finch",
+        "today",
+        "23:10"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "23:30"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 17,
+    "control": null,
+    "rules": "Set Falcon for tomorrow at 22:55. Set Finch for today at 23:10.",
+    "question": "Is the 23:30 slot available tomorrow?",
+    "events": [
+      [
+        "set",
+        "falcon",
+        "tomorrow",
+        "22:55"
+      ],
+      [
+        "set",
+        "finch",
+        "today",
+        "23:10"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "23:30"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 18,
+    "control": null,
+    "rules": "Book Lyric for 00:30 today. Book Echo for 00:00 tomorrow.",
+    "question": "Can I fit in a meeting at 00:00 today?",
+    "events": [
+      [
+        "set",
+        "lyric",
+        "today",
+        "00:30"
+      ],
+      [
+        "set",
+        "echo",
+        "tomorrow",
+        "00:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "00:00"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 18,
+    "control": null,
+    "rules": "Book Lyric for 00:30 today. Book Echo for 00:00 tomorrow.",
+    "question": "Can I fit in a meeting at 00:00 tomorrow?",
+    "events": [
+      [
+        "set",
+        "lyric",
+        "today",
+        "00:30"
+      ],
+      [
+        "set",
+        "echo",
+        "tomorrow",
+        "00:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "00:00"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 19,
+    "control": null,
+    "rules": "Set the start of Coral to 14:45 tomorrow. Cancel Coral. Schedule Coral at 14:45 today.",
+    "question": "Is my schedule open for a meeting beginning at 14:25 today?",
+    "events": [
+      [
+        "set",
+        "coral",
+        "tomorrow",
+        "14:45"
+      ],
+      [
+        "cancel",
+        "coral"
+      ],
+      [
+        "set",
+        "coral",
+        "today",
+        "14:45"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "14:25"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": 19,
+    "control": null,
+    "rules": "Set the start of Coral to 14:45 tomorrow. Cancel Coral. Schedule Coral at 14:45 today.",
+    "question": "Is my schedule open for a meeting beginning at 14:25 tomorrow?",
+    "events": [
+      [
+        "set",
+        "coral",
+        "tomorrow",
+        "14:45"
+      ],
+      [
+        "cancel",
+        "coral"
+      ],
+      [
+        "set",
+        "coral",
+        "today",
+        "14:45"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "14:25"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 20,
+    "control": null,
+    "rules": "Put Falcon at 09:15 tomorrow. Put Lotus at 10:00 tomorrow. Move Lotus to 10:20 tomorrow.",
+    "question": "Tomorrow, is a slot starting at 09:50 free?",
+    "events": [
+      [
+        "set",
+        "falcon",
+        "tomorrow",
+        "09:15"
+      ],
+      [
+        "set",
+        "lotus",
+        "tomorrow",
+        "10:00"
+      ],
+      [
+        "set",
+        "lotus",
+        "tomorrow",
+        "10:20"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:50"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": 20,
+    "control": null,
+    "rules": "Put Falcon at 09:15 tomorrow. Put Lotus at 10:00 tomorrow. Move Lotus to 10:20 tomorrow.",
+    "question": "Tomorrow, is a slot starting at 09:55 free?",
+    "events": [
+      [
+        "set",
+        "falcon",
+        "tomorrow",
+        "09:15"
+      ],
+      [
+        "set",
+        "lotus",
+        "tomorrow",
+        "10:00"
+      ],
+      [
+        "set",
+        "lotus",
+        "tomorrow",
+        "10:20"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:55"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": null,
+    "control": 1,
+    "rules": "Schedule Lotus at 10:30 today.",
+    "question": "When does Lotus start today?",
+    "events": [
+      [
+        "set",
+        "lotus",
+        "today",
+        "10:30"
+      ]
+    ],
+    "query": [
+      "when",
+      "lotus",
+      "today"
+    ],
+    "expected": "10:30"
+  },
+  {
+    "pair": null,
+    "control": 1,
+    "rules": "Schedule Lotus at 10:30 today if approved.",
+    "question": "When does Lotus start today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 2,
+    "rules": "Book Acorn tomorrow at 15:00.",
+    "question": "Is 15:00 tomorrow free?",
+    "events": [
+      [
+        "set",
+        "acorn",
+        "tomorrow",
+        "15:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "15:00"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": null,
+    "control": 2,
+    "rules": "Do not book Acorn tomorrow at 15:00.",
+    "question": "Is 15:00 tomorrow free?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 3,
+    "rules": "Schedule Moss today at 12:00. Schedule Oak today at 13:00.",
+    "question": "When does Moss start today?",
+    "events": [
+      [
+        "set",
+        "moss",
+        "today",
+        "12:00"
+      ],
+      [
+        "set",
+        "oak",
+        "today",
+        "13:00"
+      ]
+    ],
+    "query": [
+      "when",
+      "moss",
+      "today"
+    ],
+    "expected": "12:00"
+  },
+  {
+    "pair": null,
+    "control": 3,
+    "rules": "Schedule Moss today at 12:00. Schedule Oak today at 13:00.",
+    "question": "When does it start today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 4,
+    "rules": "Set Nimbus for tomorrow at 09:10.",
+    "question": "Is my calendar free tomorrow at 09:10?",
+    "events": [
+      [
+        "set",
+        "nimbus",
+        "tomorrow",
+        "09:10"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:10"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "pair": null,
+    "control": 4,
+    "rules": "Set Nimbus for tomorrow at 09:10 or 10:10.",
+    "question": "Is my calendar free tomorrow at 09:10?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 5,
+    "rules": "Willow starts today at 16:30.",
+    "question": "When does Willow start today?",
+    "events": [
+      [
+        "set",
+        "willow",
+        "today",
+        "16:30"
+      ]
+    ],
+    "query": [
+      "when",
+      "willow",
+      "today"
+    ],
+    "expected": "16:30"
+  },
+  {
+    "pair": null,
+    "control": 5,
+    "rules": "Willow might start today at 16:30.",
+    "question": "When does Willow start today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 6,
+    "rules": "Schedule Lark at 14:00 tomorrow.",
+    "question": "Is the slot starting at 14:30 tomorrow free?",
+    "events": [
+      [
+        "set",
+        "lark",
+        "tomorrow",
+        "14:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "14:30"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": null,
+    "control": 6,
+    "rules": "Schedule Lark at 14:00 tomorrow for 45 minutes.",
+    "question": "Is the slot starting at 14:30 tomorrow free?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 7,
+    "rules": "Book Raven at 07:00 today. Move Raven to 09:00 today.",
+    "question": "What time is Raven today?",
+    "events": [
+      [
+        "set",
+        "raven",
+        "today",
+        "07:00"
+      ],
+      [
+        "set",
+        "raven",
+        "today",
+        "09:00"
+      ]
+    ],
+    "query": [
+      "when",
+      "raven",
+      "today"
+    ],
+    "expected": "09:00"
+  },
+  {
+    "pair": null,
+    "control": 7,
+    "rules": "Book Raven at 07:00 today. Move Raven to 09:00 today unless the client objects.",
+    "question": "What time is Raven today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 8,
+    "rules": "Add Reef tomorrow at 18:10. Cancel Reef.",
+    "question": "Am I free for a meeting at 18:10 tomorrow?",
+    "events": [
+      [
+        "set",
+        "reef",
+        "tomorrow",
+        "18:10"
+      ],
+      [
+        "cancel",
+        "reef"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "18:10"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": null,
+    "control": 8,
+    "rules": "Add Reef tomorrow at 18:10. Do not cancel Reef.",
+    "question": "Am I free for a meeting at 18:10 tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 9,
+    "rules": "Book Lake at 11:00 tomorrow.",
+    "question": "What time does Lake begin tomorrow?",
+    "events": [
+      [
+        "set",
+        "lake",
+        "tomorrow",
+        "11:00"
+      ]
+    ],
+    "query": [
+      "when",
+      "lake",
+      "tomorrow"
+    ],
+    "expected": "11:00"
+  },
+  {
+    "pair": null,
+    "control": 9,
+    "rules": "Book Lake before 11:00 tomorrow.",
+    "question": "What time does Lake begin tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 10,
+    "rules": "Schedule Fern today at 17:00.",
+    "question": "Is a slot starting today at 16:30 free?",
+    "events": [
+      [
+        "set",
+        "fern",
+        "today",
+        "17:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "16:30"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": null,
+    "control": 10,
+    "rules": "Schedule Fern today at 17:00.",
+    "question": "Is a slot starting today at 16:30 or 17:00 free?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 11,
+    "rules": "Put Delta on the calendar at 13:40 today.",
+    "question": "When is Delta today?",
+    "events": [
+      [
+        "set",
+        "delta",
+        "today",
+        "13:40"
+      ]
+    ],
+    "query": [
+      "when",
+      "delta",
+      "today"
+    ],
+    "expected": "13:40"
+  },
+  {
+    "pair": null,
+    "control": 11,
+    "rules": "Put Delta on the calendar at about 13:40 today.",
+    "question": "When is Delta today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "control": 12,
+    "rules": "Schedule Moon at 19:00 tomorrow.",
+    "question": "Am I free for a meeting starting at 18:30 tomorrow?",
+    "events": [
+      [
+        "set",
+        "moon",
+        "tomorrow",
+        "19:00"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "18:30"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "pair": null,
+    "control": 12,
+    "rules": "Schedule Moon at 19:00 tomorrow.",
+    "question": "Am I free for a 60 minute meeting starting at 18:30 tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  }
+]

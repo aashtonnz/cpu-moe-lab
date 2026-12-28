@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [neural reader](memory/neural/README.md) improved coverage on a second small test. It can still miss the effect of a single word. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
+The [calendar experiment](memory/meetings/README.md) found that conservative checks reject common wording. Distinguish harmless wording changes from changes in meaning. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-50 Test whether requiring evidence for every condition, time limit and category reduces wrong actions on new paired instructions in a second domain. Count unnecessary clarification separately. Keep the reader and the decision logic separate.
+- T-53 Test how to distinguish harmless paraphrases from changed conditions on fresh pairs. Compare direct extraction and a learned check with identical input fields. Track wrong decisions, unnecessary refusals and verified coverage separately.
 
 ## Later / ideas
 
@@ -36,6 +36,10 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-52 Replayed the shared language checks with the correct fields. They blocked 26 of 40 ordinary questions on the second set. 2026-12-28.
+- T-51 Tested a distinct clock token after observing name and time confusion. It helped all three seeds but direct extraction won on the fresh set. 2026-12-28.
+- T-50 Ran [two scheduling comparisons](memory/meetings/README.md) with an independent reviewer. Reusing weights helped small runs on the first set. The frozen model answered none. 2026-12-28.
 
 - T-49 Added checks for unknown words outside copied fields and unsupported phrases such as “for now”. Recorded the loss of coverage on earlier examples. 2026-12-28.
 - T-48 Allowed explicit “if no rule matches” defaults through the negative instruction check. 2026-12-28.

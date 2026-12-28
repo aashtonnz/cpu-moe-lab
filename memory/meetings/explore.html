@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendar reading · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#192f33;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto;padding:25px 0}header,.line,.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small,.k{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#426564}
+h1,h2,h3,p{margin:0}h1,h2,h3,.num{font-family:Georgia,serif;font-weight:400;line-height:1.16}
+h1{font-size:clamp(32px,4vw,47px);margin:22px 0 9px}h2{font-size:26px}h3{font-size:21px}
+.muted,details,footer{color:#52666a;font-size:14px}.section{margin:24px 0 12px}
+.nav{border-bottom:1px solid #d4dcd6;padding-bottom:18px;margin:20px 0 16px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #bccbc6;padding:9px 12px;border-radius:8px;cursor:pointer;max-width:100%}
+button:hover{border-color:#007066}button[aria-pressed=true]{background:#113f40;color:white;border-color:#113f40}
+label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:14px;font-weight:600}
+.grid,.metrics{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.panel{border:1px solid #d8dfd8;border-radius:14px;background:white;padding:19px;min-width:0}
+.metrics{gap:7px;grid-template-columns:repeat(4,1fr);margin-top:18px}
+.metric{font-size:12px;color:#51686a}.num{font-size:29px;color:#104445;display:block;margin-bottom:3px}
+.strip{height:9px;display:flex;gap:2px;margin-top:16px}.strip i{flex:1;border-radius:2px}
+.good{background:#d9f1e6;color:#105444}.wait{background:#f7edcf;color:#775013}.bad{background:#ffe2dc;color:#952d18}
+.strip .good{background:#248477}.strip .wait{background:#e7d9ac}.strip .bad{background:#c95138}
+.key{display:inline-block;border-radius:5px;padding:3px 7px;font-size:12px;font-weight:650}
+#pairs{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:12px 0}
+#pairs button{padding:7px 1px;font-size:14px}
+.case{display:flex;flex-direction:column;gap:11px}.case .q{font-size:17px;font-weight:590}
+.out{border-top:1px solid #e0e6e0;padding-top:10px}.space{flex:1}
+summary{cursor:pointer;font-weight:650}details p{margin-top:10px}details{margin:14px 0}
+footer{padding:15px 0;border-top:1px solid #d8dfd8;margin-top:22px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#pairs{grid-template-columns:repeat(10,1fr)}.num{font-size:23px}.panel{padding:14px}.metric{font-size:11px}.metrics{gap:4px}.section{margin-top:17px}button{font-size:14px}}
+</style></head>
+<body><main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; Calendar reading</span><span>Offline results</span></header>
+<h1>Can it spot a scheduling conflict?</h1>
+<p>Two readers see the same words. Compare their answers, then see what changes when a single detail moves.</p>
+<div class="nav"><div><button id="first">First test</button> <button id="second">Fresh test</button></div>
+<span class="muted">40 ordinary questions &nbsp; · &nbsp; 24 control cases per test</span></div>
+<div class="grid" id="cards"></div>
+<div class="line" style="margin-top:12px"><span class="muted">Each mark represents one ordinary question. Time includes refusals.</span>
+<div><span class="key good">Verified</span> <span class="key wait">Clarified</span> <span class="key bad">Error</span></div></div>
+<div class="section line"><h2>Inspect a pair</h2><div><button id="main">Ordinary</button> <button id="control">Controls</button></div></div>
+<div id="pairs"></div>
+<div class="line"><p id="hint" class="muted"></p><div><button id="prev" aria-label="Previous pair">←</button> <button id="next" aria-label="Next pair">→</button></div></div>
+<div class="grid" id="cases" style="margin-top:12px" aria-live="polite"></div>
+<details><summary>Reading the comparison</summary>
+<p>Each meeting lasts 30 minutes. If one meeting ends exactly when a proposed slot starts, that slot is free. Later updates replace earlier times, including moves between days. The simulation never contacts a real calendar.</p>
+<p>Verified means the answer, extracted records and supporting meeting IDs agree with the expected decision. A complete pair requires both answers. UNKNOWN means no matching meeting remains on that day. CLARIFY means the reader declined to decide. In a control pair the unsupported version must receive CLARIFY and the ordinary version must be understood.</p>
+<p>The routing model originally read parcel instructions. The calendar adapter supplies a new record format and clock handling. Adapted models start from either those routing weights or random weights. The small runs use 2,048 training clauses. The larger runs use 16,384. The clock comparison gives one model a distinct input for times. Direct extraction uses familiar words and recognizable times without a neural network. Grammar uses a short list of sentence patterns.</p>
+<p>The seed number identifies a training run. Strict checks restrict wording and verify time and day evidence. Basic checks require confidence and valid fields. The two test sets were written by the same independent AI reviewer, with new wording on the second. Compare readers within each test.</p></details>
+<footer>Recorded results from one cloud CPU thread. These examples were constructed for research. This page shows saved answers and sends no data.</footer>
+</main><script>
+const sets=__DATA__;
+const el=id=>document.getElementById(id);
+function make(parent,tag,text='',cls=''){const b=document.createElement(tag);b.textContent=text;b.className=cls;parent.append(b);return b}
+function title(k){
+ const names={grammar:'Simple grammar',direct:'Direct extraction',routing:'Unchanged routing product',route:'Frozen network + adapter',warm:'Routing weights',scratch:'Random weights','large-warm':'Large · routing weights','large-scratch':'Large · random weights',typed:'Distinct clock',plain:'Shared unknown token'};
+ const [,key,seed,mode]=k.match(/^([a-z-]+?)(\d+)?(?:-(strict|basic))?$/);
+ return names[key]+(seed?' · '+seed:'')+(mode?' · '+mode:'')
+}
+let test=1,key='pair',pair=11,chosen=[];
+function style(r){return r.verified?'good':r.answer==='CLARIFY'?'wait':'bad'}
+function render(){
+ const s=sets[test];
+ for(const [id,on] of [['first',test===0],['second',test===1],['main',key==='pair'],['control',key==='control']])el(id).setAttribute('aria-pressed',String(on));
+ el('cards').replaceChildren();
+ chosen.forEach((k,j)=>{
+  const box=make(el('cards'),'div','','panel'),lab=make(box,'label','Reader '+(j?'B':'A')),sel=make(lab,'select');
+  for(const name of Object.keys(s.summary)){const opt=make(sel,'option',title(name));opt.value=name}
+  sel.value=k;sel.onchange=()=>{chosen[j]=sel.value;render();el('cards').querySelectorAll('select')[j].focus()};
+  const a=s.summary[k],grid=make(box,'div','','metrics');
+  for(const [value,label] of [[a.verified+'/40','Verified'],[a.pairs+'/20','Full pairs'],[a.control_pairs+'/12','Control pairs'],[(a.median_us/1000).toFixed(3),'Median ms']]){
+   const m=make(grid,'div','','metric');make(m,'span',value,'num');make(m,'span',label)
+  }
+  const strip=make(box,'div','','strip');
+  s.items.forEach((item,i)=>{if(item.pair){const r=s.runs[k][i];make(strip,'i','',style(r)).title='Pair '+item.pair+' · '+r.answer}})
+ });
+ renderPair()
+}
+function renderPair(){
+ const s=sets[test];el('pairs').replaceChildren();el('cases').replaceChildren();
+ for(let i=1;i<=(key==='pair'?20:12);i++){const b=make(el('pairs'),'button',i);b.setAttribute('aria-pressed',String(i===pair));b.onclick=()=>{pair=i;renderPair();el('pairs').children[i-1].focus()}}
+ el('hint').textContent=key==='control'?'One added restriction should trigger clarification.':pair<=10?'Find the start time on the requested day.':'Check whether the proposed half hour is free.';
+ s.items.forEach((item,i)=>{
+  if(item[key]!==pair)return;
+  const b=make(el('cases'),'div','','panel case');
+  const top=make(b,'div','','line');make(top,'span','Case '+(el('cases').children.length===1?'A':'B'),'k');make(top,'strong','Expected '+item.expected);
+  make(b,'p',item.rules);make(b,'p',item.question,'q');make(b,'div','','space');
+  chosen.forEach((k,j)=>{
+   const r=s.runs[k][i],out=make(b,'div','','out'),line=make(out,'div','','line');
+   make(line,'span','Reader '+(j?'B':'A'));make(line,'span',r.answer,'key '+style(r));
+   make(out,'p',r.reason||(r.verified?'Verified against the reference.':'The answer or its evidence was wrong.'),'muted')
+  })
+ })
+}
+function load(i){test=i;chosen=i?['direct','typed42']:['large-warm-strict','large-scratch-strict'];key='pair';pair=i?12:13;render()}
+el('first').onclick=()=>load(0);el('second').onclick=()=>load(1);
+el('main').onclick=()=>{pair=1;key='pair';render()};el('control').onclick=()=>{pair=5;key='control';render()};
+for(const [id,step] of [['prev',-1],['next',1]])el(id).onclick=()=>{const n=key==='pair'?20:12;pair=(pair-1+n+step)%n+1;renderPair()};
+load(1)
+</script></body></html>

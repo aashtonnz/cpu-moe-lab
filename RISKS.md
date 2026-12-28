@@ -65,6 +65,10 @@ The [routing reader](memory/README.md) handled every developer example and only 
 
 The [neural reader](memory/neural/README.md) treated temporary and conditional instructions as permanent in review. Additional checks caught the examples but also rejected four earlier correct answers. A word from the known vocabulary can still change the meaning. Keep execution disabled. Test fresh changes in meaning and ordinary paraphrases side by side (T-50).
 
+## R-19 Strict language checks can hide poor coverage
+
+In the [calendar experiment](memory/meetings/README.md), direct extraction declined 26 of 40 ordinary requests and all 12 unsupported controls. Supplying the right fields still left 26 refusals. Test each restriction against similar valid requests and record both sides. Report latency for accepted decisions as well as the overall median, since early rejection is cheap (T-53).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

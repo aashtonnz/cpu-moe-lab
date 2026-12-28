@@ -12,6 +12,8 @@ The [routing prototype](memory/README.md) applies changes, expiry, withdrawal an
 
 A [small neural reader](memory/neural/README.md) learned to copy instructions into that memory. On 32 questions in 16 fresh pairs, it answered 22 correctly, including five where the rules gave no single destination. It asked for clarification on the other ten. The original grammar got 14 right. Review found misread conditions outside the test. The demo remains an experiment.
 
+In a [meeting calendar test](memory/meetings/README.md), the unchanged reader answered none of 40 questions. After retraining, the larger versions each got 22 right. On a fresh set, a direct search for names and times got 14 of 40 right, ahead of the best neural result of eight. Even with the correct fields supplied, the language checks blocked 26 questions.
+
 ## Designing a model for CPUs
 
 The [reading test](reader/README.md) used 96 real questions. A small CPU extractor matched 28 human reference answers. Qwen3-0.6B matched 30 after sentence retrieval and 26 with the full text. The confidence rule for choosing between them missed its target. Neither reader handled missing facts reliably.
