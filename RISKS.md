@@ -133,6 +133,10 @@ The [session trial](research/reuse/README.md) reduced input processing while gen
 
 After an error, later tokens may depend on the wrong context. Measure the usable consecutive prefix and include checking, rejected work and recovery in elapsed time. Separate novel writing from repeated text and compare final answers to the unmodified model (T-92).
 
+## R-36 A writer can ignore a signal from another model
+
+A stronger reader can add cost without improving decisions. Separate whole situations when training and testing. Swap signals within matched pairs and compare the writer alone. Keep the reference answer out of both inputs and account for double processing of the prompt (T-93).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

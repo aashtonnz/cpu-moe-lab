@@ -1,0 +1,15 @@
+prose	Our choir rehearsal has moved from Hall C to the studio upstairs. The lift is broken and a ground-floor video room is available on request. Write a considerate 40-word update that offers both options.
+prose	An orchard recorded more fruit after introducing beehives, but also watered its trees more often that year. In two sentences explain what the owner can conclude about the bees and suggest a fairer test.
+prose	A hotel mistakenly sent a survey before the guest arrived. Write a brief apology that explains what to do with the survey and promises no compensation.
+prose	Explain to a beginner why a sourdough starter might rise slowly on a cold morning and suggest a safe way to speed it up. Stay under 60 words.
+prose	Two repair quotes differ. One includes parts and labour. The other lists labour only. In three sentences explain why choosing the smaller number could backfire and what to ask before booking.
+code	Write only a Python function runs(xs) that compresses consecutive equal values into (value, count) tuples. Empty input gives an empty list.
+code	Write only a Python function gaps(times) returning the largest gap between successive readings in an already sorted list. Return 0 for fewer than two readings.
+code	Write only a Python function mask(s) that replaces all digits except the final two digits with asterisks. Keep all punctuation and letters in place.
+code	Write only a Python function merge(a, b) that combines stock counts from two dictionaries, adding shared counts and preserving unique keys without modifying the inputs.
+code	Write only a Python function second(xs) returning the second occurrence index of the first element of xs, or -1 if absent or empty.
+numbers	A theatre needs 38 more chairs. Suppliers offer bundles of 6 for $19 each or single chairs for $4. Find the cheapest combination including possible surplus. Explain in under 50 words.
+numbers	Our rain tank was 40 percent full. We added 180 litres and it became 70 percent full. What is its total capacity and how much empty space is left? Explain briefly.
+numbers	A printer handles 32 pages per minute. After every 96 pages it pauses for one minute, unless the job has finished. How many minutes does a 288-page job take? Show your reasoning briefly.
+numbers	A cafe paid $126 for 7 equal boxes of tea. One box was spoiled and fully refunded. It sold the remaining boxes for $24 each. Calculate profit in two sentences.
+numbers	A trail is marked as 8 km outward and 8 km back. A closure shortens the outward section by 1.5 km and the return follows that same new route. What is the round-trip distance and time at 4 km/h? Show both briefly.

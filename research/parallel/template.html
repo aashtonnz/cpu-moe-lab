@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting the next three tokens · CPU MoE Lab</title>
+<style>
+:root{color:#142e37;background:#f7f6f0;font:16px/1.5 system-ui,sans-serif;--ink:#142e37;--green:#006b59;--rust:#a24123;--line:#c5d1cb}
+*{box-sizing:border-box}main{max-width:1024px;margin:30px auto;padding:0 22px}
+header,section{padding:26px 0;border-top:1px solid var(--line)}header{border-top:5px solid var(--ink)}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:12px 0}
+h1{font-size:clamp(2.3rem,5vw,3.6rem)}h2{font-size:1.9rem}
+p{max-width:82ch;margin:10px 0}small,.note{font-size:14px;color:#49636a}.label{font:700 .78rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--green)}
+nav,.key,.buttons,.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{border:1px solid var(--line);color:var(--ink);font:inherit;background:#fff;padding:7px 13px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+select{max-width:100%}button:disabled{opacity:.5}
+.row{display:grid;grid-template-columns:180px 1fr 80px;align-items:center;gap:12px;margin:12px 0;font-variant-numeric:tabular-nums}
+.row b{text-align:right}.track{background:#e3e7e0;border-radius:2px}.bar{height:17px;border-radius:2px;background:#2a5364}
+.learn .bar{background:var(--rust)}.cheat .bar{background:repeating-linear-gradient(120deg,#608883 0 4px,#adc4bd 4px 8px)}.cheat{color:#456561}
+.callout{font-size:1.07em;font-weight:600;margin:16px 0}.key{gap:16px;font-size:14px}
+.inspector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:18px 0}
+pre,.panel{padding:18px;border:1px solid var(--line);border-radius:8px;background:white;min-width:0}
+pre{white-space:pre-wrap;margin:0;font:15px/1.75 ui-monospace,monospace;overflow-wrap:anywhere}
+mark,.good{color:#005442;background:#bef2d9}.bad{background:#ffddce;color:#882a13}.skip{color:#556060;background:#e6e9e7}
+.active{box-shadow:inset 0 -3px #bf6700}.panel{display:flex;gap:10px;flex-direction:column;align-self:start}
+input{width:100%;accent-color:var(--green)}.chip{font:15px ui-monospace,monospace;display:inline-block;padding:6px 9px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:3px}
+.chips{min-height:36px}.control{justify-content:space-between}
+@media(max-width:680px){main{padding:0 8px;margin-top:14px}.inspector{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 75px;gap:2px}.track{grid-row:2;grid-column:1/3}nav button{font-size:14px;padding:6px 9px}.panel{grid-row:1}header,section{padding:18px 0}}
+</style></head>
+<body><main>
+<header><div class="label">CPU MoE Lab &nbsp; / &nbsp; Study 92</div><h1>Can one calculation write ahead?</h1>
+<p>The model guessed up to three extra tokens at once, then checked them in a batch. Every reply matched the original. The extra work made all 15 replies slower.</p>
+<small>Qwen3-0.6B Q8_0 · Four cloud CPU threads · No GPU · Short development requests</small></header>
+<section><nav id="groups" aria-label="Task category"></nav>
+<h2>Total time to answer</h2><div id="chart"></div>
+<div class="callout" id="finding"></div>
+<p class="note">Striped bars show what happens when a previous run supplies the right answers. These controls are ineligible. Times include the prompt, predictions, verification and recovery. They exclude model loading, training and preparing the supplied answers.</p></section>
+<section><div class="label">Inspect a reply</div><h2>Where did the guesses work?</h2>
+<label for="pick">Request </label><select id="pick"></select>
+<p id="task"></p><div class="note" id="times"></div>
+<div class="inspector"><pre id="reply"></pre>
+<div class="panel">
+<div class="control"><b id="pos"></b><div class="buttons"><button id="prev" aria-label="Previous attempt">←</button><button id="next" aria-label="Next attempt">→</button></div></div>
+<input type="range" min="0" id="step" aria-label="Attempt number">
+<div><small>Predicted tokens</small><div class="chips" id="guess"></div></div>
+<div><small>Actual continuation</small><div class="chips" id="truth"></div></div>
+<div id="explain" aria-live="polite"></div>
+<div class="key"><span class="good">Kept</span><span class="bad">First error</span><span class="skip">Discarded after error</span></div>
+<small>Green text in the answer came from accepted guesses. The underline marks the token just before this attempt. A dot represents a space in the token boxes.</small>
+</div></div>
+<p class="note" id="summary"></p>
+</section>
+<section><h2>What counts as success?</h2><p>The same assistant must write useful answers at 100 or more tokens per second on a consumer laptop CPU. Eight of these 15 replies reached the length limit. Matching the original also preserves its mistakes. For example, the cafe made $36 profit and the model reported $24.</p><small>One interleaved run · AMD EPYC 9V74 cloud VM · llama.cpp b8180 · Model revision 23749fefcc72300e3a2ad315e1317431b06b590a</small></section>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), names={all:'All requests',prose:'Prose',code:'Python',numbers:'Arithmetic'};
+function add(parent,tag,text,cls=''){let node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node}
+function group(g){
+ const a=data.groups[g],box=el('chart');box.replaceChildren();
+ for(const b of el('groups').children)b.setAttribute('aria-pressed',b.dataset.group===g);
+ const limit=Math.max(...[...'SLAB'].map(k=>a[k].seconds));
+ for(const [k,n,c] of [['S','One token at a time',''],['L','Learned guesses','learn'],['A','3 supplied guesses','cheat'],['B','7 supplied guesses','cheat']]){
+  let row=add(box,'div','','row '+c);add(row,'span',n);
+  add(add(row,'div','','track'),'div','','bar').style.width=(a[k].seconds/limit*100)+'%';
+  add(row,'b',a[k].seconds.toFixed(2)+' s');
+ }
+ el('finding').textContent='The predictor took '+(-a.L.saved_pct).toFixed(1)+'% longer. Its first guess failed on '+a.L.prefix[0]+' of '+a.L.attempted+' attempts.';
+ const pick=el('pick');pick.replaceChildren();
+ data.cases.forEach((r,i)=>{if(g==='all'||r.group===g)add(pick,'option',String(i+1).padStart(2,'0')+' · '+names[r.group]).value=i});
+ pick.selectedIndex=0;choose();
+}
+function choose(){
+ const r=data.cases[+el('pick').value];el('task').textContent=r.task;
+ el('times').textContent='Serial '+(r.ms[0]/1000).toFixed(2)+' s   /   Learned '+(r.ms[1]/1000).toFixed(2)+' s   /   '+(r.stop==='cap'?'128-token limit':'Natural stop');
+ el('summary').textContent=r.hits.length+' of '+r.pieces.length+' tokens came from verified guesses. The rest were chosen directly.';
+ el('step').max=r.steps.length-1;el('step').value=Math.max(0,r.steps.findIndex(e=>e[2]>0));step();
+}
+function chip(box,text,cls){add(box,'span',text.replaceAll(' ','·').replaceAll('\n','↵').replaceAll('\t','⇥'),'chip '+cls)}
+function step(){
+ const r=data.cases[+el('pick').value],j=+el('step').value,[b,offers,h]=r.steps[j];
+ el('pos').textContent='Attempt '+(j+1)+' of '+r.steps.length;
+ el('prev').disabled=!j;el('next').disabled=j===r.steps.length-1;
+ for(const id of ['reply','truth','guess'])el(id).replaceChildren();
+ r.pieces.forEach((x,i)=>add(el('reply'),r.hits.includes(i)?'mark':'span',x,i===b?'active':''));
+ offers.forEach((x,i)=>{chip(el('guess'),x,i<h?'good':i===h?'bad':'skip');const actual=r.pieces[b+i+1];if(actual!==undefined)chip(el('truth'),actual,'');else if(b+i+1===r.pieces.length)chip(el('truth'),'END','')});
+ el('explain').textContent=h===offers.length?'All '+h+' accepted.':h+' accepted. Checking stopped at guess '+(h+1)+'.';
+}
+for(const [g,n] of Object.entries(names)){const b=add(el('groups'),'button',n);b.dataset.group=g;b.onclick=()=>group(g)}
+el('pick').onchange=choose;el('step').oninput=step;
+for(const [id,offset] of [['prev',-1],['next',1]])el(id).onclick=()=>{el('step').value=+el('step').value+offset;step()};
+group('all');
+</script></body></html>

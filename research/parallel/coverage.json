@@ -1,0 +1,34 @@
+{
+  "all": {
+    "tokens": 1406,
+    "in_vocab": 992,
+    "serial": 1383,
+    "learned": 1040,
+    "best_vocab": 557,
+    "best_any": 353
+  },
+  "prose": {
+    "tokens": 267,
+    "in_vocab": 140,
+    "serial": 262,
+    "learned": 232,
+    "best_vocab": 131,
+    "best_any": 68
+  },
+  "code": {
+    "tokens": 640,
+    "in_vocab": 465,
+    "serial": 630,
+    "learned": 428,
+    "best_vocab": 250,
+    "best_any": 160
+  },
+  "numbers": {
+    "tokens": 499,
+    "in_vocab": 387,
+    "serial": 491,
+    "learned": 380,
+    "best_vocab": 176,
+    "best_any": 125
+  }
+}

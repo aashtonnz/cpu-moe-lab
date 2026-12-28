@@ -1,0 +1,48 @@
+Write a note thanking volunteers for painting a school fence in cold weather. Use concrete details and invite feedback.
+Explain how two shops can sell the same product at different prices. Give two examples.
+Explain what a library card allows a new resident to do. Include one common limitation.
+Draft an email asking for a refund on a duplicate workshop registration. Mention the receipt.
+What are the tradeoffs between a paper diary and a shared calendar? Give advice for a busy family.
+Write a short guide to preparing a bike for storage after a wet ride.
+Explain why a test of two kinds of bird feeder needs comparable locations.
+A local bakery will close early every Friday next month. Write a friendly public notice and suggest another time to visit.
+Explain what happens when ice floats on a lake and why fish can survive.
+Draft a message to a neighbour about an oak branch blocking a shared driveway.
+Write an introduction for a community garden meeting. The main topics are weeds and compost.
+Describe how to tell whether a news headline is supported by the research it cites.
+Write a short story about a child who finds a brass key in an old boot.
+Explain the pros and cons of using reusable coffee cups at a market.
+Summarize the key differences between renting and buying ski equipment for a weekend.
+Write a clear explanation of why a weather forecast can change overnight.
+Use Python to find the three largest distinct integers from a list. Give just the function.
+Implement a Python function to calculate the average of all positive numbers, returning None if there are none.
+Return only Python code for a function that checks whether a string is a palindrome ignoring spaces and case.
+Write a Python function to count occurrences of each character in a word without collections.
+Write a Python function to group a list of names by their first letter.
+In Python, implement a function to convert an integer number of minutes to a tuple of hours and remaining minutes.
+Write a Python function to flatten a list of lists one level. Add a short example.
+Create a Python function to find the common elements of two lists, sorted.
+Implement a Python function to parse a comma separated list of numbers and return their sum. No quoted fields.
+Use Python to return a new dictionary with keys and values reversed. Assume values are unique.
+Write Python code to count how many strings in a list start with a given prefix.
+Write a Python function to return the shortest string from a nonempty list, ties go to the first.
+Write a Python function to drop all empty rows from a table of strings.
+Provide a Python function to interleave two equal length lists without mutating them.
+In Python, write a function to compute the area of a triangle from base and height and reject negative dimensions.
+Write a Python function that translates a list of words using a dictionary. Leave unknown words unchanged.
+A carton holds 8 bottles. A store has 17 cartons and sells 69 bottles. How many bottles remain? Show the calculation.
+Find the price of 44 meters of material costing $5 per meter with a $12 delivery fee. Explain briefly.
+A camp has 96 guests and 11 staff. Each bus seats 23 people. How many buses should it book? Explain.
+I have $58 and buy three $9 toys. What is left and can I buy another for $32? Show the numbers.
+A 5 kg bag costs $12 and a 3 kg bag costs $8. Which is cheaper per kilogram? Show your work.
+A film starts at 14:15 and lasts 105 minutes. When does it end? Explain.
+A box has 18 red and 12 green balls. What is the chance of drawing a green ball? Give a fraction and a percent.
+A taxi charges $6 plus $2 per km. A bus ticket costs $17. Compare the options for 7 km.
+If I save $35 each week for 13 weeks, how much more do I need for a $510 bike? Explain briefly.
+A paint tin covers 16 square meters. We need two coats on 54 square meters. How many tins do we need?
+A shop reduces a $120 jacket by 15 percent and adds $8 shipping. How much will I pay?
+A farmer packs 143 oranges into bags of 9. How many full bags are there and how many left over?
+A runner completed 12 km in 72 minutes. Calculate the speed in kilometers per hour.
+A club starts with 60 members, loses 8 and gains 15. What percent growth is this? Show your working.
+Three friends share a $74 meal plus a $10 tip equally. What does each pay? Give the arithmetic.
+Compare the total cost of $11 monthly for one year with a $95 annual fee. Which saves money and by how much?

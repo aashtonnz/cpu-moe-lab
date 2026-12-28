@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [writing trial](research/spans/README.md) ruled out the tested sentence shortcut. Focus on producing several new tokens from a shared computation.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [parallel trial](research/parallel/README.md) found that checking speculative text was expensive even for a small model. Test whether stronger interpretation can be shared across an entire answer.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-92 Test whether lightweight learned predictors can reuse one model state to propose several new tokens at once. Hold out prose, code and numerical work. Compare consecutive correct predictions and measured total cost, including verification, against generating one token at a time. Stop if the savings depend on repetition or disappear after checking.
+- T-93 Build a prototype that passes information from one reading by a stronger model to a lightweight writer. Test a learned projection of internal states. Compare with the writer alone, with a swapped signal and with the stronger model answering directly on fresh changed facts, reasoning and prose. Count both models and stop if the writer ignores the signal or depends on hidden answer text.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-92 [Trained three predictors](research/parallel/README.md) on 48 completions. They preserved all 15 test answers but increased elapsed time by 42%. Stopped this design. A privileged run with seven supplied guesses reached 100.79 tokens/s after the first token. It cannot count towards the goal. 2026-12-28.
 
 - T-91 [Tested sentence selection](research/spans/README.md) on 24 requests. It took 5.2% longer and reduced accepted replies from 17 to four. Retired this approach for general writing. 2026-12-28.
 
