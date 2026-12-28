@@ -1,0 +1,50 @@
+{
+  "separate": {
+    "verified": 78,
+    "wrong": 0,
+    "refused": 66,
+    "intents": 78,
+    "actions": 78,
+    "action_pairs": 30,
+    "intent_triples": 5,
+    "groups": 0,
+    "unsupported_accepted": 0,
+    "false_fact": 0,
+    "false_change": 0,
+    "control_change": 0,
+    "median_us": 3123.5,
+    "accepted_us": 2956.08
+  },
+  "agreement": {
+    "verified": 76,
+    "wrong": 0,
+    "refused": 68,
+    "intents": 76,
+    "actions": 76,
+    "action_pairs": 30,
+    "intent_triples": 5,
+    "groups": 0,
+    "unsupported_accepted": 0,
+    "false_fact": 0,
+    "false_change": 0,
+    "control_change": 0,
+    "median_us": 2827.49,
+    "accepted_us": 2655.04
+  },
+  "words": {
+    "verified": 70,
+    "wrong": 4,
+    "refused": 70,
+    "intents": 70,
+    "actions": 74,
+    "action_pairs": 29,
+    "intent_triples": 4,
+    "groups": 1,
+    "unsupported_accepted": 0,
+    "false_fact": 4,
+    "false_change": 2,
+    "control_change": 0,
+    "median_us": 57.98,
+    "accepted_us": 57.98
+  }
+}

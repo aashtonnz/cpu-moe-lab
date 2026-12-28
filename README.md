@@ -16,6 +16,8 @@ In a [meeting calendar test](memory/meetings/README.md), the unchanged reader an
 
 In the [wording study](memory/meaning/README.md), checking unfamiliar words with a pretrained encoder recovered five ordinary requests. It also treated a hope as a plan and answered a question about order with a start time. The known-word reader verified 55 of 72 ordinary requests and declined all 24 unsupported ones on the fresh test. Neither learned reader met its target.
 
+The [intent experiment](memory/intent/README.md) separates reports, requests and possibilities. The separate classifiers read 114 of 144 fresh statements correctly but led to four wrong changes in the simulated schedule, including one control. After review a stricter reader got 70 right and declined 74 on the same examples.
+
 ## Designing a model for CPUs
 
 The [reading test](reader/README.md) used 96 real questions. A small CPU extractor matched 28 human reference answers. Qwen3-0.6B matched 30 after sentence retrieval and 26 with the full text. The confidence rule for choosing between them missed its target. Neither reader handled missing facts reliably.

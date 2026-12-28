@@ -1,0 +1,124 @@
+{
+  "raw": {
+    "matches": [
+      [
+        1,
+        "request",
+        "cancel",
+        "please cancel atlas",
+        "request",
+        "cancel"
+      ],
+      [
+        5,
+        "fact",
+        "cancel",
+        "i took atlas off the calendar",
+        "fact",
+        "cancel"
+      ],
+      [
+        10,
+        "request",
+        "keep",
+        "keep atlas as scheduled",
+        "request",
+        "keep"
+      ]
+    ],
+    "remaining_pairs": 69,
+    "remaining_records": 141,
+    "outcomes": {
+      "as_fact": {
+        "pairs": 22,
+        "records": 46
+      },
+      "rules": {
+        "pairs": 57,
+        "records": 125
+      },
+      "words": {
+        "pairs": 47,
+        "records": 112
+      },
+      "joint": {
+        "pairs": 44,
+        "records": 113
+      },
+      "separate": {
+        "pairs": 51,
+        "records": 120
+      },
+      "agreement": {
+        "pairs": 42,
+        "records": 107
+      }
+    }
+  },
+  "replication": {
+    "matches": [],
+    "remaining_pairs": 72,
+    "remaining_records": 144,
+    "outcomes": {
+      "rules": {
+        "pairs": 48,
+        "records": 102
+      },
+      "checked_rules": {
+        "pairs": 45,
+        "records": 98
+      },
+      "words": {
+        "pairs": 37,
+        "records": 90
+      },
+      "checked_words": {
+        "pairs": 30,
+        "records": 73
+      },
+      "joint": {
+        "pairs": 34,
+        "records": 100
+      },
+      "checked_joint": {
+        "pairs": 26,
+        "records": 76
+      },
+      "separate": {
+        "pairs": 46,
+        "records": 114
+      },
+      "checked_separate": {
+        "pairs": 31,
+        "records": 82
+      },
+      "agreement": {
+        "pairs": 34,
+        "records": 84
+      },
+      "checked_agreement": {
+        "pairs": 31,
+        "records": 80
+      }
+    }
+  },
+  "source": {
+    "matches": [],
+    "remaining_pairs": 72,
+    "remaining_records": 144,
+    "outcomes": {
+      "separate": {
+        "pairs": 30,
+        "records": 78
+      },
+      "agreement": {
+        "pairs": 30,
+        "records": 76
+      },
+      "words": {
+        "pairs": 29,
+        "records": 70
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "separate": {
+    "verified": 70,
+    "wrong": 0,
+    "refused": 74,
+    "intents": 70,
+    "actions": 70,
+    "action_pairs": 25,
+    "intent_triples": 5,
+    "groups": 0,
+    "unsupported_accepted": 0,
+    "false_fact": 0,
+    "false_change": 0,
+    "control_change": 0,
+    "median_us": 3813.38,
+    "accepted_us": 3746.45
+  }
+}

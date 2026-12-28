@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the meeting move? · CPU MoE Lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#18383b;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto;padding:25px 0}header,.row,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header,.label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#476563;font-weight:700}
+h1,h2,h3,p{margin:0}h1,h2,h3,.value,blockquote{font-family:Georgia,serif;font-weight:400;line-height:1.16}
+h1{font-size:clamp(32px,5vw,49px);margin:24px 0 8px}h2{font-size:26px}h3{font-size:22px}
+button,select{border-radius:8px;color:inherit;background:white;border:1px solid #b8cac6;padding:9px 12px;cursor:pointer;font:inherit;max-width:100%}
+button:hover{border-color:#126d64}button[aria-pressed=true]{background:#124845;color:white;border-color:#124845}
+nav{margin:20px 0 16px}label{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;min-width:0;flex-wrap:wrap}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:16px}
+.panel{background:white;border:1px solid #d7dfd9;border-radius:16px;padding:21px;min-width:0}
+.initial{background:#e9f1ed;border-radius:10px;padding:15px 17px;margin:15px 0 17px}
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 15px}
+.choices button{font-size:14px;padding:8px 12px}.small,footer,details{font-size:14px;color:#536769}
+blockquote{font-size:24px;margin:0;line-height:1.32}mark{padding:0 2px;background:#f6e7c1;color:#6f4617;border-radius:4px}
+.label+.small{margin-top:3px}.out{display:flex;flex-direction:column;gap:12px}
+.band{border-radius:10px;background:#123e40;color:#f3fbf8;padding:18px;margin:0 0 2px}
+.band h2{margin:5px 0 2px}.band .label{color:#bee5d9}
+.badge{display:inline-block;line-height:1.2;font-size:12px;font-weight:650;border-radius:5px;padding:5px 8px}
+.good{background:#cef2df;color:#134b3c}.miss{background:#faebc7;color:#764d0b}.bad{background:#ffdad0;color:#932b19}
+.line{padding-bottom:10px;border-bottom:1px solid #e1e7e1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;background:#e8ede6;border-radius:13px;padding:16px}
+.value{display:block;font-size:30px;color:#174440}.metric{font-size:13px;padding:0 8px;color:#495f60}
+.metric+.metric{border-left:1px solid #bdcfc4;padding-left:20px}.section{margin-top:22px}
+footer{border-top:1px solid #d6dcd7;padding:14px 0}details{padding:18px 0}details p{margin-top:8px}summary{cursor:pointer;font-weight:650}
+@media(max-width:800px){.main{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:15px}.metric:nth-child(3){border:0;padding-left:8px}.panel{padding:16px}.value{font-size:24px}
+header{font-size:10px}.metric{font-size:12px}button{font-size:14px}blockquote{font-size:21px}}
+</style></head>
+<body><main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; Intent and memory</span><span>Recorded CPU decisions</span></header>
+<h1>Did the meeting actually move?</h1>
+<p>Switch between a report, a request and a possibility. Watch what happens to the confirmed time.</p>
+<nav><div><button id="first">First test</button> <button id="second">Fresh test</button></div><label>Meeting <select id="meeting"></select></label></nav>
+<div class="main">
+<section class="panel">
+<h2>What the speaker said</h2>
+<div class="initial"><div class="label">Original booking</div><div class="row"><strong id="name"></strong><span id="before"></span></div></div>
+<div class="label">Wording</div><div class="choices" id="intents"></div>
+<div id="actionwrap"><div class="label">Decision</div><div class="choices" id="actions"></div></div>
+<blockquote id="quote"></blockquote>
+</section>
+<section class="panel out" aria-live="polite">
+<div class="band"><div class="row"><span class="label">Reader interpretation</span><span id="grade"></span></div><h2 id="outcome"></h2><span id="ref"></span></div>
+<div class="row line"><strong>Confirmed schedule</strong><span id="confirmed"></span></div>
+<div class="row line"><strong>Pending request</strong><span id="pending"></span></div>
+<div class="row line"><strong>Hypothetical outcome</strong><span id="hypothetical"></span></div>
+<p id="reason"></p><p id="cues" class="small"></p>
+</section></div>
+<div class="row section"><h2>How the reader scored</h2><label>Reader <select id="reader"></select></label></div>
+<div class="stats" id="scores"></div><p class="small" id="note"></p>
+<details><summary>How to interpret the results</summary>
+<p>The switches select recorded examples. Each result starts from the original booking. No changes carry over and no calendar is connected. For a custom sentence, the download includes a Python simulator.</p>
+<p>A report describes a settled decision. A request is kept pending. A possibility is shown only as a hypothetical outcome. Each of 24 meetings has six ordinary sentences and a separate sentence that calls for clarification. A correct record requires the intent, operation, time fields and resulting state to match. Highlighted words are cues identified by the program. A cue can be misleading.</p>
+<p>The joint classifier predicts intent and action together. The separate classifier predicts each from the same sentence. Agreement requires the separate classifier and hand-written rules to match. The commitment check asks for wording supporting the predicted intent. The action check also looks for a specific phrase identifying what would change. The post-review version requires a direct statement before rewriting a confirmed time. It uses the same test data after inspection.</p>
+<p>An incorrect change means the program rewrote a confirmed booking to a wrong new state. Missed changes and other mistakes are counted separately. A complete group needs all seven answers right. Timing is the median across the 144 ordinary statements, including early refusals.</p>
+</details>
+<footer>Offline simulation · No real events are created or cancelled.</footer>
+</main><script>
+const tests=__DATA__,el=id=>document.getElementById(id);
+const intents={fact:'Report',request:'Request',possible:'Possibility',clarify:'Control'};
+const names={as_fact:'Every action treated as fact',rules:'Rules',joint:'Joint',separate:'Separate',agreement:'Agreement',words:'Word patterns'};
+let index=1,group=14,kind='request',keep=false;
+function add(p,tag,text,cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;p.append(e);return e}
+function put(id,s){el(id).textContent=s}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function time(x){return x?cap(x[0])+' at '+x[1]:'Cancelled'}
+function label(x){return x.intent==='clarify'?'Ask for clarification':intents[x.intent]+' · '+cap(x.action)}
+function choice(id,key,title,on,fn){
+ const b=add(el(id),'button',title);b.setAttribute('aria-pressed',String(on));b.onclick=()=>{fn();render();el(id).children[key].focus()}
+}
+function load(i){
+ index=i;group=i?14:1;keep=false;kind='request';const t=tests[i];
+ for(const [j,key] of ['first','second'].entries())el(key).setAttribute('aria-pressed',String(j===i));
+ el('meeting').replaceChildren();el('reader').replaceChildren();
+ for(const [g,c] of Object.entries(t.cases))add(el('meeting'),'option',g+' · '+c.title+' / '+(c.target?'Move':'Cancel')).value=g;
+ for(const k of Object.keys(t.scores)){
+  const prefix=k.startsWith('delivery_')?' + post-review checks':k.startsWith('source_')?' + both checks':k.startsWith('checked_')?' + commitment check':'';
+  add(el('reader'),'option',names[k.replace(/^(source_|checked_|delivery_)/,'')]+prefix).value=k
+ }
+ el('meeting').value=group;el('reader').value=i?'delivery_separate':'separate';render()
+}
+function render(){
+ const t=tests[index],c=t.cases[group],method=el('reader').value,op=c.target?'move':'cancel';
+ const slot=kind+'_'+(kind==='clarify'?'none':keep?'keep':op),actual=t.answers[method][group][slot],item=c.items[slot],state=actual.state;
+ put('name',c.title);put('before',time(c.original));
+ el('intents').replaceChildren();el('actions').replaceChildren();
+ Object.keys(intents).forEach((k,j)=>choice('intents',j,intents[k],kind===k,()=>{kind=k}));
+ el('actionwrap').hidden=kind==='clarify';
+ choice('actions',0,cap(op),!keep,()=>{keep=false});choice('actions',1,'Keep original',keep,()=>{keep=true});
+ el('quote').replaceChildren();
+ const span=actual.evidence;
+ if(span){el('quote').append(item.text.slice(0,span.start));add(el('quote'),'mark',item.text.slice(span.start,span.end));el('quote').append(item.text.slice(span.end))}
+ else put('quote',item.text);
+ const ok=actual.verified,miss=actual.intent==='clarify';
+ el('grade').className='badge '+(ok?'good':miss?'miss':'bad');put('grade',ok?'Correct':miss?'Declined':'Error');
+ put('outcome',label(actual));put('ref','Expected '+label(item).toLowerCase());
+ put('confirmed',time(state.confirmed));
+ for(const k of ['pending','hypothetical'])put(k,state[k]?cap(state[k].action)+' · '+time(state[k].after):'None');
+ put('reason',actual.false_change?'This interpretation incorrectly changed the confirmed schedule.':
+   miss?'The original booking stays in place. '+actual.reason+'.':
+   actual.intent==='request'?'The requested change is waiting for confirmation.':
+   actual.intent==='possible'?'The possible outcome is kept separate from the confirmed booking.':
+   actual.action==='keep'?'The report confirms the original booking.':'The simulator treats this as a completed change.');
+ put('cues',actual.commitment?'Wording used for intent: “'+actual.commitment.text+'”. Highlighted text shows the action cue.':span?'Highlighted text shows the action cue.':'');
+ const s=t.scores[method];el('scores').replaceChildren();
+ for(const [n,l] of [[s.verified+'/144','Correct ordinary records'],[s.refused+'/144','Ordinary refusals'],[s.unsupported_accepted+'/24','Controls accepted'],[s.false_change,'Incorrect changes']]){
+  const b=add(el('scores'),'div','','metric');add(b,'span',n,'value');add(b,'span',l)
+ }
+ put('note',s.wrong+' wrong ordinary decisions · '+s.groups+'/24 complete groups · '+(s.median_us/1000).toFixed(3)+' ms median CPU time')
+}
+el('first').onclick=()=>load(0);el('second').onclick=()=>load(1);
+el('reader').onchange=render;el('meeting').onchange=()=>{group=+el('meeting').value;render()};
+load(1)
+</script></body></html>

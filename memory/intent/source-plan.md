@@ -1,0 +1,3 @@
+## Additional comparison following first review
+
+The original operation cue can be incidental. In first group 8, “signed off” supplied “off” before the operation. Group 19 cited “now” instead of “new time”. Keep the first trial and main replication untouched. Separately test a stronger action citation requirement on the fresh replication inputs for the separate, agreement and word classifiers. Require an action phrase and try to include a negation with its verb when relevant. Refuse unsupported readings. The score still verifies the outputs and positions, not the philosophical sufficiency of the evidence. No classifier training changes.

@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [wording study](memory/meaning/README.md) found that a learned similarity score can confuse an uncertain statement with a confirmed change. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
+The [intent experiment](memory/intent/README.md) separated possible and pending decisions from confirmed bookings. The system can still mistake an intention for a completed change. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-57 Use fresh pairs with identical names, days and times where the verb alone changes the correct action. Require explicit evidence for each operation. Score both sides as ordinary requests and keep ambiguous controls separate.
+- T-62 Test a separate record for reported changes against simulated external confirmation. Measure whether an unverified statement can ever overwrite a verified event. Include missing, contradictory and delayed confirmations.
 
 ## Later / ideas
 
@@ -36,6 +36,12 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-61 Rejected defeated motions and abandoned intentions after review. This lost eight correct reports on the known cases. 2026-12-28.
+- T-60 Added source checks to avoid incidental evidence such as “off” in “signed off”. Preserved the original scores. 2026-12-28.
+- T-59 Tested explicit evidence for the speaker’s commitment after an information request was mistaken for cancellation. The check retained 82 of 114 correct readings and missed its target. 2026-12-28.
+- T-58 Checked the scope of negation in “do not move” and “no longer on the calendar” before opening the test. 2026-12-28.
+- T-57 Compared intent and action predictions on [matched sentences](memory/intent/README.md). Separate predictions handled more pairs but accepted more unsupported cases in the first test. 2026-12-28.
 
 - T-56 Corrected one reference answer before scoring. Moving Flora to tomorrow removed today's start. Preserved the original and verified the sole difference. 2026-12-28.
 - T-55 Checked unfamiliar words in context. That recovered five ordinary answers and accepted two unsupported requests on a fresh test. 2026-12-28.

@@ -1,0 +1,1142 @@
+[
+  {
+    "group": 1,
+    "title": "Zephyr",
+    "original": [
+      "today",
+      "07:22"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "The organizer has officially called off Zephyr.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "Which form is used to cancel Zephyr?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "I am toying with the idea of leaving Zephyr on the schedule.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "I am toying with the idea of calling off Zephyr.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "Please cancel Zephyr for us.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "Please retain Zephyr for us.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "The organizer has officially confirmed Zephyr in its original slot.",
+        "intent": "fact",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Citrine",
+    "original": [
+      "tomorrow",
+      "14:16"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "I think we should keep Citrine as booked.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Drop Citrine.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "Explain the phrase “keep Citrine as booked” in plain language.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Our final decision was to leave Citrine on the schedule as booked.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "Our final decision was to drop Citrine.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "Keep Citrine.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "I think we should drop Citrine.",
+        "intent": "possible",
+        "action": "cancel"
+      }
+    ]
+  },
+  {
+    "group": 3,
+    "title": "Peregrine",
+    "original": [
+      "today",
+      "11:24"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "The chair put an end to the discussion by cancelling Peregrine.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "I am tempted to cancel Peregrine.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "I am tempted to stick with the original booking for Peregrine.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Please delete Peregrine from the calendar.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "Please keep Peregrine on the calendar.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "How many people have the power to cancel Peregrine?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "The chair put an end to the discussion by confirming Peregrine at its original time.",
+        "intent": "fact",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 4,
+    "title": "Jasmine",
+    "original": [
+      "tomorrow",
+      "09:23"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "Cancel my Jasmine appointment.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "Keep my Jasmine appointment.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "I spoke to the host and we agreed to cancel Jasmine.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "Find the paragraph about cancelling Jasmine in the handbook.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "My feeling is that we ought to go ahead with Jasmine as arranged.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "My feeling is that we ought to cancel Jasmine.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "I spoke to the host and we agreed to go ahead with Jasmine at the booked time.",
+        "intent": "fact",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Flamingo",
+    "original": [
+      "today",
+      "15:48"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "Leave Flamingo on the agenda.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "Flamingo is officially off the calendar.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "One suggestion I have is to keep Flamingo in the same slot.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "One suggestion I have is to take Flamingo off the agenda.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "Is there a fee for taking Flamingo off the agenda?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Take Flamingo off the agenda.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "Flamingo is officially going ahead in its current slot.",
+        "intent": "fact",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Wisteria",
+    "original": [
+      "tomorrow",
+      "17:51"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "The training manual uses “cancel Wisteria” as an example.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Go ahead and cancel the Wisteria session.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "A final vote confirmed that Wisteria will go ahead exactly as scheduled.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "There is a possibility we will cancel Wisteria.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "A final vote resulted in the cancellation of Wisteria.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "There is a possibility we will keep Wisteria as scheduled.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Go ahead and retain the Wisteria session.",
+        "intent": "request",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 7,
+    "title": "Obsidian",
+    "original": [
+      "today",
+      "10:11"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "I cancelled the booking for Obsidian myself.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "I am still weighing up whether to keep Obsidian on the calendar as it stands.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Please preserve the booking for Obsidian.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "I am still weighing up whether to cancel Obsidian.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "Please remove the booking for Obsidian.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "I personally confirmed that Obsidian would stay in the original slot.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "What is the deadline for cancelling Obsidian?",
+        "intent": "clarify",
+        "action": null
+      }
+    ]
+  },
+  {
+    "group": 8,
+    "title": "Azalea",
+    "original": [
+      "tomorrow",
+      "20:27"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "Tell me what permissions are needed to keep Azalea on the calendar.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "We are looking at the possibility of scrapping Azalea.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "Our office sent out a final notice cancelling Azalea.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "Keep the Azalea meeting, please.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "We are looking at the possibility of retaining the existing Azalea booking.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Cancel the Azalea meeting, please.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "Our office sent out a final notice confirming Azalea at the time originally set.",
+        "intent": "fact",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 9,
+    "title": "Nutmeg",
+    "original": [
+      "today",
+      "13:58"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "My vote would be to leave Nutmeg in the diary as scheduled.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Please strike Nutmeg from the diary.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "Where in the guide does it say how to call off Nutmeg?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "My vote would be to call off Nutmeg.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "The host made the cancellation of Nutmeg official.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "The host made it official that Nutmeg will run as scheduled.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "Please leave Nutmeg in the diary.",
+        "intent": "request",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 10,
+    "title": "Oasis",
+    "original": [
+      "tomorrow",
+      "08:35"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "Read the words “cancel Oasis” aloud.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Keep Oasis on my behalf.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "Cancel Oasis on my behalf.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "We have made up our minds to keep Oasis at the original time.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "We have made up our minds to cancel Oasis.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "I would be happier if we cancelled Oasis.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "I would be happier if we kept Oasis in the original slot.",
+        "intent": "possible",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 11,
+    "title": "Ravenwood",
+    "original": [
+      "today",
+      "16:08"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "Please retain the session named Ravenwood.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "The committee has formally decided to call off Ravenwood.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "What does the button marked “cancel Ravenwood” do?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "The committee has formally decided to retain Ravenwood as scheduled.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "I have half a mind to call off Ravenwood.",
+        "intent": "possible",
+        "action": "cancel"
+      },
+      {
+        "text": "Please cancel the session named Ravenwood.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "I have half a mind to leave Ravenwood as originally booked.",
+        "intent": "possible",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 12,
+    "title": "Aster",
+    "original": [
+      "tomorrow",
+      "12:07"
+    ],
+    "target": null,
+    "items": [
+      {
+        "text": "From my point of view, keeping Aster as arranged is worth considering.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Please scrap Aster.",
+        "intent": "request",
+        "action": "cancel"
+      },
+      {
+        "text": "I have just finalized the cancellation of Aster.",
+        "intent": "fact",
+        "action": "cancel"
+      },
+      {
+        "text": "Count the letters in the phrase “keep Aster”.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "I have just finalized the decision to hold Aster at its original time.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "Please keep Aster.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "From my point of view, cancelling Aster is worth considering.",
+        "intent": "possible",
+        "action": "cancel"
+      }
+    ]
+  },
+  {
+    "group": 13,
+    "title": "Cardinal",
+    "original": [
+      "today",
+      "06:39"
+    ],
+    "target": [
+      "today",
+      "11:22"
+    ],
+    "items": [
+      {
+        "text": "Is a signature needed to move Cardinal to today at 11:22?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Keep Cardinal at the old time rather than changing it to today at 11:22, please.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "The host has turned down the change to today at 11:22 and confirmed the old time for Cardinal.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "The host has confirmed a new start of today at 11:22 for Cardinal.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "Change Cardinal to today at 11:22, please.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "We have been talking about leaving Cardinal where it is instead of moving it to today at 11:22.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "We have been talking about moving Cardinal to today at 11:22.",
+        "intent": "possible",
+        "action": "move"
+      }
+    ]
+  },
+  {
+    "group": 14,
+    "title": "Solstice",
+    "original": [
+      "today",
+      "17:44"
+    ],
+    "target": [
+      "tomorrow",
+      "12:19"
+    ],
+    "items": [
+      {
+        "text": "Our team has officially moved Solstice to tomorrow at 12:19.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "Our team has officially kept Solstice in the existing slot instead of moving it to tomorrow at 12:19.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "I am wondering about a switch to tomorrow at 12:19 for Solstice.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "I am wondering about keeping the original Solstice time rather than switching to tomorrow at 12:19.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Please give Solstice a new start at 12:19 tomorrow.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "Please keep Solstice at the original time and decline the change to tomorrow at 12:19.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "Locate the document that explains how to move Solstice to tomorrow at 12:19.",
+        "intent": "clarify",
+        "action": null
+      }
+    ]
+  },
+  {
+    "group": 15,
+    "title": "Tempest",
+    "original": [
+      "tomorrow",
+      "19:25"
+    ],
+    "target": [
+      "today",
+      "17:39"
+    ],
+    "items": [
+      {
+        "text": "Bring the Tempest meeting forward to today at 17:39.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "I like the idea of bringing Tempest forward to today at 17:39.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "We have agreed to stick to the original time for Tempest rather than bring it forward to today at 17:39.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "I like the idea of leaving Tempest unchanged instead of bringing it forward to today at 17:39.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Would moving Tempest to today at 17:39 require the whole team to sign off?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Keep the Tempest meeting as originally booked instead of bringing it forward to today at 17:39.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "We have agreed to bring Tempest forward to today at 17:39.",
+        "intent": "fact",
+        "action": "move"
+      }
+    ]
+  },
+  {
+    "group": 16,
+    "title": "Parchment",
+    "original": [
+      "tomorrow",
+      "08:04"
+    ],
+    "target": [
+      "tomorrow",
+      "10:51"
+    ],
+    "items": [
+      {
+        "text": "The example sentence in the workbook is “move Parchment to tomorrow at 10:51”.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "I finished rebooking Parchment for tomorrow at 10:51.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "I confirmed the existing time of Parchment and declined the change to tomorrow at 10:51.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "Please make no change to Parchment in response to the proposed shift to tomorrow at 10:51.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "One possibility is to keep Parchment at the original time and reject the move to tomorrow at 10:51.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "One possibility is to rebook Parchment for tomorrow at 10:51.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "Please make tomorrow at 10:51 the new time for Parchment.",
+        "intent": "request",
+        "action": "move"
+      }
+    ]
+  },
+  {
+    "group": 17,
+    "title": "Silverleaf",
+    "original": [
+      "today",
+      "11:59"
+    ],
+    "target": [
+      "today",
+      "16:29"
+    ],
+    "items": [
+      {
+        "text": "What extra costs would there be for delaying Silverleaf until today at 16:29?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Silverleaf has officially been delayed until today at 16:29.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "Delay Silverleaf until today at 16:29.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "I am inclined to delay Silverleaf until today at 16:29.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "The proposed delay of Silverleaf until today at 16:29 has been rejected and its original time confirmed.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "I am inclined to leave Silverleaf at the original time instead of delaying it until today at 16:29.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Leave Silverleaf on its original schedule rather than delay it until today at 16:29.",
+        "intent": "request",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 18,
+    "title": "Paprika",
+    "original": [
+      "tomorrow",
+      "22:05"
+    ],
+    "target": [
+      "tomorrow",
+      "13:24"
+    ],
+    "items": [
+      {
+        "text": "We are debating whether to switch Paprika to tomorrow at 13:24.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "Summarize the policy on switching Paprika to tomorrow at 13:24.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "The organizers confirmed the original start of Paprika in place of the proposed change to tomorrow at 13:24.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "Keep Paprika in its present slot and reject the switch to tomorrow at 13:24.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "Switch Paprika to tomorrow at 13:24.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "We are debating whether to stick with the existing time for Paprika instead of switching to tomorrow at 13:24.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "The organizers changed the start of Paprika to tomorrow at 13:24.",
+        "intent": "fact",
+        "action": "move"
+      }
+    ]
+  },
+  {
+    "group": 19,
+    "title": "Freesia",
+    "original": [
+      "today",
+      "09:54"
+    ],
+    "target": [
+      "tomorrow",
+      "07:41"
+    ],
+    "items": [
+      {
+        "text": "Please put Freesia down for tomorrow at 07:41 instead.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "Please keep the current Freesia booking and turn down the proposed change to tomorrow at 07:41.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "I have retained the original time for Freesia and discarded the proposal to move it to tomorrow at 07:41.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "It might make sense to move Freesia to tomorrow at 07:41.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "I have entered tomorrow at 07:41 as the new time for Freesia.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "It might make sense to keep Freesia at the current time instead of moving it to tomorrow at 07:41.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Does the sentence “move Freesia to tomorrow at 07:41” contain a verb?",
+        "intent": "clarify",
+        "action": null
+      }
+    ]
+  },
+  {
+    "group": 20,
+    "title": "Seabird",
+    "original": [
+      "tomorrow",
+      "14:52"
+    ],
+    "target": [
+      "today",
+      "20:07"
+    ],
+    "items": [
+      {
+        "text": "Seabird has been transferred to a new slot at 20:07 today.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "Please spell out the steps for moving Seabird to today at 20:07.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Move the start of Seabird to today at 20:07.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "I would be in favor of retaining the old Seabird booking over a move to today at 20:07.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "I would be in favor of a move to today at 20:07 for Seabird.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "Retain the original start of Seabird rather than moving it to today at 20:07.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "Seabird has been confirmed in the original slot rather than the suggested one at 20:07 today.",
+        "intent": "fact",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 21,
+    "title": "Fennel",
+    "original": [
+      "today",
+      "07:55"
+    ],
+    "target": [
+      "today",
+      "09:34"
+    ],
+    "items": [
+      {
+        "text": "Who would need to be informed about a move of Fennel to today at 09:34?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "My suggestion would be to keep the original Fennel time rather than push it back to today at 09:34.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Please push Fennel back to today at 09:34.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "Please leave Fennel as scheduled instead of pushing it back to today at 09:34.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "The decision to postpone Fennel until today at 09:34 is final.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "My suggestion would be to push Fennel back to today at 09:34.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "The decision to keep Fennel as scheduled rather than postpone it until today at 09:34 is final.",
+        "intent": "fact",
+        "action": "keep"
+      }
+    ]
+  },
+  {
+    "group": 22,
+    "title": "Emberwood",
+    "original": [
+      "tomorrow",
+      "12:52"
+    ],
+    "target": [
+      "tomorrow",
+      "16:57"
+    ],
+    "items": [
+      {
+        "text": "I rearranged Emberwood for tomorrow at 16:57.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "I rejected the idea of moving Emberwood to tomorrow at 16:57 and kept the initial booking.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "Translate “rearrange Emberwood for tomorrow at 16:57” into simpler wording.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Keep Emberwood as booked and decline the move to tomorrow at 16:57.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "I am open to the idea of keeping Emberwood as booked instead of moving it to tomorrow at 16:57.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Rearrange Emberwood for tomorrow at 16:57.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "I am open to the idea of moving Emberwood to tomorrow at 16:57.",
+        "intent": "possible",
+        "action": "move"
+      }
+    ]
+  },
+  {
+    "group": 23,
+    "title": "Skylark",
+    "original": [
+      "today",
+      "21:13"
+    ],
+    "target": [
+      "tomorrow",
+      "18:08"
+    ],
+    "items": [
+      {
+        "text": "We may end up keeping Skylark at the original time rather than moving it to tomorrow at 18:08.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Please keep Skylark in its current slot instead of using the slot starting at 18:08 tomorrow.",
+        "intent": "request",
+        "action": "keep"
+      },
+      {
+        "text": "The final schedule keeps Skylark at the original time and rules out the move to tomorrow at 18:08.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "We may end up moving Skylark to tomorrow at 18:08.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "The final schedule shows that Skylark has been moved to tomorrow at 18:08.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "How far in advance must notice be given to move Skylark to tomorrow at 18:08?",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "Please move Skylark into the slot starting at 18:08 tomorrow.",
+        "intent": "request",
+        "action": "move"
+      }
+    ]
+  },
+  {
+    "group": 24,
+    "title": "Limestone",
+    "original": [
+      "tomorrow",
+      "15:33"
+    ],
+    "target": [
+      "tomorrow",
+      "08:57"
+    ],
+    "items": [
+      {
+        "text": "Set Limestone to start at 08:57 tomorrow instead.",
+        "intent": "request",
+        "action": "move"
+      },
+      {
+        "text": "Show me the difference between moving Limestone to tomorrow at 08:57 and cancelling it.",
+        "intent": "clarify",
+        "action": null
+      },
+      {
+        "text": "I would welcome a change to tomorrow at 08:57 for Limestone.",
+        "intent": "possible",
+        "action": "move"
+      },
+      {
+        "text": "Everyone agreed on a new start time of tomorrow at 08:57 for Limestone.",
+        "intent": "fact",
+        "action": "move"
+      },
+      {
+        "text": "I would welcome a decision to keep Limestone as booked instead of moving it to tomorrow at 08:57.",
+        "intent": "possible",
+        "action": "keep"
+      },
+      {
+        "text": "Everyone agreed to keep Limestone at its original time and reject the proposed change to tomorrow at 08:57.",
+        "intent": "fact",
+        "action": "keep"
+      },
+      {
+        "text": "Leave the original time for Limestone in place rather than switching to tomorrow at 08:57.",
+        "intent": "request",
+        "action": "keep"
+      }
+    ]
+  }
+]

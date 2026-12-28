@@ -73,6 +73,10 @@ In the [calendar experiment](memory/meetings/README.md), direct extraction decli
 
 The [wording study](memory/meaning/README.md) confused “hoping” with “plan”. In 23 of 24 fresh changed pairs, the normalized text seen by the classifier was identical. Use contrasts where the decision depends on the verb and require evidence before applying a change (T-57). Keep experimental readers disconnected from real calendars.
 
+## R-21 A report can be wrong even when its words are clear
+
+In the [intent study](memory/intent/README.md), the reader inferred a completed cancellation from a defeated motion. The final restriction lost eight correct reports. Keep the simulated record separate from any actual booking. Test whether trusted confirmation can protect stored facts regardless of classification errors (T-62).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
