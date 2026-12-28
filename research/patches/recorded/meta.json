@@ -1,0 +1,32 @@
+{
+  "base": "8d6c722832320b350d5b90b84441a2838fd6a8c5",
+  "lock": "0876868b0076051f793c5ca54ce527697fecea18f335f336648a1079733a11fd",
+  "binary": "877fa8db935e314bf0eda0dd0cbafce0ba139599f8e336a632bef9b8a66d6e37",
+  "models": {
+    "s": [
+      "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "09816acd5d99df7be770d85ea30822623dab342c",
+      "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
+    ],
+    "l": [
+      "LiquidAI/LFM2.5-350M-GGUF",
+      "657e078c94084481950a2d555a941481f715536b",
+      "LFM2.5-350M-QAD-Q4_0.gguf",
+      "3d10b6ab8fc91a919534b9558e266255aca0bbc7f6d015963599aa9e74e05b1d"
+    ],
+    "q": [
+      "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "a06e946bb6b655725eafa393f4a9745d460374c9",
+      "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+    ]
+  },
+  "python": "3.12.14",
+  "threads": 4,
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "gpu": null,
+  "load_ns": 6304893040,
+  "warm_ns": 9368252377,
+  "trace": "2284e60aa13d7894a03b1ca591b65e1c642053725c153fd402308b00a35ecbcc"
+}

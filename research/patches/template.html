@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing by exception · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#172f37;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:36px 23px}h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(2.35rem,6vw,4rem)/1.05 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:1.13rem}header{max-width:760px;margin-bottom:24px}small,label,.eyebrow,footer{font-size:.86rem;color:#415c67}.eyebrow{font-weight:700;letter-spacing:.14em}
+button,select{font:inherit;background:white;color:inherit;max-width:100%;border:1px solid #8ea6aa;border-radius:7px;padding:7px 12px;cursor:pointer}
+button.active,#play{color:#fff;background:#164a50;border-color:#164a50}button:hover{border-color:#153d44}
+.spread,nav,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}
+section,details{margin:14px 0;padding:18px;background:white;border:1px solid #d4dad6;border-radius:11px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:630;color:#24555c}details[open] summary{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid>*{min-width:0;margin:0}
+#compare{margin-top:12px}.line{display:grid;grid-template-columns:1.65fr 1fr 1fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:9px 5px;border-bottom:1px solid #e6eae8;text-align:right;font-variant-numeric:tabular-nums;font-size:.94rem}
+.line>*:first-child{text-align:left}.line:first-child{font-size:.81rem;color:#4c6670;font-weight:600}
+.line:last-child{border-bottom:0}.line.hit{background:#e0f1ea}nav{margin:14px 0}nav button{flex:1 1 auto;font-size:.92rem}
+#clock{font-size:.86rem;font-variant-numeric:tabular-nums}#progress{accent-color:#166a6c;flex:1;min-width:110px;cursor:pointer}
+#reply{background:#f7faf9;border-left:3px solid #20756b;padding:14px 16px;min-height:108px;white-space:pre-wrap;font:1.1rem/1.58 Georgia,serif;margin:14px 0}
+mark{background:#ffe4a1;color:#523817}.pass,.miss{font-size:.86rem;font-weight:650;border-radius:4px;padding:3px 8px}
+.pass{background:#daf0e5;color:#165238}.miss{background:#ffe6dc;color:#8f4226}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .87rem/1.52 ui-monospace,monospace;background:#eef2ef;padding:12px}
+#checks{font-size:.89rem;margin-top:8px}#timing{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+#timing div{border-top:1px solid #c9d7d4;padding-top:6px}#timing b{display:block;font-size:1.18rem;font-variant-numeric:tabular-nums}
+footer{margin-top:18px}.bar{height:22px;display:flex;position:relative;background:#e4ebe9;overflow:hidden;border-radius:5px;margin:10px 0}
+.bar span{background:#117568;position:absolute;bottom:0;min-width:1px}.bar i{position:absolute;top:0;height:100%;width:2px;background:#b75620}
+ol{padding-left:24px}li{margin-bottom:6px}
+@media(max-width:710px){main{padding:18px 11px}section,details{padding:12px}.grid{grid-template-columns:1fr;gap:10px}
+.line{font-size:.78rem;gap:3px;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}.line:first-child{font-size:.72rem}.line>*:last-child{display:none}
+#timing{grid-template-columns:1fr 1fr}select{width:100%}#clock{width:100%}#reply{font-size:1rem}nav button{font-size:.8rem;padding:7px}}
+</style>
+<main>
+<header><p class="eyebrow">CPU MOE LAB &nbsp; / &nbsp; TRIAL 105</p><h1>Writing by exception</h1>
+<p>Can a small editing program save a language model from rewriting a whole paragraph? Follow the text a reader actually received, including the pauses and the words kept from the original.</p></header>
+<section><div class="spread"><h2>Measured on a cloud CPU</h2>
+<select id="group" aria-label="Group"><option value="all">All eight requests</option><option value="local">Local corrections</option><option value="decision">Budget decision</option><option value="fresh">Original explanation</option></select></div>
+<div id="compare"></div><small>Total time includes mistakes. First shows the median wait for text, using completion time for empty replies. A pair passes when both replies pass. Smooth counts delivery alone. The speed target requires a passing reply and smooth delivery at 100 tokens per second.</small>
+</section>
+<div class="spread"><h2>Inspect a request</h2><select id="task" aria-label="Request"></select></div>
+<section><p id="brief"></p><b>Latest update</b><p id="update"></p><small>One paragraph, 95–160 words. The study also requires at least 128 visible reference tokens.</small></section>
+<details><summary>Original draft</summary><ol id="draft"></ol></details>
+<nav id="tabs" aria-label="Method"></nav>
+<section>
+<div class="spread"><h2 id="name"></h2><span id="badge"></span></div>
+<div class="controls"><button id="play">Replay</button><input type="range" id="progress" aria-label="Time in reply" min="0" max="10000" value="10000"><span id="clock"></span></div>
+<div class="bar" id="chart" aria-hidden="true"></div>
+<small>Each green mark shows a text delivery. Height reflects the number of characters in that delivery. The orange line shows the replay position.</small>
+<div id="reply"></div><label><input type="checkbox" id="mark" checked> Highlight words matching the draft, update or task in runs of four or more.</label>
+<div id="timing"></div>
+<p id="why"></p><div id="checks"></div></section>
+<div class="grid"><section><h2>What the model generated</h2><div id="mode"></div><pre id="program"></pre></section>
+<section><h2>Where the time went</h2><div id="extra"></div></section></div>
+<footer>These fictional tasks use warm models and a single user. Scores come from an AI reviewer who also wrote the cases. A fast burst of retained text is insufficient evidence of sustained original writing on a consumer laptop. Outputs may be inaccurate.</footer>
+</main>
+<script>
+const {groups,rows,items}=__DATA__;
+const methods={q_direct:'Qwen direct',q_patch:'Qwen edits',l_direct:'LFM direct',l_patch:'LFM edits',copy:'Copy'};
+const ranges={all:[0,1,2,3,4,5,6,7],local:[0,1,2,3],decision:[4,5],fresh:[6,7]};
+const el=id=>document.getElementById(id);
+const put=(p,tag,s,cls='')=>{const v=document.createElement(tag);v.textContent=s;v.className=cls;p.append(v);return v};
+const time=x=>x<1?x.toFixed(3)+' ms':x<1000?x.toFixed(1)+' ms':(x/1000).toFixed(2)+' s';
+let method='q_patch',row,frame=0,marker;
+function pause(){cancelAnimationFrame(frame);frame=0;el('play').textContent='Replay'}
+function paint(){
+ const f=el('progress').value/10000, ms=f*row.end_ms;
+ let n=0;
+ for(const [end,t] of row.events){if(t>ms)break;n=end}
+ const visible=row.text.slice(0,n),p=el('reply');p.replaceChildren();
+ el('clock').textContent=time(ms)+' / '+time(row.end_ms);
+ marker.style.left='calc('+100*f+'% - 1px)';
+ if(!visible){put(p,'small',f===1?'No visible reply':'Waiting for the first text…');return}
+ if(!el('mark').checked){p.textContent=visible;return}
+ let start=0;
+ for(const [a,b] of row.flags){
+  if(a>=n)break;
+  p.append(visible.slice(start,a));put(p,'mark',visible.slice(a,b));start=b;
+ }
+ p.append(visible.slice(start));
+}
+el('play').onclick=()=>{
+ if(frame){pause();return}
+ if(+el('progress').value===10000)el('progress').value=0;
+ let start=performance.now()-row.end_ms*el('progress').value/10000;
+ function step(t){let q=Math.max(0,Math.min(1,(t-start)/row.end_ms));el('progress').value=Math.floor(10000*q);paint();
+  if(q<1)frame=requestAnimationFrame(step);else pause()}
+ el('play').textContent='Pause';frame=requestAnimationFrame(step)
+};
+el('progress').oninput=()=>{pause();paint()};el('mark').onchange=paint;
+function table(){
+ const k=el('group').value,p=el('compare');p.replaceChildren();
+ let line=put(p,'div','','line');
+ for(const txt of ['Method','Pass','Total s','First s','Pairs','Smooth'])put(line,'span',txt);
+ for(const [m,label] of Object.entries(methods)){
+  const g=groups[m][k];
+  line=put(p,'div','','line'+(method===m?' hit':''));
+  for(const txt of [label,g.accepted+'/'+g.n,g.seconds<.01?'<.01':g.seconds.toFixed(2),g.first_s<.01?'<.01':g.first_s.toFixed(2),g.pairs+'/'+(g.n/2),g.smooth+'/'+g.n])put(line,'span',txt)
+ }
+}
+function render(){
+ pause();table();
+ const i=+el('task').value,t=items[Math.floor(i/2)];
+ row=rows.find(r=>r.i===i&&r.m===method);
+ el('brief').textContent=t.brief;el('update').textContent=t.updates[i%2];
+ el('draft').replaceChildren();t.draft.forEach(s=>put(el('draft'),'li',s));
+ [...el('tabs').children].forEach(b=>{b.className=b.value===method?'active':'';b.setAttribute('aria-pressed',b.value===method)});
+ el('name').textContent=methods[method];el('badge').textContent=row.accepted?'Accepted':'Miss';el('badge').className=row.accepted?'pass':'miss';
+ const chart=el('chart');chart.replaceChildren();let last=0;
+ for(const [n,ms] of row.events){
+  const v=put(chart,'span','');v.style.left=Math.min(99.7,100*ms/row.end_ms)+'%';v.style.height=Math.min(100,15+Math.sqrt(n-last)*5)+'%';last=n
+ }
+ marker=put(chart,'i','');el('progress').value=10000;paint();
+ el('timing').replaceChildren();
+ for(const [label,v] of [['First text',row.text.trim()?time(row.first_ms):'None'],['Total time',time(row.end_ms)],['Visible tokens',row.visible],['Words outside matches',row.outside_runs+' / '+row.lexical]]){
+  const a=put(el('timing'),'div','');put(a,'small',label);put(a,'b',v)
+ }
+ el('why').textContent=row.why;
+ const checks={Facts:row.facts,Prose:row.prose,Length:row.length,Format:row.clean,Retention:row.preserved,Originality:row.original,Finished:row.finished,Delivery:row.smooth};
+ el('checks').textContent=Object.entries(checks).map(([k,v])=>k+(v?' ✓':' ×')).join('   ·   ');
+ el('mode').textContent=row.script!==null?'The CPU keeps sentences omitted from the edit script. A zero replaces the whole paragraph. A dash deletes a sentence.':method==='copy'?'Unedited source control.':'The model wrote the displayed message directly.';
+ el('program').hidden=row.script===null;el('program').textContent=row.script||'';
+ if(row.error)el('mode').textContent+=' Rejected script. '+row.error+'.';
+ const extra=el('extra');extra.replaceChildren();
+ put(extra,'p',row.native+' model tokens generated. '+row.kept.length+' sentences kept by the CPU. '+row.copied_sentences+' whole sentences match the draft.');
+ put(extra,'p','Longest pause after first text was '+time(row.gap_ms)+'. The largest delivery contained '+row.largest+' reference tokens.');
+ put(extra,'p','A qualifying stream needs an accepted answer, multiple deliveries, at most eight tokens per delivery and gaps of at most 250 ms.');
+ put(extra,'b','Qualifying rate · '+row.qualified.toFixed(1)+' tokens/s')
+}
+function group(){
+ el('task').replaceChildren();
+ for(const i of ranges[el('group').value])put(el('task'),'option',items[Math.floor(i/2)].title+' · '+(i%2?'B':'A')).value=i;
+ render()
+}
+for(const [m,label] of Object.entries(methods)){
+ const b=put(el('tabs'),'button',label);b.value=m;b.onclick=()=>{method=m;render()}
+}
+el('task').onchange=render;el('group').onchange=group;group()
+</script></html>

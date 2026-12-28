@@ -197,6 +197,12 @@ The [source index](research/ledger/README.md) declined all eight on withdrawal b
 
 A fast edit can copy most of its source or preserve a statement the user asked to change. Count retained spans, novel wording and corrections separately. Charge for building the plan and record start and completion times. Compare with a plain copy and include tasks requiring genuine synthesis (T-105).
 
+The [editing trial](research/patches/README.md) retained 16 sentences automatically. A final burst made raw rates misleading. Even a correct calculation could lose essential text when a script failed. Keep the delivery limits and audit partial output.
+
+## R-49 A fast writer can ignore the larger model
+
+A small recurrent writer might rely on common phrases or the last few words. Compare a correct internal state with no state and an unrelated one. Never extract a state using future text. Measure errors after the writer feeds back its own predictions. Include every update and the cost of processing the generated history (T-106).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
