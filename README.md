@@ -2,6 +2,10 @@
 
 Stage 1 tests whether a sparse language model can preserve quality at low bit widths while reducing memory traffic on a laptop CPU. The notebook measures model behaviour on a GPU and estimates laptop throughput.
 
+## Designing a model for CPUs
+
+We [trained four small language models from scratch](multirate/README.md) and measured them on one cloud CPU thread. Adding a table of familiar sequences helped a small model predict two English texts. On Python code, a simpler blend with overall character frequencies worked better. This pilot measures next-byte prediction. The Qwen benchmark below measures full model generation.
+
 ## Stage 2 · CPU benchmark
 
 [Run Stage 2 in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage2-cpu-benchmark/stage2_cpu_colab.ipynb) with a high-RAM CPU runtime. The notebook verifies the benchmark source, downloads the weights, builds the CPU backend, runs 27 trials and downloads the results ZIP. No local installation or Stage 1 outputs are required. A high-memory runtime may use Colab compute units.

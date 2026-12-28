@@ -15,6 +15,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
+- T-26 Test when to trust sequence lookup on new books and code. Compare a learned blend against fixed blends and a strong count model at matched memory and latency. Test longer dependencies before scaling.
+
 - T-24 Test eight, six and four active experts on a larger held-out set with room for full answers. Separate correctness, instruction following and truncation. Compare elapsed time per correct answer.
 
 - T-17 Compare full responses across shared instruction lengths and batch boundaries. Check correctness before enabling reuse outside the experiment.
@@ -32,6 +34,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-25 Trained [four small models](multirate/README.md) with two seeds each, checked CPU inference, measured 44 paired timings per comparison and tested transfer to prose and source code. 2026-12-28.
 
 - T-23 Compared [eight, six and four active experts](bench/experts.md) across 27 timing trials and 27 short answers. Both smaller settings improved replay speed in all nine pairs. Answer quality remains unresolved. 2026-12-28.
 

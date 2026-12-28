@@ -33,6 +33,10 @@ A cache hit skips work on shared instructions. Splitting instructions from the q
 
 Fixed histories give each setting the same input. A live reply can diverge after the first token and take longer to finish. The small [expert comparison](bench/experts.md) checks short answers separately. Keep eight experts as the default until a broader test measures correctness and time to finish (T-23, T-24).
 
+## R-11 The CPU pilot may reward familiar wording
+
+The [next-byte pilot](multirate/README.md) resets every 64 inputs and trains on one author. Simple smoothing beat suffix matches on the Python sample at the same mixing weight. Test fresh domains, matched storage, longer context and actual generation before drawing conclusions about general language ability or laptop performance (T-26).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
