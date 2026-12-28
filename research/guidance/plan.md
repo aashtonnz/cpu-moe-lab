@@ -1,0 +1,15 @@
+# Can occasional guidance carry a fast recurrent writer?
+
+An unchanged Qwen3 0.6B processes the prompt, chooses the first token of a block and passes the internal vector that chose it to a much smaller recurrent network. The small network uses the chosen token and that vector to predict the next token. It then feeds its own output back in, without consulting Qwen, until the next block. Qwen reads the entire generated block in one batch before choosing another token. Never correct earlier text.
+
+Use the [budget rule](budget.md) on the preliminary throughput sweep. Use the 48 T-92 training completions only. Fit a GRU to predict continuations given the correct prefix during training, occasionally removing guidance to train the control. Use the training token vocabulary, excluding incomplete UTF-8 pieces. No access to future vectors. Freeze before writing eight new short English requests, two versions each of four unfamiliar situations. Each should change an action. No retries, answer lookup or supplied prose. Compare greedy answers in a fixed shuffle with a 96-token cap. Include the initial wait and charge for every refresh. Use existing hardware, model format and visible tokenizer. Log errors, truncation, stalls above 250 ms and deliveries above eight tokens.
+
+1. Direct Qwen without state transfer.
+2. The two networks working together at the selected interval.
+3. The same system with the vector zeroed after normalization. Keep the first token chosen by Qwen each time.
+4. Substitute an unrelated training vector, still keeping Qwen's chosen token.
+5. Use full guidance every two tokens if the selected interval exceeds two.
+
+On each direct answer separately, measure how much information survives when we supply the correct earlier tokens. For each starting position feed in the Qwen token and the state from just before that token. Compare real, missing and unrelated training states at each subsequent distance, keeping all other inputs identical. Score exact next-token accuracy on all positions, including unseen targets as misses. Report in-vocabulary log loss separately and the fraction of targets covered. Also compare predictions after feeding the small writer its own guesses. Use every full window. These probes have privileged prefixes and earn no speed or quality credit.
+
+Require a gain of at least 5 percentage points in exact token prediction over both controls in the last half of the interval under correct prefixes, and positive gains there after feeding back predictions. Require at least six acceptable live answers, at least as many as direct, both versions of three pairs, and a tenth percentile of 100 qualifying visible tokens/s including failures as zero. Stop this version if any gate fails. Grade by opaque key with method names hidden, checking accuracy, coherence, changed actions, support, constraints and natural stop. One AI designs and grades, with no independent panel. These short tasks test feasibility only. Passing would justify a longer test with a stronger reference. Never claim laptop speed or general capability from this run.

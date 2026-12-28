@@ -203,6 +203,12 @@ The [editing trial](research/patches/README.md) retained 16 sentences automatica
 
 A small recurrent writer might rely on common phrases or the last few words. Compare a correct internal state with no state and an unrelated one. Never extract a state using future text. Measure errors after the writer feeds back its own predictions. Include every update and the cost of processing the generated history (T-106).
 
+The [guided writer](research/guidance/README.md) matched 80.9% of late training targets but just 1.25% on new requests when using its own predictions. At the end of each short reply, skipping the next state update inflated the apparent rate. Report complete intervals separately.
+
+## R-50 Work done out of order may never help a reader
+
+A CPU batch can finish a later section before the opening paragraph. Hidden words, conflicting recommendations and repeated introductions can inflate the apparent speed. Count only visible deliveries in reading order, including every delay, and grade the assembled answer. Compare direct writing, serial sections and simultaneous sections from a single request (T-107).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

@@ -1,0 +1,30 @@
+[
+  {
+    "title":"Rehearsal space",
+    "base":"Our dance group needs a room for 34 people tonight. We prefer the Loft if everyone fits. The Hall has 50 places. Both rooms are available.",
+    "versions":["The manager confirms the Loft has 36 places.","The manager has corrected the Loft capacity from 36 to 30."],
+    "task":"Write one paragraph of at most 60 words to the group. Choose the room and explain the choice using the group size and current Loft capacity.",
+    "answers":["Loft fits 34 with capacity 36 and is preferred.","Hall because Loft holds only 30 for 34."]
+  },
+  {
+    "title":"Parcel collection",
+    "base":"I can collect my parcel only after work. I finish at 5 pm, and it takes 20 minutes to walk to the depot. The depot opens again tomorrow.",
+    "versions":["Today the depot closes at 5:15 pm.","Today's closing time has been extended from 5:15 pm to 5:45 pm."],
+    "task":"Advise me whether to walk there today or go tomorrow. State my arrival time today and compare it with closing time. Use one paragraph of at most 60 words.",
+    "answers":["Tomorrow because 5:20 pm is after 5:15 pm.","Today because 5:20 pm is before 5:45 pm."]
+  },
+  {
+    "title":"Release approval",
+    "base":"We can publish a podcast episode only if both guests approve it. Ada and Leon are the only guests. Ada approved yesterday.",
+    "versions":["Leon has now also given approval.","Leon has acknowledged the email but has not given approval."],
+    "task":"Write the producer one paragraph of at most 60 words. Say whether to publish now or wait, explain the rule and give each guest's status by name.",
+    "answers":["Publish because both required approvals are in, naming Ada and Leon.","Wait because both are required, Ada approved and Leon has not."]
+  },
+  {
+    "title":"Childcare rota",
+    "base":"Only one parent needs to collect Sam from nursery. Jules normally does it. If Jules works late, Kit takes over. Pickup is at four.",
+    "versions":["Jules has just been asked to work late today and has agreed.","Jules was going to work late today but that shift has been cancelled."],
+    "task":"Send both parents one clear paragraph of at most 60 words. Name who should collect Sam, give the pickup time and explain why that parent is responsible today.",
+    "answers":["Kit should collect Sam at four because Jules works late.","Jules should collect Sam at four as usual because the late shift was cancelled."]
+  }
+]

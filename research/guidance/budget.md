@@ -1,0 +1,3 @@
+# Refresh budget
+
+Measure the cost to return the last internal state and next greedy token after reading each block of K earlier tokens. Replay the first 128 IDs from T-92 training, three times per size in shuffled order after a warmup. This diagnostic excludes initial prompt processing and generation. Choose the smallest K in 2, 4, 8, 16, 32 costing at most 8 ms per native token at the median of three pass averages. Allow 2 ms per token for the small writer. If none qualify, use the cheapest interval to diagnose quality and retire this version. Always report the actual visible timing separately. Repeat with K=2 as a short interval control if the chosen interval is larger.

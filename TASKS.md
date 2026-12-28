@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [sentence editor](research/patches/README.md) failed on fresh writing and simple revisions. Test whether the larger model can guide several steps of a small writer without checking every word.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [guided writer](research/guidance/README.md) learned to repeat practice material. Test whether one pretrained model can write multiple parts of one answer together, while preserving meaning and delivery order.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-106 Train a small recurrent decoder to write from an occasional internal state of a frozen language model. Measure how long the state helps on unfamiliar prose with no future information. Compare correct, absent and mismatched states, direct generation and live rollouts. Separate copied text from new wording. Charge for all refreshes, including processing earlier output. Stop if the state loses its advantage before the interval required for 100 tokens/s or the update cost alone exceeds the budget.
+- T-107 Test independent sections of a single answer written together in a batch on CPU. Compare ordinary generation, serial sections and concurrent sections with the same instructions. Use unfamiliar scenarios with shared constraints and changes that affect several sections. Include all planning and context handling. Record time to first usable text, agreement between sections, repetition, stalls and the full delivery trace in reading order. Reject gains that depend on counting hidden text, unrelated requests or supplied plans.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-106 [Trained a recurrent writer](research/guidance/README.md) guided by Qwen every 16 tokens. It passed 0/8 at a median 136.5 tokens/s after first text and 66.3 pooled including the wait. It matched 37/2,968 late predictions with or without the state when using its own preceding text. Retire this design. 2026-12-28.
 
 - T-105 [Tested writing only the changes](research/patches/README.md). Qwen3 4B edits passed 0/8 versus 4/8 direct. Even perfect copying from the input needs 117 and 132 decisions for the two fresh explanations. Retire this editor. 2026-12-28.
 

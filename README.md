@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
+A [recurrent writer guided by Qwen](research/guidance/README.md) reached a median 136.5 tokens/s after the initial wait but failed all eight requests. Most of its words matched training passages. [Compare the new replies with the training sample](research/guidance/lab.html).
+
 A [sentence editor](research/patches/README.md) let Qwen3 4B skip unchanged text. Across four small revisions it saved 7% of the time but passed none. Direct writing passed three. Both methods chose unsafe delivery times on two fresh explanations. [Replay all 40 attempts](research/patches/lab.html).
 
 A [source index](research/ledger/README.md) correctly declined all eight workplace calculations with missing facts. It also declined 14 of 32 complete calculations. It solved only four of 62 public questions, versus 47 for the earlier learned reader. [Compare the replies and underlying records](research/ledger/lab.html).

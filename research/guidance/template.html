@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long does guidance last? · Trial 106</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#122f36;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:40px 20px}header{margin:0 auto 26px}header b{font-size:13px;letter-spacing:.14em;color:#286861}
+h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(34px,6vw,62px)/1.15 Georgia,serif;margin:14px 0}header p{font-size:18px;max-width:800px}
+section,article{background:white;border:1px solid #d3dedb;border-radius:13px;padding:22px;margin-bottom:18px}
+h2{font-size:21px}h3{font-size:16px}small,label{font-size:14px;color:#415f65}label{display:block;font-weight:600}
+select,button{font:inherit;color:inherit;padding:9px;border:1px solid #94aaa6;background:white;border-radius:6px;max-width:100%;cursor:pointer}
+select{margin:5px 0 12px;width:100%}button{padding:6px 12px;font-size:14px}
+.opts,.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid{grid-template-columns:repeat(3,1fr)}
+.grid div{padding:12px 16px;background:#e1eee9;border-radius:8px}.grid b{font-size:26px;display:block}
+.chart{margin:12px 0;display:grid;grid-template-columns:repeat(15,1fr);gap:4px;background:repeating-linear-gradient(0deg,#e6eeeb 0 1px,transparent 1px 25%);height:175px;border-bottom:2px solid #859c96}
+.chart button{height:100%;padding:0 2px;display:flex;gap:1px;align-items:end;justify-content:center;background:none;border:0;border-radius:0}
+.chart button:hover,.chart button[aria-pressed=true]{background:#13382c13}
+i{display:inline-block;width:10px;height:10px;background:var(--c);margin-right:5px}.chart i{width:29%;margin:0}
+.num{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;text-align:center;font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px}
+#readout{font-weight:600;background:#f4f4ef;padding:12px;border-radius:6px;margin:12px 0}
+article{background:#f6f8f6;margin-bottom:0;min-width:0;padding:16px}
+.quote{font:18px/1.45 Georgia;white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:12px}
+td,th{text-align:right;padding:9px 5px;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}th{font-size:13px}
+.good{background:#def1e8;color:#085b49}.bad{background:#fee7d6;color:#803713}.good,.bad{padding:4px 7px;border-radius:5px;font-size:13px;display:inline-block;margin-bottom:8px}
+@media(max-width:690px){main{padding:22px 10px}section,article{padding:12px}.opts,.split,.grid{grid-template-columns:1fr;gap:6px}.grid div{display:flex;align-items:center;justify-content:space-between;padding:8px 10px}.grid b{font-size:20px}.chart,.num{gap:1px}.chart button{padding:0 1px}td,th{font-size:12px;padding:6px 2px}.legend{gap:6px}header p{font-size:16px}select{font-size:14px}}
+</style>
+<main>
+<header><b>CPU MOE LAB &nbsp; / &nbsp; TRIAL 106</b>
+<h1>How long does guidance last?</h1>
+<p>Qwen chooses one token, then hands its internal state to a small recurrent writer for the next 15. The writer learned to repeat its practice material. It missed all eight new requests.</p>
+<div class="grid"><div><b id="speed"></b><small>tokens/s after first text</small></div><div><b id="reuse"></b><small>words in training matches</small></div><div><b id="pass"></b><small>acceptable replies</small></div></div></header>
+<section><h2>What happened between updates?</h2>
+<p>Select the text source and what the writer sees. Each bar shows how often it chose the same token as Qwen at that distance after handoff.</p>
+<div class="opts"><label>Source<select id="source"><option value="test">Unfamiliar requests</option><option value="fit">Training sample</option></select></label>
+<label>After each prediction<select id="mode"><option value="feedback">Use the writer’s own output</option><option value="prefix">Supply the correct earlier tokens</option></select></label></div>
+<div class="legend" id="legend"></div>
+<small id="scale"></small>
+<div class="chart" id="plot"></div><div class="num" id="ticks"></div>
+<div id="readout" aria-live="polite"></div>
+<p id="late"></p>
+<small>Select a column to see exact counts. The scale changes by source. This diagnostic uses overlapping excerpts of recorded answers. Different words can be valid. Only the live replies below count for quality.</small></section>
+<section><h2>What did the reader receive?</h2>
+<div class="opts"><label>Request<select id="case"></select></label><label>Compare with direct Qwen<select id="method"></select></label></div>
+<p id="question"></p><p><strong>Expected decision</strong> · <span id="expected"></span></p>
+<div class="split" id="answers"></div></section>
+<section><h2>Measured on a cloud CPU</h2>
+<table><thead><tr><th>Writer</th><th>Pass</th><th>First<br>s</th><th>Stream<br>tok/s</th><th>Whole<br>tok/s</th><th>At cap</th></tr></thead><tbody id="table"></tbody></table>
+<p id="cycles"></p>
+<small>First is the median initial wait. Stream is the median after that wait. Whole pools visible tokens across the eight replies and includes the wait. All three include mistakes. At cap counts replies stopped at 96 native tokens. No method qualified.</small></section>
+<small>One shared four-thread AMD EPYC 9V74 VM · Qwen3 0.6B Q8_0 · No GPU · One run · One AI wrote and graded the tasks with method labels hidden. This pilot cannot certify laptop performance.</small>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),set=(id,t)=>el(id).textContent=t;
+function add(p,tag,text,cls){const a=document.createElement(tag);if(cls)a.className=cls;a.textContent=text;p.append(a);return a}
+const names={direct:'Direct Qwen',guided:'Guided every 16',zero:'No state',wrong:'Wrong state',often:'Guided every 2'};
+const colors={guided:'#086b61',zero:'#63798f',wrong:'#cf6627'};
+const fmt=v=>v.toFixed(1),pct=v=>fmt(v*100)+'%';
+let pos=8;
+const g=data.groups.guided;
+set('speed',fmt(g.median_raw));set('reuse',pct(g.training/g.lexical));set('pass',g.passes+' / '+g.n);
+for(const [key,color] of Object.entries(colors)){let a=add(el('legend'),'span','');add(a,'i','').style.setProperty('--c',color);add(a,'span',names[key])}
+for(let j=1;j<=15;j++)add(el('ticks'),'span',j);
+function draw(){
+ const src=el('source').value,mode=el('mode').value,r=data.probe[src],max=src==='test'?.12:1;
+ const get=m=>r.results[m+'_'+mode],keys=Object.keys(colors),plot=el('plot');plot.replaceChildren();
+ set('scale','Exact agreement from 0 to '+Math.round(max*100)+'% · '+r.windows+' excerpts per position');
+ for(let j=1;j<=15;j++){
+  const b=add(plot,'button','');b.setAttribute('aria-pressed',j===pos);
+  b.setAttribute('aria-label','Position '+j);b.onclick=()=>{pos=j;draw();plot.children[j-1].focus()};
+  for(const m of keys){const a=add(b,'i','');a.style.setProperty('--c',colors[m]);a.style.height=(get(m).by_offset[j-1].rate/max*100)+'%'}
+ }
+ set('readout','Position '+pos+' · '+keys.map(m=>{const v=get(m).by_offset[pos-1];return names[m]+' '+v.hits+'/'+v.n+' ('+pct(v.rate)+')'}).join(' · '));
+ set('late','At positions 8–15 the guided writer matched '+pct(get('guided').late.rate)+' of tokens. With the state removed it matched '+pct(get('zero').late.rate)+', and with an unrelated state it matched '+pct(get('wrong').late.rate)+'.')
+}
+for(const [i,t] of data.cases.entries())for(let j=0;j<2;j++)add(el('case'),'option',t.title+' · '+(j?'B':'A')).value=i*2+j;
+for(const [m,label] of Object.entries(names)){
+ if(m!=='direct')add(el('method'),'option',label).value=m;
+ const row=add(el('table'),'tr',''),a=data.groups[m];for(const v of [label,a.passes+'/'+a.n,(a.median_first_ms/1000).toFixed(2),fmt(a.median_raw),fmt(a.whole),a.capped])add(row,'td',v)
+}
+function show(){
+ const i=Number(el('case').value),q=data.cases[Math.floor(i/2)],out=el('answers');out.replaceChildren();
+ set('question',[q.base,q.versions[i%2],q.task].join(' '));set('expected',q.answers[i%2]);
+ for(const m of ['direct',el('method').value]){
+  const r=data.rows.find(v=>v.m===m&&v.i===i),a=add(out,'article','');
+  add(a,'h3',names[m]);add(a,'strong',(r.accepted?'Passed':'Failed')+(r.stop==='cap'?' · Hit limit':''),r.accepted?'good':'bad');
+  add(a,'p',r.why);add(a,'p',r.text,'quote');
+  add(a,'small',(r.end_ms/1000).toFixed(2)+' seconds · '+r.visible+' visible tokens · '+r.training+' of '+r.lexical+' words in matches of four or more words from training.')
+ }
+}
+set('cycles','For the guided writer, counting only complete intervals between Qwen tokens gives a median '+fmt(data.cycles.guided.median)+' tokens/s. The final 15 predictions did not trigger another Qwen call.');
+for(const k of ['source','mode'])el(k).onchange=draw;
+for(const k of ['case','method'])el(k).onchange=show;
+draw();show();
+</script></html>

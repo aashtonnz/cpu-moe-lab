@@ -1,0 +1,21 @@
+{
+  "base": "b16ae75593b0ab858a6dae27489fb5b4c3f669b4",
+  "binary": "cfa3bcc03388aeb515ee053003cbc650b88abdbed24dd20208824c5789477f6f",
+  "model": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "training": "2143c1334b7d42ebc3273e452141e42098ea420b02999c93dac415af97e8dc32",
+  "ref": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "threads": 4,
+  "accelerator": null,
+  "seed": 10612,
+  "cap": 96,
+  "python": "3.12.14",
+  "lock": "3f67ceb8193a3cbbe1b63867181da02623ffeb57db23ba0261a6d2fa0efee216",
+  "fit": "347cb7f596e9cb9c7d607613aa82eb102b05b7c2fa40a0a7a64f70ec199c2586",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "guide_start_ns": 1781028369,
+  "files": {
+    "live.jsonl": "0b759efc40563ebfd90b8cebefe9ebfe092a332ee06b955e542ea91040fda3c5",
+    "prefix.npy": "0fdc85565e0ea457ba822c092efef6dc2270010ec04777919b624a8bebd643e2",
+    "anchors.json": "7713598c3a588130a501dc9a905bfa51336fceff3b0870cb3305c897b9679217"
+  }
+}
