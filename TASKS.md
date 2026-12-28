@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [strategy choice study](concepts/select/README.md) found that a complete diagram can miss important facts. The new check gained 83 correct answers on the adaptive learner at 48 attempts but introduced 90 mistakes at 24. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
+The [second architecture review](research/review/README.md) prioritises a read-only assistant with a small language model and explicit CPU operations. The remaining risk is whether it can recognise when those operations apply. Keep the [joint target](research/benchmark/README.md) unchanged.
 
 ## Waiting on you
 
@@ -15,9 +15,11 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-86 Test whether the learner can expose missing facts before trusting a diagram. Hold its known facts fixed and vary ignored ones. Charge these checks against the same budget. Compare new mistakes, corrected answers and withheld answers on fresh cases, especially rare closures.
+- T-88 Test a read-only hybrid on previously unseen wording without task preambles. Compare plain model, helpers first, validated model proposals and supplied operations on the same requests. Track complete pairs, abstentions, unsupported calls, delay and correct answers per minute.
 
 ## Later / ideas
+
+- T-86 Paused. Test whether the learner can expose missing facts before trusting a diagram. Hold its known facts fixed and vary ignored ones. Charge these checks against the same budget. Compare new mistakes, corrected answers and withheld answers on fresh cases, especially rare closures.
 
 - T-34 Test whether the retrieved text supports the requested fact for the right entity. Evaluate an abstention rule on fresh, independently annotated answerable and unanswerable questions before optimizing dispatch again.
 
@@ -37,6 +39,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Done
 
+- T-87 Reviewed the architecture and compared eight configurations on 96 short requests. The two helpers corrected 19 model misses and lost none. Extra examples did not earn their additional cost. Neither the quality nor sustained laptop target is established. 2026-12-28.
 - T-85 A diagram check recovered all 16 always-open rules, up from one, at 48 attempts. On 244 problems the full system got one more answer right than T-82, with 179 fewer errors and 178 more withheld. Earlier switches added mistakes. 2026-12-28.
 - T-84 Tested evidence-based choice of explanations on two draws of 228 problems. Both missed the simultaneous-obstacle and total correct-answer criteria. 2026-12-28.
 - T-83 Repeated the early advantage on 228 fresh problems. Keeping verified routes recovered 31 of 48 rules at 32 attempts versus four for rebuilding. The three-route check still failed at 48 attempts. 2026-12-28.

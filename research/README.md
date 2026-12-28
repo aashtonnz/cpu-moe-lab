@@ -4,6 +4,8 @@
 
 This review separates measurements by the lab, measurements by other teams and proposed experiments. A subsequent [remote screen](screen/README.md) tested 60 of the 372 cases across seven configurations. None has completed the full benchmark. The target is one useful, offline assistant for one person. Batching many users together would answer a different question.
 
+The [second review](review/README.md) revisits the decision after the language, memory and rule experiments. It includes a 96-request comparison and separate 1K and 4K generation probes.
+
 ## What changes the decision
 
 Liquid AI's [LFM2 report, Table 3](https://arxiv.org/pdf/2511.23404v1#page=8) measured 100 generated tokens after two input lengths on a Ryzen AI 9 HX 370 laptop CPU. All used llama.cpp, four-bit Q4_0 weights and batch one. The last columns come from **separate evaluations** in [Tables 6 and 7](https://arxiv.org/pdf/2511.23404v1#page=15). The report does not establish those scores on the timed files. These are publisher results in each model's own tokens.

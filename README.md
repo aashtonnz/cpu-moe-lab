@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [architecture review](research/README.md) compares laptop measurements, our cloud results and three ways to reduce the work per answer. The proposed [372-case benchmark](research/benchmark/README.md) requires the same assistant to pass quality checks and sustain 100 visible reference tokens per second. In a [60-question screen](research/screen/README.md), none of seven configurations cleared the minimum for changed instructions and facts. All seven applied an expired address. A separate review found that the large Qwen model often got the conclusion right while missing the requested format. No model has taken the full test.
 
+The [second architecture review](research/review/README.md) compares three directions on 96 short development questions. A small model got eight answers right. Using calendar and numerical helpers first raised that to 27 and cut replay time from 93 to 75 seconds. The helpers relied on recognisable input formats. Testing that handoff on ordinary language takes priority over more simulated rule experiments. [Compare the results](research/review/lab.html).
+
 ## Can a CPU learn rules across subjects?
 
 The [concept study](concepts/README.md) learned six rules without a source hint in 14–17 questions each. It answered all 1,018 cases on new objects correctly. The test used complete fictional graphs and deliberately covered the rules required. With the right explanation missing, the same learner made 954 errors on 2,036 decisions. The offline demo shows why removing one piece of evidence may leave a conclusion intact.

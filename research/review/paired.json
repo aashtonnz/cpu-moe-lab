@@ -1,0 +1,152 @@
+{
+  "intervals": {
+    "direct-small": {
+      "delta": {
+        "calendar": -3,
+        "reading": 1,
+        "math": 1,
+        "python": 0
+      },
+      "low": -7,
+      "high": 5
+    },
+    "near-direct": {
+      "delta": {
+        "calendar": 4,
+        "reading": -2,
+        "math": 1,
+        "python": 0
+      },
+      "low": -2,
+      "high": 8
+    },
+    "near-random": {
+      "delta": {
+        "calendar": 2,
+        "reading": 0,
+        "math": 1,
+        "python": 0
+      },
+      "low": -3,
+      "high": 9
+    },
+    "tools-direct": {
+      "delta": {
+        "calendar": 8,
+        "reading": 0,
+        "math": 0,
+        "python": 11
+      },
+      "low": 11,
+      "high": 27
+    },
+    "combined-tools": {
+      "delta": {
+        "calendar": 3,
+        "reading": -2,
+        "math": 1,
+        "python": 0
+      },
+      "low": -3,
+      "high": 7
+    },
+    "combined-direct": {
+      "delta": {
+        "calendar": 11,
+        "reading": -2,
+        "math": 1,
+        "python": 11
+      },
+      "low": 12,
+      "high": 30
+    },
+    "local-memory": {
+      "delta": {
+        "calendar": 6,
+        "reading": 0,
+        "math": 0,
+        "python": 11
+      },
+      "low": 10,
+      "high": 24
+    }
+  },
+  "reading_overlap": {
+    "near": [
+      {
+        "current": "5a1c8aedb4fb5d00187146a4",
+        "example": "5725ce4d38643c19005acd50"
+      },
+      {
+        "current": "56e1a564cd28a01900c67a49",
+        "example": "5725ce4d38643c19005acd50"
+      },
+      {
+        "current": "5a2ec55da83784001a7d245e",
+        "example": "5ad0285977cf76001a686c0f"
+      },
+      {
+        "current": "5a59002d3e1742001a15cf3c",
+        "example": "5ad0285977cf76001a686c0f"
+      },
+      {
+        "current": "571c96095efbb31900334dbd",
+        "example": "5725ce4d38643c19005acd50"
+      },
+      {
+        "current": "5ad5489b5b96ef001a10ac2a",
+        "example": "571cbe35dd7acb1400e4c13c"
+      },
+      {
+        "current": "5728827b2ca10214002da42a",
+        "example": "5ad0285977cf76001a686c0f"
+      },
+      {
+        "current": "571cebc05efbb31900334e4b",
+        "example": "57105da9a58dae1900cd699f"
+      },
+      {
+        "current": "5729e6313f37b319004785a9",
+        "example": "5ad0285977cf76001a686c0f"
+      },
+      {
+        "current": "5725f8f5ec44d21400f3d7b2",
+        "example": "5725ce4d38643c19005acd50"
+      }
+    ],
+    "random": [
+      {
+        "current": "5a1c8f54b4fb5d00187146dc",
+        "example": "57105da9a58dae1900cd699f"
+      },
+      {
+        "current": "56e1a564cd28a01900c67a49",
+        "example": "571cbe35dd7acb1400e4c13c"
+      },
+      {
+        "current": "5ad4f1365b96ef001a10a70f",
+        "example": "5ad0483977cf76001a686f8c"
+      },
+      {
+        "current": "5a2ec55da83784001a7d245e",
+        "example": "5733fb7bd058e614000b66ff"
+      },
+      {
+        "current": "57114dfb50c2381900b54a56",
+        "example": "5705e33f52bb89140068964f"
+      },
+      {
+        "current": "5ad5489b5b96ef001a10ac2a",
+        "example": "57105da9a58dae1900cd699f"
+      },
+      {
+        "current": "5ad14468645df0001a2d148d",
+        "example": "5ad0285977cf76001a686c0f"
+      },
+      {
+        "current": "5a25eae4c93d92001a40033f",
+        "example": "5725ce4d38643c19005acd50"
+      }
+    ]
+  }
+}

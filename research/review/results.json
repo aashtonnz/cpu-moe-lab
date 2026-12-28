@@ -1,0 +1,254 @@
+{
+  "methods": {
+    "small": {
+      "correct": 9,
+      "by_group": [
+        4,
+        0,
+        0,
+        5
+      ],
+      "reading": [
+        4,
+        0
+      ],
+      "calendar_pairs": 0,
+      "seconds": 89.4738,
+      "median_ms": 922.7283,
+      "per_min": 6.035,
+      "stops": {
+        "eog": 42,
+        "length": 54
+      },
+      "peak_model_kib": 861272,
+      "prompt_tokens": 10978,
+      "output_tokens": 2494
+    },
+    "direct": {
+      "correct": 8,
+      "by_group": [
+        5,
+        1,
+        0,
+        2
+      ],
+      "reading": [
+        5,
+        0
+      ],
+      "calendar_pairs": 0,
+      "seconds": 92.7124,
+      "median_ms": 907.5643,
+      "per_min": 5.177,
+      "stops": {
+        "eog": 96
+      },
+      "peak_model_kib": 1323708,
+      "prompt_tokens": 10978,
+      "output_tokens": 669
+    },
+    "random": {
+      "correct": 8,
+      "by_group": [
+        3,
+        1,
+        0,
+        4
+      ],
+      "reading": [
+        1,
+        2
+      ],
+      "calendar_pairs": 0,
+      "seconds": 160.2549,
+      "median_ms": 1551.8863,
+      "per_min": 2.995,
+      "stops": {
+        "eog": 96
+      },
+      "peak_model_kib": 1323708,
+      "prompt_tokens": 22064,
+      "output_tokens": 393
+    },
+    "near": {
+      "correct": 11,
+      "by_group": [
+        3,
+        2,
+        0,
+        6
+      ],
+      "reading": [
+        2,
+        1
+      ],
+      "calendar_pairs": 1,
+      "seconds": 167.8521,
+      "median_ms": 1540.6588,
+      "per_min": 3.932,
+      "stops": {
+        "eog": 96
+      },
+      "peak_model_kib": 1323708,
+      "prompt_tokens": 22762,
+      "output_tokens": 483
+    },
+    "memory": {
+      "correct": 8,
+      "by_group": [
+        4,
+        0,
+        0,
+        4
+      ],
+      "reading": [
+        0,
+        4
+      ],
+      "calendar_pairs": 0,
+      "seconds": 0.0247,
+      "median_ms": 0.1853,
+      "per_min": 19461.103,
+      "stops": {
+        "reuse": 28,
+        "abstain": 68
+      },
+      "peak_model_kib": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    "local": {
+      "correct": 25,
+      "by_group": [
+        4,
+        0,
+        11,
+        10
+      ],
+      "reading": [
+        0,
+        4
+      ],
+      "calendar_pairs": 4,
+      "seconds": 0.0257,
+      "median_ms": 0.2152,
+      "per_min": 58384.158,
+      "stops": {
+        "reuse": 23,
+        "abstain": 54,
+        "tool": 19
+      },
+      "peak_model_kib": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    "tools": {
+      "correct": 27,
+      "by_group": [
+        5,
+        1,
+        11,
+        10
+      ],
+      "reading": [
+        5,
+        0
+      ],
+      "calendar_pairs": 4,
+      "seconds": 74.7903,
+      "median_ms": 831.8941,
+      "per_min": 21.661,
+      "stops": {
+        "eog": 77,
+        "tool": 19
+      },
+      "peak_model_kib": 1323708,
+      "prompt_tokens": 9294,
+      "output_tokens": 408
+    },
+    "combined": {
+      "correct": 29,
+      "by_group": [
+        3,
+        2,
+        11,
+        13
+      ],
+      "reading": [
+        2,
+        1
+      ],
+      "calendar_pairs": 5,
+      "seconds": 141.3114,
+      "median_ms": 1413.8379,
+      "per_min": 12.313,
+      "stops": {
+        "eog": 77,
+        "tool": 19
+      },
+      "peak_model_kib": 1323708,
+      "prompt_tokens": 19297,
+      "output_tokens": 349
+    }
+  },
+  "pairs": {
+    "direct-small": {
+      "won": 5,
+      "lost": 6,
+      "both": 3,
+      "neither": 82
+    },
+    "near-direct": {
+      "won": 6,
+      "lost": 3,
+      "both": 5,
+      "neither": 82
+    },
+    "near-random": {
+      "won": 6,
+      "lost": 3,
+      "both": 5,
+      "neither": 82
+    },
+    "tools-direct": {
+      "won": 19,
+      "lost": 0,
+      "both": 8,
+      "neither": 69
+    },
+    "combined-tools": {
+      "won": 5,
+      "lost": 3,
+      "both": 24,
+      "neither": 64
+    },
+    "combined-direct": {
+      "won": 24,
+      "lost": 3,
+      "both": 5,
+      "neither": 64
+    },
+    "local-memory": {
+      "won": 17,
+      "lost": 0,
+      "both": 8,
+      "neither": 71
+    }
+  },
+  "same_example": 3,
+  "tool_hits": {
+    "calendar": 8,
+    "python": 11
+  },
+  "tool_errors": 0,
+  "speed": {
+    "LFM2-700M": [
+      59.524845,
+      47.098051
+    ],
+    "LFM2.5-1.2B-Instruct": [
+      40.979222,
+      32.350904
+    ]
+  }
+}

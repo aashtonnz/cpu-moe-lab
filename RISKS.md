@@ -113,6 +113,10 @@ The [partial repair study](concepts/scope/README.md) assumed at most one obstacl
 
 In the [strategy choice study](concepts/select/README.md) one learner saw consistent answers for all eight combinations of its three discovered facts and then made 11 mistakes. The real rule used six facts. Count newly introduced errors separately from corrections. Test unfamiliar combinations of ignored facts before accepting an explanation (T-86).
 
+## R-31 Artificially clear requests can make a hybrid look ready
+
+The [architecture comparison](research/review/README.md) exposed task formats through explicit wording. Helpers handled 19 of 96 cases and the fallback model answered only eight of the other 77 correctly. Ten reading replies with retrieval matched text from the example missing from the current input. Test without format hints, keep examples separate from current evidence and disallow external actions (T-88).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which CPU assistant is useful? · Architecture review</title>
+<style>
+:root{--ink:#133c3e;--teal:#116858;--sub:#476363;--line:#cedad1;--warm:#b44928;--cream:#f6f4ec}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1136px;margin:auto;padding:25px 32px 36px}header,.line,.choices,.segments,.gauge{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,.gauge{justify-content:space-between}header,small{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:1.35px;text-transform:uppercase;color:#406664}
+header{border-bottom:1px solid #b5c6bf;padding-bottom:16px}
+h1,h2,h3,strong.number{font:normal 54px/1.1 Georgia,serif;letter-spacing:-1.6px;margin:22px 0 12px}
+h2{font-size:31px;letter-spacing:-.6px;margin:5px 0 10px}h3{font-size:23px;letter-spacing:-.3px;margin:4px 0 8px}
+p{margin:6px 0 12px}.intro{font-size:17px;max-width:820px;color:var(--sub);margin-bottom:20px}
+section,article,aside{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:21px;min-width:0}
+.layout{display:grid;grid-template-columns:1.22fr 1fr;gap:14px;margin:14px 0}aside{background:#103e40;color:white;border:none}aside small{color:#a8dbcf}
+button,select{cursor:pointer;max-width:100%;font:600 14px system-ui;color:var(--ink);padding:10px 12px;border:1px solid #afc9bf;border-radius:8px;background:#fffefa}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df903e;outline-offset:2px}
+.choices{margin:12px 0 15px;gap:7px}.segments{gap:5px;margin:10px 0 15px}.segments span{flex:1;min-width:75px}
+.mini,footer{font-size:14px;color:var(--sub)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 12px}
+strong.number{display:block;font-size:40px;color:#ffdc96;letter-spacing:-.6px;margin:2px 0}
+.bar{height:12px;overflow:hidden;border-radius:5px;background:#e6ebe6;display:flex}
+.bar i{display:block;background:var(--teal);transition:width .2s}.bar i.orange{background:#cf6542}.bar i.grey{background:#71939b}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:9px 7px;border-bottom:1px solid #dce2dc}td:first-child,th:first-child{text-align:left;width:32%}
+th{color:var(--sub);font-size:13px}tr.pick{background:#dfede6;font-weight:650}
+td:nth-child(2){min-width:140px;width:30%}td .bar{height:7px;margin:4px 0 1px}
+select{max-width:100%}label{font-size:14px;font-weight:600;display:block;margin-top:10px}
+label select{display:block;width:100%;margin-top:4px}input{width:100%;accent-color:var(--teal)}
+aside .mini{color:#c8dfda}aside p{margin-bottom:4px}
+.foot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.delta{font-size:20px;line-height:1.4;margin:14px 0}
+.chart{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rate{color:var(--teal);font-size:22px;font-weight:600;margin:13px 0 4px}.note{font-size:14px;color:#7f351f;background:#fdf0de;padding:10px 13px;border-radius:8px;margin:12px 0 0}
+@media(max-width:780px){main{padding:18px 12px}h1{font-size:39px}h2{font-size:26px}.layout{grid-template-columns:1fr}section,article,aside{padding:15px}.choices{gap:5px}button,select{font-size:13px;padding:9px}table{font-size:13px}th{font-size:12px}td,th{padding:8px 3px}td:nth-child(2){min-width:0;width:21%}.chart{grid-template-columns:1fr}header,small{font-size:10px}strong.number{font-size:34px}}
+</style></head><body>
+<main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; Architecture</span><span>Review 02 &nbsp; · &nbsp; Offline</span></header>
+<h1>Which CPU assistant is useful?</h1>
+<p class="intro">A model can finish quickly by giving the wrong answer. Compare the same practical questions across eight approaches, then check how much work fits inside a 10 millisecond token budget.</p>
+<section>
+<div class="line"><div><small>01 &nbsp; · &nbsp; Development test</small><h2>Correct answers and time spent</h2></div><span class="mini">One cloud CPU · Four threads</span></div>
+<div class="choices" id="tabs"></div>
+<table><thead><tr><th>Approach</th><th>Correct</th><th>Median wait</th><th>Total time</th><th>Correct / min</th></tr></thead><tbody id="score"></tbody></table>
+<p class="mini" id="scope"></p>
+<p class="mini">Every missed or withheld answer counts against the score. A program that declines most tasks immediately can have a high rate and low coverage. The 700M model ran separately. All other neural rows use the same 1.2B model.</p>
+</section>
+<div class="layout">
+<article>
+<small>02 &nbsp; · &nbsp; Same questions</small>
+<h2>What changed?</h2>
+<label>Starting approach<select id="base"></select></label><label>Alternative<select id="alt"></select></label>
+<p class="mini" id="strategy"></p>
+</article>
+<aside aria-live="polite">
+<small id="which"></small>
+<div class="grid" id="outcomes"></div>
+<div class="bar" id="match"></div>
+<p class="delta" id="delta"></p>
+<p class="mini">The bar shows newly correct, newly missed, both correct and both missed, in that order.</p>
+</aside>
+</div>
+<section>
+<small>03 &nbsp; · &nbsp; Separate measurements</small>
+<h2>Can it sustain 100 tokens per second?</h2>
+<div class="chart">
+<div><h3>Cloud CPU · Measured</h3>
+<div class="choices" id="depth"><button data-index="0">1,024 context</button><button data-index="1">4,096 context</button></div>
+<div id="speeds"></div>
+<p class="mini">Mean of three native generation probes per setting. Each probe generates 128 tokens with the prior context already loaded. No answer-quality check here.</p>
+</div>
+<div><h3>Memory budget · Hypothetical</h3>
+<label for="bw" class="gauge">Available bandwidth <output id="bval"></output></label>
+<input id="bw" type="range" min="20" max="180" value="50" step="5">
+<label for="bytes">Assumed bytes transferred per model step</label>
+<select id="bytes"><option value="443.94">700M · 444 MB</option><option value="693.37" selected>1.2B · 693 MB</option><option value="1555">Qwen 30B · 1,555 MB</option></select>
+<p id="cost" class="rate"></p>
+<p id="memory" class="mini"></p>
+</div>
+</div>
+<p class="note">The two small sizes use the stored model tensor sizes. Qwen uses the traced active weights. The calculator assumes each byte crosses memory once and ignores other costs. Neither panel is a measured laptop result.</p>
+</section>
+<footer class="foot">The full project goal requires one system to meet quality, delay and sustained visible writing targets together. Short answers and raw generation probes cannot certify it. See the accompanying report for exact grading, limitations and reproduction steps.</footer>
+</main>
+<script>
+const d=/*INSERT*/;
+const $=id=>document.getElementById(id),groups={all:'All tasks',calendar:'Scheduling',reading:'Reading',math:'Arithmetic',python:'Python results'};
+const labels={small:'700M model',direct:'1.2B model',random:'Random example',near:'Closest example',memory:'Reuse alone',local:'Tools + reuse',tools:'Tools + model',combined:'Tools + example + model'};
+const intro={small:'Smaller LFM2 model answering directly.',direct:'LFM2.5 answers directly without a worked example.',random:'The 1.2B model receives a random solved example of the same format.',near:'The 1.2B model receives the closest solved example by word and word-pair overlap.',memory:'The store tries to reuse a label, a shared phrase or a number in the same position. It can decline.',local:'Calendar and numerical helpers run first. If unavailable, only case reuse remains.',tools:'Calendar and numerical helpers run first. The 1.2B model handles everything else.',combined:'Helpers run first. Remaining requests get the closest example and the 1.2B model.'};
+let group='all';
+const time=x=>x>=1000?(x/1000).toFixed(2)+' s':x<1?x.toFixed(3)+' ms':x.toFixed(0)+' ms';
+function paint(){
+ const rows=d.rows.filter(r=>group==='all'||group===r.group),a=$('base').value,b=$('alt').value,n=rows.length;
+ for(const btn of $('tabs').children)btn.setAttribute('aria-pressed',btn.value===group);
+ $('score').innerHTML=d.arms.map(k=>{
+  const vals=rows.map(r=>r.result[k]),t=vals.map(v=>v[1]).sort((x,y)=>x-y),right=vals.reduce((x,v)=>x+v[0],0),ms=t.reduce((x,y)=>x+y,0);
+  const refused=vals.filter(v=>v[2]==='abstain').length,cap=vals.filter(v=>v[2]==='length').length;
+  const extra=refused?'<br><span class="mini">'+refused+' declined</span>':cap?'<br><span class="mini">'+cap+' cut short</span>':'';
+  return '<tr class="'+(k===b?'pick':'')+'"><td>'+labels[k]+extra+'</td><td>'+right+' / '+n+'<div class="bar"><i style="width:'+100*right/n+'%"></i></div></td><td>'+time((t[n/2-1]+t[n/2])/2)+'</td><td>'+time(ms)+'</td><td>'+(60000*right/ms).toLocaleString('en-US',{maximumFractionDigits:1})+'</td></tr>'
+ }).join('');
+ $('scope').textContent='Tools handled '+rows.filter(r=>r.tool).length+' of '+n+' requests. Tool combinations replay the calls that would remain after those requests were handled. The green row is the selected alternative.';
+ $('strategy').textContent=intro[b];$('which').textContent=groups[group]+' · '+n+' questions';
+ let x=[0,0,0,0],change=0;
+ for(const row of rows){
+  const [p,t]=row.result[a],[q,u]=row.result[b];x[q&&!p?0:p&&!q?1:p?2:3]++;change+=u-t
+ }
+ $('outcomes').innerHTML=x.map((v,i)=>'<div><strong class="number">'+v+'</strong>'+['Newly correct','Newly missed','Both correct','Both missed'][i]+'</div>').join('');
+ $('match').innerHTML=x.map((v,i)=>'<i style="background:'+['#6fd5ae','#ed805d','#78a5b5','#466c6c'][i]+';width:'+100*v/n+'%"></i>').join('');
+ const diff=x[0]-x[1];
+ $('delta').textContent=(diff===0?'Same total correct':Math.abs(diff)+(diff>0?' more':' fewer')+' correct')+' · '+(change===0?'same time':time(Math.abs(change))+(change<0?' saved':' longer'))+'.'
+}
+for(const [k,label] of Object.entries(groups)){let btn=document.createElement('button');btn.value=k;btn.textContent=label;btn.onclick=()=>{group=k;paint()};$('tabs').append(btn)}
+for(const key of ['base','alt']){for(const k of d.arms)$(key).add(new Option(labels[k],k));$(key).onchange=paint}
+$('base').value='direct';$('alt').value='tools';paint();
+function speed(i){
+ for(const btn of $('depth').children)btn.setAttribute('aria-pressed',Number(btn.dataset.index)===i);
+ $('speeds').innerHTML=Object.entries(d.speeds).map(([name,values])=>'<div class="rate">'+values[i].toFixed(1)+' tokens/s</div><div class="bar"><i style="width:'+values[i]+'%"></i></div><div class="mini">'+name+' · '+(100/values[i]).toFixed(2)+'× to reach 100 native tokens/s</div>').join('')
+}
+for(const btn of $('depth').children)btn.onclick=()=>speed(Number(btn.dataset.index));speed(1);
+function budget(){
+ const w=+$('bw').value,m=+$('bytes').value;
+ $('bval').textContent=w+' GB/s';$('cost').textContent=(m/w).toFixed(2)+' ms per step for transfers';
+ $('memory').textContent='At 100 steps/s the budget is '+10*w+' MB per step. This scenario uses '+(m/(10*w)*100).toFixed(0)+'% of that budget. Cache reuse can reduce traffic. Attention history and intermediate results can add to it.'
+}
+$('bw').oninput=budget;$('bytes').onchange=budget;budget();
+</script></body></html>
