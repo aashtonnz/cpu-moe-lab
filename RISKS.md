@@ -109,6 +109,10 @@ The [assumption test](concepts/switch/README.md) missed 11 of 24 route-specific 
 
 The [partial repair study](concepts/scope/README.md) assumed at most one obstacle per route. It recovered no exact rules when each route needed two simultaneous obstacles. Even on compatible three-route rules, the new questions caught only 6 of 16 and 13 of 22 complete closures. Track rare closures separately and test when to abandon the simpler explanation (T-84).
 
+## R-30 Complete coverage of known facts can hide missing facts
+
+In the [strategy choice study](concepts/select/README.md) one learner saw consistent answers for all eight combinations of its three discovered facts and then made 11 mistakes. The real rule used six facts. Count newly introduced errors separately from corrections. Test unfamiliar combinations of ignored facts before accepting an explanation (T-86).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

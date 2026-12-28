@@ -1,0 +1,16 @@
+# T-84 · Which parts of an explanation have to change?
+
+Base 8da4ad759f30609c191557e332902a48b3b37d1c. Development used the two T-82/83 draws, with several pilot variants of route search, closure tests and question choice. Freeze the code and plan before drawing two new sets. Append /first and /second separately to the manifest bytes. Keep all 228 subjects per draw. Report both draws regardless of outcome. No changes between draws.
+
+The working explanation has simple alternative routes and conditions that can only close routes as more facts appear. Routes and closing facts are disjoint. The new learner tests whether each success has a possible working route. It can search for more routes, share conditions, retain routes with separate conditions, use the earlier several-obstacle learner or abandon the route account for a decision diagram. A condition can have several required ingredients. These choices and constraints are designed by the experimenter. Record each question, its reason, mode and actual answer. No group labels, target facts, future refusals or test objects available to the learner.
+
+Reuse the T-82 generator and scoring. Compare previous repair, adaptive choice and a diagram from the beginning at 48 follow-up attempts per method including twelve refusals. Share the opening evidence, refusal positions and final graph. Refit a diagram on the adaptive history at each checkpoint with no extra questions. Report exact rule recovery, complete closures caught, working alternatives recognised, errors and answers withheld. Exact recovery requires a fully identified representation and agreement on the entire hidden table. A search still in progress earns no exact credit.
+
+For each draw at 48 attempts require all of the following for an advance.
+
+- Choose a shared or multiple common condition on at least 90% of the 72 compatible problems. Never explicitly discard the route account on a compatible problem. Catch at least 60% of true closures in each compatible group and lose at most two percentage points of balanced score against prior repair across these 72 problems.
+- Use separate conditions on at least 80% of two-route individual problems and of the two-simultaneous-obstacle problems separately. Recover at least one quarter of the 16 simultaneous rules exactly and catch at least 60% of their closures. Catch at least 60% on three individual routes too.
+- Abandon routes on at least 80% of the other 36 unfamiliar problems (both, majority, odd count). Recover at least 80% of their rules exactly.
+- Across the 204 nonrandom problems, make fewer errors and more correct decisions than prior repair. Also beat the same-evidence diagram on complete rules and correct decisions. Count all 24 random tables separately. Show the 32-attempt individual two-route results even if the early advantage is lost.
+
+Count the mode selected by the new evidence test separately from formal success. The search and multiple modes can call an older predictor with its own diagram fallback. Inspect those cases. The two draws test stability within a synthetic generator, without independent human review. No inference about natural language, token throughput or laptop feasibility is licensed by these experiments.

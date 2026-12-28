@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [partial repair study](concepts/scope/README.md) found that keeping verified routes helped early on two-route problems. The learner still missed rare exceptions. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
+The [strategy choice study](concepts/select/README.md) found that a complete diagram can miss important facts. The new check gained 83 correct answers on the adaptive learner at 48 attempts but introduced 90 mistakes at 24. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-84 Test whether evidence can guide when to keep routes, when to build a diagram and which rare closures to check before switching. Retain the same budget and track three-route exceptions and pairs of simultaneous obstacles separately.
+- T-86 Test whether the learner can expose missing facts before trusting a diagram. Hold its known facts fixed and vary ignored ones. Charge these checks against the same budget. Compare new mistakes, corrected answers and withheld answers on fresh cases, especially rare closures.
 
 ## Later / ideas
 
@@ -37,6 +37,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Done
 
+- T-85 A diagram check recovered all 16 always-open rules, up from one, at 48 attempts. On 244 problems the full system got one more answer right than T-82, with 179 fewer errors and 178 more withheld. Earlier switches added mistakes. 2026-12-28.
+- T-84 Tested evidence-based choice of explanations on two draws of 228 problems. Both missed the simultaneous-obstacle and total correct-answer criteria. 2026-12-28.
 - T-83 Repeated the early advantage on 228 fresh problems. Keeping verified routes recovered 31 of 48 rules at 32 attempts versus four for rebuilding. The three-route check still failed at 48 attempts. 2026-12-28.
 - T-82 Matched comparisons exposed 45 of 48 route-specific rules versus 32 previously. Both repair and rebuilding recovered 41 exactly at 48 attempts. The three-route check failed. 2026-12-28.
 - T-81 Replicated 41 of 48 detections on fresh unfamiliar rules. Changing questions after proof recovered 675 more correct decisions and added one error. The separate error criterion failed. 2026-12-28.

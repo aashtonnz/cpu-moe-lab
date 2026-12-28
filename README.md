@@ -24,6 +24,8 @@ In the [assumption test](concepts/switch/README.md), the learner looked for cont
 
 In the [partial repair study](concepts/scope/README.md), the learner compared routes under the same conditions. In a repeat test, keeping verified routes recovered 31 of 48 complete rules after 32 follow-ups. Rebuilding the explanation recovered four. At 48 follow-ups the gap narrowed to 41 versus 36. Both studies missed the target for rare exceptions with three routes. Try the [two-road demo](concepts/scope/lab.html).
 
+In the [strategy choice study](concepts/select/README.md), the learner used evidence to keep, revise or abandon route explanations. In a fresh follow-up, checking a decision diagram recovered 16 of 16 rules with an always-open route. Across all 244 problems it gave one more correct answer than previous repair, made 179 fewer mistakes and withheld 178 more answers. [Replay two cases](concepts/select/lab.html) to see why a complete-looking rule can fail.
+
 ## Is explicit memory useful?
 
 The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.
