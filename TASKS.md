@@ -7,19 +7,19 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-No active GPU run.
+The cloud trial is complete. Laptop validation is pending.
 
 ## Waiting on you
 
-- T-03 Colab Pro validation. Resume [Cell 6](README.md#resume-after-a-test-2-loading-failure) in the existing runtime and share stage1_results.zip with the GPU name. Start with the default preliminary run. Raised 2026-12-28.
+- T-06 Run the [IQ3 comparison](bench/README.md) on a representative laptop and share stage2_results.zip with the power mode. Compare the measured drafting cost and overall speed with the forecast. Raised 2026-12-28.
 
 ## Next
 
-- T-04 Check the archive for missing prompts, quantisation substitutions, router coverage and draft yield.
+- T-13 Record full responses and stop reasons in a larger reasoning test before choosing a quality floor.
 - T-05 Validate the full coding suite in an isolated disposable environment.
-- T-06 Measure draft overhead and compare observed throughput with the forecast on a representative laptop.
+- T-14 Revise forecast inputs to reflect actual expert tensor sizes and include measured draft costs.
 - T-07 Have an independent reviewer check the results, model assumptions and decision criteria.
-- T-08 Decide whether the quality, locality and speed evidence warrants Stage 2. If inconclusive, revise the experiment first.
+- T-08 Decide whether quality, locality and end-to-end speed warrant a custom kernel. If inconclusive, revise the experiment first.
 
 ## Later / ideas
 
@@ -27,7 +27,12 @@ No active GPU run.
 
 ## Done
 
-- T-11 Updated [Cell 6](stage1_cpu_llm_validation.ipynb) to reduce CUDA fragmentation after an L4 load failed. Eleven [offline checks](test_stage1.py) and a miniature CPU run passed. Full L4 validation remains in T-03. 2026-12-28.
+- T-12 Ran 27 [cloud CPU trials](bench/cloud.md). All token sequences matched and ordinary decoding won 17 of 18 paired comparisons. 2026-12-28.
+
+- T-04 Checked the Stage 1 archive for prompt coverage, model formats, routing and draft yield. The [CPU comparison](bench/README.md) uses IQ3 as the candidate. 2026-12-28.
+- T-03 Completed the preliminary [Colab validation](stage1_cpu_llm_validation.ipynb) on an L4. The full coding test remains open. 2026-12-28.
+
+- T-11 Updated [Cell 6](stage1_cpu_llm_validation.ipynb) to reduce CUDA fragmentation after an L4 load failed. Eleven [offline checks](test_stage1.py) and a miniature CPU run passed. 2026-12-28.
 
 - T-10 Isolated the Test 2 loader, checked 4-bit expert conversion and tested a small CPU Qwen MoE with a drafter. Nine [offline tests](test_stage1.py) passed on 2026-12-28.
 

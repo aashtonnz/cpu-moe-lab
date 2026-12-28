@@ -4,3 +4,6 @@ stage1_results.zip
 llama.cpp/
 __pycache__/
 *.gguf
+build-stage2/
+stage2-runs/
+models/
