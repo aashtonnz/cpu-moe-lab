@@ -53,6 +53,10 @@ In the [reading test](reader/README.md), Qwen borrowed another booking’s detai
 
 A fast laptop run and a strong score on another model build cannot establish the joint target. Public prompts may be familiar. Keep model files, helper policy and decoding fixed across [quality and speed](research/benchmark/README.md), time actual delivery and replicate on fresh, sealed problems before drawing broad conclusions (T-36).
 
+## R-16 Exact answers can hide correct conclusions
+
+On six missing facts, Qwen3 30B recognized the missing information six times and gave zero exact UNKNOWN replies. Record conclusions and format separately on fresh development scenarios, preserve the [original grades](research/screen/summary.csv) and check whether the explanation invents facts (T-37).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

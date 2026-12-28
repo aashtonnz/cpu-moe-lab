@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-Model development is paused while we establish how close existing CPU-oriented models come to the [joint quality and speed target](research/benchmark/README.md).
+The [first remote screen](research/screen/README.md) found a shared failure on expired instructions. Keep the [joint target](research/benchmark/README.md) and separate correctness from format compliance when diagnosing errors.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-36 Screen the [candidate models](research/README.md#candidate-register) against the fixed quality criteria on a remote CPU. Record the Qwen quality reference first. Require laptop measurements before making a laptop claim. Use failures to decide which architecture to pursue.
+- T-37 Compare a raw conversation, verified structured records and explicit rule evaluation on fresh expiry and priority scenarios. Measure decision accuracy, support, format compliance and user wait separately.
 
 ## Later / ideas
 
@@ -36,6 +36,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-36 Completed the [60-case remote screen](research/screen/README.md) across seven files. All missed necessary conditions. The other 312 cases and laptop verification remain unrun. 2026-12-28.
 
 - T-35 Reviewed [CPU architectures and alternative designs](research/README.md) and froze the [quality and timing protocol](research/benchmark/README.md). Checked 300 source rows, 36 original pairs and 12 timing fixtures. No new inference results. 2026-12-28.
 

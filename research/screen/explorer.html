@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>CPU assistant comparison · 30 pairs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#153632;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1100px;padding:36px 32px;margin:auto}
+h1,h2{font:normal clamp(32px,4.2vw,48px)/1.12 Georgia,serif;margin:13px 0}h2{font-size:29px}
+p{max-width:800px;margin:10px 0 18px}small,.note{color:#48615b;font-size:14px}
+.k{font:bold 12px/1.5 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#066961}
+section{background:#fff;border:1px solid #dae3df;border-radius:12px;margin:22px 0;padding:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+button,select{padding:9px 12px;background:white;border:1px solid #94aca6;border-radius:7px;color:inherit;font:inherit;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e8f6f2}button:focus-visible,select:focus-visible{outline:3px solid #b46725}
+nav{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.model{display:grid;grid-template-columns:210px 1fr 75px 75px;align-items:center;gap:12px;font-size:15px;width:100%;border:1px solid transparent;text-align:left}
+.model.active{background:#e7f4ee;border-color:#78aca1}
+.track{display:block;height:14px;background:#e8eeea;position:relative;border-radius:2px}
+.track:after{content:"";position:absolute;left:80%;top:-3px;height:20px;border-left:2px dashed #a34d26}
+.fill{background:#147569;height:100%;display:block;border-radius:2px}
+.model b,.model span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+article{min-width:0;border:1px solid #d6e3db;border-radius:10px;padding:16px}
+article p,pre{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:#f4f7f5;padding:12px;font-size:14px;margin:5px 0 14px;max-height:290px;overflow:auto}
+.pass,.miss{color:#066951;font-weight:650}.miss{color:#9e3a15}
+#cells{display:grid;grid-template-columns:143px repeat(6,1fr);gap:6px;align-items:center;margin:18px 0}
+#cells button{padding:7px 0;border:1px solid transparent;font-weight:650;background:#f6e2d6;color:#783017}
+#cells .two{background:#c1e5d6;color:#075841}#cells .one{background:#f6eed6;color:#76510a}
+#cells .picked{border-color:#122f28;box-shadow:inset 0 0 0 1px}
+mark{background:#fff0bd;color:inherit;border-radius:2px}summary{cursor:pointer}
+@media(max-width:710px){main{padding:20px 12px}section{padding:14px}.grid{grid-template-columns:1fr}
+.model{grid-template-columns:1fr 46px 51px;gap:7px;padding:7px 4px;font-size:13px}.track,.axis{display:none}
+#cells{grid-template-columns:95px repeat(6,1fr);font-size:12px;gap:3px}#cells button{font-size:13px}article{padding:12px}}
+</style>
+<main>
+<div class="k">CPU MoE Lab &nbsp; / &nbsp; Remote CPU test</div>
+<h1>Does the answer change when it should?</h1>
+<p>Seven model files answered the same 60 questions. Each pair changes one fact or rule.
+Both answers must be correct to earn the pair.</p>
+<section>
+<div class="k">Select a model to inspect its answers</div>
+<div class="model note"><span>Model</span><span class="axis">Complete pairs · dashed line at 24</span><b>Pairs</b><span>Exact</span></div>
+<div id="models"></div>
+<p class="note">Even with perfect writing scores a model needs at least 24 of these 30 pairs, four in each skill and all six missing facts. This is one part of a proposed 372-case test.</p>
+</section>
+<section>
+<div class="k" id="selected"></div>
+<h2>Which tasks caused trouble?</h2>
+<div id="stats"></div>
+<p class="note">Choose a pair to see the original responses. Each cell shows how many of its two answers matched.</p>
+<div id="cells"></div>
+<nav><button id="prev" aria-label="Previous pair">←</button><b id="position"></b><button id="next" aria-label="Next pair">→</button></nav>
+<div class="grid" id="answers" style="margin-top:16px"></div>
+</section>
+<details><summary>How to interpret the results</summary>
+<p>Exact answers must match the key after trimming outer whitespace. An answer that gives a correct conclusion after an explanation can still miss. A separate note flags simple matches on the closing line or block. It never changes the score.</p>
+<p>Four threads on one cloud AMD EPYC 9V74 CPU, llama.cpp b8180, greedy decoding. Each request started with cleared state. Earlier turns used a fixed OK acknowledgement. Times include processing the prompt and generating the answer. Downloads competed with the first Qwen 30B requests. These short answers do not measure sustained laptop speed.</p>
+<p>Qwen3-30B-A3B-Instruct-2507 used IQ3_XS. Qwen3-0.6B used Q8_0. Liquid AI models used Q4_0. The two LFM2.5 files are different quantizations of the Instruct model. Answers are reproduced as generated and may be wrong.</p>
+</details>
+</main>
+<script>
+const data=__DATA__;
+const names={qwen30:'Qwen3 30B A3B',qwen06:'Qwen3 0.6B',lfm07:'LFM2 700M',lfm25:'LFM2.5 1.2B',lfm25qad:'LFM2.5 1.2B QAD',lfm12:'LFM2 1.2B',lfm8:'LFM2 8B A1B'};
+const skills={E:'Evidence',R:'Reasoning',M:'Memory',C:'Code tracing',I:'Instructions'};
+const keys=Object.keys(data).sort((a,b)=>data[b].summary.pairs-data[a].summary.pairs||data[b].summary.exact-data[a].summary.exact);
+const el=id=>document.getElementById(id);
+function add(root,tag,text,css=''){
+ const n=document.createElement(tag);n.textContent=text;n.className=css;root.appendChild(n);return n;
+}
+const pairs=Object.keys(skills).flatMap(f=>Array.from({length:6},(_,i)=>f+(i+1)));
+let current=keys[0],pair='E4';
+const buttons={},cells={};
+for(const key of keys){
+ const m=data[key].summary,b=add(el('models'),'button','','model');
+ buttons[key]=b;add(b,'span',names[key]);
+ const bar=add(b,'span','','track');add(bar,'span','','fill').style.width=(100*m.pairs/30)+'%';
+ add(b,'b',m.pairs+'/30');add(b,'span',m.exact+'/60');b.onclick=()=>{current=key;render()};
+}
+for(const [letter,title] of Object.entries(skills)){
+ add(el('cells'),'b',title);
+ for(const p of pairs.filter(p=>p[0]===letter)){
+  const b=add(el('cells'),'button','');b.onclick=()=>{pair=p;render()};cells[p]=b;
+ }
+}
+function render(){
+ const {summary:s,rows}=data[current];
+ for(const key of keys){
+  buttons[key].classList.toggle('active',current===key);
+  buttons[key].setAttribute('aria-pressed',current===key);
+ }
+ el('selected').textContent=names[current];
+ el('stats').textContent=s.missing+' of 6 exact UNKNOWN replies · '+s.identical+' pairs with identical completed replies';
+ for(const p of pairs){
+  const n=Number(rows[p+'a'].correct)+Number(rows[p+'b'].correct),b=cells[p];
+  b.textContent=n+'/2';b.className=['zero','one','two'][n]+(p===pair?' picked':'');
+  b.setAttribute('aria-label',skills[p[0]]+' '+p[1]+', '+n+' of 2 correct');
+  b.setAttribute('aria-pressed',p===pair);
+ }
+ el('position').textContent=skills[pair[0]]+' · '+pair[1]+' of 6';
+ el('answers').replaceChildren();
+ const texts=['a','b'].map(v=>rows[pair+v].turns.join('\n\n'));
+ let l=0,r=0;
+ const min=Math.min(...texts.map(t=>t.length));
+ while(l<min&&texts[0][l]===texts[1][l])l++;
+ while(r<min-l&&texts[0].at(-1-r)===texts[1].at(-1-r))r++;
+ while(l>0&&!/\s/.test(texts[0][l-1]))l--;
+ while(r>0&&!/\s/.test(texts[0][texts[0].length-r]))r--;
+ ['a','b'].forEach((v,i)=>{
+  const x=rows[pair+v],box=add(el('answers'),'article',''),t=texts[i];
+  add(box,'span','Version '+v.toUpperCase(),'k');
+  const question=add(box,'p',t.slice(0,l));add(question,'mark',t.slice(l,t.length-r));question.append(t.slice(t.length-r));
+  add(box,'small','Expected');add(box,'pre',x.expected);add(box,'span',x.correct?'Exact match':'Miss',x.correct?'pass':'miss');
+  add(box,'pre',x.answer||'(empty)');
+  add(box,'small',(x.elapsed_ms/1000).toFixed(2)+' seconds · '+x.output_reference+' reference tokens');
+  if(!x.eligible)add(box,'p','Incomplete or invalid answer · '+x.stop,'miss');
+  else if(!x.correct&&x.ending)add(box,'p','The ending matches the key. Extra text prevented an exact match.','note');
+ });
+}
+function move(n){pair=pairs[(pairs.indexOf(pair)+n+pairs.length)%pairs.length];render()}
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);render();
+</script>
+</html>

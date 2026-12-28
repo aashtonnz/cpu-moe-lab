@@ -2,7 +2,7 @@
 
 **A small model has cleared 100 tokens per second on one premium laptop CPU. Our open question is how much ability survives at that speed on an ordinary laptop.** Test existing CPU-oriented models against the [same quality and speed criteria](benchmark/README.md) before training anything else.
 
-This review separates measurements by the lab, measurements by other teams and proposed experiments. No model has taken the new 372-case benchmark. The target is one useful, offline assistant for one person. Batching many users together would answer a different question.
+This review separates measurements by the lab, measurements by other teams and proposed experiments. A subsequent [remote screen](screen/README.md) tested 60 of the 372 cases across seven configurations. None has completed the full benchmark. The target is one useful, offline assistant for one person. Batching many users together would answer a different question.
 
 ## What changes the decision
 
