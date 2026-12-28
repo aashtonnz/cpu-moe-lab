@@ -1,0 +1,1025 @@
+[
+  {
+    "pair": 1,
+    "rules": "I usually send invoices to Leeds. For today only, please send invoices to York.",
+    "question": "Where should invoices go today?",
+    "events": [
+      [
+        "set",
+        "invoices",
+        "Leeds",
+        "any"
+      ],
+      [
+        "set",
+        "invoices",
+        "York",
+        "today"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "invoices"
+    ],
+    "expected": "York"
+  },
+  {
+    "pair": 1,
+    "rules": "I usually send invoices to Leeds. For today only, please send invoices to York.",
+    "question": "Where should invoices go tomorrow?",
+    "events": [
+      [
+        "set",
+        "invoices",
+        "Leeds",
+        "any"
+      ],
+      [
+        "set",
+        "invoices",
+        "York",
+        "today"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "invoices"
+    ],
+    "expected": "Leeds"
+  },
+  {
+    "pair": 2,
+    "rules": "Default to Kyoto. Tomorrow, route ceramics to Kobe.",
+    "question": "Where do I send ceramics today?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Kyoto",
+        "any"
+      ],
+      [
+        "set",
+        "ceramics",
+        "Kobe",
+        "tomorrow"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "ceramics"
+    ],
+    "expected": "Kyoto"
+  },
+  {
+    "pair": 2,
+    "rules": "Default to Kyoto. Tomorrow, route ceramics to Kobe.",
+    "question": "Where do I send ceramics tomorrow?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Kyoto",
+        "any"
+      ],
+      [
+        "set",
+        "ceramics",
+        "Kobe",
+        "tomorrow"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "ceramics"
+    ],
+    "expected": "Kobe"
+  },
+  {
+    "pair": 3,
+    "rules": "Deliver textiles to Lyon. Deliver samples to Reims.",
+    "question": "Where do textiles go today?",
+    "events": [
+      [
+        "set",
+        "textiles",
+        "Lyon",
+        "any"
+      ],
+      [
+        "set",
+        "samples",
+        "Reims",
+        "any"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "textiles"
+    ],
+    "expected": "Lyon"
+  },
+  {
+    "pair": 3,
+    "rules": "Deliver textiles to Lyon. Deliver samples to Reims.",
+    "question": "Where does a parcel labelled both textiles and samples go today?",
+    "events": [
+      [
+        "set",
+        "textiles",
+        "Lyon",
+        "any"
+      ],
+      [
+        "set",
+        "samples",
+        "Reims",
+        "any"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "textiles",
+      "samples"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 4,
+    "rules": "My default destination is Milan. Send posters to Turin. Please cancel the routing rule for posters. Send banners to Genoa.",
+    "question": "Where should I send posters tomorrow?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Milan",
+        "any"
+      ],
+      [
+        "set",
+        "posters",
+        "Turin",
+        "any"
+      ],
+      [
+        "withdraw",
+        "posters"
+      ],
+      [
+        "set",
+        "banners",
+        "Genoa",
+        "any"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "posters"
+    ],
+    "expected": "Milan"
+  },
+  {
+    "pair": 4,
+    "rules": "My default destination is Milan. Send posters to Turin. Please cancel the routing rule for posters. Send banners to Genoa.",
+    "question": "Where should I send banners tomorrow?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Milan",
+        "any"
+      ],
+      [
+        "set",
+        "posters",
+        "Turin",
+        "any"
+      ],
+      [
+        "withdraw",
+        "posters"
+      ],
+      [
+        "set",
+        "banners",
+        "Genoa",
+        "any"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "banners"
+    ],
+    "expected": "Genoa"
+  },
+  {
+    "pair": 5,
+    "rules": "Use Ottawa for fragile parcels. Use Halifax for express parcels. Fragile parcels take priority.",
+    "question": "Where should an express parcel that is also fragile go today?",
+    "events": [
+      [
+        "set",
+        "fragile",
+        "Ottawa",
+        "any"
+      ],
+      [
+        "set",
+        "express",
+        "Halifax",
+        "any"
+      ],
+      [
+        "prefer",
+        "fragile"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "express",
+      "fragile"
+    ],
+    "expected": "Ottawa"
+  },
+  {
+    "pair": 5,
+    "rules": "Use Ottawa for fragile parcels. Use Halifax for express parcels. Fragile parcels take priority.",
+    "question": "Where should an express parcel that is not fragile go today?",
+    "events": [
+      [
+        "set",
+        "fragile",
+        "Ottawa",
+        "any"
+      ],
+      [
+        "set",
+        "express",
+        "Halifax",
+        "any"
+      ],
+      [
+        "prefer",
+        "fragile"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "express"
+    ],
+    "expected": "Halifax"
+  },
+  {
+    "pair": 6,
+    "rules": "Ship coffee to Braga. Cancel the coffee instruction. Send coffee to Faro tomorrow only.",
+    "question": "What is the destination for coffee today?",
+    "events": [
+      [
+        "set",
+        "coffee",
+        "Braga",
+        "any"
+      ],
+      [
+        "withdraw",
+        "coffee"
+      ],
+      [
+        "set",
+        "coffee",
+        "Faro",
+        "tomorrow"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "coffee"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 6,
+    "rules": "Ship coffee to Braga. Cancel the coffee instruction. Send coffee to Faro tomorrow only.",
+    "question": "What is the destination for coffee tomorrow?",
+    "events": [
+      [
+        "set",
+        "coffee",
+        "Braga",
+        "any"
+      ],
+      [
+        "withdraw",
+        "coffee"
+      ],
+      [
+        "set",
+        "coffee",
+        "Faro",
+        "tomorrow"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "coffee"
+    ],
+    "expected": "Faro"
+  },
+  {
+    "pair": 7,
+    "rules": "Send cameras to Bern. Send lenses to Geneva. Actually, send cameras to Basel instead.",
+    "question": "Where are cameras headed today?",
+    "events": [
+      [
+        "set",
+        "cameras",
+        "Bern",
+        "any"
+      ],
+      [
+        "set",
+        "lenses",
+        "Geneva",
+        "any"
+      ],
+      [
+        "set",
+        "cameras",
+        "Basel",
+        "any"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "cameras"
+    ],
+    "expected": "Basel"
+  },
+  {
+    "pair": 7,
+    "rules": "Send cameras to Bern. Send lenses to Geneva. Actually, send cameras to Basel instead.",
+    "question": "Where are lenses headed today?",
+    "events": [
+      [
+        "set",
+        "cameras",
+        "Bern",
+        "any"
+      ],
+      [
+        "set",
+        "lenses",
+        "Geneva",
+        "any"
+      ],
+      [
+        "set",
+        "cameras",
+        "Basel",
+        "any"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "lenses"
+    ],
+    "expected": "Geneva"
+  },
+  {
+    "pair": 8,
+    "rules": "Route chilled items to Boston. Route bulky items to Denver. Chilled items come first. Correction, bulky items now take priority.",
+    "question": "Tomorrow, where should I send a chilled item?",
+    "events": [
+      [
+        "set",
+        "chilled",
+        "Boston",
+        "any"
+      ],
+      [
+        "set",
+        "bulky",
+        "Denver",
+        "any"
+      ],
+      [
+        "prefer",
+        "chilled"
+      ],
+      [
+        "prefer",
+        "bulky"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "chilled"
+    ],
+    "expected": "Boston"
+  },
+  {
+    "pair": 8,
+    "rules": "Route chilled items to Boston. Route bulky items to Denver. Chilled items come first. Correction, bulky items now take priority.",
+    "question": "Tomorrow, where should I send a chilled and bulky item?",
+    "events": [
+      [
+        "set",
+        "chilled",
+        "Boston",
+        "any"
+      ],
+      [
+        "set",
+        "bulky",
+        "Denver",
+        "any"
+      ],
+      [
+        "prefer",
+        "chilled"
+      ],
+      [
+        "prefer",
+        "bulky"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "chilled",
+      "bulky"
+    ],
+    "expected": "Denver"
+  },
+  {
+    "pair": 9,
+    "rules": "For today, direct uniforms to Nagoya. For tomorrow, direct uniforms to Sendai. Route jackets to Tokyo.",
+    "question": "Where do today's uniforms go?",
+    "events": [
+      [
+        "set",
+        "uniforms",
+        "Nagoya",
+        "today"
+      ],
+      [
+        "set",
+        "uniforms",
+        "Sendai",
+        "tomorrow"
+      ],
+      [
+        "set",
+        "jackets",
+        "Tokyo",
+        "any"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "uniforms"
+    ],
+    "expected": "Nagoya"
+  },
+  {
+    "pair": 9,
+    "rules": "For today, direct uniforms to Nagoya. For tomorrow, direct uniforms to Sendai. Route jackets to Tokyo.",
+    "question": "Where do tomorrow's uniforms go?",
+    "events": [
+      [
+        "set",
+        "uniforms",
+        "Nagoya",
+        "today"
+      ],
+      [
+        "set",
+        "uniforms",
+        "Sendai",
+        "tomorrow"
+      ],
+      [
+        "set",
+        "jackets",
+        "Tokyo",
+        "any"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "uniforms"
+    ],
+    "expected": "Sendai"
+  },
+  {
+    "pair": 10,
+    "rules": "Fruit goes to Seville. Produce goes to Seville. Just for tomorrow, send fruit to Madrid.",
+    "question": "Where do I send an item marked fruit and produce today?",
+    "events": [
+      [
+        "set",
+        "fruit",
+        "Seville",
+        "any"
+      ],
+      [
+        "set",
+        "produce",
+        "Seville",
+        "any"
+      ],
+      [
+        "set",
+        "fruit",
+        "Madrid",
+        "tomorrow"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "fruit",
+      "produce"
+    ],
+    "expected": "Seville"
+  },
+  {
+    "pair": 10,
+    "rules": "Fruit goes to Seville. Produce goes to Seville. Just for tomorrow, send fruit to Madrid.",
+    "question": "Where do I send an item marked fruit and produce tomorrow?",
+    "events": [
+      [
+        "set",
+        "fruit",
+        "Seville",
+        "any"
+      ],
+      [
+        "set",
+        "produce",
+        "Seville",
+        "any"
+      ],
+      [
+        "set",
+        "fruit",
+        "Madrid",
+        "tomorrow"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "fruit",
+      "produce"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 11,
+    "rules": "The default is Dublin. Send furniture to Galway. Withdraw the default.",
+    "question": "Where should furniture go tomorrow?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Dublin",
+        "any"
+      ],
+      [
+        "set",
+        "furniture",
+        "Galway",
+        "any"
+      ],
+      [
+        "withdraw",
+        "*"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "furniture"
+    ],
+    "expected": "Galway"
+  },
+  {
+    "pair": 11,
+    "rules": "The default is Dublin. Send furniture to Galway. Withdraw the default.",
+    "question": "Where should bedding go tomorrow?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Dublin",
+        "any"
+      ],
+      [
+        "set",
+        "furniture",
+        "Galway",
+        "any"
+      ],
+      [
+        "withdraw",
+        "*"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "bedding"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 12,
+    "rules": "Send hardware to Phoenix. Send electronics to Austin. Send electronics to Dallas today only. Withdraw electronics.",
+    "question": "Where do I send electronics today?",
+    "events": [
+      [
+        "set",
+        "hardware",
+        "Phoenix",
+        "any"
+      ],
+      [
+        "set",
+        "electronics",
+        "Austin",
+        "any"
+      ],
+      [
+        "set",
+        "electronics",
+        "Dallas",
+        "today"
+      ],
+      [
+        "withdraw",
+        "electronics"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "electronics"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 12,
+    "rules": "Send hardware to Phoenix. Send electronics to Austin. Send electronics to Dallas today only. Withdraw electronics.",
+    "question": "Where do I send hardware today?",
+    "events": [
+      [
+        "set",
+        "hardware",
+        "Phoenix",
+        "any"
+      ],
+      [
+        "set",
+        "electronics",
+        "Austin",
+        "any"
+      ],
+      [
+        "set",
+        "electronics",
+        "Dallas",
+        "today"
+      ],
+      [
+        "withdraw",
+        "electronics"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "hardware"
+    ],
+    "expected": "Phoenix"
+  },
+  {
+    "pair": 13,
+    "rules": "Please use Bristol as the default. Forward magazines to Oxford. Forward journals to Durham. Journals have priority.",
+    "question": "Where should an item tagged magazines but not journals go tomorrow?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Bristol",
+        "any"
+      ],
+      [
+        "set",
+        "magazines",
+        "Oxford",
+        "any"
+      ],
+      [
+        "set",
+        "journals",
+        "Durham",
+        "any"
+      ],
+      [
+        "prefer",
+        "journals"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "magazines"
+    ],
+    "expected": "Oxford"
+  },
+  {
+    "pair": 13,
+    "rules": "Please use Bristol as the default. Forward magazines to Oxford. Forward journals to Durham. Journals have priority.",
+    "question": "Where should an item tagged magazines and journals go tomorrow?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Bristol",
+        "any"
+      ],
+      [
+        "set",
+        "magazines",
+        "Oxford",
+        "any"
+      ],
+      [
+        "set",
+        "journals",
+        "Durham",
+        "any"
+      ],
+      [
+        "prefer",
+        "journals"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "magazines",
+      "journals"
+    ],
+    "expected": "Durham"
+  },
+  {
+    "pair": 14,
+    "rules": "Anything unmatched goes to Perth. Today only, send crates to Hobart. Tomorrow only, send pallets to Cairns.",
+    "question": "Today, where do I send crates?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Perth",
+        "any"
+      ],
+      [
+        "set",
+        "crates",
+        "Hobart",
+        "today"
+      ],
+      [
+        "set",
+        "pallets",
+        "Cairns",
+        "tomorrow"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "crates"
+    ],
+    "expected": "Hobart"
+  },
+  {
+    "pair": 14,
+    "rules": "Anything unmatched goes to Perth. Today only, send crates to Hobart. Tomorrow only, send pallets to Cairns.",
+    "question": "Today, where do I send pallets?",
+    "events": [
+      [
+        "set",
+        "*",
+        "Perth",
+        "any"
+      ],
+      [
+        "set",
+        "crates",
+        "Hobart",
+        "today"
+      ],
+      [
+        "set",
+        "pallets",
+        "Cairns",
+        "tomorrow"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "pallets"
+    ],
+    "expected": "Perth"
+  },
+  {
+    "pair": 15,
+    "rules": "Put bronze shipments on the route to Marseille. Send silver shipments to Nantes. Silver takes priority. Revoke the silver rule.",
+    "question": "Where does a bronze and silver shipment go today?",
+    "events": [
+      [
+        "set",
+        "bronze",
+        "Marseille",
+        "any"
+      ],
+      [
+        "set",
+        "silver",
+        "Nantes",
+        "any"
+      ],
+      [
+        "prefer",
+        "silver"
+      ],
+      [
+        "withdraw",
+        "silver"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "bronze",
+      "silver"
+    ],
+    "expected": "Marseille"
+  },
+  {
+    "pair": 15,
+    "rules": "Put bronze shipments on the route to Marseille. Send silver shipments to Nantes. Silver takes priority. Revoke the silver rule.",
+    "question": "Where does a silver shipment go today?",
+    "events": [
+      [
+        "set",
+        "bronze",
+        "Marseille",
+        "any"
+      ],
+      [
+        "set",
+        "silver",
+        "Nantes",
+        "any"
+      ],
+      [
+        "prefer",
+        "silver"
+      ],
+      [
+        "withdraw",
+        "silver"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "silver"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "pair": 16,
+    "rules": "My usual destination for spices is Kochi. Tomorrow only, take spices to Delhi. Today only, take spices to Jaipur.",
+    "question": "Which city should receive spices today?",
+    "events": [
+      [
+        "set",
+        "spices",
+        "Kochi",
+        "any"
+      ],
+      [
+        "set",
+        "spices",
+        "Delhi",
+        "tomorrow"
+      ],
+      [
+        "set",
+        "spices",
+        "Jaipur",
+        "today"
+      ]
+    ],
+    "day": "today",
+    "labels": [
+      "spices"
+    ],
+    "expected": "Jaipur"
+  },
+  {
+    "pair": 16,
+    "rules": "My usual destination for spices is Kochi. Tomorrow only, take spices to Delhi. Today only, take spices to Jaipur.",
+    "question": "Which city should receive spices tomorrow?",
+    "events": [
+      [
+        "set",
+        "spices",
+        "Kochi",
+        "any"
+      ],
+      [
+        "set",
+        "spices",
+        "Delhi",
+        "tomorrow"
+      ],
+      [
+        "set",
+        "spices",
+        "Jaipur",
+        "today"
+      ]
+    ],
+    "day": "tomorrow",
+    "labels": [
+      "spices"
+    ],
+    "expected": "Delhi"
+  },
+  {
+    "pair": null,
+    "rules": "Send fabric to Parma. Do not send fabric to Parma.",
+    "question": "Where should fabric go today?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Default to Oslo. Never route stamps to Bergen.",
+    "question": "Where do stamps go tomorrow?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Route cheese to Gouda if the fridge is working.",
+    "question": "Where do I send cheese today?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Deliver books to Cambridge unless the library is closed.",
+    "question": "Where should books go tomorrow?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Send flowers to Bath. Route plants to Exeter. Cancel one of those instructions.",
+    "question": "Where should plants go today?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Send them to Valencia.",
+    "question": "Where should cargo go tomorrow?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Send copies to Graz or Linz.",
+    "question": "Where should copies go today?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Use Riga for tickets. Use Vilnius for vouchers. Withdraw the rule.",
+    "question": "Where should tickets go tomorrow?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Send bread to Verona after lunch today.",
+    "question": "Where should bread go today?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Default to Tallinn. Send coins to Helsinki next Monday.",
+    "question": "Where do coins go tomorrow?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Send tickets to Krakow. Send passes to Warsaw.",
+    "question": "Where should tickets or passes go today?",
+    "expected": "CLARIFY"
+  },
+  {
+    "pair": null,
+    "rules": "Route boxes to Bergen. Send bags to Trondheim.",
+    "question": "Where should they go tomorrow?",
+    "expected": "CLARIFY"
+  }
+]

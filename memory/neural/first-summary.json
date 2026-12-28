@@ -1,0 +1,55 @@
+{
+  "grammar": {
+    "correct": 18,
+    "pairs": 9,
+    "answered": 18,
+    "clarify": 18,
+    "named_correct": 16,
+    "unknown_correct": 2,
+    "wrong_name": 0,
+    "wrong_unknown": 0,
+    "exact_record": 18,
+    "verified": 18,
+    "rejected": 12,
+    "control_wrong_name": 0,
+    "median_us": 42.52,
+    "median_controls_us": 25.94
+  },
+  "neural": {
+    "correct": 16,
+    "pairs": 8,
+    "answered": 16,
+    "clarify": 20,
+    "named_correct": 15,
+    "unknown_correct": 1,
+    "wrong_name": 0,
+    "wrong_unknown": 0,
+    "exact_record": 16,
+    "verified": 16,
+    "rejected": 12,
+    "control_wrong_name": 0,
+    "median_us": 435.19,
+    "median_controls_us": 273.19
+  },
+  "fallback": {
+    "correct": 20,
+    "pairs": 10,
+    "answered": 20,
+    "clarify": 16,
+    "named_correct": 18,
+    "unknown_correct": 2,
+    "wrong_name": 0,
+    "wrong_unknown": 0,
+    "exact_record": 20,
+    "verified": 20,
+    "rejected": 12,
+    "control_wrong_name": 0,
+    "median_us": 99.82,
+    "median_controls_us": 413.98
+  },
+  "counts": {
+    "decisions": 36,
+    "unknown": 5,
+    "controls": 12
+  }
+}

@@ -61,6 +61,10 @@ On six missing facts, Qwen3 30B recognized the missing information six times and
 
 The [routing reader](memory/README.md) handled every developer example and only half of the second independent set. Guessing through a model fallback added four wrong answers. Preserve clarification for unsupported syntax. Require fresh independent cases and measure false actions before changing that behavior (T-42).
 
+## R-18 A reader can silently discard a condition
+
+The [neural reader](memory/neural/README.md) treated temporary and conditional instructions as permanent in review. Additional checks caught the examples but also rejected four earlier correct answers. A word from the known vocabulary can still change the meaning. Keep execution disabled. Test fresh changes in meaning and ordinary paraphrases side by side (T-50).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

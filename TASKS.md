@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [routing experiment](memory/README.md) identified language coverage as a limitation. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
+The [neural reader](memory/neural/README.md) improved coverage on a second small test. It can still miss the effect of a single word. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-42 Test learned extraction of source-linked rule records on new independent examples. Check negation, expiry and cancellation. Compare unsupported actions, clarifications, coverage and latency with the fixed grammar.
+- T-50 Test whether requiring evidence for every condition, time limit and category reduces wrong actions on new paired instructions in a second domain. Count unnecessary clarification separately. Keep the reader and the decision logic separate.
 
 ## Later / ideas
 
@@ -36,6 +36,15 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-49 Added checks for unknown words outside copied fields and unsupported phrases such as “for now”. Recorded the loss of coverage on earlier examples. 2026-12-28.
+- T-48 Allowed explicit “if no rule matches” defaults through the negative instruction check. 2026-12-28.
+- T-47 Asked for clarification on unresolved references such as “the latter”. 2026-12-28.
+- T-46 Rejected “as well as” after the reader dropped a category. 2026-12-28.
+- T-45 Rejected unsupported time limits and request conditions found in review. 2026-12-28.
+- T-44 Kept return and returns distinct in the neural reader. 2026-12-28.
+- T-43 Rejected approval conditions that the first reader ignored. 2026-12-28.
+- T-42 Trained two [neural readers](memory/neural/README.md) and compared them with the fixed grammar. The first missed its target. The second verified 22 of 32 fresh decisions. 2026-12-28.
 
 - T-41 Rejected ambiguous destination pronouns after the second review and rechecked all decisions. 2026-12-28.
 - T-40 Tightened option grading to reject negated or ambiguous mentions. All 72 model decisions were unchanged. 2026-12-28.

@@ -10,6 +10,8 @@ The [architecture review](research/README.md) compares laptop measurements, our 
 
 The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.
 
+A [small neural reader](memory/neural/README.md) learned to copy instructions into that memory. On 32 questions in 16 fresh pairs, it answered 22 correctly, including five where the rules gave no single destination. It asked for clarification on the other ten. The original grammar got 14 right. Review found misread conditions outside the test. The demo remains an experiment.
+
 ## Designing a model for CPUs
 
 The [reading test](reader/README.md) used 96 real questions. A small CPU extractor matched 28 human reference answers. Qwen3-0.6B matched 30 after sentence retrieval and 26 with the full text. The confidence rule for choosing between them missed its target. Neither reader handled missing facts reliably.

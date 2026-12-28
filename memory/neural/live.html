@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Route lab · Neural reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#102e32;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:30px 32px}header,.bar,.choices{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}
+header{border-bottom:1px solid #cbd7d0;padding-bottom:18px}.logo,.eyebrow{letter-spacing:.13em;font-weight:750;text-transform:uppercase;font-size:12px;color:#20665c}
+.status{font-size:13px}.status:before{content:'';display:inline-block;background:#128267;border-radius:50%;width:8px;height:8px;margin-right:7px}
+h1,h2{font:normal 44px/1.15 Georgia,serif;margin:26px 0 9px}h2{font-size:26px;margin:0}
+p{margin:7px 0 14px}.muted,.small{color:#506467}.small{font-size:14px}
+button,input,textarea{font:inherit;border:1px solid #b1c6c1;border-radius:8px;background:#fff;color:#153637;padding:10px}
+button{cursor:pointer;font-size:14px;padding:8px 14px}button:hover{border-color:#106a59;background:#e5f3eb}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ce8034}
+button[aria-pressed=true]{background:#dbeee7;color:#095744;border-color:#187762;font-weight:600}
+input,textarea{width:100%;margin:6px 0 12px;font-size:16px;line-height:1.55;background:#fcfdfa;resize:vertical}
+textarea{min-height:130px}label{font-size:14px;font-weight:650;display:block}.choices{justify-content:flex-start;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1.06fr;gap:17px;align-items:start}
+section,details{background:white;border:1px solid #d8dfd9;border-radius:15px;padding:22px;min-width:0}
+section>h2{margin-bottom:18px}.output{background:#103b39;color:#fff;padding:22px;border-radius:12px;margin-bottom:20px}
+.output .eyebrow{color:#bdebd4}.output p{margin:4px 0 0}.output.warn{background:#653e2d}.output.warn .eyebrow{color:#ffdfbc}
+#answer{font:normal 38px/1.2 Georgia,serif;margin:5px 0;overflow-wrap:anywhere}
+#run{background:#106e5d;border-color:#106e5d;color:white;font-weight:650;padding:11px 19px}
+#run:hover{background:#0e5248}.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin:12px 0}
+mark{background:transparent;padding:1px 2px;border-radius:4px;color:inherit}.r1{background:#d5efdf;color:#075634}.r2{background:#dbe7ff;color:#16468a}.r3{color:#754214;background:#ffebc3}.r4{color:#8b3038;background:#ffdadb}
+.line{padding:11px 0;border-top:1px solid #dce4de;overflow-wrap:anywhere}.sentence{line-height:1.8}
+.line .bar{font-size:12px;font-weight:600;color:#53686b;margin-top:4px}
+.badge{color:#216757;background:#e5f2e9;border-radius:4px;padding:2px 6px}.hint{margin-top:17px;padding-top:13px;border-top:1px solid #e2e7e3}
+details{margin:16px 0;padding:15px 20px}summary{font-weight:600;cursor:pointer}footer{font-size:13px;color:#435c59;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:18px 13px}h1{font-size:34px}section{padding:16px}button{padding:7px 9px}.logo{font-size:11px}.status{font-size:12px}}
+</style>
+<main>
+<header><span class="logo">CPU MoE Lab &nbsp; / &nbsp; Neural reader 02</span><span class="status">Runs locally · Offline</span></header>
+<h1>Can it follow a change of plan?</h1>
+<p class="muted">Edit a rule or change the day. A tiny neural network reads your words, then a rule engine decides where the item goes.</p>
+<div class="choices" id="presets"></div>
+<div class="grid">
+<section>
+<h2>Your instructions</h2>
+<label for="rules">Rules in order</label>
+<textarea id="rules" rows="4" maxlength="4096" spellcheck="false"></textarea>
+<label for="question">Question</label>
+<textarea id="question" rows="2" maxlength="512" style="min-height:68px" spellcheck="false"></textarea>
+<div class="bar"><button id="day">Change day</button><button id="run">Read &amp; decide →</button></div>
+<div class="small hint"><b>What it understands</b><p>Use one instruction per sentence. Give each category a single word and each destination a capitalized name. Use today or tomorrow.</p>
+Example rules include “Send books to Lima.”, “Cancel the books rule.” and “Gifts take priority.”</div>
+</section>
+<section>
+<div class="output" id="panel" aria-live="polite"><div class="eyebrow">Decision</div><div id="answer"></div><p id="explanation"></p></div>
+<div id="reading">
+<h2>How it read your words</h2>
+<div class="legend"><mark class="r1">Category</mark><mark class="r2">Destination</mark><mark class="r3">Day</mark><mark class="r4">Excluded</mark></div>
+<div id="lines"></div>
+</div>
+</section>
+</div>
+<details><summary>What is actually running?</summary>
+<p>This file contains the second model’s 17,244 learned parameters and a browser implementation of the evaluator. The network classifies each sentence and tags the words to copy into memory. Checks reject some uncertain or unsupported readings. No model server, external scripts or online API are used.</p>
+<p>UNKNOWN means the interpreted rules have no unique answer. CLARIFY means the system could not reliably read the instructions. Check the highlighted words. A fluent-looking answer can still be wrong.</p>
+<p>On 32 questions in 16 independently written pairs, this version answered 22 correctly and requested clarification on 10. All 12 separate rejection controls were flagged. Those small sets cannot establish reliability on arbitrary language.</p>
+</details>
+<footer>Experimental simulation only. No deliveries are sent. Nothing you enter is saved by the demo.</footer>
+</main>
+<script>
+/*RUNTIME*/
+const samples=[
+ ['Temporary change','Send fragile parcels to Taupo. Today only, send fragile parcels to Picton.','Where should fragile parcels go tomorrow?'],
+ ['Priority','Use Ottawa for fragile parcels. Use Halifax for express parcels. Fragile parcels take priority.','Where should an express parcel that is also fragile go today?'],
+ ['Cancellation','My default destination is Milan. Send posters to Turin. Please cancel the routing rule for posters. Send banners to Genoa.','Where should I send posters tomorrow?'],
+ ['Conflict','Send seeds to Oslo. Send mail to Tokyo.','Where should seeds and mail go tomorrow?'],
+ ['Needs approval','Default to Oslo if approved.','Where should books go today?']
+];
+const el=id=>document.getElementById(id);
+function add(root,tag,text,cls=''){const node=document.createElement(tag);node.textContent=text;node.className=cls;root.append(node);return node}
+function display(){
+ const r=runReader(el('rules').value,el('question').value);
+ const ok=!!r.clauses;
+ el('panel').className='output'+(ok?'':' warn');
+ el('answer').textContent=r.answer;
+ el('reading').hidden=!ok;
+ el('lines').replaceChildren();
+ if(!ok){el('explanation').textContent=r.message;return}
+ const ids=r.support.map(i=>'#'+i).join(' and ');
+ el('explanation').textContent=r.conflict?'Rules '+ids+' disagree. No single destination is supported.':
+ !ids?'No active assignment matches the question.':'Based on '+ids+' for '+r.query.record[0]+'.';
+ [...r.clauses,r.query].forEach((c,i)=>{
+  const box=add(el('lines'),'div','','line'), row=add(box,'div','','sentence');
+  let pos=0;
+  for(const token of c.words){
+    row.append(c.text.slice(pos,token.start));
+    if(token.role)add(row,'mark',token.text,'r'+token.role);else row.append(token.text);
+    pos=token.end;
+  }
+  row.append(c.text.slice(pos));
+  const footer=add(box,'div','','bar');
+  add(footer,'span',i===r.clauses.length?'Question':'#'+(i+1)+' · '+({assign:'Route',default:'Default',reset:'Remove default',withdraw:'Cancel',prefer:'Prioritize'})[c.op]);
+  add(footer,'span',r.reasons[i]||'Query','badge')
+ });
+}
+function select(k){
+ Array.from(el('presets').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
+}
+function changed(){select(-1);display()}
+samples.forEach(([name,rules,q],i)=>{
+ const b=add(el('presets'),'button',name);
+ b.onclick=()=>{el('rules').value=rules;el('question').value=q;select(i);display()}
+});
+el('day').onclick=()=>{
+ const box=el('question');
+ if(!/\b(today|tomorrow)\b/i.test(box.value)){box.focus();return}
+ box.value=box.value.replace(/\b(today|tomorrow)\b/gi,word=>{
+   const next=word.toLowerCase()==='today'?'tomorrow':'today';
+   return /^[A-Z]/.test(word)?next[0].toUpperCase()+next.slice(1):next;
+ });changed()
+};
+el('run').onclick=display;el('rules').oninput=changed;el('question').oninput=changed;
+el('presets').firstChild.click()
+</script></html>
