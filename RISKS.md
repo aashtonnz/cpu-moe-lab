@@ -215,6 +215,12 @@ In [Trial 107](research/sections/README.md), 1,114 of 1,600 generated tokens wai
 
 Choosing the largest activations after computing them can overstate how much work is avoidable. Compare with selections available before the next prediction and include selection, indexing, unavoidable matrix reads and poor cache locality. Track decision errors over a full reply. A reduction in estimated bytes does not establish actual speed (T-108).
 
+In [Trial 108](research/channels/README.md), the strongest quarter of channels captured 91.23% of squared activity. Choosing in advance from the request captured 50.78% and touched 99.996% of packed down-projection groups. Stop this approach for LFM2 700M.
+
+## R-52 Reusing a wrong rule can repeat the same mistake
+
+A model could omit an exception, convert missing evidence into a negative answer or reuse an old rule after the policy changes. Limit model output to a small data format evaluated by a fixed interpreter. Reject invalid rules, bind them to exact policy content and count every error per policy and per case. Include the cost of building and replacing rules, even when only one case is asked (T-109).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

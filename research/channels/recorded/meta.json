@@ -1,0 +1,52 @@
+{
+  "base": "63472926cfc832d0ffd6bfe7da9217e630381d14",
+  "fit": "f3e2ca6dde16aec38503ed6205a5de65aaa052ccfe97dd9af1b5d4ed94a708b8",
+  "large": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "binary": "77b9fa96a795983bd6972043145658e8531c23390adc372e3a3e67606dde287a",
+  "lock": "cfcedaf7b8c497cfd1bfa17aa5747297ce32dcde22bb82405a3baba2b2d8cac3",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "gpu": null,
+  "threads": 4,
+  "setup": {
+    "current": [
+      1503291156,
+      1762404210
+    ],
+    "dense": [
+      346553207,
+      573779476
+    ],
+    "masked": [
+      522364385,
+      807678606
+    ],
+    "profile": [
+      323510102,
+      543903074
+    ],
+    "prompt": [
+      533555817,
+      767611219
+    ],
+    "p75": [
+      371243690,
+      565967153
+    ],
+    "p25": [
+      253311440,
+      380146850
+    ],
+    "qwen": [
+      3362071990,
+      4692275646
+    ]
+  },
+  "files": {
+    "live.jsonl": "36478dc61986ef6d2c5c2b6b69dd1da557292aa9e83c827cb5db8ed850e9a305",
+    "sample.bin": "96a7067612dd38e5c5813539f65cf42be2b396ff149f4ce4790579c65601624e",
+    "weights.json": "247e8339e424d3fb6d03736c9bb8c586c52833dda96c12d07c58e2ac9b0c4672",
+    "energy.bin": "64631cec726942e921a2a698e61377619bf29984872f79a93f04c4c8866b2dc3"
+  }
+}

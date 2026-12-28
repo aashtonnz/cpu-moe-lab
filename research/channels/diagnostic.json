@@ -1,0 +1,167 @@
+{
+  "leading": {
+    "dense": {
+      "first": [
+        "NO",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "NO",
+        "YES",
+        "YES"
+      ],
+      "explicit": 12,
+      "right": 8,
+      "both": 2
+    },
+    "p75": {
+      "first": [
+        "NO",
+        "NO",
+        "NO",
+        "NO",
+        "NO",
+        "NO",
+        "YES",
+        "YES",
+        "NO",
+        "NO",
+        "NO",
+        "NO"
+      ],
+      "explicit": 12,
+      "right": 6,
+      "both": 0
+    },
+    "p25": {
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "explicit": 0,
+      "right": 0,
+      "both": 0
+    },
+    "masked": {
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "explicit": 0,
+      "right": 0,
+      "both": 0
+    },
+    "profile": {
+      "first": [
+        "NO",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "NO",
+        "YES",
+        "YES"
+      ],
+      "explicit": 12,
+      "right": 8,
+      "both": 2
+    },
+    "prompt": {
+      "first": [
+        "NO",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        null,
+        "YES",
+        "YES",
+        "NO",
+        "YES",
+        "YES"
+      ],
+      "explicit": 11,
+      "right": 7,
+      "both": 2
+    },
+    "current": {
+      "first": [
+        "NO",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "YES",
+        "NO",
+        "YES",
+        "YES"
+      ],
+      "explicit": 12,
+      "right": 8,
+      "both": 2
+    },
+    "qwen": {
+      "first": [
+        "NO",
+        "NO",
+        null,
+        null,
+        null,
+        null,
+        "YES",
+        "NO",
+        "YES",
+        "NO",
+        "YES",
+        "YES"
+      ],
+      "explicit": 8,
+      "right": 6,
+      "both": 2
+    }
+  },
+  "later": {
+    "requests": 16,
+    "positions": 55,
+    "means": {
+      "fixed": 0.2988598866402144,
+      "prompt": 0.4981545174212736,
+      "previous": 0.5075217182509316,
+      "current": 0.9117355900157715,
+      "aligned": 0.5177312279927495
+    }
+  }
+}

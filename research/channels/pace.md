@@ -1,0 +1,3 @@
+# Matched work
+
+For the original and both physically smaller files, use a new, unrelated passage. Verify identical native tokenization. Start each trial after resetting the model and processing the same first 16 tokens. Use the next 128 input positions and record the winning ID at each step. Never substitute a predicted token. Include model evaluation, synchronization and greedy choice in the timed interval. Warm all models with eight steps. Rotate order over three repetitions and compare median native positions per second and exact agreement on the same prefix. Exclude setup and delivery. This is a controlled measurement of work, never a generation speed claim.

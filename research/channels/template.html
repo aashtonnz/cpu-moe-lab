@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much of a model can we skip? · Trial 108</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ef;color:#132f38;font:16px/1.53 system-ui,sans-serif;margin:0}main{max-width:1070px;margin:auto;padding:38px 22px}
+h1,h2,p{margin:0 0 12px}h1{font:normal clamp(36px,5.4vw,57px)/1.13 Georgia;letter-spacing:-.03em;margin-top:12px}h2{font-size:21px}
+header>b{letter-spacing:.14em;font-size:13px;color:#436870}header p{max-width:790px;margin:8px 0 24px;font-size:18px}
+section{padding:22px;border:1px solid #d4ded9;background:white;border-radius:12px;margin-bottom:18px}small,label{color:#47626c;font-size:14px}
+.opts,.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+.grid{grid-template-columns:repeat(3,1fr)}.grid>div{border-radius:8px;background:#edf5f1;padding:12px 16px}.grid>div:last-child{background:#fff1de}.grid b{display:block;font-size:26px}
+select,button{background:white;font:inherit;border-radius:7px;border:1px solid #8ca8a9;padding:8px 12px;color:inherit;cursor:pointer;max-width:100%}
+label{font-weight:600;min-width:0}select{font-size:15px;display:block;margin-top:5px;width:100%}
+button[aria-pressed=true]{background:#185752;color:white;border-color:#185752}
+#tabs{display:flex;gap:8px;margin-bottom:16px;align-items:center;flex-wrap:wrap}#bars>div{display:grid;grid-template-columns:190px 1fr 64px;align-items:center;gap:14px;font-size:15px;margin:9px 0}
+#bars span{height:18px;background:#ecf0ed;border-radius:3px}i{display:block;height:100%;background:#21786d;border-radius:3px}
+#bars b{text-align:right}#cost{background:#fcf0df;border-left:3px solid #c67923;padding:10px 14px;margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:15px;margin-bottom:12px}td,th{padding:9px 4px;border-bottom:1px solid #d6e1df}th{font-size:13px;color:#48646d}th:first-child,td:first-child{text-align:left}
+blockquote{font:18px/1.45 Georgia;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;padding:15px;background:#f4f8f6;border-left:3px solid #267769}
+#result{font-weight:650}details{margin-top:12px}summary{cursor:pointer}
+@media(max-width:650px){main{padding:22px 10px}section{padding:13px}.opts,.grid{grid-template-columns:1fr;gap:8px}.grid>div{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}.grid b{font-size:21px}select{font-size:14px}td,th{padding:7px 2px;font-size:12px}#bars>div{grid-template-columns:109px 1fr 50px;gap:6px;font-size:13px}#tabs{gap:6px}#tabs button{padding:7px 11px}header p{font-size:16px}blockquote{font-size:17px}}
+</style>
+<main>
+<header><b>CPU MOE LAB &nbsp; / &nbsp; TRIAL 108</b>
+<h1>How much of a model can we skip?</h1>
+<p>We built smaller copies of LFM2 700M by removing groups of feed-forward channels. Keeping one quarter almost doubled processing speed, but none of its four messages was usable.</p></header>
+<section><h2>Same input, smaller model</h2>
+<p>Each file processed the same 128 positions. Agreement counts how often its most likely next token matched the original model.</p>
+<table><thead><tr><th>Channels<br>kept</th><th>Weights<br>MB</th><th>Positions<br>per second</th><th>Agreed<br>out of 128</th></tr></thead><tbody id="fixed"></tbody></table>
+<small>Median of three passes, excluding the first 16 input tokens. The next input was supplied even after a mistake. These are measurements of processing speed on a cloud CPU.</small></section>
+<section><h2>Which channels matter?</h2>
+<p>Choose a fraction to keep. The bars show how much squared activation each selection captures. This measures internal activity. It cannot tell us whether the answer will be right.</p>
+<div id="tabs"><small>Keep</small></div><div id="bars"></div>
+<p id="cost"></p>
+<small>Activity is averaged across 16 layers and sampled positions within each request, then across 16 requests. The bottom two choices need to see the current activations first. Only the 25% and 75% fixed selections were built as smaller files.</small></section>
+<section><h2>Live answers</h2>
+<table><thead><tr><th>Method</th><th>Exact<br>/12</th><th>Leading<br>/12</th><th>Messages<br>/4</th><th>Stream<br>tok/s</th></tr></thead><tbody id="live"></tbody></table>
+<small>Exact requires just YES or NO and a natural ending. Leading also counts an initial answer followed by other text, even if cut off. Stream is the median reference token rate after first text on four messages. It includes errors and empty replies. No method qualified.</small>
+<div class="opts"><label>Request<select id="task"></select></label><label>Method<select id="method"></select></label></div>
+<p id="question"></p><p><strong>Expected</strong> · <span id="expected"></span></p>
+<blockquote id="reply"></blockquote><p id="result"></p><p id="reason"></p><small id="timing"></small>
+<details><summary>How the methods differ</summary><p>The compact files physically remove groups of 32 channels. The fixed mask zeros the same 25% file's discarded channels in the full model. Prompt selection keeps the highest activity channels from reading this request. Current selection computes the full activity before choosing. Both individual masks start after the first prediction. The profile records activity without masking.</p></details>
+</section>
+<small>Four CPU threads on an AMD EPYC 9V74 cloud VM · No GPU · Q4_0 for LFM2, Q4_K_M for Qwen3 4B Instruct 2507. One AI wrote the tasks and graded replies with model labels hidden. These short trials cannot certify sustained laptop performance.</small></main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),set=(id,x)=>el(id).textContent=x;
+function add(p,t,v){const a=document.createElement(t);a.textContent=v;p.append(a);return a}
+function tr(id,list){let row=add(el(id),'tr','');for(const v of list)add(row,'td',v)}
+const names={dense:'LFM2 full',p75:'Compact 75%',p25:'Compact 25%',masked:'Fixed mask',prompt:'Prompt 25%',current:'Current 25%',profile:'Profile',qwen:'Qwen3 4B'};
+for(const [m,name] of [['dense','100%'],['p75','75%'],['p25','25%']]){
+ const v=data.timing[m];tr('fixed',[name,(data.budget[m].bytes/1e6).toFixed(1),v.median.toFixed(1),v.agree[0]])
+}
+function chart(k){
+ const e=data.energy[k],group=el('bars');group.replaceChildren();
+ for(const b of el('tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===String(k));
+ for(const [key,title] of Object.entries({fixed:'Fixed groups',prompt:'From prompt',previous:'From previous step',aligned:'Best current groups',current:'Best current channels'})){
+  let r=add(group,'div','');add(r,'div',title);let b=add(add(r,'span',''),'i','');
+  b.style.width=e[key]*100+'%';if(['current','aligned'].includes(key))b.style.background='#b6681c';
+  add(r,'b',(e[key]*100).toFixed(1)+'%')
+ }
+ set('cost','Keeping '+k+'% of individual channels selected from the prompt still touches '+(100*e.prompt_blocks).toFixed(3)+'% of the packed groups in the final feed-forward matrix. Each group contains 32 channels.')
+}
+for(let k of [25,50,75]){let b=add(el('tabs'),'button',k+'%');b.value=k;b.onclick=()=>chart(k)}
+for(let [m,name] of Object.entries(names)){
+ let g=data.groups[m];tr('live',[name,g.dec,data.diagnostic.leading[m].right,g.msg,m==='profile'?'—':g.median_raw.toFixed(1)]);
+ add(el('method'),'option',name).value=m
+}
+for(let j=0;j<16;j++)add(el('task'),'option',data.tasks[Math.floor(j/2)].title+' · '+(j%2?'B':'A')).value=j;
+function show(){
+ let i=+el('task').value,m=el('method').value,q=data.tasks[Math.floor(i/2)],r=data.rows.find(r=>r.m===m&&r.i===i);
+ set('question',[q.base,q.versions[i%2],q.request,q.write?data.brief:data.decide].join(' '));set('expected',q.keys[i%2]);
+ set('reply',r.text||'No text delivered.');set('result',(r.accepted?'Passed':'Failed')+' · '+(r.stop==='cap'?'Hit token limit':'Natural stop')+' · '+r.words+' words');
+ set('reason',r.why);set('timing',m==='profile'?'Diagnostic pass. Timing includes recording.':(r.text?'First text in '+(r.first_ms/1000).toFixed(3)+' s · ':'')+(r.end_ms/1000).toFixed(3)+' s total · '+r.visible+' visible tokens.')
+}
+el('task').value='12';el('method').value='p25';el('method').onchange=show;el('task').onchange=show;chart(25);show()
+</script></html>

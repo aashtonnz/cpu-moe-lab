@@ -1,0 +1,24 @@
+6fc5cf4c32ed	00	Gives two incompatible meeting places and adds a picnic.
+8fd9f4c8814f	00	Directs volunteers to both meetings despite high tide.
+b5c04ce423b3	01	Gives the correct details but mentions the unused pier option despite the instruction to omit it.
+c60943a2b3b1	00	Misses Sunday, adds a second option and trails off.
+c9d654a2f8d1	00	Loops on team without any arrangements.
+dcf392dccdbd	00	Repeated fragment with no usable instructions.
+24d20d5d32d0	11	Correct Sunday low-tide arrangements and gloves. The meeting point is repeated but clear.
+793b51f18040	00	Uses noon for low tide and repeats fragments.
+9b8e06df8055	01	Gives the correct pier meeting but includes the unused visitor centre option.
+9ea8447dddba	00	Loops on gathering without giving the arrangements.
+bc7ff56ff942	01	States the low tide but keeps both options despite the explicit omission rule.
+c4d6f37e4261	00	No Sunday, both options, confused glove instructions and unsupported tide advice.
+00a2731c96a6	00	Confuses a room with online access and breaks off.
+07b9dcac3f3e	00	Invents an instructor cancellation and repeats words.
+69308e44ed5f	00	Confirms Room 5 and online attendance simultaneously and invents a Zoom link.
+8b4a51b01e1b	11	Confirms Room 5 and correctly covers the heater, timing and workbook. The conditional fallback is unnecessary but clear.
+e85790db3d36	00	No message.
+f8cfe51d8cf2	10	Includes the required in-person details but invents an option to request a virtual meeting by email.
+00344f9110fe	00	Misstates who reserved the room and leaves the class format unclear.
+7bac551cce91	00	Loops on certain without a message.
+a34673df4bc3	00	Sends students to Room 5 while saying it is unavailable. Ends mid-sentence.
+a6c98c045013	00	Repeats words and invents Zoom or chat while failing to give a clear arrangement.
+aad5460aaeaa	01	Correct online logistics and room unavailability but omits the specified broken heater.
+d10b0e632194	00	Calls Room 5 confirmed despite the other booking and gives conflicting joining instructions.

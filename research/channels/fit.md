@@ -1,0 +1,3 @@
+# Static selection
+
+Use LFM2 700M Q4_0. Calibrate on the 48 existing prompts from trial 92. For each, process the prompt and up to eight more input positions, stopping if the model ends. In each layer sum the squares of the post-SwiGLU activations across every available row. The last layer sees only the final prompt row in the current backend. Rank adjacent groups of 32 channels by total squared activation, breaking ties by lower group index. Keep the best 25% and 75% in each layer. Preserve order among retained groups. Copy packed Q4_0 rows for the up and gate projections and corresponding 32-channel blocks for every down-projection row. Keep all other weights. No fitting to evaluation questions or tuning.

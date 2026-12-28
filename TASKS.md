@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. [Concurrent paragraphs](research/sections/README.md) saved computation but delivered text in bursts and failed the writing checks. Study the work needed for one ordered prediction in a pretrained model.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. [Skipping channels](research/channels/README.md) raised raw speed and destroyed answer quality. Test whether a capable model can leave reusable rules for the CPU when a user asks about several cases under one policy. Measure the initial cost and every revision.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-108 Test whether a pretrained CPU model can use a small fraction of its feed-forward channels for each token. Measure the best selection with hindsight and compare it with selections using only the prompt or earlier tokens on unfamiliar requests. Include unavoidable weights, selection costs and real output changes. Separate projected traffic from measured rates. Stop before optimized implementation if the opportunity is too small or quality collapses.
+- T-109 Build a restricted rule interpreter for decisions from new policies. Have a local model read each policy once and propose a rule. Compare direct answers and rule reuse on first cases, changed facts, exceptions, insufficient information and changed policies. Use independently computed expected answers. Include all preparation, failure and update time. Stop if incorrect rules spread mistakes or savings require implausibly long sessions. Treat this as a component test. Sustained original writing remains open.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-108 [Removed feed-forward channels](research/channels/README.md). Retaining 25% increased processing to 126 positions/s but matched only 5/128 original choices and passed 0/16 requests. Prompt selection kept 51% of squared activity and touched almost every output block. Retire both selections. 2026-12-28.
 
 - T-107 [Wrote four paragraphs in one CPU batch](research/sections/README.md). Concurrent writing took 36.65 s versus 61.62 s in sequence. All six responses were incomplete. Fixed-history replay saved 37.4% of inference time and reproduced all ten first divergences. Retire independent sections. 2026-12-28.
 
