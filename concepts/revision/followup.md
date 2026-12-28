@@ -1,0 +1,11 @@
+# T-67 · Ask about different situations
+
+T-66 revealed many missed exceptions. Even asking every question on the first graph left multiple viable rules in some subjects. Test whether a teacher who can answer questions about other situations helps. This is a stronger assumption than T-66.
+
+Freeze these files before a second draw. Use the T-66 generator with a new seed determined by the full follow-up manifest. Add 12 triple exceptions using the same rejection criteria and four distinct paths. The triple target is P unless Q, R and S all hold. Retain every subject, including accidental matches. Use neutral names only. No teacher receives information from the test graph.
+
+Both arms use the first 24 training replies chosen by T-66 repair, or fewer if the learner reaches a conflict. Reopen the entire T-66 language and also construct compatible P unless both Q and R clauses with distinct short paths, ignoring Q/R order. All proposals must explain the entire log. A failure of the old language may yield a fresh explanation. This time even an apparent success must compete with more complex explanations.
+
+Use up to 64 replies in total. Split survivors most evenly. Once all training candidates agree, cycle through two predicted positives and one predicted negative, preferring more short paths. A contradiction with no surviving rule blocks all answers. Compare using only the original training graph with allowing queries on four extra synthetic training graphs as well. Each extra graph has 15 objects, per-link probabilities .09, .09, .15, .15 and fixed random seeds independent of subject and target. Simulate answers on request using the same target. Only after both arms finish, score all predictions on a separate unseen graph.
+
+Compare at 64 questions, with checkpoints at the shared prefix, 32 and 48. Call extra examples useful for representable subjects if they improve balanced score at least five points without additional errors there, and separately report wrong, unknown, blocked and correct decisions for the 12 triple-exception subjects. Report actual exception decisions. Test the same teacher access with the T-66 language alone as a control. Keep this separate from T-66. No tuning.

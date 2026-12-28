@@ -1,0 +1,126 @@
+{
+  "covered": {
+    "1x9": {
+      "correct": 11163,
+      "wrong": 0,
+      "unknown": 357,
+      "blocked": 0,
+      "balanced": 0.88557,
+      "exceptions": {
+        "correct": 19,
+        "wrong": 0,
+        "unknown": 35,
+        "blocked": 0
+      },
+      "perfect": 26,
+      "questions": 3072
+    },
+    "1x15": {
+      "correct": 11467,
+      "wrong": 0,
+      "unknown": 53,
+      "blocked": 0,
+      "balanced": 0.978369,
+      "exceptions": {
+        "correct": 52,
+        "wrong": 0,
+        "unknown": 2,
+        "blocked": 0
+      },
+      "perfect": 40,
+      "questions": 3072
+    },
+    "4x9": {
+      "correct": 11202,
+      "wrong": 0,
+      "unknown": 318,
+      "blocked": 0,
+      "balanced": 0.915209,
+      "exceptions": {
+        "correct": 47,
+        "wrong": 0,
+        "unknown": 7,
+        "blocked": 0
+      },
+      "perfect": 37,
+      "questions": 3072
+    },
+    "4x15": {
+      "correct": 11514,
+      "wrong": 0,
+      "unknown": 6,
+      "blocked": 0,
+      "balanced": 0.996324,
+      "exceptions": {
+        "correct": 54,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 47,
+      "questions": 3072
+    }
+  },
+  "triple": {
+    "1x9": {
+      "correct": 2450,
+      "wrong": 0,
+      "unknown": 430,
+      "blocked": 0,
+      "balanced": 0.581387,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 20,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "questions": 768
+    },
+    "1x15": {
+      "correct": 1431,
+      "wrong": 9,
+      "unknown": 0,
+      "blocked": 1440,
+      "balanced": 0.493014,
+      "exceptions": {
+        "correct": 10,
+        "wrong": 3,
+        "unknown": 0,
+        "blocked": 7
+      },
+      "perfect": 1,
+      "questions": 681
+    },
+    "4x9": {
+      "correct": 2501,
+      "wrong": 1,
+      "unknown": 378,
+      "blocked": 0,
+      "balanced": 0.623555,
+      "exceptions": {
+        "correct": 1,
+        "wrong": 1,
+        "unknown": 18,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "questions": 768
+    },
+    "4x15": {
+      "correct": 476,
+      "wrong": 4,
+      "unknown": 0,
+      "blocked": 2400,
+      "balanced": 0.165079,
+      "exceptions": {
+        "correct": 5,
+        "wrong": 3,
+        "unknown": 0,
+        "blocked": 12
+      },
+      "perfect": 0,
+      "questions": 632
+    }
+  }
+}

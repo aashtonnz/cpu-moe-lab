@@ -81,6 +81,10 @@ In the [intent study](memory/intent/README.md), the reader inferred a completed 
 
 The [rule learner](concepts/README.md) stopped asking questions in twelve cases where no available rule fit all the training facts. It made 954 errors. Check examples outside the chosen questions and measure the cost of blocking correct answers. A benchmark that supplies the related source also gives the learner a strong hint. Keep this separate from automatic transfer (T-63 to T-66).
 
+## R-23 A teacher may be unable to answer a hypothetical question
+
+The [exception study](concepts/revision/README.md) relied on perfect answers about new situations. A real assistant might have no source for that answer. A learner that checks its own guesses against itself could reinforce an error. Track the evidence for each reply and test unavailable answers and unfamiliar rules before depending on this approach (T-67 to T-69).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [concept study](concepts/README.md) found that agreement between candidate rules can hide a shared mistake. Test whether checking for exceptions can trigger useful learning. Keep the [joint target](research/benchmark/README.md) separate from small reasoning tests.
+The [exception study](concepts/revision/README.md) found that asking about situations with more connections helped reveal exceptions, but a rule outside the learner’s reach can still produce a false answer. Keep the [joint target](research/benchmark/README.md) separate from small reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-66 Test learning a more complex rule after a contradiction. Compare with starting from the larger library under an equal budget on fresh subjects with rare exceptions. Report errors, unknowns and questions per subject.
+- T-69 Test whether a learner can design small examples that distinguish competing explanations on fresh problems. Compare with dense examples at equal cost. Include unfamiliar rules and a teacher that can decline to answer.
 
 ## Later / ideas
 
@@ -37,6 +37,9 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Done
 
+- T-68 Separated link density from number of examples in a paired follow-up. More links helped on covered subjects and exposed conflicts on harder ones. 2026-12-28.
+- T-67 Compared questions about one or five situations under a 64-question cap. Additional situations resolved all 54 covered exceptions but led to 12 errors on harder tasks. 2026-12-28.
+- T-66 Tested learning after a contradiction. Repair gave more correct answers but missed the criterion because it also produced more errors than starting wide. 2026-12-28.
 - T-65 Tested twelve missing rules. Independent checks on unused examples can expose mistakes but can also block correct answers. 2026-12-28.
 - T-64 Learned six rules without related-source hints. Favouring familiar rules missed the improvement criterion. 2026-12-28.
 - T-63 Tested rule learning, supplied analogies and alternative explanations on six fictional subjects. 2026-12-28.

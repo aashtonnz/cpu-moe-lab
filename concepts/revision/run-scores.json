@@ -1,0 +1,730 @@
+{
+  "all": {
+    "stop": {
+      "correct": 9589,
+      "wrong": 1931,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 0.797704,
+      "exceptions": {
+        "correct": 14,
+        "wrong": 37,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 12,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 800
+    },
+    "audit": {
+      "correct": 4061,
+      "wrong": 19,
+      "unknown": 0,
+      "blocked": 7440,
+      "balanced": 0.350847,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 9,
+        "unknown": 0,
+        "blocked": 42
+      },
+      "perfect": 12,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 1154
+    },
+    "repair": {
+      "correct": 11132,
+      "wrong": 71,
+      "unknown": 77,
+      "blocked": 240,
+      "balanced": 0.943459,
+      "exceptions": {
+        "correct": 16,
+        "wrong": 16,
+        "unknown": 14,
+        "blocked": 5
+      },
+      "perfect": 28,
+      "repairs": 31,
+      "recovered": 16,
+      "questions": 1527
+    },
+    "random": {
+      "correct": 11358,
+      "wrong": 57,
+      "unknown": 105,
+      "blocked": 0,
+      "balanced": 0.967232,
+      "exceptions": {
+        "correct": 7,
+        "wrong": 37,
+        "unknown": 7,
+        "blocked": 0
+      },
+      "perfect": 25,
+      "repairs": 21,
+      "recovered": 13,
+      "questions": 1536
+    },
+    "wide": {
+      "correct": 10013,
+      "wrong": 33,
+      "unknown": 274,
+      "blocked": 1200,
+      "balanced": 0.819817,
+      "exceptions": {
+        "correct": 18,
+        "wrong": 9,
+        "unknown": 13,
+        "blocked": 11
+      },
+      "perfect": 26,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 1490
+    },
+    "exhaustive": {
+      "correct": 9193,
+      "wrong": 19,
+      "unknown": 148,
+      "blocked": 2160,
+      "balanced": 0.756921,
+      "exceptions": {
+        "correct": 18,
+        "wrong": 4,
+        "unknown": 10,
+        "blocked": 19
+      },
+      "perfect": 26,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 10080
+    }
+  },
+  "double": {
+    "stop": {
+      "correct": 2672,
+      "wrong": 208,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 0.892081,
+      "exceptions": {
+        "correct": 7,
+        "wrong": 18,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 196
+    },
+    "audit": {
+      "correct": 714,
+      "wrong": 6,
+      "unknown": 0,
+      "blocked": 2160,
+      "balanced": 0.248838,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 6,
+        "unknown": 0,
+        "blocked": 19
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 287
+    },
+    "repair": {
+      "correct": 2547,
+      "wrong": 58,
+      "unknown": 35,
+      "blocked": 240,
+      "balanced": 0.856048,
+      "exceptions": {
+        "correct": 6,
+        "wrong": 13,
+        "unknown": 1,
+        "blocked": 5
+      },
+      "perfect": 0,
+      "repairs": 9,
+      "recovered": 0,
+      "questions": 375
+    },
+    "random": {
+      "correct": 2819,
+      "wrong": 30,
+      "unknown": 31,
+      "blocked": 0,
+      "balanced": 0.963926,
+      "exceptions": {
+        "correct": 2,
+        "wrong": 20,
+        "unknown": 3,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "repairs": 4,
+      "recovered": 0,
+      "questions": 384
+    },
+    "wide": {
+      "correct": 1610,
+      "wrong": 33,
+      "unknown": 37,
+      "blocked": 1200,
+      "balanced": 0.496749,
+      "exceptions": {
+        "correct": 2,
+        "wrong": 9,
+        "unknown": 3,
+        "blocked": 11
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 338
+    },
+    "exhaustive": {
+      "correct": 696,
+      "wrong": 19,
+      "unknown": 5,
+      "blocked": 2160,
+      "balanced": 0.224211,
+      "exceptions": {
+        "correct": 2,
+        "wrong": 4,
+        "unknown": 0,
+        "blocked": 19
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 2520
+    }
+  },
+  "either": {
+    "stop": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 92
+    },
+    "audit": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "repair": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "random": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "wide": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "exhaustive": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 1260
+    }
+  },
+  "long": {
+    "stop": {
+      "correct": 1156,
+      "wrong": 284,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 0.62633,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 95
+    },
+    "audit": {
+      "correct": 230,
+      "wrong": 10,
+      "unknown": 0,
+      "blocked": 1200,
+      "balanced": 0.143651,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 115
+    },
+    "repair": {
+      "correct": 1430,
+      "wrong": 10,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 0.976984,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 5,
+      "repairs": 5,
+      "recovered": 5,
+      "questions": 192
+    },
+    "random": {
+      "correct": 1375,
+      "wrong": 10,
+      "unknown": 55,
+      "blocked": 0,
+      "balanced": 0.895388,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 4,
+      "repairs": 5,
+      "recovered": 4,
+      "questions": 192
+    },
+    "wide": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "exhaustive": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 1260
+    }
+  },
+  "negated": {
+    "stop": {
+      "correct": 416,
+      "wrong": 1024,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 0.424256,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 87
+    },
+    "audit": {
+      "correct": 0,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 1440,
+      "balanced": 0.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 102
+    },
+    "repair": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 6,
+      "recovered": 6,
+      "questions": 192
+    },
+    "random": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 6,
+      "recovered": 6,
+      "questions": 192
+    },
+    "wide": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "exhaustive": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 1260
+    }
+  },
+  "path": {
+    "stop": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 121
+    },
+    "audit": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "repair": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "random": {
+      "correct": 1440,
+      "wrong": 0,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 1.0,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 6,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "wide": {
+      "correct": 1239,
+      "wrong": 0,
+      "unknown": 201,
+      "blocked": 0,
+      "balanced": 0.695969,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 1,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 192
+    },
+    "exhaustive": {
+      "correct": 1333,
+      "wrong": 0,
+      "unknown": 107,
+      "blocked": 0,
+      "balanced": 0.737876,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 1,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 1260
+    }
+  },
+  "unless": {
+    "stop": {
+      "correct": 2465,
+      "wrong": 415,
+      "unknown": 0,
+      "blocked": 0,
+      "balanced": 0.773441,
+      "exceptions": {
+        "correct": 7,
+        "wrong": 19,
+        "unknown": 0,
+        "blocked": 0
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 209
+    },
+    "audit": {
+      "correct": 237,
+      "wrong": 3,
+      "unknown": 0,
+      "blocked": 2640,
+      "balanced": 0.082724,
+      "exceptions": {
+        "correct": 0,
+        "wrong": 3,
+        "unknown": 0,
+        "blocked": 23
+      },
+      "perfect": 0,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 266
+    },
+    "repair": {
+      "correct": 2835,
+      "wrong": 3,
+      "unknown": 42,
+      "blocked": 0,
+      "balanced": 0.929295,
+      "exceptions": {
+        "correct": 10,
+        "wrong": 3,
+        "unknown": 13,
+        "blocked": 0
+      },
+      "perfect": 5,
+      "repairs": 11,
+      "recovered": 5,
+      "questions": 384
+    },
+    "random": {
+      "correct": 2844,
+      "wrong": 17,
+      "unknown": 19,
+      "blocked": 0,
+      "balanced": 0.957309,
+      "exceptions": {
+        "correct": 5,
+        "wrong": 17,
+        "unknown": 4,
+        "blocked": 0
+      },
+      "perfect": 3,
+      "repairs": 6,
+      "recovered": 3,
+      "questions": 384
+    },
+    "wide": {
+      "correct": 2844,
+      "wrong": 0,
+      "unknown": 36,
+      "blocked": 0,
+      "balanced": 0.934535,
+      "exceptions": {
+        "correct": 16,
+        "wrong": 0,
+        "unknown": 10,
+        "blocked": 0
+      },
+      "perfect": 7,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 384
+    },
+    "exhaustive": {
+      "correct": 2844,
+      "wrong": 0,
+      "unknown": 36,
+      "blocked": 0,
+      "balanced": 0.934535,
+      "exceptions": {
+        "correct": 16,
+        "wrong": 0,
+        "unknown": 10,
+        "blocked": 0
+      },
+      "perfect": 7,
+      "repairs": 0,
+      "recovered": 0,
+      "questions": 2520
+    }
+  }
+}

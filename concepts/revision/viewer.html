@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning the exceptions · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5ef;color:#12382f;max-width:1180px;padding:28px;margin:auto;font:16px/1.5 system-ui,sans-serif}
+.row,header,.key,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em}
+header{border-bottom:1px solid #c4cfc4;padding-bottom:16px}
+h1,h2,p{margin:0}h1,h2,strong{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.08;letter-spacing:-.035em;margin:26px 0 13px}
+h2{font-size:25px}p{max-width:830px;color:#50635f}
+select,button{font:600 14px system-ui;color:inherit;background:white;border-radius:9px;border:1px solid #bacfc2;padding:10px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#164d42;color:white;border-color:#164d42}
+.controls{margin:22px 0 12px}#tabs{display:flex;gap:6px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+article{border:1px solid #d4ded6;background:white;border-radius:16px;padding:18px}
+article:nth-child(2){border:2px solid #286b56;background:#ecf5ed;padding:17px}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin:12px 0}
+.cell,.key i{aspect-ratio:1;border-radius:3px;display:grid;place-items:center;font:bold 11px system-ui;color:#17332e}
+.good{background:#64b59c}.wrong{background:#f97e64}.unknown{background:#f8d78c}.blocked{background:#d7dcd9}
+.exception{outline:2px solid #162f2c;outline-offset:-1px}
+.key{justify-content:flex-start;gap:8px 18px;font-size:14px}
+.key span{display:flex;gap:6px;align-items:center}.key i{width:15px}
+strong{font-size:33px}small{font-size:14px;color:#475e57}
+article p{font-size:14px;min-height:44px}
+#insight{padding:15px 18px;background:#e7ece4;border-radius:12px;margin:12px 0;font-size:16px}
+footer{border-top:1px solid #c4cfc4;margin-top:20px;padding:12px 0;color:#536c63}
+details{margin:16px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:880px){main{grid-template-columns:1fr}body{max-width:580px;padding:15px}.grid{max-width:340px}select{max-width:100%}article p{min-height:auto}button{padding:9px 12px}}
+</style>
+<header><span>CPU MoE Lab / 02</span><span>Recorded experiment · 60 problems</span></header>
+<h1>Can it learn the exceptions?</h1>
+<p>A teacher answers yes or no about pairs of objects. Can the learner discover the hidden rule? Compare asking about one situation with asking about five. Every square shows a decision on a new pair.</p>
+<div class="controls">
+<select id="subject" aria-label="Problem"></select>
+<div id="tabs" role="group" aria-label="Question budget">
+<button data-k="prefix">First round</button><button data-k="32">32</button><button data-k="48">48</button><button data-k="64">64 questions</button>
+</div></div>
+<div id="insight" aria-live="polite"></div>
+<div class="key">
+<span><i class="good"></i>Correct</span><span><i class="wrong">×</i>Wrong</span><span><i class="unknown">?</i>Unsure</span><span><i class="blocked">–</i>Blocked</span><span><i class="exception"></i>Actual exception</span>
+</div>
+<main id="panels"></main>
+<p id="detail" aria-live="polite">Select a square to compare all three answers.</p>
+<details><summary>Why can an answer disappear?</summary>
+<p>When several rules disagree, the learner leaves that pair unanswered. If an example contradicts every available rule, the learner blocks the whole problem. The first round uses up to 24 answers in one situation. After that, the two learners on the left can learn a rule with a two-part exception. The simpler learner can only add a one-part exception.</p>
+</details>
+<p>Across the 48 problems within the larger rule set, five situations resolved 54 of 54 actual exceptions, compared with 8 using one situation. Try a three-part exception to see where the larger learner still fails.</p>
+<footer>Offline replay · Simulated teacher · 240 new pairs per problem</footer>
+<script>
+const rows=__ROWS__;
+const types={path:'Ordinary rule',either:'Two alternatives',long:'Longer path',negated:'Reversed answer',unless:'One-part exception',double:'Two-part exception',triple:'Three-part exception'};
+const arms=[['one','One situation','Full rule set'],['many','Five situations','Full rule set'],['simple','Five situations','Simpler rule set']];
+const $=id=>document.getElementById(id);
+const words={Y:'yes',N:'no','?':'unsure',B:'blocked'};
+let key='64';
+for(const d of rows){
+ const [kind,i]=d.name.split('-');
+ $('subject').add(new Option(types[kind]+' · '+i,d.name));
+}
+function render(){
+ const row=rows.find(x=>x.name===$('subject').value);
+ const [kind]=row.name.split('-');
+ const points=arms.map(([m])=>row.methods[m][key]);
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===key)));
+ $('insight').textContent=({
+ path:'A single path determines the answer. Allowing exceptions can make a simple rule harder to pin down.',
+ either:'Either of two paths is enough for a yes.',
+ long:'The connection takes four steps. The original learner could only follow three.',
+ negated:'The correct answer is yes when the specified path is absent.',
+ unless:'A connection counts unless a second path exists.',
+ double:'A connection counts unless two other paths both exist. Watch the outlined squares as you change the question budget.',
+ triple:'Three conditions must all hold for the exception. This is beyond the rules the learners can construct. Sometimes a simpler rule still appears to fit.'
+ })[kind];
+ $('detail').textContent='Select a square to compare all three answers.';
+ $('panels').replaceChildren();
+ function inspect(i){
+  const a=Math.floor(i/15),b=i%15;
+  $('detail').textContent='Pair '+(a+1)+' → '+(b+(b>=a?2:1))+' · Teacher says '+words[row.gold[i]]+
+  (row.exc.includes(i)?' (exception)':'')+' · One situation '+words[points[0][2][i]]+' · Five '+words[points[1][2][i]]+' · Simpler '+words[points[2][2][i]];
+ }
+ arms.forEach(([m,title,sub],j)=>{
+  const [used,left,preds,extra]=points[j];
+  const card=document.createElement('article');
+  const count={good:0,wrong:0,unknown:0,blocked:0};
+  const grid=document.createElement('div');grid.className='grid';
+  let correctExc=0;
+  Array.from(preds).forEach((v,i)=>{
+   const c=v==='B'?'blocked':v==='?'?'unknown':v===row.gold[i]?'good':'wrong';
+   count[c]++;
+   const e=document.createElement('span'),ex=row.exc.includes(i);
+   if(ex&&c==='good')correctExc++;
+   e.className='cell '+c+(ex?' exception':'');
+   e.textContent=({wrong:'×',unknown:'?',blocked:'–',good:''})[c];
+   e.onclick=()=>inspect(i);
+   e.title='Teacher '+words[row.gold[i]]+' · Learner '+words[v];
+   grid.append(e);
+  });
+  card.innerHTML='<small>'+sub+'</small><h2>'+title+'</h2><div class="row"><strong>'+count.good+' / 240</strong> correct</div>';
+  card.append(grid);
+  const stats=document.createElement('p');
+  stats.textContent=count.wrong+' wrong · '+count.unknown+' unsure · '+count.blocked+' blocked';
+  card.append(stats);
+  const notes=document.createElement('div');
+  notes.innerHTML=(row.exc.length?'<b>'+correctExc+' of '+row.exc.length+' exceptions correct</b><br>':'')+
+    '<small>'+left.toLocaleString('en-US')+' possible '+(left===1?'rule':'rules')+'<br>'+used+' replies · '+extra+' from other situations</small>';
+  card.append(notes);$('panels').append(card);
+ });
+}
+$('subject').value='double-06';$('subject').onchange=render;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{key=b.dataset.k;render()});render();
+</script>
+</html>
