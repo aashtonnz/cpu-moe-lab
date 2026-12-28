@@ -14,6 +14,8 @@ A [small neural reader](memory/neural/README.md) learned to copy instructions in
 
 In a [meeting calendar test](memory/meetings/README.md), the unchanged reader answered none of 40 questions. After retraining, the larger versions each got 22 right. On a fresh set, a direct search for names and times got 14 of 40 right, ahead of the best neural result of eight. Even with the correct fields supplied, the language checks blocked 26 questions.
 
+In the [wording study](memory/meaning/README.md), checking unfamiliar words with a pretrained encoder recovered five ordinary requests. It also treated a hope as a plan and answered a question about order with a start time. The known-word reader verified 55 of 72 ordinary requests and declined all 24 unsupported ones on the fresh test. Neither learned reader met its target.
+
 ## Designing a model for CPUs
 
 The [reading test](reader/README.md) used 96 real questions. A small CPU extractor matched 28 human reference answers. Qwen3-0.6B matched 30 after sentence retrieval and 26 with the full text. The confidence rule for choosing between them missed its target. Neither reader handled missing facts reliably.

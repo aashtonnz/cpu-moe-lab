@@ -69,6 +69,10 @@ The [neural reader](memory/neural/README.md) treated temporary and conditional i
 
 In the [calendar experiment](memory/meetings/README.md), direct extraction declined 26 of 40 ordinary requests and all 12 unsupported controls. Supplying the right fields still left 26 refusals. Test each restriction against similar valid requests and record both sides. Report latency for accepted decisions as well as the overall median, since early rejection is cheap (T-53).
 
+## R-20 Similar wording can authorize different actions
+
+The [wording study](memory/meaning/README.md) confused “hoping” with “plan”. In 23 of 24 fresh changed pairs, the normalized text seen by the classifier was identical. Use contrasts where the decision depends on the verb and require evidence before applying a change (T-57). Keep experimental readers disconnected from real calendars.
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

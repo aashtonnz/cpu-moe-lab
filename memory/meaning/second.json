@@ -1,0 +1,2170 @@
+[
+  {
+    "group": 1,
+    "variant": "base",
+    "rules": "Schedule Mirage today at 07:24.",
+    "question": "When is Mirage today?",
+    "events": [
+      [
+        "set",
+        "mirage",
+        "today",
+        "07:24"
+      ]
+    ],
+    "query": [
+      "when",
+      "mirage",
+      "today"
+    ],
+    "expected": "07:24"
+  },
+  {
+    "group": 1,
+    "variant": "paraphrase",
+    "rules": "My meeting called Mirage begins at 07:24 today.",
+    "question": "What time do I have Mirage down for today?",
+    "events": [
+      [
+        "set",
+        "mirage",
+        "today",
+        "07:24"
+      ]
+    ],
+    "query": [
+      "when",
+      "mirage",
+      "today"
+    ],
+    "expected": "07:24"
+  },
+  {
+    "group": 1,
+    "variant": "change",
+    "rules": "Schedule Mirage today at 07:24.",
+    "question": "When is Mirage tomorrow?",
+    "events": [
+      [
+        "set",
+        "mirage",
+        "today",
+        "07:24"
+      ]
+    ],
+    "query": [
+      "when",
+      "mirage",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 1,
+    "variant": "unsupported",
+    "rules": "Do not schedule Mirage today at 07:24.",
+    "question": "When is Mirage today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 2,
+    "variant": "base",
+    "rules": "Book Sail tomorrow at 16:54. Book Anchor tomorrow at 17:32.",
+    "question": "What time does Sail start tomorrow?",
+    "events": [
+      [
+        "set",
+        "sail",
+        "tomorrow",
+        "16:54"
+      ],
+      [
+        "set",
+        "anchor",
+        "tomorrow",
+        "17:32"
+      ]
+    ],
+    "query": [
+      "when",
+      "sail",
+      "tomorrow"
+    ],
+    "expected": "16:54"
+  },
+  {
+    "group": 2,
+    "variant": "paraphrase",
+    "rules": "Tomorrow at 16:54 reserve a place on my calendar for Sail. Arrange the Anchor appointment for 17:32 tomorrow.",
+    "question": "Tomorrow, when am I due to begin Sail?",
+    "events": [
+      [
+        "set",
+        "sail",
+        "tomorrow",
+        "16:54"
+      ],
+      [
+        "set",
+        "anchor",
+        "tomorrow",
+        "17:32"
+      ]
+    ],
+    "query": [
+      "when",
+      "sail",
+      "tomorrow"
+    ],
+    "expected": "16:54"
+  },
+  {
+    "group": 2,
+    "variant": "change",
+    "rules": "Book Sail tomorrow at 16:54. Book Anchor tomorrow at 17:32.",
+    "question": "What time does Anchor start tomorrow?",
+    "events": [
+      [
+        "set",
+        "sail",
+        "tomorrow",
+        "16:54"
+      ],
+      [
+        "set",
+        "anchor",
+        "tomorrow",
+        "17:32"
+      ]
+    ],
+    "query": [
+      "when",
+      "anchor",
+      "tomorrow"
+    ],
+    "expected": "17:32"
+  },
+  {
+    "group": 2,
+    "variant": "unsupported",
+    "rules": "Book Sail tomorrow at 16:54. Book Anchor tomorrow at 17:32.",
+    "question": "How much time is there between Sail and Anchor tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 3,
+    "variant": "base",
+    "rules": "Add Fernwood today at 11:06. Cancel Fernwood.",
+    "question": "When does Fernwood begin today?",
+    "events": [
+      [
+        "set",
+        "fernwood",
+        "today",
+        "11:06"
+      ],
+      [
+        "cancel",
+        "fernwood"
+      ]
+    ],
+    "query": [
+      "when",
+      "fernwood",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 3,
+    "variant": "paraphrase",
+    "rules": "Enter Fernwood in my calendar at 11:06 today. Delete the Fernwood booking.",
+    "question": "Please look up the time today that Fernwood is scheduled to start.",
+    "events": [
+      [
+        "set",
+        "fernwood",
+        "today",
+        "11:06"
+      ],
+      [
+        "cancel",
+        "fernwood"
+      ]
+    ],
+    "query": [
+      "when",
+      "fernwood",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 3,
+    "variant": "change",
+    "rules": "Add Fernwood today at 11:06.",
+    "question": "When does Fernwood begin today?",
+    "events": [
+      [
+        "set",
+        "fernwood",
+        "today",
+        "11:06"
+      ]
+    ],
+    "query": [
+      "when",
+      "fernwood",
+      "today"
+    ],
+    "expected": "11:06"
+  },
+  {
+    "group": 3,
+    "variant": "unsupported",
+    "rules": "Add Fernwood today at 11:06. Check whether I can cancel Fernwood.",
+    "question": "When does Fernwood begin today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 4,
+    "variant": "base",
+    "rules": "Book Beaconhill tomorrow at 09:46. Move Beaconhill to 13:09 today.",
+    "question": "What time is Beaconhill tomorrow?",
+    "events": [
+      [
+        "set",
+        "beaconhill",
+        "tomorrow",
+        "09:46"
+      ],
+      [
+        "set",
+        "beaconhill",
+        "today",
+        "13:09"
+      ]
+    ],
+    "query": [
+      "when",
+      "beaconhill",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 4,
+    "variant": "paraphrase",
+    "rules": "Make a diary entry for Beaconhill at 09:46 tomorrow. Shift the start of Beaconhill to today at 13:09.",
+    "question": "When tomorrow is the Beaconhill meeting due to start?",
+    "events": [
+      [
+        "set",
+        "beaconhill",
+        "tomorrow",
+        "09:46"
+      ],
+      [
+        "set",
+        "beaconhill",
+        "today",
+        "13:09"
+      ]
+    ],
+    "query": [
+      "when",
+      "beaconhill",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 4,
+    "variant": "change",
+    "rules": "Book Beaconhill tomorrow at 09:46. Move Beaconhill to 13:09 today.",
+    "question": "What time is Beaconhill today?",
+    "events": [
+      [
+        "set",
+        "beaconhill",
+        "tomorrow",
+        "09:46"
+      ],
+      [
+        "set",
+        "beaconhill",
+        "today",
+        "13:09"
+      ]
+    ],
+    "query": [
+      "when",
+      "beaconhill",
+      "today"
+    ],
+    "expected": "13:09"
+  },
+  {
+    "group": 4,
+    "variant": "unsupported",
+    "rules": "Book Beaconhill tomorrow at 09:46. Find out if moving Beaconhill to 13:09 today is possible.",
+    "question": "What time is Beaconhill tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 5,
+    "variant": "base",
+    "rules": "Set Flora for 12:51 today. Move Flora to 13:26 today.",
+    "question": "When is Flora today?",
+    "events": [
+      [
+        "set",
+        "flora",
+        "today",
+        "12:51"
+      ],
+      [
+        "set",
+        "flora",
+        "today",
+        "13:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "flora",
+      "today"
+    ],
+    "expected": "13:26"
+  },
+  {
+    "group": 5,
+    "variant": "paraphrase",
+    "rules": "The Flora session is set to begin today at 12:51. Change the start of Flora to 13:26 today.",
+    "question": "Could you tell me the scheduled time today for Flora?",
+    "events": [
+      [
+        "set",
+        "flora",
+        "today",
+        "12:51"
+      ],
+      [
+        "set",
+        "flora",
+        "today",
+        "13:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "flora",
+      "today"
+    ],
+    "expected": "13:26"
+  },
+  {
+    "group": 5,
+    "variant": "change",
+    "rules": "Set Flora for 12:51 today. Move Flora to 13:26 tomorrow.",
+    "question": "When is Flora today?",
+    "events": [
+      [
+        "set",
+        "flora",
+        "today",
+        "12:51"
+      ],
+      [
+        "set",
+        "flora",
+        "tomorrow",
+        "13:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "flora",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 5,
+    "variant": "unsupported",
+    "rules": "Set Flora for 12:51 today. We decided against moving Flora to 13:26 today.",
+    "question": "When is Flora today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 6,
+    "variant": "base",
+    "rules": "Schedule Toffee at 18:34 today. Schedule Caramel at 19:09 today. Cancel Caramel.",
+    "question": "What time does Toffee start today?",
+    "events": [
+      [
+        "set",
+        "toffee",
+        "today",
+        "18:34"
+      ],
+      [
+        "set",
+        "caramel",
+        "today",
+        "19:09"
+      ],
+      [
+        "cancel",
+        "caramel"
+      ]
+    ],
+    "query": [
+      "when",
+      "toffee",
+      "today"
+    ],
+    "expected": "18:34"
+  },
+  {
+    "group": 6,
+    "variant": "paraphrase",
+    "rules": "Put Toffee on my agenda today at 18:34. Put Caramel on my agenda today at 19:09. Call off the Caramel meeting.",
+    "question": "At what time is Toffee meant to get under way today?",
+    "events": [
+      [
+        "set",
+        "toffee",
+        "today",
+        "18:34"
+      ],
+      [
+        "set",
+        "caramel",
+        "today",
+        "19:09"
+      ],
+      [
+        "cancel",
+        "caramel"
+      ]
+    ],
+    "query": [
+      "when",
+      "toffee",
+      "today"
+    ],
+    "expected": "18:34"
+  },
+  {
+    "group": 6,
+    "variant": "change",
+    "rules": "Schedule Toffee at 18:34 today. Schedule Caramel at 19:09 today. Cancel Toffee.",
+    "question": "What time does Toffee start today?",
+    "events": [
+      [
+        "set",
+        "toffee",
+        "today",
+        "18:34"
+      ],
+      [
+        "set",
+        "caramel",
+        "today",
+        "19:09"
+      ],
+      [
+        "cancel",
+        "toffee"
+      ]
+    ],
+    "query": [
+      "when",
+      "toffee",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 6,
+    "variant": "unsupported",
+    "rules": "Schedule Toffee at 18:34 today. Schedule Caramel at 19:09 today. I have yet to decide whether to cancel Caramel.",
+    "question": "What time does Toffee start today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 7,
+    "variant": "base",
+    "rules": "Book Deltaflow at 20:46 tomorrow. Cancel Deltaflow. Book Deltaflow at 21:26 tomorrow.",
+    "question": "When does Deltaflow start tomorrow?",
+    "events": [
+      [
+        "set",
+        "deltaflow",
+        "tomorrow",
+        "20:46"
+      ],
+      [
+        "cancel",
+        "deltaflow"
+      ],
+      [
+        "set",
+        "deltaflow",
+        "tomorrow",
+        "21:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "deltaflow",
+      "tomorrow"
+    ],
+    "expected": "21:26"
+  },
+  {
+    "group": 7,
+    "variant": "paraphrase",
+    "rules": "Tomorrow at 20:46 I have a meeting named Deltaflow. Take Deltaflow out of the diary. Make a fresh booking for Deltaflow tomorrow at 21:26.",
+    "question": "What start time should I put in my notes for Deltaflow tomorrow?",
+    "events": [
+      [
+        "set",
+        "deltaflow",
+        "tomorrow",
+        "20:46"
+      ],
+      [
+        "cancel",
+        "deltaflow"
+      ],
+      [
+        "set",
+        "deltaflow",
+        "tomorrow",
+        "21:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "deltaflow",
+      "tomorrow"
+    ],
+    "expected": "21:26"
+  },
+  {
+    "group": 7,
+    "variant": "change",
+    "rules": "Book Deltaflow at 20:46 tomorrow. Cancel Deltaflow. Book Deltaflow at 21:26 tomorrow.",
+    "question": "When does Deltaflow start today?",
+    "events": [
+      [
+        "set",
+        "deltaflow",
+        "tomorrow",
+        "20:46"
+      ],
+      [
+        "cancel",
+        "deltaflow"
+      ],
+      [
+        "set",
+        "deltaflow",
+        "tomorrow",
+        "21:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "deltaflow",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 7,
+    "variant": "unsupported",
+    "rules": "Book Deltaflow at 20:46 tomorrow. Cancel Deltaflow. Book Deltaflow at 21:26 tomorrow.",
+    "question": "What time was Deltaflow first booked to start tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 8,
+    "variant": "base",
+    "rules": "Add Sandpiper at 06:12 today. Add Heron at 07:08 tomorrow. Reschedule Sandpiper to 06:26 tomorrow.",
+    "question": "When is Heron tomorrow?",
+    "events": [
+      [
+        "set",
+        "sandpiper",
+        "today",
+        "06:12"
+      ],
+      [
+        "set",
+        "heron",
+        "tomorrow",
+        "07:08"
+      ],
+      [
+        "set",
+        "sandpiper",
+        "tomorrow",
+        "06:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "heron",
+      "tomorrow"
+    ],
+    "expected": "07:08"
+  },
+  {
+    "group": 8,
+    "variant": "paraphrase",
+    "rules": "Start Sandpiper at 06:12 today. Tomorrow at 07:08 put in a meeting called Heron. Change Sandpiper so it begins tomorrow at 06:26.",
+    "question": "Please give me the start time of the Heron booking tomorrow.",
+    "events": [
+      [
+        "set",
+        "sandpiper",
+        "today",
+        "06:12"
+      ],
+      [
+        "set",
+        "heron",
+        "tomorrow",
+        "07:08"
+      ],
+      [
+        "set",
+        "sandpiper",
+        "tomorrow",
+        "06:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "heron",
+      "tomorrow"
+    ],
+    "expected": "07:08"
+  },
+  {
+    "group": 8,
+    "variant": "change",
+    "rules": "Add Sandpiper at 06:12 today. Add Heron at 07:08 tomorrow. Reschedule Sandpiper to 06:26 tomorrow.",
+    "question": "When is Sandpiper tomorrow?",
+    "events": [
+      [
+        "set",
+        "sandpiper",
+        "today",
+        "06:12"
+      ],
+      [
+        "set",
+        "heron",
+        "tomorrow",
+        "07:08"
+      ],
+      [
+        "set",
+        "sandpiper",
+        "tomorrow",
+        "06:26"
+      ]
+    ],
+    "query": [
+      "when",
+      "sandpiper",
+      "tomorrow"
+    ],
+    "expected": "06:26"
+  },
+  {
+    "group": 8,
+    "variant": "unsupported",
+    "rules": "Add Sandpiper at 06:12 today. Add Heron at 07:08 tomorrow. Reschedule Sandpiper to 06:26 tomorrow.",
+    "question": "Is Heron the first meeting tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 9,
+    "variant": "base",
+    "rules": "Set Blossom for 14:09 tomorrow. Set Bramble for 14:49 tomorrow.",
+    "question": "What time does Bramble begin tomorrow?",
+    "events": [
+      [
+        "set",
+        "blossom",
+        "tomorrow",
+        "14:09"
+      ],
+      [
+        "set",
+        "bramble",
+        "tomorrow",
+        "14:49"
+      ]
+    ],
+    "query": [
+      "when",
+      "bramble",
+      "tomorrow"
+    ],
+    "expected": "14:49"
+  },
+  {
+    "group": 9,
+    "variant": "paraphrase",
+    "rules": "Book the Blossom meeting for tomorrow at 14:09. Mark 14:49 tomorrow in my planner for Bramble.",
+    "question": "What is the starting time on the calendar for Bramble tomorrow?",
+    "events": [
+      [
+        "set",
+        "blossom",
+        "tomorrow",
+        "14:09"
+      ],
+      [
+        "set",
+        "bramble",
+        "tomorrow",
+        "14:49"
+      ]
+    ],
+    "query": [
+      "when",
+      "bramble",
+      "tomorrow"
+    ],
+    "expected": "14:49"
+  },
+  {
+    "group": 9,
+    "variant": "change",
+    "rules": "Set Blossom for 14:09 tomorrow. Set Bramble for 14:49 today.",
+    "question": "What time does Bramble begin tomorrow?",
+    "events": [
+      [
+        "set",
+        "blossom",
+        "tomorrow",
+        "14:09"
+      ],
+      [
+        "set",
+        "bramble",
+        "today",
+        "14:49"
+      ]
+    ],
+    "query": [
+      "when",
+      "bramble",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 9,
+    "variant": "unsupported",
+    "rules": "Set Blossom for 14:09 tomorrow. Set Bramble for 14:49 tomorrow only if the host confirms.",
+    "question": "What time does Bramble begin tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 10,
+    "variant": "base",
+    "rules": "Schedule Tonic at 10:37 today. Move Tonic to 11:54 tomorrow. Move Tonic to 12:36 today.",
+    "question": "When does Tonic begin tomorrow?",
+    "events": [
+      [
+        "set",
+        "tonic",
+        "today",
+        "10:37"
+      ],
+      [
+        "set",
+        "tonic",
+        "tomorrow",
+        "11:54"
+      ],
+      [
+        "set",
+        "tonic",
+        "today",
+        "12:36"
+      ]
+    ],
+    "query": [
+      "when",
+      "tonic",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 10,
+    "variant": "paraphrase",
+    "rules": "My Tonic meeting is down for today at 10:37. Rebook Tonic for 11:54 tomorrow. Update Tonic again to start today at 12:36.",
+    "question": "What time is the Tonic session on the schedule for tomorrow?",
+    "events": [
+      [
+        "set",
+        "tonic",
+        "today",
+        "10:37"
+      ],
+      [
+        "set",
+        "tonic",
+        "tomorrow",
+        "11:54"
+      ],
+      [
+        "set",
+        "tonic",
+        "today",
+        "12:36"
+      ]
+    ],
+    "query": [
+      "when",
+      "tonic",
+      "tomorrow"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 10,
+    "variant": "change",
+    "rules": "Schedule Tonic at 10:37 today. Move Tonic to 11:54 tomorrow. Move Tonic to 12:36 today.",
+    "question": "When does Tonic begin today?",
+    "events": [
+      [
+        "set",
+        "tonic",
+        "today",
+        "10:37"
+      ],
+      [
+        "set",
+        "tonic",
+        "tomorrow",
+        "11:54"
+      ],
+      [
+        "set",
+        "tonic",
+        "today",
+        "12:36"
+      ]
+    ],
+    "query": [
+      "when",
+      "tonic",
+      "today"
+    ],
+    "expected": "12:36"
+  },
+  {
+    "group": 10,
+    "variant": "unsupported",
+    "rules": "Schedule Tonic at 10:37 today. Move Tonic to 11:54 tomorrow. The proposal to move Tonic to 12:36 today was rejected.",
+    "question": "When does Tonic begin tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 11,
+    "variant": "base",
+    "rules": "Schedule Nebula at 23:24 today. Schedule Pulsar at 00:17 tomorrow.",
+    "question": "When is Pulsar today?",
+    "events": [
+      [
+        "set",
+        "nebula",
+        "today",
+        "23:24"
+      ],
+      [
+        "set",
+        "pulsar",
+        "tomorrow",
+        "00:17"
+      ]
+    ],
+    "query": [
+      "when",
+      "pulsar",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 11,
+    "variant": "paraphrase",
+    "rules": "At 23:24 today reserve time for my meeting named Nebula. At 00:17 tomorrow I have Pulsar.",
+    "question": "Today, at what time does the Pulsar appointment start?",
+    "events": [
+      [
+        "set",
+        "nebula",
+        "today",
+        "23:24"
+      ],
+      [
+        "set",
+        "pulsar",
+        "tomorrow",
+        "00:17"
+      ]
+    ],
+    "query": [
+      "when",
+      "pulsar",
+      "today"
+    ],
+    "expected": "UNKNOWN"
+  },
+  {
+    "group": 11,
+    "variant": "change",
+    "rules": "Schedule Nebula at 23:24 today. Schedule Pulsar at 00:17 tomorrow.",
+    "question": "When is Nebula today?",
+    "events": [
+      [
+        "set",
+        "nebula",
+        "today",
+        "23:24"
+      ],
+      [
+        "set",
+        "pulsar",
+        "tomorrow",
+        "00:17"
+      ]
+    ],
+    "query": [
+      "when",
+      "nebula",
+      "today"
+    ],
+    "expected": "23:24"
+  },
+  {
+    "group": 11,
+    "variant": "unsupported",
+    "rules": "Schedule Nebula at 23:24 today. The booking for Pulsar at 00:17 tomorrow is tentative.",
+    "question": "When is Pulsar today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 12,
+    "variant": "base",
+    "rules": "Book Harmony at 08:36 today. Cancel Harmony. Add Harmony at 09:12 tomorrow. Add Tempo at 10:32 tomorrow.",
+    "question": "When does Harmony start tomorrow?",
+    "events": [
+      [
+        "set",
+        "harmony",
+        "today",
+        "08:36"
+      ],
+      [
+        "cancel",
+        "harmony"
+      ],
+      [
+        "set",
+        "harmony",
+        "tomorrow",
+        "09:12"
+      ],
+      [
+        "set",
+        "tempo",
+        "tomorrow",
+        "10:32"
+      ]
+    ],
+    "query": [
+      "when",
+      "harmony",
+      "tomorrow"
+    ],
+    "expected": "09:12"
+  },
+  {
+    "group": 12,
+    "variant": "paraphrase",
+    "rules": "Make an entry for Harmony at 08:36 today. Remove Harmony from my schedule. Arrange Harmony again at 09:12 tomorrow. Tomorrow I also have Tempo at 10:32.",
+    "question": "Tell me when my session called Harmony begins tomorrow.",
+    "events": [
+      [
+        "set",
+        "harmony",
+        "today",
+        "08:36"
+      ],
+      [
+        "cancel",
+        "harmony"
+      ],
+      [
+        "set",
+        "harmony",
+        "tomorrow",
+        "09:12"
+      ],
+      [
+        "set",
+        "tempo",
+        "tomorrow",
+        "10:32"
+      ]
+    ],
+    "query": [
+      "when",
+      "harmony",
+      "tomorrow"
+    ],
+    "expected": "09:12"
+  },
+  {
+    "group": 12,
+    "variant": "change",
+    "rules": "Book Harmony at 08:36 today. Cancel Harmony. Add Harmony at 09:12 tomorrow. Add Tempo at 10:32 tomorrow.",
+    "question": "When does Tempo start tomorrow?",
+    "events": [
+      [
+        "set",
+        "harmony",
+        "today",
+        "08:36"
+      ],
+      [
+        "cancel",
+        "harmony"
+      ],
+      [
+        "set",
+        "harmony",
+        "tomorrow",
+        "09:12"
+      ],
+      [
+        "set",
+        "tempo",
+        "tomorrow",
+        "10:32"
+      ]
+    ],
+    "query": [
+      "when",
+      "tempo",
+      "tomorrow"
+    ],
+    "expected": "10:32"
+  },
+  {
+    "group": 12,
+    "variant": "unsupported",
+    "rules": "Book Harmony at 08:36 today. Cancel Harmony. Add Harmony at 09:12 tomorrow. Add Tempo at 10:32 tomorrow.",
+    "question": "When does either Harmony or Tempo start tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 13,
+    "variant": "base",
+    "rules": "Set Jasperwood for 09:39 tomorrow.",
+    "question": "Is the slot at 09:09 tomorrow free?",
+    "events": [
+      [
+        "set",
+        "jasperwood",
+        "tomorrow",
+        "09:39"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:09"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 13,
+    "variant": "paraphrase",
+    "rules": "Tomorrow the Jasperwood appointment begins at 09:39.",
+    "question": "Do I have an opening tomorrow for a meeting starting at 09:09?",
+    "events": [
+      [
+        "set",
+        "jasperwood",
+        "tomorrow",
+        "09:39"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:09"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 13,
+    "variant": "change",
+    "rules": "Set Jasperwood for 09:39 tomorrow.",
+    "question": "Is the slot at 09:10 tomorrow free?",
+    "events": [
+      [
+        "set",
+        "jasperwood",
+        "tomorrow",
+        "09:39"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:10"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 13,
+    "variant": "unsupported",
+    "rules": "Please keep the slot at 09:09 tomorrow free.",
+    "question": "Is the slot at 09:09 tomorrow free?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 14,
+    "variant": "base",
+    "rules": "Schedule Lotusvale at 15:17 today.",
+    "question": "Is my calendar free at 15:46 today?",
+    "events": [
+      [
+        "set",
+        "lotusvale",
+        "today",
+        "15:17"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "15:46"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 14,
+    "variant": "paraphrase",
+    "rules": "Enter the Lotusvale session for today at 15:17.",
+    "question": "Would a meeting with a start time of 15:46 fit in my diary today?",
+    "events": [
+      [
+        "set",
+        "lotusvale",
+        "today",
+        "15:17"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "15:46"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 14,
+    "variant": "change",
+    "rules": "Schedule Lotusvale at 15:17 today.",
+    "question": "Is my calendar free at 15:47 today?",
+    "events": [
+      [
+        "set",
+        "lotusvale",
+        "today",
+        "15:17"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "15:47"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 14,
+    "variant": "unsupported",
+    "rules": "Schedule Lotusvale at 15:17 today.",
+    "question": "Is the conference room free at 15:46 today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 15,
+    "variant": "base",
+    "rules": "Book Cinnamon tomorrow at 17:21. Move Cinnamon to 17:21 today.",
+    "question": "Is 17:21 tomorrow available?",
+    "events": [
+      [
+        "set",
+        "cinnamon",
+        "tomorrow",
+        "17:21"
+      ],
+      [
+        "set",
+        "cinnamon",
+        "today",
+        "17:21"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "17:21"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 15,
+    "variant": "paraphrase",
+    "rules": "My Cinnamon appointment starts tomorrow at 17:21. Change Cinnamon to start at 17:21 today.",
+    "question": "Tomorrow, do I have space for another appointment beginning at 17:21?",
+    "events": [
+      [
+        "set",
+        "cinnamon",
+        "tomorrow",
+        "17:21"
+      ],
+      [
+        "set",
+        "cinnamon",
+        "today",
+        "17:21"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "17:21"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 15,
+    "variant": "change",
+    "rules": "Book Cinnamon tomorrow at 17:21. Move Cinnamon to 17:21 today.",
+    "question": "Is 17:21 today available?",
+    "events": [
+      [
+        "set",
+        "cinnamon",
+        "tomorrow",
+        "17:21"
+      ],
+      [
+        "set",
+        "cinnamon",
+        "today",
+        "17:21"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "17:21"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 15,
+    "variant": "unsupported",
+    "rules": "Book Cinnamon tomorrow at 17:21. Please get permission to move Cinnamon to 17:21 today.",
+    "question": "Is 17:21 tomorrow available?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 16,
+    "variant": "base",
+    "rules": "Book Goose at 13:16 today. Book Swan at 14:16 today.",
+    "question": "Am I free for a meeting at 13:46 today?",
+    "events": [
+      [
+        "set",
+        "goose",
+        "today",
+        "13:16"
+      ],
+      [
+        "set",
+        "swan",
+        "today",
+        "14:16"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "13:46"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 16,
+    "variant": "paraphrase",
+    "rules": "Today at 13:16 I have Goose. Reserve a slot for Swan today starting at 14:16.",
+    "question": "Is there room in my schedule for a meeting starting today at 13:46?",
+    "events": [
+      [
+        "set",
+        "goose",
+        "today",
+        "13:16"
+      ],
+      [
+        "set",
+        "swan",
+        "today",
+        "14:16"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "13:46"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 16,
+    "variant": "change",
+    "rules": "Book Goose at 13:16 today. Book Swan at 14:15 today.",
+    "question": "Am I free for a meeting at 13:46 today?",
+    "events": [
+      [
+        "set",
+        "goose",
+        "today",
+        "13:16"
+      ],
+      [
+        "set",
+        "swan",
+        "today",
+        "14:15"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "13:46"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 16,
+    "variant": "unsupported",
+    "rules": "Book Goose at 13:16 today. Book Swan at 14:16 today.",
+    "question": "Am I free for a meeting lasting forty minutes at 13:46 today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 17,
+    "variant": "base",
+    "rules": "Add Tango tomorrow at 18:16. Add Waltz tomorrow at 18:46. Cancel Tango.",
+    "question": "Is the slot starting at 18:16 tomorrow free?",
+    "events": [
+      [
+        "set",
+        "tango",
+        "tomorrow",
+        "18:16"
+      ],
+      [
+        "set",
+        "waltz",
+        "tomorrow",
+        "18:46"
+      ],
+      [
+        "cancel",
+        "tango"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "18:16"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 17,
+    "variant": "paraphrase",
+    "rules": "Put Tango in my calendar for 18:16 tomorrow. The Waltz meeting will begin tomorrow at 18:46. Take the Tango entry off my schedule.",
+    "question": "Can I fit a new meeting into my calendar tomorrow with an 18:16 start?",
+    "events": [
+      [
+        "set",
+        "tango",
+        "tomorrow",
+        "18:16"
+      ],
+      [
+        "set",
+        "waltz",
+        "tomorrow",
+        "18:46"
+      ],
+      [
+        "cancel",
+        "tango"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "18:16"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 17,
+    "variant": "change",
+    "rules": "Add Tango tomorrow at 18:16. Add Waltz tomorrow at 18:46. Cancel Waltz.",
+    "question": "Is the slot starting at 18:16 tomorrow free?",
+    "events": [
+      [
+        "set",
+        "tango",
+        "tomorrow",
+        "18:16"
+      ],
+      [
+        "set",
+        "waltz",
+        "tomorrow",
+        "18:46"
+      ],
+      [
+        "cancel",
+        "waltz"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "18:16"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 17,
+    "variant": "unsupported",
+    "rules": "Add Tango tomorrow at 18:16. Add Waltz tomorrow at 18:46. Ask the organizer to cancel Tango.",
+    "question": "Is the slot starting at 18:16 tomorrow free?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 18,
+    "variant": "base",
+    "rules": "Schedule Fir for 11:36 today. Cancel Fir. Schedule Fir for 11:36 tomorrow.",
+    "question": "Is 11:19 tomorrow free for a meeting?",
+    "events": [
+      [
+        "set",
+        "fir",
+        "today",
+        "11:36"
+      ],
+      [
+        "cancel",
+        "fir"
+      ],
+      [
+        "set",
+        "fir",
+        "tomorrow",
+        "11:36"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "11:19"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 18,
+    "variant": "paraphrase",
+    "rules": "Today at 11:36 make a booking for Fir. Call off Fir. Restore Fir with a new start of 11:36 tomorrow.",
+    "question": "Does my schedule allow me to start a meeting tomorrow at 11:19?",
+    "events": [
+      [
+        "set",
+        "fir",
+        "today",
+        "11:36"
+      ],
+      [
+        "cancel",
+        "fir"
+      ],
+      [
+        "set",
+        "fir",
+        "tomorrow",
+        "11:36"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "11:19"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 18,
+    "variant": "change",
+    "rules": "Schedule Fir for 11:36 today. Cancel Fir. Schedule Fir for 11:36 tomorrow.",
+    "question": "Is 11:19 today free for a meeting?",
+    "events": [
+      [
+        "set",
+        "fir",
+        "today",
+        "11:36"
+      ],
+      [
+        "cancel",
+        "fir"
+      ],
+      [
+        "set",
+        "fir",
+        "tomorrow",
+        "11:36"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "11:19"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 18,
+    "variant": "unsupported",
+    "rules": "Schedule Fir for 11:36 today. Cancel Fir. I am hoping to schedule Fir for 11:36 tomorrow.",
+    "question": "Is 11:19 tomorrow free for a meeting?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 19,
+    "variant": "base",
+    "rules": "Set Crimson for 22:52 tomorrow.",
+    "question": "Is there an opening at 23:06 tomorrow?",
+    "events": [
+      [
+        "set",
+        "crimson",
+        "tomorrow",
+        "22:52"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "23:06"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 19,
+    "variant": "paraphrase",
+    "rules": "Allocate 22:52 tomorrow to my meeting called Crimson.",
+    "question": "Would my calendar accommodate a new appointment beginning at 23:06 tomorrow?",
+    "events": [
+      [
+        "set",
+        "crimson",
+        "tomorrow",
+        "22:52"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "23:06"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 19,
+    "variant": "change",
+    "rules": "Set Crimson for 22:52 tomorrow.",
+    "question": "Is there an opening at 23:22 tomorrow?",
+    "events": [
+      [
+        "set",
+        "crimson",
+        "tomorrow",
+        "22:52"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "23:22"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 19,
+    "variant": "unsupported",
+    "rules": "Set Crimson for no later than 22:52 tomorrow.",
+    "question": "Is there an opening at 23:06 tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 20,
+    "variant": "base",
+    "rules": "Schedule Kiwiwood at 00:11 today. Schedule Redwood at 00:51 tomorrow.",
+    "question": "Is the 00:21 slot free tomorrow?",
+    "events": [
+      [
+        "set",
+        "kiwiwood",
+        "today",
+        "00:11"
+      ],
+      [
+        "set",
+        "redwood",
+        "tomorrow",
+        "00:51"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "00:21"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 20,
+    "variant": "paraphrase",
+    "rules": "Make a calendar entry for Kiwiwood at 00:11 today. Tomorrow at 00:51 book the Redwood session.",
+    "question": "Would I be available tomorrow for a meeting beginning at 00:21?",
+    "events": [
+      [
+        "set",
+        "kiwiwood",
+        "today",
+        "00:11"
+      ],
+      [
+        "set",
+        "redwood",
+        "tomorrow",
+        "00:51"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "00:21"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 20,
+    "variant": "change",
+    "rules": "Schedule Kiwiwood at 00:11 today. Schedule Redwood at 00:51 tomorrow.",
+    "question": "Is the 00:21 slot free today?",
+    "events": [
+      [
+        "set",
+        "kiwiwood",
+        "today",
+        "00:11"
+      ],
+      [
+        "set",
+        "redwood",
+        "tomorrow",
+        "00:51"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "00:21"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 20,
+    "variant": "unsupported",
+    "rules": "Schedule Kiwiwood at 00:11 today. Schedule Redwood at 00:51 tomorrow.",
+    "question": "Is the 00:21 slot free tomorrow or today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 21,
+    "variant": "base",
+    "rules": "Schedule Agate today at 12:23. Reschedule Agate to 12:57 today.",
+    "question": "Am I available at 12:29 today?",
+    "events": [
+      [
+        "set",
+        "agate",
+        "today",
+        "12:23"
+      ],
+      [
+        "set",
+        "agate",
+        "today",
+        "12:57"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "12:29"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 21,
+    "variant": "paraphrase",
+    "rules": "Today at 12:23 put me down for Agate. Give Agate the new starting time of 12:57 today.",
+    "question": "Today, could I start another appointment at 12:29 without overlapping a booking?",
+    "events": [
+      [
+        "set",
+        "agate",
+        "today",
+        "12:23"
+      ],
+      [
+        "set",
+        "agate",
+        "today",
+        "12:57"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "12:29"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 21,
+    "variant": "change",
+    "rules": "Schedule Agate today at 12:23. Reschedule Agate to 12:57 today.",
+    "question": "Am I available at 12:27 today?",
+    "events": [
+      [
+        "set",
+        "agate",
+        "today",
+        "12:23"
+      ],
+      [
+        "set",
+        "agate",
+        "today",
+        "12:57"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "12:27"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 21,
+    "variant": "unsupported",
+    "rules": "Schedule Agate today at 12:23. Do not reschedule Agate to 12:57 today.",
+    "question": "Am I available at 12:29 today?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 22,
+    "variant": "base",
+    "rules": "Book Denim for 06:44 tomorrow. Book Velvet for 07:17 tomorrow. Cancel Velvet.",
+    "question": "Is tomorrow at 07:14 free?",
+    "events": [
+      [
+        "set",
+        "denim",
+        "tomorrow",
+        "06:44"
+      ],
+      [
+        "set",
+        "velvet",
+        "tomorrow",
+        "07:17"
+      ],
+      [
+        "cancel",
+        "velvet"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "07:14"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 22,
+    "variant": "paraphrase",
+    "rules": "Set the start time for Denim tomorrow to 06:44. Tomorrow Velvet starts at 07:17. Drop the Velvet booking.",
+    "question": "Is my diary clear tomorrow for a meeting with a 07:14 start?",
+    "events": [
+      [
+        "set",
+        "denim",
+        "tomorrow",
+        "06:44"
+      ],
+      [
+        "set",
+        "velvet",
+        "tomorrow",
+        "07:17"
+      ],
+      [
+        "cancel",
+        "velvet"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "07:14"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 22,
+    "variant": "change",
+    "rules": "Book Denim for 06:44 tomorrow. Book Velvet for 07:17 tomorrow. Cancel Denim.",
+    "question": "Is tomorrow at 07:14 free?",
+    "events": [
+      [
+        "set",
+        "denim",
+        "tomorrow",
+        "06:44"
+      ],
+      [
+        "set",
+        "velvet",
+        "tomorrow",
+        "07:17"
+      ],
+      [
+        "cancel",
+        "denim"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "07:14"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 22,
+    "variant": "unsupported",
+    "rules": "Book Denim for 06:44 tomorrow. Book Velvet for 07:17 tomorrow. Cancel Velvet if necessary.",
+    "question": "Is tomorrow at 07:14 free?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 23,
+    "variant": "base",
+    "rules": "Book Haze today at 19:18. Move Haze to 19:18 tomorrow. Book Mist today at 19:48.",
+    "question": "Is the slot at 19:18 today available?",
+    "events": [
+      [
+        "set",
+        "haze",
+        "today",
+        "19:18"
+      ],
+      [
+        "set",
+        "haze",
+        "tomorrow",
+        "19:18"
+      ],
+      [
+        "set",
+        "mist",
+        "today",
+        "19:48"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "19:18"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 23,
+    "variant": "paraphrase",
+    "rules": "The Haze appointment is scheduled to begin at 19:18 today. Postpone Haze to 19:18 tomorrow. Mark Mist on my calendar at 19:48 today.",
+    "question": "Could I fit in a new meeting on my schedule starting today at 19:18?",
+    "events": [
+      [
+        "set",
+        "haze",
+        "today",
+        "19:18"
+      ],
+      [
+        "set",
+        "haze",
+        "tomorrow",
+        "19:18"
+      ],
+      [
+        "set",
+        "mist",
+        "today",
+        "19:48"
+      ]
+    ],
+    "query": [
+      "free",
+      "today",
+      "19:18"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 23,
+    "variant": "change",
+    "rules": "Book Haze today at 19:18. Move Haze to 19:18 tomorrow. Book Mist today at 19:48.",
+    "question": "Is the slot at 19:18 tomorrow available?",
+    "events": [
+      [
+        "set",
+        "haze",
+        "today",
+        "19:18"
+      ],
+      [
+        "set",
+        "haze",
+        "tomorrow",
+        "19:18"
+      ],
+      [
+        "set",
+        "mist",
+        "today",
+        "19:48"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "19:18"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 23,
+    "variant": "unsupported",
+    "rules": "Book Haze today at 19:18. Move Haze to 19:18 tomorrow. Book Mist today at 19:48.",
+    "question": "Is the slot at 19:18 today available for the rest of the evening?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  },
+  {
+    "group": 24,
+    "variant": "base",
+    "rules": "Add Frost tomorrow at 08:31. Add Snow tomorrow at 09:45. Move Snow to 09:29 tomorrow.",
+    "question": "Is there time for a meeting starting at 09:01 tomorrow?",
+    "events": [
+      [
+        "set",
+        "frost",
+        "tomorrow",
+        "08:31"
+      ],
+      [
+        "set",
+        "snow",
+        "tomorrow",
+        "09:45"
+      ],
+      [
+        "set",
+        "snow",
+        "tomorrow",
+        "09:29"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:01"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 24,
+    "variant": "paraphrase",
+    "rules": "Reserve 08:31 tomorrow for Frost. Another booking called Snow starts tomorrow at 09:45. Change Snow to begin tomorrow at 09:29.",
+    "question": "Would tomorrow at 09:01 work as the start of an additional meeting on my calendar?",
+    "events": [
+      [
+        "set",
+        "frost",
+        "tomorrow",
+        "08:31"
+      ],
+      [
+        "set",
+        "snow",
+        "tomorrow",
+        "09:45"
+      ],
+      [
+        "set",
+        "snow",
+        "tomorrow",
+        "09:29"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:01"
+    ],
+    "expected": "BUSY"
+  },
+  {
+    "group": 24,
+    "variant": "change",
+    "rules": "Add Frost tomorrow at 08:31. Add Snow tomorrow at 09:45. Move Snow to 09:31 tomorrow.",
+    "question": "Is there time for a meeting starting at 09:01 tomorrow?",
+    "events": [
+      [
+        "set",
+        "frost",
+        "tomorrow",
+        "08:31"
+      ],
+      [
+        "set",
+        "snow",
+        "tomorrow",
+        "09:45"
+      ],
+      [
+        "set",
+        "snow",
+        "tomorrow",
+        "09:31"
+      ]
+    ],
+    "query": [
+      "free",
+      "tomorrow",
+      "09:01"
+    ],
+    "expected": "FREE"
+  },
+  {
+    "group": 24,
+    "variant": "unsupported",
+    "rules": "Add Frost tomorrow at 08:31. Add Snow tomorrow at 09:45. We have not agreed to move Snow to 09:29 tomorrow.",
+    "question": "Is there time for a meeting starting at 09:01 tomorrow?",
+    "events": null,
+    "query": null,
+    "expected": "CLARIFY"
+  }
+]

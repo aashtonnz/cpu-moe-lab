@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [calendar experiment](memory/meetings/README.md) found that conservative checks reject common wording. Distinguish harmless wording changes from changes in meaning. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
+The [wording study](memory/meaning/README.md) found that a learned similarity score can confuse an uncertain statement with a confirmed change. Keep the [joint target](research/benchmark/README.md) and distinguish wrong actions from requests for clarification.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-53 Test how to distinguish harmless paraphrases from changed conditions on fresh pairs. Compare direct extraction and a learned check with identical input fields. Track wrong decisions, unnecessary refusals and verified coverage separately.
+- T-57 Use fresh pairs with identical names, days and times where the verb alone changes the correct action. Require explicit evidence for each operation. Score both sides as ordinary requests and keep ambiguous controls separate.
 
 ## Later / ideas
 
@@ -36,6 +36,11 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-56 Corrected one reference answer before scoring. Moving Flora to tomorrow removed today's start. Preserved the original and verified the sole difference. 2026-12-28.
+- T-55 Checked unfamiliar words in context. That recovered five ordinary answers and accepted two unsupported requests on a fresh test. 2026-12-28.
+- T-54 Compared field extraction alone with learned and explicit checks. Fields alone answered all 72 ordinary cases and accepted 19 of 24 unsupported cases. 2026-12-28.
+- T-53 Tested whether [wording changes](memory/meaning/README.md) preserve meaning. A sentence classifier accepted three unsupported cases and missed its latency target. 2026-12-28.
 
 - T-52 Replayed the shared language checks with the correct fields. They blocked 26 of 40 ordinary questions on the second set. 2026-12-28.
 - T-51 Tested a distinct clock token after observing name and time confusion. It helped all three seeds but direct extraction won on the fresh set. 2026-12-28.

@@ -1,0 +1,15 @@
+# T-53 · Can a reader recognize the meaning of an instruction?
+
+Use the scheduling task from commit 1ab01940fe9008e2d9d1148cb591e4bc8f9b4a42. Keep the existing calendar engine unchanged. One simulated calendar, 30-minute meetings, explicit clock times and today or tomorrow. One capitalized name per named event. A cancellation refers to an active event. The latest set replaces any prior time. Availability requires zero overlap. No external actions.
+
+## Before opening the reviewer set
+
+An independent AI reviewer writes 24 groups of four, split evenly between availability and event start questions. Each has a base case, a harmless paraphrase, a change requiring a different answer and an unsupported case requiring clarification. A different reviewer checks the experiment. Previous cases are development material. Freeze models, comparison methods and thresholds before opening new cases. Report every group and keep raw predictions.
+
+Use one shared extractor for all new methods. Capitalization, clock syntax and day words identify fields. Their counts suggest a proposed operation. Replace the copied fields with fixed placeholders before classifying the wording. A model cannot see the answer, group ID or variant. The existing engine computes the decision from accepted records. Use the prior direct reader unchanged as a historical comparison. Compare a simple list of warning signs, familiar words, a learned word classifier, a frozen pretrained sentence encoder with a trained classifier, and combinations using the same fields. Also measure accepting all structurally valid records to expose the cost of ignoring wording.
+
+Primary comparison is the contextual classifier with explicit warning signs against a familiar-word check with the same warning signs. Report a stricter agreement version as exploratory. Use generated training phrases only. Use a binary logistic classifier per operation on pooled MiniLM features, and a second on word unigrams and bigrams. Each must score at least 0.80 to accept. This threshold is a heuristic. Freeze the phrase inventory and thresholds before opening the challenge.
+
+## Decision
+
+Verified means exact events, query, answer and supporting IDs. A full group needs three verified ordinary answers and rejection of the unsupported request. Also report verified base plus paraphrase and base plus change, answer errors, false FREE decisions, unsupported acceptances and unnecessary clarification. Every ordinary clarification is a miss. Rejection alone cannot win a group. Prefer the contextual reader only if it wins more complete groups without more errors or accepted unsupported cases than the familiar-word reader, with zero wrong decisions and no accepted unsupported cases. Target under 5 ms median per ordinary request including refusals. Report accepted-only medians too. Time seven warm repeats per request on one CPU thread with no cross-request cache. Exclude setup. This is a narrow exploratory test. Avoid generation-speed or deployment claims.

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The words that change a decision · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#17353a;font:16px/1.46 system-ui,sans-serif}
+main{width:min(1100px,93%);margin:auto;padding:24px 0}header,.row,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header,.label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#486567;font-weight:700}
+h1,h2,h3,.value{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.17}
+h1{font-size:clamp(32px,4.4vw,48px);margin:25px 0 9px}h2{font-size:26px}h3{font-size:22px}
+p{margin:0}nav{margin:20px 0 14px}button,select{font:inherit;color:inherit;border:1px solid #bdc9c4;border-radius:8px;cursor:pointer;padding:9px 14px;background:white}
+button:hover{border-color:#146557}button[aria-pressed=true]{color:white;background:#124546;border-color:#124546}
+select{max-width:100%;font-weight:600}label{font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 22px;background:#133f41;border-radius:14px;color:#d9ebdf}
+.value{display:block;color:white;font-size:33px;margin-bottom:5px}.metric{font-size:14px}.metric+.metric{border-left:1px solid #426264;padding-left:20px}
+#description{font-size:15px;color:#455e60;margin:11px 0 23px}.small,footer,details,.note{color:#51666a;font-size:14px}
+#groups{display:grid;grid-template-columns:repeat(24,1fr);gap:5px;margin:10px 0 16px}
+#groups button{font-size:14px;padding:7px 0}#groups button[aria-pressed=true]{outline:2px solid #124546;outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:white;border:1px solid #d7ded8;padding:18px;border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.good{background:#daefe4;color:#104b3c}.bad{background:#ffe0d8;color:#932b19}.miss{background:#f8edce;color:#704e10}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 7px;border-radius:6px}
+.result{border-top:1px solid #e1e7e0;padding-top:11px;font-size:15px}.question{font-weight:620}.space{flex:1}
+details{padding:16px 0}details p{margin-top:9px}summary{font-weight:650;cursor:pointer}footer{border-top:1px solid #d7ded8;padding:14px 0}
+.highlight{background:#faf3de;border-radius:6px;font-size:14px;padding:9px 11px;color:#614e23}
+@media(max-width:860px){#groups{grid-template-columns:repeat(12,1fr)}.metrics{padding:14px}.metric{font-size:12px}.value{font-size:26px}.metric+.metric{padding-left:10px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(3){border:none;padding-left:0}
+#groups{grid-template-columns:repeat(8,1fr)}.panel{padding:15px}h3{font-size:20px}.row{gap:7px}button{font-size:14px}header{font-size:10px}}
+</style></head><body><main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; Language study</span><span>Offline results</span></header>
+<h1>Can a word change the decision?</h1>
+<p>See how a calendar reader handles rewording, a real change of plan and a request that needs clarification.</p>
+<nav><div><button id="first">First test</button> <button id="second">Fresh test</button></div>
+<label>Reader <select id="method"></select></label></nav>
+<div id="metrics" class="metrics"></div><p id="description"></p>
+<div class="row"><h2 id="title"></h2><div><span class="badge good">Complete</span> <span class="badge miss">Missed request</span> <span class="badge bad">Error</span></div></div>
+<div id="groups"></div><div id="grid" class="grid" aria-live="polite"></div>
+<details><summary>How to read this study</summary>
+<p>Every group contains three ordinary requests and one unsupported request. A complete group requires verified answers to all three, plus a refusal on the fourth. A verified answer matches the reference decision, every extracted event, the question and supporting meeting IDs.</p>
+<p>Meetings last 30 minutes. Rebooking replaces a previous time, even across days. Two slots may touch. UNKNOWN means no active meeting matches. CLARIFY means the reader chose to ask for more information. All calendar calculations run in separate code.</p>
+<p>Each test has different examples written by the same independent AI reviewer. The fresh test compares approaches developed after inspecting the first results. Compare readers on the same test. Latency is the median across ordinary requests, including early refusals.</p>
+<p>The word comparison shows which known word had the closest numerical representation in that context. A similarity of at least 0.55 allows the reader to proceed. This similarity can confuse words with different meanings.</p>
+</details><footer>These are recorded CPU results. No calendar is connected. The simulation cannot make or change a booking.</footer></main>
+<script>
+const tests=__DATA__;
+const descriptions={
+ previous:['Previous calendar reader','Looks for a name among the remaining words and checks all other wording against the earlier vocabulary.'],
+ fields:['Fields alone','Uses the name, time and day to propose a record. Ignores the rest of the sentence.'],
+ warnings:['Warning words','Checks for signs of uncertainty, negation, changed duration and other unsupported meanings.'],
+ familiar:['Familiar wording','Applies warning checks and requires every word to appear in an approved training phrase for that operation.'],
+ words:['Word patterns','A trained classifier checks single words and adjacent word pairs.'],
+ guarded_words:['Word patterns with warnings','Checks warning words before applying the learned word classifier.'],
+ context:['Sentence model','A small neural model represents each sentence. A trained classifier decides whether the proposed operation fits.'],
+ guarded_context:['Sentence model with warnings','Checks warning words and then evaluates each sentence with MiniLM.'],
+ agreement:['Both models with warnings','Accepts only if the warning checks, word classifier and sentence classifier all allow it.'],
+ known:['Known words only','Uses the first test as extra training material. Declines requests with any unfamiliar words or warning signs.'],
+ permissive:['Allow unfamiliar words','Rejects warning signs and words seen only in unsupported training examples. Allows all other words.'],
+ neighbors:['Check unfamiliar words','Uses quick checks on known words. For unfamiliar words it compares the surrounding language with examples of approved wording.']
+};
+const el=id=>document.getElementById(id);
+function add(box,tag,text,cls=''){const b=document.createElement(tag);b.textContent=text;b.className=cls;box.append(b);return b}
+let idx=1,group=18;
+const variants={base:'Original request',paraphrase:'Same meaning',change:'Different answer',unsupported:'Needs clarification'};
+function load(i){
+ idx=i;group=i?18:15;
+ el('first').setAttribute('aria-pressed',String(!idx));el('second').setAttribute('aria-pressed',String(!!idx));
+ el('method').replaceChildren();
+ for(const key of Object.keys(tests[i].scores))add(el('method'),'option',descriptions[key][0]).value=key;
+ el('method').value=i?'neighbors':'guarded_context';render()
+}
+function status(v){return v.verified?'good':v.answer==='CLARIFY'?'miss':'bad'}
+function render(){
+ const k=el('method').value,t=tests[idx],s=t.scores[k],data=t.data[k];
+ el('description').textContent=descriptions[k][1];el('metrics').replaceChildren();
+ for(const [n,label] of [[s.verified+'/72','Verified ordinary answers'],[s.unsupported_accepted+'/24','Unsupported requests accepted'],[s.complete+'/24','Complete groups'],[(s.median_us/1000).toFixed(3)+' ms','Median CPU time']]){
+  const b=add(el('metrics'),'div','','metric');add(b,'span',n,'value');add(b,'span',label)
+ }
+ el('title').textContent='Group '+group+' of 24';el('groups').replaceChildren();
+ for(let i=1;i<=24;i++){
+  const kinds=Object.values(data[i]).map(status),cls=kinds.includes('bad')?'bad':kinds.includes('miss')?'miss':'good';
+  const button=add(el('groups'),'button',i,cls);
+  button.setAttribute('aria-pressed',String(group===i));button.setAttribute('aria-label','Group '+i+' · '+({bad:'error',miss:'missed request',good:'complete'})[cls]);
+  button.onclick=()=>{group=i;render();el('groups').children[i-1].focus()}
+ }
+ el('grid').replaceChildren();
+ for(const [v,title] of Object.entries(variants)){
+  const x=t.items[group][v],r=data[group][v],cls=status(r);
+  const a=add(el('grid'),'article','','panel'),head=add(a,'div','','row');
+  add(head,'h3',title);add(head,'span',({good:'Verified',bad:'Error',miss:'Missed request'})[cls],'badge '+cls);
+  add(a,'p',x.rules);add(a,'p',x.question,'question');add(a,'div','','space');
+  if(r.matches.length)add(a,'p',r.matches.map(m=>'“'+m.word+'” → “'+m.closest+'”  ('+m.cosine.toFixed(2)+')').join(' · '),'highlight');
+  const row=add(a,'div','','row result');
+  add(row,'strong','Reader  '+r.answer);add(row,'span','Expected  '+x.expected);
+  if(r.note)add(a,'p',r.note,'note')
+ }
+}
+el('first').onclick=()=>load(0);el('second').onclick=()=>load(1);el('method').onchange=render;load(1)
+</script></body></html>
