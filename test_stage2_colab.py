@@ -46,7 +46,7 @@ class Colab(unittest.TestCase):
             get.side_effect = lambda url, timeout: io.BytesIO(
                 (ROOT / url.split(scope["REVISION"]+"/")[1]).read_bytes())
             exec(CELLS["source"], scope)
-            self.assertEqual(get.call_count, 4)
+            self.assertEqual(get.call_count, 5)
             (scope["work"] / "stage2.py").write_text("unexpected")
             with self.assertRaisesRegex(RuntimeError, "Unexpected contents"):
                 exec(CELLS["source"], scope)

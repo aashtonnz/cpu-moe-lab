@@ -26,7 +26,7 @@ Follow with a longer test on a laptop, keeping the power mode and thread count f
 
 ## Longer cloud run · 64 tokens
 
-The [browser notebook](../stage2_cpu_colab.ipynb) pins the same driver used for this run, commit `bc444bedfbde66283e0574beafe947a3c05af15a`. The 64-token workload ran on the Linux cloud VM with four threads and three repeats of each prompt. Both thread count and generation length changed from the first trial. Compare modes within this run.
+This run used the original CPU driver at commit `bc444bedfbde66283e0574beafe947a3c05af15a`. The 64-token workload ran on the Linux cloud VM with four threads and three repeats of each prompt. Both thread count and generation length changed from the first trial. Compare modes within this run.
 
 | Mode | Median decode tokens/s, all trials | Exact pairs | Median decode ratio, exact pairs only | Median request ratio, exact pairs only |
 |---|---:|---:|---:|---:|

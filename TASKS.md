@@ -7,13 +7,15 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The remote 64-token comparison is complete.
+The initial CPU comparisons are complete. Ordinary decoding remains the default.
 
 ## Waiting on you
 
 Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
+
+- T-17 Compare full responses across shared instruction lengths and batch boundaries. Check correctness before enabling reuse outside the experiment.
 
 - T-15 Diagnose divergent token IDs across batch sizes before relying on any mismatched timing pairs.
 
@@ -30,6 +32,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-16 Ran 27 [shared instruction trials](bench/prefix.md) on the cloud CPU. Reuse matched all nine two-part reference outputs and reduced median paired session time by 31.8%. Only three outputs matched the single-batch method. 2026-12-28.
 
 - T-06 Completed 27 longer [CPU trials](bench/cloud.md#longer-cloud-run--64-tokens) and added a [Colab CPU runner](stage2_cpu_colab.ipynb). Ordinary decoding won all nine exact pairs. 2026-12-28.
 

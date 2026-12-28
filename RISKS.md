@@ -23,6 +23,10 @@ A weak Q4 baseline can make relative thresholds easy to meet. Inspect absolute s
 
 CPU sharing, power limits and different greedy tokens can change the result. Check exact output IDs, per-prompt spread and paired timings, then repeat on a separate cloud CPU if available (T-12, T-06, T-15).
 
+## R-9 Splitting prompts can change the answer
+
+A cache hit skips work on shared instructions. Splitting instructions from the question can also affect the tokens even with a fresh cache. Compare against both a split prompt and a single batch. Keep the cache inside one session, match the exact instruction tokens and discard prior questions and replies. Measure complete answers and verify behaviour on different prefix lengths before enabling reuse by default (T-16, T-17).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

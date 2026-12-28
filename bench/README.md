@@ -6,7 +6,7 @@ The benchmark compares greedy decoding with two and four draft tokens on the sam
 
 [Open the Stage 2 notebook in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage2-cpu-benchmark/stage2_cpu_colab.ipynb). Select a CPU runtime with high system RAM. Run all cells. The first checks require at least 16 GiB total RAM, 14 GiB available and space for missing weights plus 3 GiB for the build. No GPU, Drive access, account token or local installation is needed. Colab may charge compute units for high-memory sessions.
 
-The notebook verifies four source files from the [pinned CPU benchmark](https://github.com/aashtonnz/cpu-moe-lab/tree/bc444bedfbde66283e0574beafe947a3c05af15a). It uses up to four threads, limited by the runtime's CPU quota. If a weight download stops, rerun the benchmark cell in the same session. If the browser misses the final ZIP, rerun just the results cell. Cloud measurements characterise the assigned VM.
+The notebook verifies five source files from the [pinned CPU benchmark](https://github.com/aashtonnz/cpu-moe-lab/tree/aba53097826ee43ddd6758d9608c82782aa622c2). It uses up to four threads, limited by the runtime's CPU quota. If a weight download stops, rerun the benchmark cell in the same session. If the browser misses the final ZIP, rerun just the results cell. Cloud measurements characterise the assigned VM.
 
 ## Optional local run
 
@@ -24,6 +24,16 @@ The first run downloads missing weights from Hugging Face and builds [llama.cpp 
 | Drafter | Qwen3-0.6B | Q8_0 | [Qwen GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a) |
 
 For a shorter comparison use `--tokens 16 --repeats 3`. For a more stable decision, try 128 tokens and six repeats. Keep thread count, power mode and other workloads fixed. Compare different CPU thread counts in separate runs. Watch for swapping and thermal throttling.
+
+## Separate test for repeated instructions
+
+[See the CPU results and method](prefix.md). This test uses only the target. It runs separately from the speculative decoding notebook.
+
+```sh
+python prefix.py --download --threads 4 --tokens 24 --repeats 3
+```
+
+The script verifies the same IQ3_XS file and builds the CPU executable. Each run produces `run.json`, `trials.csv` and `summary.json` in a new folder under `stage2-runs/`. Follow-up timings include only exact output matches. The full session comparison also requires a match on the first question. A missing timing group means no pair qualified. The summary records the first different output position, counting from one.
 
 ## Read the results
 

@@ -18,6 +18,8 @@ The benchmark measures ordinary decoding and two speculative draft lengths, chec
 
 Ordinary decoding won all nine exact-output pairs in the [64-token cloud CPU trial](bench/cloud.md#longer-cloud-run--64-tokens). These results describe a Linux cloud VM.
 
+A [separate CPU experiment](bench/prefix.md) checks whether the model can start answering sooner when several questions share the same instructions. It tests output changes from splitting the prompt as well as the time saved by reuse.
+
 ## Stage 1 · Run on Colab Pro
 
 [Open the Pro validation branch in Colab](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/stage1-colab-pro/stage1_cpu_llm_validation.ipynb) or [open main](https://colab.research.google.com/github/aashtonnz/cpu-moe-lab/blob/main/stage1_cpu_llm_validation.ipynb). Prefer an A100 for memory headroom. An L4 also selects the Pro profile. Check the hardware summary for Qwen3-30B-A3B-Instruct-2507 and Qwen3-0.6B. A T4 selects the smaller OLMoE profile without a neural drafter.
