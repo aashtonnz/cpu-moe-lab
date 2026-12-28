@@ -1,0 +1,24 @@
+Y	The warehouse accepts returns for 30 days. A boxed item is {24|34} days old. Is it within the return window?
+N	The art prize requires the artist to live in Elm. Kim lives in {Oak|Elm} and works in Elm. Is Kim eligible?
+Y	Only the manager can sign the lease. Ravi is the {manager|caretaker}. Can Ravi sign it?
+N	Each van holds six people. There are two vans and {13|11} people. Can they all travel at once?
+N	The desk opens at 08:30. A visitor arrives at {08:15|08:50}. Is the desk open then?
+Y	The festival gives a discount to students or retirees. Pat is a {student|worker}, not retired. Does Pat qualify?
+N	Pets are banned except for guide dogs. A passenger has a {pet spaniel|guide dog}. Can the animal enter?
+Y	July rent has been {paid|promised} according to the ledger. Does this confirm payment?
+Y	Tea costs $3 per tin. I have $20 and want {6|7} tins. Is the budget enough?
+N	The motor needs both oil and coolant. It has coolant and {no oil|fresh oil}. Can it run under this rule?
+Y	The post office closes on Sundays. Today is {Sunday|Friday}. Is today its scheduled closing day?
+N	Visitors must prebook. The only record is a {draft request|confirmed reservation}. Is a booking confirmed?
+Y	The box has space for 40 cards. It contains 32 and I want to add {8|9}. Will they fit?
+N	Old instructions said Gate 2. A later correction says Gate {3|2}. Should I use Gate 2 now?
+Y	Shipping is free for orders of at least $50. My goods cost ${50|49}. Do I get free shipping?
+N	Any student with a late book loses access. Lei has a {late|recently borrowed, on-time} book and no others. Does Lei retain access?
+N	All five sensors must respond. {Four|Five} responded. Did the check pass?
+Y	The rental includes insurance but excludes fuel. Do I need to pay separately for {fuel|insurance}?
+Y	A game needs three teams of four. There are {14|10} volunteers. Are there enough?
+N	The printer reports {a queued job|a completed job}. Is there evidence that the job finished?
+Y	Classes meet every weekday except Tuesday. Is there class on {Monday|Tuesday}?
+N	A voucher is valid only in May. It is {June|May}. Can it be used now?
+N	A fruit mix has two apples for each pear. There are 10 apples and {6|5} pears. Does it match?
+Y	The warranty covers damage in transit only. The screen broke {during delivery|a month after delivery}. Is it covered?

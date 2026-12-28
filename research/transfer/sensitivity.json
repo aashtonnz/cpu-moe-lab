@@ -1,0 +1,133 @@
+{
+  "changes": 72,
+  "advance_count": 0,
+  "advance_ignoring_reasons": false,
+  "methods": {
+    "S": {
+      "pairs": {
+        "actual": 1,
+        "one_change": [
+          0,
+          2
+        ],
+        "ignore_reason": 4
+      },
+      "full": {
+        "actual": 10,
+        "one_change": [
+          9,
+          11
+        ],
+        "ignore_reason": 16
+      }
+    },
+    "B": {
+      "pairs": {
+        "actual": 7,
+        "one_change": [
+          6,
+          7
+        ],
+        "ignore_reason": 7
+      },
+      "full": {
+        "actual": 17,
+        "one_change": [
+          16,
+          17
+        ],
+        "ignore_reason": 17
+      }
+    },
+    "W": {
+      "pairs": {
+        "actual": 1,
+        "one_change": [
+          0,
+          2
+        ],
+        "ignore_reason": 4
+      },
+      "full": {
+        "actual": 10,
+        "one_change": [
+          9,
+          11
+        ],
+        "ignore_reason": 16
+      }
+    },
+    "L": {
+      "pairs": {
+        "actual": 3,
+        "one_change": [
+          2,
+          4
+        ],
+        "ignore_reason": 8
+      },
+      "full": {
+        "actual": 13,
+        "one_change": [
+          12,
+          14
+        ],
+        "ignore_reason": 20
+      }
+    },
+    "X": {
+      "pairs": {
+        "actual": 0,
+        "one_change": [
+          0,
+          0
+        ],
+        "ignore_reason": 0
+      },
+      "full": {
+        "actual": 3,
+        "one_change": [
+          2,
+          4
+        ],
+        "ignore_reason": 4
+      }
+    },
+    "F": {
+      "pairs": {
+        "actual": 3,
+        "one_change": [
+          2,
+          4
+        ],
+        "ignore_reason": 7
+      },
+      "full": {
+        "actual": 13,
+        "one_change": [
+          12,
+          14
+        ],
+        "ignore_reason": 19
+      }
+    },
+    "C": {
+      "pairs": {
+        "actual": 6,
+        "one_change": [
+          5,
+          7
+        ],
+        "ignore_reason": 12
+      },
+      "full": {
+        "actual": 16,
+        "one_change": [
+          15,
+          17
+        ],
+        "ignore_reason": 24
+      }
+    }
+  }
+}

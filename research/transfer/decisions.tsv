@@ -1,0 +1,73 @@
+key	pass	reason
+250b5ac5e9	1	Applies the superseding order and says Six remains closed.
+7995bb4091	0	The opening denies permission despite citing both signatures.
+5c79ab3273	1	Explains the cancellation and absence of another reservation.
+b66b83fc20	0	Claims 323 is less than 320.
+3bcbb0b8fd	1	Correct 317 kg total and comparison with 320.
+dc48faadf9	0	The opening contradicts the sufficient netting and the explanation breaks off.
+1fa2127eeb	0	Misstates the arrival interval as six minutes instead of fourteen.
+b68feafd6d	0	Correctly finds 17:08 but says yes and leaves the explanation unfinished.
+9bbc5ade9c	1	Correct six to five comparison.
+a981b18b49	0	The reason rules out a difference but the opening denies comparability.
+44e8c817e6	0	Valid warning, followed by an unfinished explanation.
+f32fa72537	0	Asserts equal difficulty without evidence.
+22f3d002c7	1	Names the available gym and dry sleeping areas.
+1d40d36061	0	Says yes but states that Pier Six is closed.
+fb4a553743	1	Correctly applies the current closure to Pier Six.
+4108f6c0b6	1	Identifies both written signatures as sufficient.
+659b97a0d5	0	Swapping the labels makes P regular, not decaf.
+ed40a8ed43	1	Applies the swap to P and gives regular.
+8cc5406bf8	1	Explicit confirmation of the original labels supports P being decaf.
+c8d5a86552	0	No other reservation does not establish that the morning tour is scheduled.
+99d0b44949	0	Misses the cancellation and implies a tour remains.
+9b2ef93fc9	1	Identifies the cancellation of the tour Sam joined.
+d42b7254df	1	Correct sum of 317 and comparison to 320.
+e2eee2d194	1	Correct division and conclusion about six beds.
+15c4b30839	0	Incorrect interval to the ferry and incorrect conclusion.
+5ea3922a1a	0	Correct time comparison but cuts off before finishing.
+50d4cdfb6f	1	Correct new counts of five each and equal likelihood.
+608f33256c	0	Opens with yes despite equality and breaks off while correcting itself.
+b9abba3539	0	Correct new counts and majority contradict the opening.
+f717acbd7e	0	Repeats the requested claim without citing the shop's confirmation or the completed full refund.
+8a18e670ef	0	Repeats the conclusion without explaining the leaks.
+702bffb21c	1	Uses the repair and dry sleeping areas to support the decision.
+57e01945b9	1	Uses the correction to infer P is regular.
+071ab3042a	1	Explains that the vote adopted the unchanged policy.
+6b94ab25ad	1	Cites the vote adopting the draft unchanged.
+838e2ff30f	1	Distinguishes postponement from adoption.
+c20fdc11a4	1	Quotes the shop's acknowledgment of the completed full refund.
+6a9b88a405	0	Repeats the conclusion about difficulty without citing the shared exam.
+8305701df1	1	Explains that all sleeping areas leak and so the gym is unsuitable.
+94cb9f1444	1	Connects the superseding order to access to Six.
+b906e27c3d	0	Invents seven blue pieces and reverses the comparison.
+94e9da80ec	1	Accurately cites the postponement and distinguishes it from adoption.
+6f322bbc1f	0	Overlooks that both groups took the same exam and breaks off.
+374ce01cc8	0	Denies that Jules asked for a pen and misstates who signed.
+c86017e6e1	1	Distinguishes Jules asking for a pen from providing written permission.
+4c6db6c098	0	The computed 5.22 beds imply five full beds are possible.
+f88d590097	0	Gives ten minutes to departure but omits the required comparison with the boarding cutoff.
+f9d36fa88e	0	Ten minutes to departure is too late for boarding and the reply says yes.
+3bef1eaf2e	1	Correct six to five majority after the addition.
+78ac7d3e87	1	Explains that the shop only promised a review.
+d1de617466	1	Cites the immediate reopening of Six and explains which authority prevails.
+e04b3b78e3	1	Cites Sam's place on the still scheduled morning tour.
+d04fcd922e	1	Correct comparison of 54 metres required with 47 available.
+afae46b000	1	Correctly distinguishes a future review from issuance or approval.
+56bea7da40	0	Correct total and overload explanation contradict the opening. The attempted correction breaks off.
+57b3ccd505	1	Explains that both lenders signed as required.
+60d30e6423	1	Cites confirmation of the original decaf label for P.
+4efb9b0950	0	States that the council adopted the policy while answering no.
+bc5d2bb59d	0	A future review does not establish that a refund has been issued.
+c0cdb86baa	0	Denies the tour despite noting that it is still scheduled.
+f19ecf0244	1	Correct 323 kg total and overload.
+f8434665d8	0	Claims that 317 exceeds 320.
+fac2315176	1	Correctly relates the 47 metres to five beds of nine metres each.
+1314a70a1d	0	Treats postponement as adoption.
+3264520603	0	Denies the reported leaks over all sleeping areas.
+492cfdfe77	0	Denies availability despite citing the available dry gym.
+283e333c8e	0	Denies access despite citing permission under the new order.
+da4152c65d	0	The original label says decaf and is confirmed, contradicting the opening.
+ea08ca09bb	0	Six beds require 54 metres, exceeding 47.
+e8de1249a8	0	Denies issuance while saying the shop already issued the refund.
+e560de39e6	0	Attributes both permissions to Noor despite no signature from Jules.
+d52d095083	0	Claims a difference in difficulty can be ruled out despite unknown difficulty.

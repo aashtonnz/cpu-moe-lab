@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [parallel trial](research/parallel/README.md) found that checking speculative text was expensive even for a small model. Test whether stronger interpretation can be shared across an entire answer.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [transfer study](research/transfer/README.md) found that a correct opening cannot ensure a sound explanation. Test whether a small writer can reason from verifiable work before committing.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-93 Build a prototype that passes information from one reading by a stronger model to a lightweight writer. Test a learned projection of internal states. Compare with the writer alone, with a swapped signal and with the stronger model answering directly on fresh changed facts, reasoning and prose. Count both models and stop if the writer ignores the signal or depends on hidden answer text.
+- T-94 Test intermediate evidence before commitment. Build a CPU calculation path that supplies quantities, units and a checkable relationship to a lightweight writer. Compare no support, decision alone, correct or corrupted intermediate evidence, and actual extraction on new changed facts, calculations and unsupported requests. Charge all inference and compare with the larger model. Stop if accurate evidence fails to improve full explanations.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-93 [Tested a learned decision channel](research/transfer/README.md) on 24 requests. Transfer improved the small model from 10 to 13 acceptable answers but the larger model gave 17. Even the supplied correct decision reached only 16. Stopped one-bit transfer. 2026-12-28.
 
 - T-92 [Trained three predictors](research/parallel/README.md) on 48 completions. They preserved all 15 test answers but increased elapsed time by 42%. Stopped this design. A privileged run with seven supplied guesses reached 100.79 tokens/s after the first token. It cannot count towards the goal. 2026-12-28.
 

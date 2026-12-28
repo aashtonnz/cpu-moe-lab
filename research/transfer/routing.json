@@ -1,0 +1,136 @@
+{
+  "SB": {
+    "9": {
+      "seconds": 32.2029,
+      "choices": "SSSSSSSSSSSSSSBSSSSSSSSS"
+    },
+    "10": {
+      "seconds": 26.246,
+      "choices": "SSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "11": {
+      "seconds": 29.7875,
+      "choices": "SSSSSSSSSSSSSSSBSSSSSSSS"
+    },
+    "12": {
+      "seconds": 33.5231,
+      "choices": "SBSSSSSSSSSSSSSBSSSSSSSS"
+    },
+    "13": {
+      "seconds": 37.4029,
+      "choices": "SBSSSSBSSSSSSSSBSSSSSSSS"
+    },
+    "14": {
+      "seconds": 41.5789,
+      "choices": "SBSSSSBSSSSSSSSBSSSSSSBS"
+    },
+    "15": {
+      "seconds": 45.7582,
+      "choices": "SBSSSSBSSSSSSSSBSSSBSSBS"
+    },
+    "16": {
+      "seconds": 50.0057,
+      "choices": "SBSSBSBSSSSSSSSBSSSBSSBS"
+    },
+    "17": {
+      "seconds": 54.3496,
+      "choices": "SBBSBSBSSSSSSSSBSSSBSSBS"
+    },
+    "18": {
+      "seconds": 59.1527,
+      "choices": "SBBSBSBBSSSSSSSBSSSBSSBS"
+    }
+  },
+  "SBL": {
+    "9": {
+      "seconds": 27.5319,
+      "choices": "SSSSSSSSSSSSSSLSSSSSSSSS"
+    },
+    "10": {
+      "seconds": 26.246,
+      "choices": "SSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "11": {
+      "seconds": 27.7726,
+      "choices": "SSSSSSSSSSSSSSSLSSSSSSSS"
+    },
+    "12": {
+      "seconds": 29.6979,
+      "choices": "SSSSLSSSSSSSSSSLSSSSSSSS"
+    },
+    "13": {
+      "seconds": 31.873,
+      "choices": "SSSSLSSLSSSSSSSLSSSSSSSS"
+    },
+    "14": {
+      "seconds": 34.2244,
+      "choices": "SLSSLSSLSSSSSSSLSSSSSSSS"
+    },
+    "15": {
+      "seconds": 38.1043,
+      "choices": "SLSSLSBLSSSSSSSLSSSSSSSS"
+    },
+    "16": {
+      "seconds": 42.2803,
+      "choices": "SLSSLSBLSSSSSSSLSSSSSSBS"
+    },
+    "17": {
+      "seconds": 46.4595,
+      "choices": "SLSSLSBLSSSSSSSLSSSBSSBS"
+    },
+    "18": {
+      "seconds": 50.8034,
+      "choices": "SLBSLSBLSSSSSSSLSSSBSSBS"
+    }
+  },
+  "SBWL": {
+    "7": {
+      "seconds": 27.2721,
+      "choices": "SSWWSSSSSSSWSWLSWWWWSSSS"
+    },
+    "8": {
+      "seconds": 25.4774,
+      "choices": "SSWWSSSSSSSWSWWSWWWWSSSS"
+    },
+    "9": {
+      "seconds": 25.3171,
+      "choices": "SSWWSSSSSSSWSWWSSWWWSSSS"
+    },
+    "10": {
+      "seconds": 25.2527,
+      "choices": "SSWWWSSSSSSWSWWSSWWWSSSS"
+    },
+    "11": {
+      "seconds": 25.338,
+      "choices": "SSWWWSSWSSSWSWWSSWWWSSSS"
+    },
+    "12": {
+      "seconds": 25.4244,
+      "choices": "SSWSWSSWSSSWSWWSSWWWSSSS"
+    },
+    "13": {
+      "seconds": 26.951,
+      "choices": "SSWSWSSWSSSWSWWLSWWWSSSS"
+    },
+    "14": {
+      "seconds": 29.3025,
+      "choices": "SLWSWSSWSSSWSWWLSWWWSSSS"
+    },
+    "15": {
+      "seconds": 33.1824,
+      "choices": "SLWSWSBWSSSWSWWLSWWWSSSS"
+    },
+    "16": {
+      "seconds": 37.3584,
+      "choices": "SLWSWSBWSSSWSWWLSWWWSSBS"
+    },
+    "17": {
+      "seconds": 41.5489,
+      "choices": "SLWSWSBWSSSWSWWLSWWBSSBS"
+    },
+    "18": {
+      "seconds": 45.9518,
+      "choices": "SLBSWSBWSSSWSWWLSWWBSSBS"
+    }
+  }
+}

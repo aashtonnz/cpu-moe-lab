@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bit between models · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#132e37;background:#f6f6f1;font:16px/1.48 system-ui,sans-serif;--rule:#c9d3cc;--ink:#132e37;--sea:#056751;--rust:#994326}
+main{max-width:1040px;margin:28px auto;padding:0 20px}
+header{border-top:5px solid var(--ink);padding:21px 0}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.03em;font-weight:500}
+h1{font-size:clamp(2.3rem,5vw,3.8rem)}h2{font-size:2rem}
+.label{font:700 13px ui-monospace,monospace;letter-spacing:.09em;color:var(--sea);text-transform:uppercase;margin:0 0 14px}
+p{max-width:80ch}small,.note{font-size:14px;color:#475e63}
+section{padding:21px 0;border-top:1px solid var(--rule)}
+button,select{font:inherit;background:white;color:var(--ink);max-width:100%;border:1px solid var(--rule);border-radius:6px;padding:7px 11px;cursor:pointer}button[aria-pressed=true]{color:white;background:var(--ink)}
+nav,.flex{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+article{background:white;padding:15px 18px;border:1px solid var(--rule);border-radius:9px;min-width:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+td,th{text-align:right;padding:9px 4px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}th{font-size:14px}tr.feature{background:#e1efe9}
+meter{margin-right:8px;width:80px;accent-color:var(--sea)}
+.tag{display:inline-block;padding:3px 9px;background:#edf1f0;border-radius:6px;font-size:14px;font-weight:600}
+.ok{color:#075740;background:#d5f3e4}.bad{color:var(--rust);background:#fce7de}.partial{color:#674a0b;background:#fff2c7}
+#examples p{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.answer{padding:14px 0;border-top:1px solid var(--rule)}
+.answer:last-child{padding-bottom:0}.answer b{display:block;margin-bottom:6px}
+.diff{background:#fff0ad;color:inherit}.pickers{justify-content:space-between;margin:15px 0}
+#status{font-weight:650;margin:10px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:0 7px;margin:12px auto}td,th{font-size:13px;padding:7px 2px}table{table-layout:fixed}td:first-child,th:first-child{width:31%}td,th{overflow-wrap:anywhere}meter{display:none}button,select{font-size:14px;padding:7px}nav{gap:5px}article{padding:13px}}
+</style></head>
+<body><main>
+<header><p class="label">CPU MoE Lab &nbsp; / &nbsp; Study 93</p>
+<h1>How much can one bit carry?</h1>
+<p>A large model reads a question, then passes a single yes or no to a small writer. The writer has the question and must supply its own reason. Each request appears twice with one changed fact.</p>
+<small>Qwen3 4B and 0.6B · AMD EPYC 9V74 cloud CPU · Four threads · No GPU</small></header>
+<section>
+<h2>Decisions and explanations</h2>
+<nav id="groups" aria-label="Request type"></nav>
+<table><thead><tr><th>Live method</th><th>Right choice</th><th>Full answer</th><th>Both in pair</th><th>Total time</th></tr></thead><tbody id="live"></tbody></table>
+<p id="status"></p>
+<p class="note">Every live method chooses Yes or No first. A full answer needs the correct choice and a sound explanation. A pair needs two full answers. The small and large baselines use their own first choice. The trained methods learn to make that choice from a model’s internal state.</p>
+</section>
+<section>
+<h2>Change what the writer receives</h2>
+<p>The CPU recorded both possible continuations for every request. These three comparisons replay them to show what would happen with a different opening choice. The last one supplies the correct choice in advance.</p>
+<table><thead><tr><th>Replay only</th><th>Right choice</th><th>Full answer</th><th>Both in pair</th><th>Time</th></tr></thead><tbody id="controls"></tbody></table>
+</section>
+<section>
+<h2>Inspect both versions</h2>
+<p class="note">Yellow marks the changed wording. Compare the learned transfer with a different method, including the swapped decision from the other question.</p>
+<div class="flex pickers"><label>Situation <select id="pair"></select></label><label>Compare with <select id="other"></select></label></div>
+<div class="grid" id="examples"></div>
+<small id="rule"></small>
+</section>
+<section><h2>Limits of this study</h2>
+<p>Analyst-written questions, one reviewer, a binary choice and short answers capped at 64 tokens. Review hid method labels and timings. A single run on a cloud CPU cannot establish general intelligence or sustained performance on consumer hardware.</p>
+<small>Qwen3-4B-Instruct-2507 Q4_K_M · Qwen3-0.6B Q8_0 · llama.cpp b8180</small></section>
+</main><script>
+const data=__DATA__,el=id=>document.getElementById(id);
+const labels={S:'Small alone',B:'Large alone',W:'Small trained',L:'Learned transfer',X:'Swapped signal',F:'Large native choice',C:'Correct choice supplied'};
+const titles=['Harbour','Mural','Coffee','Tour','Lift','Garden','Ferry','Draw','Council','Refund','Exam','Shelter'];
+const groups={all:'All requests',facts:'Changed facts',reason:'Reasoning',prose:'Prose'};
+function node(parent,tag,value,cls=''){const a=document.createElement(tag);a.className=cls;a.textContent=value;parent.append(a);return a}
+function group(g){
+ const d=data.groups[g];
+ for(const btn of el('groups').children)btn.setAttribute('aria-pressed',btn.dataset.g===g);
+ for(const [id,methods] of [['live','SBWL'],['controls','XFC']]){
+  el(id).replaceChildren();
+  for(const m of methods){
+   const x=d[m],row=node(el(id),'tr','',m==='L'?'feature':'');
+   node(row,'td',labels[m]);node(row,'td',x.right+'/'+x.n);
+   let cell=node(row,'td',''),meter=node(cell,'meter','');meter.max=x.n;meter.value=x.full;meter.setAttribute('aria-label',labels[m]+' full answers');
+   node(cell,'span',x.full+'/'+x.n);node(row,'td',x.pairs+'/'+x.n/2);
+   node(row,'td',x.seconds?x.seconds.toFixed(1)+' s':'—');
+  }
+ }
+ el('status').textContent='With learned transfer, '+d.L.right+' decisions were correct. '+d.L.lost_reason+' of those lacked an acceptable explanation.';
+ el('pair').replaceChildren();
+ titles.forEach((t,i)=>{if(g==='all'||data.records[2*i].group===g)node(el('pair'),'option',t).value=i});
+ el('pair').selectedIndex=0;compare();
+}
+function highlight(parent,q,other){
+ const a=q.split(' '),b=other.split(' ');let left=0,right=0;
+ while(left<Math.min(a.length,b.length)&&a[left]===b[left])left++;
+ while(right<Math.min(a.length,b.length)-left&&a[a.length-right-1]===b[b.length-right-1])right++;
+ a.forEach((w,i)=>{if(i)parent.append(' ');if(i>=left&&i<a.length-right)node(parent,'mark',w,'diff');else parent.append(w)});
+}
+function compare(){
+ const start=2*Number(el('pair').value),dest=el('examples');dest.replaceChildren();
+ for(let i=start;i<=start+1;i++){
+  const r=data.records[i],card=node(dest,'article','');
+  node(card,'div','Version '+(i%2?'B':'A')+'  /  Expected '+(r.truth>0?'Yes':'No'),'label');
+  highlight(node(card,'p',''),r.question,data.records[i^1].question);
+  for(const m of ['L',el('other').value]){
+   const res=r.answers[m],v=r.texts[res.key],area=node(card,'div','','answer');
+   node(area,'b',labels[m]+(res.ms?' · '+(res.ms/1000).toFixed(2)+' s':' · replay'));
+   node(area,'span',res.full?'Full answer':res.right?'Choice only':'Wrong choice','tag '+(res.full?'ok':res.right?'partial':'bad'));
+   if(res.stop==='cap')node(area,'span','Length limit','tag bad');
+   node(area,'p',v.text.trim());node(area,'small',v.review);
+  }
+ }
+ el('rule').textContent='Review criterion — '+data.records[start].rubric;
+}
+for(const [g,t] of Object.entries(groups)){let b=node(el('groups'),'button',t);b.dataset.g=g;b.onclick=()=>group(g)}
+for(const m of 'XSWBFC')node(el('other'),'option',labels[m]).value=m;
+el('pair').onchange=el('other').onchange=compare;group('all');
+</script></body></html>

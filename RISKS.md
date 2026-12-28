@@ -137,6 +137,10 @@ After an error, later tokens may depend on the wrong context. Measure the usable
 
 A stronger reader can add cost without improving decisions. Separate whole situations when training and testing. Swap signals within matched pairs and compare the writer alone. Keep the reference answer out of both inputs and account for double processing of the prompt (T-93).
 
+## R-37 An accurate calculation can support the wrong claim
+
+The [decision study](research/transfer/README.md) found no complete numerical pairs in any live method. When testing intermediate evidence, change one input or unit, compare with a plausible wrong relation and include missing facts. Track incorrect acceptance of supplied evidence separately from arithmetic and writing errors (T-94).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.
