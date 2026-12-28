@@ -21,7 +21,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 - T-13 Run a larger reasoning test and inspect full answers and stop reasons before choosing a quality floor.
 - T-05 Validate the full coding suite in an isolated disposable environment.
-- T-20 Measure actual IQ3 memory traffic on representative hardware. Compare expert selections against a shuffled control that preserves popularity.
+- T-20 Measure physical memory reads and writes during IQ3 generation on a machine with memory controller counters. The current cloud VM exposes none.
 
 ## Later / ideas
 
@@ -30,6 +30,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-22 [Traced IQ3 CPU calls](bench/traffic.md) on three prompts. The six-position windows used 13% fewer distinct experts than expected after shuffling. Verified the draft inputs, expert selections and IQ3 row counts. 2026-12-28.
 
 - T-21 Addressed follow-up review findings on incomplete answers, balanced formatting, the draft timing sample and the fan-out axis. Added scoring regressions. 2026-12-28.
 

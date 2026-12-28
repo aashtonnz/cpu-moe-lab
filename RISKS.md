@@ -15,6 +15,8 @@ Draft latency, cache traffic and achievable bandwidth can dominate. The old 1.6-
 
 The trace uses greedy tokens and NF4 weights. Rejected drafts and GGUF weights may route differently. Compare per-domain fan-out and review the effect of the pruning assumption before extrapolating (T-06, T-07).
 
+The [IQ3 CPU trace](bench/traffic.md) now covers accepted and rejected proposals on three prompts. Repeated expert choices may miss the hardware cache. Weight bytes counted in operations cannot establish memory bus traffic (T-20, T-22).
+
 ## R-4 Small samples can hide quality loss
 
 A weak Q4 baseline can make relative thresholds easy to meet. Archived previews cannot be fully rescored. The updated notebook retains complete replies and flags weak categories. Inspect absolute scores and failed prompts per category before accepting any bit width (T-13, T-05).
