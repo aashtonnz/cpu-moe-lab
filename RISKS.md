@@ -49,6 +49,10 @@ The [conditional experiment](multirate/skip/README.md) found incoherent continua
 
 In the [reading test](reader/README.md), Qwen borrowed another booking’s detail on every missing-attribute example. The direct CPU extractor always proposes a span. Require independent evidence for abstention and report both missed answers and unsupported guesses (T-34).
 
+## R-15 Separate scores can exaggerate practical ability
+
+A fast laptop run and a strong score on another model build cannot establish the joint target. Public prompts may be familiar. Keep model files, helper policy and decoding fixed across [quality and speed](research/benchmark/README.md), time actual delivery and replicate on fresh, sealed problems before drawing broad conclusions (T-36).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

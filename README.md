@@ -2,6 +2,10 @@
 
 Stage 1 tests whether a sparse language model can preserve quality at low bit widths while reducing memory traffic on a laptop CPU. The notebook measures model behaviour on a GPU and estimates laptop throughput.
 
+## Can a laptop assistant be both fast and capable?
+
+The [architecture review](research/README.md) compares laptop measurements, our cloud results and three ways to reduce the work per answer. The proposed [372-case benchmark](research/benchmark/README.md) requires the same assistant to pass quality checks and sustain 100 visible reference tokens per second. No model has taken this test yet.
+
 ## Designing a model for CPUs
 
 The [reading test](reader/README.md) used 96 real questions. A small CPU extractor matched 28 human reference answers. Qwen3-0.6B matched 30 after sentence retrieval and 26 with the full text. The confidence rule for choosing between them missed its target. Neither reader handled missing facts reliably.

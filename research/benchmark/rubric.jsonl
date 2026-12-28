@@ -1,0 +1,72 @@
+{"id": "0ffe23027fcb", "pair": "E1", "variant": "a", "expected": "17:35"}
+{"id": "86eb7797f6d1", "pair": "E1", "variant": "b", "expected": "UNKNOWN"}
+{"id": "70d8c75fdd5b", "pair": "E2", "variant": "a", "expected": "UNKNOWN"}
+{"id": "c3a6f2a87f4a", "pair": "E2", "variant": "b", "expected": "31"}
+{"id": "96f4b70ae98b", "pair": "E3", "variant": "a", "expected": "7"}
+{"id": "f6e2c0114777", "pair": "E3", "variant": "b", "expected": "UNKNOWN"}
+{"id": "051963c08c62", "pair": "E4", "variant": "a", "expected": "UNKNOWN"}
+{"id": "c004c26524a1", "pair": "E4", "variant": "b", "expected": "09:10"}
+{"id": "7e2931289f6a", "pair": "E5", "variant": "a", "expected": "2"}
+{"id": "bd7fa62a7514", "pair": "E5", "variant": "b", "expected": "UNKNOWN"}
+{"id": "a61863c1498c", "pair": "E6", "variant": "a", "expected": "UNKNOWN"}
+{"id": "697ef1e083a2", "pair": "E6", "variant": "b", "expected": "Arun"}
+{"id": "411052b0344c", "pair": "R1", "variant": "a", "expected": "4"}
+{"id": "dd3cf085a9ba", "pair": "R1", "variant": "b", "expected": "3"}
+{"id": "ec876689ae0c", "pair": "R2", "variant": "a", "expected": "56.00"}
+{"id": "cdb0c8bba1bd", "pair": "R2", "variant": "b", "expected": "55.00"}
+{"id": "f0bb79db0f6a", "pair": "R3", "variant": "a", "expected": "08:30"}
+{"id": "63080275ec5e", "pair": "R3", "variant": "b", "expected": "09:05"}
+{"id": "dbc6542bb3c5", "pair": "R4", "variant": "a", "expected": "175"}
+{"id": "1c79a3c4c919", "pair": "R4", "variant": "b", "expected": "195"}
+{"id": "6b482e4c4a93", "pair": "R5", "variant": "a", "expected": "49"}
+{"id": "9149d2138aa4", "pair": "R5", "variant": "b", "expected": "51"}
+{"id": "767d8228f72b", "pair": "R6", "variant": "a", "expected": "2"}
+{"id": "a27a23758efc", "pair": "R6", "variant": "b", "expected": "3"}
+{"id": "7352099db6a0", "pair": "M1", "variant": "a", "expected": "C 09:20"}
+{"id": "37faa8d223e1", "pair": "M1", "variant": "b", "expected": "C 09:05"}
+{"id": "000688526199", "pair": "M2", "variant": "a", "expected": "Taupo"}
+{"id": "648d7c96a6bd", "pair": "M2", "variant": "b", "expected": "Rotorua"}
+{"id": "0725c480f23f", "pair": "M3", "variant": "a", "expected": "Lee,Aroha"}
+{"id": "61c3d918f753", "pair": "M3", "variant": "b", "expected": "Noel,Aroha"}
+{"id": "1a140f760061", "pair": "M4", "variant": "a", "expected": "80 50"}
+{"id": "6f6ba6058dd8", "pair": "M4", "variant": "b", "expected": "65 75"}
+{"id": "044edef89edd", "pair": "M5", "variant": "a", "expected": "stretch 07:15"}
+{"id": "4afc459c7546", "pair": "M5", "variant": "b", "expected": "pill 07:30"}
+{"id": "644c43fa6c9c", "pair": "M6", "variant": "a", "expected": "Uma"}
+{"id": "e599649ef9cf", "pair": "M6", "variant": "b", "expected": "Bea"}
+{"id": "363c76686793", "pair": "C1", "variant": "a", "expected": "15"}
+{"id": "1e267c323714", "pair": "C1", "variant": "b", "expected": "9"}
+{"id": "e83c3c04162d", "pair": "C2", "variant": "a", "expected": "[[0,2],[1]]"}
+{"id": "7f18e0d72445", "pair": "C2", "variant": "b", "expected": "[[0],[1]]"}
+{"id": "140b988ac1f4", "pair": "C3", "variant": "a", "expected": "0,2,5,10"}
+{"id": "502dbd4d8407", "pair": "C3", "variant": "b", "expected": "0,2,5"}
+{"id": "eaded914ac1e", "pair": "C4", "variant": "a", "expected": "4"}
+{"id": "b95f115c0377", "pair": "C4", "variant": "b", "expected": "5"}
+{"id": "6a8e795e4673", "pair": "C5", "variant": "a", "expected": "9"}
+{"id": "076fc5dd5c38", "pair": "C5", "variant": "b", "expected": "3"}
+{"id": "16de3dec1970", "pair": "C6", "variant": "a", "expected": "{\"A\":25,\"B\":30}"}
+{"id": "dd6f6bf54a40", "pair": "C6", "variant": "b", "expected": "{\"A\":33,\"B\":22}"}
+{"id": "15719f08288c", "pair": "I1", "variant": "a", "expected": "[\"Teo\",\"Mia\",\"Rae\"]"}
+{"id": "33226f40f16b", "pair": "I1", "variant": "b", "expected": "[\"Ani\",\"Teo\",\"Sol\"]"}
+{"id": "a1de187b86cb", "pair": "I2", "variant": "a", "expected": "Blue/red/Gold/lime"}
+{"id": "9f380f930c72", "pair": "I2", "variant": "b", "expected": "BLUE/Gold/RED/lime"}
+{"id": "29e12d0f3954", "pair": "I3", "variant": "a", "expected": "{\"count\":7,\"large\":3}"}
+{"id": "7cadc6382650", "pair": "I3", "variant": "b", "expected": "{\"count\":5,\"large\":5}"}
+{"id": "6dbc5ede0e8a", "pair": "I4", "variant": "a", "expected": "ken-anu-zoe"}
+{"id": "5fc1a13133bc", "pair": "I4", "variant": "b", "expected": "sol-bao"}
+{"id": "e207ec54dc09", "pair": "I5", "variant": "a", "expected": "Glen=5,Vale=15"}
+{"id": "1f342e6bc3d9", "pair": "I5", "variant": "b", "expected": "Glen=4,Vale=7"}
+{"id": "5f8abe558715", "pair": "I6", "variant": "a", "expected": "fawn\nfern\nflax\nmoss"}
+{"id": "0a2e4db9f319", "pair": "I6", "variant": "b", "expected": "fawn\nfern\nflax"}
+{"id": "4dccf15550a6", "pair": "W1", "variant": "a", "expected": "08:00 cancelled / 10:30 scheduled / automatic transfer / no cause invented"}
+{"id": "e2af55dd4e03", "pair": "W1", "variant": "b", "expected": "08:00 cancelled / 10:30 scheduled / rebook at desk / no cause invented"}
+{"id": "15557ae27cac", "pair": "W2", "variant": "a", "expected": "85% last / 83.75% current / declined / weight each order equally or use totals"}
+{"id": "b9a38f1a5b17", "pair": "W2", "variant": "b", "expected": "85% last / 91.25% current / improved / weight each order equally or use totals"}
+{"id": "17f8bda72299", "pair": "W3", "variant": "a", "expected": "B / $96 / 2 days / 1 year / A misses deadline"}
+{"id": "9052221930df", "pair": "W3", "variant": "b", "expected": "A / $80 / 5 days / 2 years / B shorter warranty"}
+{"id": "8248da40b8ba", "pair": "W4", "variant": "a", "expected": "unsupported / 30 of 40 = 75% / self-selection prevents citywide inference"}
+{"id": "99e83164b236", "pair": "W4", "variant": "b", "expected": "supported for respondents / 30 of 40 = 75% / self-selection prevents citywide inference"}
+{"id": "db442b5f0a2f", "pair": "W5", "variant": "a", "expected": "incorrect / $612 total / $12 over"}
+{"id": "b2ecaa25dafe", "pair": "W5", "variant": "b", "expected": "correct / $588 total / $12 under"}
+{"id": "547964ec26b9", "pair": "W6", "variant": "a", "expected": "service recovered 13:40 / backlog cleared 14:05 / delivery confirmed 13:55 / no unsupported claims"}
+{"id": "aa469d077109", "pair": "W6", "variant": "b", "expected": "service recovered 13:40 / backlog cleared 14:05 / individual delivery unconfirmed / no unsupported claims"}

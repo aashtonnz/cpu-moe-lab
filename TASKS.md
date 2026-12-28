@@ -7,13 +7,17 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-CPU-native language models are the main research direction. Ordinary Qwen decoding remains the reference for answering questions.
+Model development is paused while we establish how close existing CPU-oriented models come to the [joint quality and speed target](research/benchmark/README.md).
 
 ## Waiting on you
 
 Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
+
+- T-36 Screen the [candidate models](research/README.md#candidate-register) against the fixed quality criteria on a remote CPU. Record the Qwen quality reference first. Require laptop measurements before making a laptop claim. Use failures to decide which architecture to pursue.
+
+## Later / ideas
 
 - T-34 Test whether the retrieved text supports the requested fact for the right entity. Evaluate an abstention rule on fresh, independently annotated answerable and unanswerable questions before optimizing dispatch again.
 
@@ -27,13 +31,13 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - T-05 Validate the full coding suite in an isolated disposable environment.
 - T-20 Measure physical memory reads and writes during IQ3 generation on a machine with memory controller counters. The current cloud VM exposes none.
 
-## Later / ideas
-
 - Validate laptop-specific forecasts on representative hardware if available. Cloud results cover the assigned VM only.
 
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-35 Reviewed [CPU architectures and alternative designs](research/README.md) and froze the [quality and timing protocol](research/benchmark/README.md). Checked 300 source rows, 36 original pairs and 12 timing fixtures. No new inference results. 2026-12-28.
 
 - T-33 Added a fixed-passage diagnostic to distinguish changed facts from a positional shortcut. Both readers still made mistakes when a requested detail was missing. 2026-12-28.
 - T-32 Corrected copy scoring to use the passage shown to the model and added a regression. 2026-12-28.
