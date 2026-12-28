@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [assumption test](concepts/switch/README.md) exposed incompatible rules by deliberately testing them. Route-specific obstacles account for most missed contradictions. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
+The [partial repair study](concepts/scope/README.md) found that keeping verified routes helped early on two-route problems. The learner still missed rare exceptions. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-82 Test whether varying one route at a time while holding obstacles fixed can identify route-specific blocks earlier. Keep the same budget and measure false switches, mistakes, withheld answers and exceptions by type.
+- T-84 Test whether evidence can guide when to keep routes, when to build a diagram and which rare closures to check before switching. Retain the same budget and track three-route exceptions and pairs of simultaneous obstacles separately.
 
 ## Later / ideas
 
@@ -37,6 +37,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Done
 
+- T-83 Repeated the early advantage on 228 fresh problems. Keeping verified routes recovered 31 of 48 rules at 32 attempts versus four for rebuilding. The three-route check still failed at 48 attempts. 2026-12-28.
+- T-82 Matched comparisons exposed 45 of 48 route-specific rules versus 32 previously. Both repair and rebuilding recovered 41 exactly at 48 attempts. The three-route check failed. 2026-12-28.
 - T-81 Replicated 41 of 48 detections on fresh unfamiliar rules. Changing questions after proof recovered 675 more correct decisions and added one error. The separate error criterion failed. 2026-12-28.
 - T-80 Detected 41 of 48 unfamiliar rules and made no false switches on 72 compatible problems. Replaying the previous predictor on the active evidence reproduced the answers. 2026-12-28.
 

@@ -105,6 +105,10 @@ The [question selection study](concepts/questions/README.md) gave the new learne
 
 The [assumption test](concepts/switch/README.md) missed 11 of 24 route-specific rules across two draws. In the second draw, 93 of 94 errors on the four unfamiliar types came from the seven problems with no detected contradiction. A wrong teacher reply could also force a false switch. Check each type separately and retain the proof for each switch (T-82).
 
+## R-29 Preserving part of an explanation can hide a second mistake
+
+The [partial repair study](concepts/scope/README.md) assumed at most one obstacle per route. It recovered no exact rules when each route needed two simultaneous obstacles. Even on compatible three-route rules, the new questions caught only 6 of 16 and 13 of 22 complete closures. Track rare closures separately and test when to abandon the simpler explanation (T-84).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

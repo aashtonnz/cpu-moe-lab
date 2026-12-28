@@ -22,6 +22,8 @@ In the [question selection study](concepts/questions/README.md), a new learner u
 
 In the [assumption test](concepts/switch/README.md), the learner looked for contradictions before switching to a different question strategy. In two fresh draws it caught 41 of 48 unfamiliar rules each time. No compatible rule triggered a switch. Route-specific obstacles accounted for 11 of the 14 misses. The earlier predictor gave identical answers on the new evidence. Try the [lamp experiment](concepts/switch/lab.html).
 
+In the [partial repair study](concepts/scope/README.md), the learner compared routes under the same conditions. In a repeat test, keeping verified routes recovered 31 of 48 complete rules after 32 follow-ups. Rebuilding the explanation recovered four. At 48 follow-ups the gap narrowed to 41 versus 36. Both studies missed the target for rare exceptions with three routes. Try the [two-road demo](concepts/scope/lab.html).
+
 ## Is explicit memory useful?
 
 The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.
