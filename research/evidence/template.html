@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changed in the evidence? · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#193038;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 24px}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(2.4rem,6vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.04em}
+header{max-width:760px;margin-bottom:18px}h2{font-size:1.12rem;line-height:1.25}small,.eyebrow{font-size:.84rem;color:#465f68}.eyebrow{letter-spacing:.15em;font-weight:680;text-transform:uppercase}
+label{font-size:.9rem;font-weight:600}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #98abaa;border-radius:6px;padding:7px 12px;max-width:100%}button[aria-pressed=true]{background:#124957;color:white}
+nav,.spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}nav{margin:24px 0 12px}
+section,article{border:1px solid #d7dcd7;background:#fff;padding:18px;border-radius:10px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+section{margin:12px 0}.cards article:first-child{background:#133f45;color:white;border-color:#133f45}.cards article:first-child small{color:#c2d9db}
+big{font:normal 2.25rem/1.4 Georgia,serif}.health{height:7px;background:#e5ebe9;margin:6px 0 12px}
+.health div{height:100%;background:#13806f}.cards article:first-child .health{background:#396164}.cards article:first-child .health div{background:#8ee3cd}
+#summary article div.spread{margin-top:6px}#summary .spread span{font-size:.95rem;font-variant-numeric:tabular-nums}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}#tabs button{flex:auto;font-size:.91rem}
+#status{font-weight:650;color:#8c4d13}#question{font:normal 1.48rem/1.28 Georgia,serif;margin:10px 0}#doc{font-size:1rem;line-height:1.68;white-space:pre-wrap}
+mark{background:#fce5aa;color:#56370a}#doc span.hot{background:#d7efe6}
+#answers article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.reply{font:normal 1.28rem/1.3 Georgia,serif;white-space:pre-wrap;margin:5px 0 12px}
+#answers small{margin-top:auto}.pass,.miss{font-weight:bold;font-size:.84rem;border-radius:5px;padding:3px 7px}
+.pass{color:#1d624c;background:#e1f4ec}.miss{color:#924224;background:#ffe7d9}
+#reason{font-weight:650;margin-bottom:8px}.evidence{display:grid;grid-template-columns:92px 1fr 140px;gap:8px;padding:9px 0;font-size:.88rem;overflow-wrap:anywhere;border-top:1px solid #d7dcd7}
+.evidence b{font-weight:620}.reused{color:#086d58}
+#reference{background:#edf4f2;padding:8px 12px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#145b61;font-weight:600;margin:10px 0}
+footer{color:#465f68;font-size:.83rem;margin-top:20px}footer a{color:#155861}
+@media(max-width:700px){main{padding:20px 12px}.cards{grid-template-columns:1fr;gap:8px}article,section{padding:13px}.evidence{grid-template-columns:1fr}.evidence b{padding-bottom:6px}#tabs button{font-size:.82rem;padding:6px}nav select{width:100%}nav{margin-top:18px}big{font-size:1.8rem}.cards article h2{font-size:1rem;margin-bottom:5px}#question{font-size:1.22rem}}
+</style>
+<main>
+<header><p class="eyebrow">CPU MoE Lab &nbsp; / &nbsp; Trial 102</p><h1>What changed in the evidence?</h1>
+<p>Follow a document through five questions. The selective assistant reads each passage, checks the individual sentences and asks Qwen for help when the evidence is uncertain.</p></header>
+<div class="spread"><h2>Measured on a cloud CPU</h2><select id="group" aria-label="Filter summary by turn"></select></div>
+<div id="summary" class="cards"></div>
+<small>Scores count exact answers using the study’s accepted forms. Times cover complete replies with the models loaded. The 90th percentile shows the wait near the slow end.</small>
+<nav><label for="task">Document</label><select id="task"></select></nav><div id="tabs"></div>
+<section><div class="spread"><small id="section"></small><small id="status"></small></div>
+<h2 id="question"></h2><p id="doc"></p>
+<p id="reference"></p><small id="hint"></small></section>
+<div class="cards" id="answers"></div>
+<section><h2>How the assistant decided</h2>
+<p id="reason"></p><p id="checks"></p>
+<details open><summary>Sentence evidence</summary><div id="parts"></div></details>
+<small>Each line shows what the reader found in that sentence alone. Reused entries require an identical sentence and question within this session. The full passage is always read again.</small>
+</section>
+<footer>Original passages and questions from <a href="https://huggingface.co/datasets/ucinlp/drop/tree/95cda593fae71b60b5b19f82de3fcf3298c1239c">DROP</a> by Dua and colleagues (2019), based on Wikipedia. The fourth and fifth turns use fictional changes and withdrawals. Adapted data under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. This diagnostic uses short answers and cannot establish sustained writing on a laptop.</footer>
+</main>
+<script>
+const {groups,rows,docs}=__DATA__;
+const steps={opening:'Opening',number:'Numerical',original:'Original',changed:'Changed',withheld:'Withheld'};
+const methods={select:'Selective assistant',fast:'MiniLM alone',qwen:'Qwen 4B alone'};
+const reason={accept:'The reader answered directly.','reasoning cue':'A comparison or reasoning word triggered Qwen.','narrow margin':'The two best answers scored too close together. Qwen took over.','local conflict':'The sentence evidence conflicted. Qwen took over.','no local support':'No sentence alone supported the whole-passage answer. Qwen took over.'};
+const el=id=>document.getElementById(id);
+const fmt=n=>n<1000?n.toFixed(1)+' ms':(n/1000).toFixed(2)+' s';
+function put(p,tag,text='',c=''){const n=document.createElement(tag);n.className=c;n.textContent=text;p.append(n);return n}
+let turn=0;
+function summary(){
+ const g=el('group').value;el('summary').replaceChildren();
+ for(const [m,name] of Object.entries(methods)){
+  const x=groups[m][g],card=put(el('summary'),'article');
+  put(card,'h2',name);put(card,'big',x.passed+' / '+x.n);put(card,'small',' correct');
+  put(put(card,'div','','health'),'div').style.width=(100*x.passed/x.n)+'%';
+  for(const [label,n] of [['Median',fmt(x.median_ms)],['90th percentile',fmt(x.p90_ms)],['Total time',x.seconds.toFixed(2)+' s'],['Qwen calls',x.calls]]){
+   const line=put(card,'div','','spread');put(line,'small',label);put(line,'span',n)
+  }
+ }
+}
+function show(j){
+ turn=j;const i=Number(el('task').value),session=docs[i],t=session.turns[j],out=m=>rows.find(x=>x.i===i&&x.j===j&&x.m===m),s=out('select');
+ for(const [k,b] of [...el('tabs').children].entries())b.setAttribute('aria-pressed',String(k===j));
+ el('section').textContent='DROP · '+session.section+' · '+(j+1)+' of 5';
+ el('status').textContent=j>2?'Fictional revision':'Original text';
+ el('question').textContent=t.question;
+ el('doc').replaceChildren();
+ const before=session.turns[Math.max(0,j-1)].doc,after=t.doc;
+ let a=0,b=0;
+ while(a<after.length&&after[a]===before[a])a++;
+ while(b<after.length-a&&after.at(-1-b)===before.at(-1-b))b++;
+ el('doc').append(after.slice(0,a));if(j>=3)put(el('doc'),'mark',after.slice(a,after.length-b));
+ el('doc').append(after.slice(after.length-b));
+ el('reference').textContent='Accepted · '+t.answers.join('  /  ');
+ el('hint').textContent=j>=3?'Previous answer · '+session.turns[j-1].answers[0]+'   •   Changes are fictional.':j===2?'The next two turns ask this question again after editing the passage.':'The next question uses this same document.';
+ el('answers').replaceChildren();
+ for(const [m,name] of Object.entries(methods)){
+  const r=out(m),card=put(el('answers'),'article'),line=put(card,'div','','spread');
+  put(line,'h2',name);put(line,'span',r.pass?'Pass':'Miss',r.pass?'pass':'miss');
+  put(card,'p',r.answer||'∅','reply');put(card,'small',fmt(r.ms)+(r.call?' · '+r.call.kept+' prompt tokens reused':' · Reader only')+(r.stale?' · Earlier answer':''));
+ }
+ el('reason').textContent=reason[s.reason];
+ el('checks').textContent='Whole passage · '+s.whole.answer+'   /   Score gap · '+s.whole.gap.toFixed(2)+'   /   Checking time · '+fmt(s.check_ns/1e6);
+ el('parts').replaceChildren();
+ s.local.forEach((p,k)=>{
+  const line=put(el('parts'),'div','','evidence');
+  put(line,'span',s.hits[k]?'Reused':'Read now',s.hits[k]?'reused':'');
+  put(line,'span',s.sentences[k]);put(line,'b',p.answer)
+ });
+}
+put(el('group'),'option','All questions').value='all';
+for(const [j,[id,name]] of Object.entries(steps).entries()){
+ const btn=put(el('tabs'),'button',(j+1)+' · '+name);btn.onclick=()=>show(j);
+ put(el('group'),'option',name).value=id
+}
+docs.forEach((d,i)=>put(el('task'),'option',d.title).value=i);
+el('group').onchange=()=>{summary();if(el('group').value!=='all')show(Object.keys(steps).indexOf(el('group').value))};
+el('task').onchange=()=>show(turn);summary();show(0);
+</script></html>

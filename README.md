@@ -6,6 +6,8 @@ Stage 1 tests whether a sparse language model can preserve quality at low bit wi
 
 The [active research goal](research/goal.md) requires one CPU-only assistant to demonstrate both useful general-purpose quality and sustained delivery of at least 100 visible tokens per second on representative consumer hardware. Cloud trials guide development. No system has qualified.
 
+A [selective reader](research/evidence/README.md) passed 25 of 40 questions on changing documents. MiniLM passed 23 and Qwen3 4B passed 22. Even a perfect choice between their recorded replies would miss 11. Skipping 30% of Qwen calls saved 15.8% of total time. [Inspect the answers and evidence](research/evidence/lab.html).
+
 A [trained reader](research/roles/README.md) found two answers in one pass. It passed 24 of 32 short requests with a median response time of 28.5 ms. Qwen3 4B passed 28 and got all the facts right. Checking both question orders caught some mistakes but missed a job swap in a follow-up. [Inspect the selected words](research/roles/lab.html).
 
 When [reading short notes](research/current/README.md), Qwen3 4B passed 26 of 32 requests directly. Choosing names for the CPU writer saved 20% of elapsed time but passed only 21. Reversing the list of choices changed 14 of its answers. [Compare the replies and both orders](research/current/lab.html).

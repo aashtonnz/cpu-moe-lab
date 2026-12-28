@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [trained reader](research/roles/README.md) saved time but missed important changes. Test selective computation on varied document questions with a policy frozen before evaluating it.
+The [research goal](research/goal.md) requires useful intelligence and sustained 100-token/s writing from one laptop CPU system. The [selective reader](research/evidence/README.md) left 11 questions that neither model passed. Test whether a small reader can identify a calculation and its inputs without generating a chain of text.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-102 Move beyond fixed two-role questions. Use previously unseen, independently sourced documents with varied questions, updates and deliberately missing answers. Test a fast reader that reuses evidence and calls a stronger model selectively. Compare direct generation and the reader alone. Freeze the policy first and count errors, fallbacks and complete time, including slow requests. Retire it if confident mistakes erase the benefit.
+- T-103 Train a reader to select quantities and operations from questions and final answers. Keep evaluation documents separate from training. Freeze the system before testing ordinary questions, missing facts and edits to relevant or unrelated quantities. Compare with extraction and direct generation. Measure response time and reject shortcuts that fail when numbers change.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-102 [Tested sentence evidence and selective calls](research/evidence/README.md) on eight changing DROP documents. Passed 25/40 against 23 for MiniLM and 22 for Qwen3 4B. Saved 15.8% of total time. Reuse preserved all checked decisions. Retire the policy after two unassisted errors and six passes each on changes and withdrawals. 2026-12-28.
 
 - T-101 [Trained a reader](research/roles/README.md) to return two source spans in one pass. It passed 24/32 with median latency 28.5 ms, against 28 for Qwen3 4B. Only 18 were right in both question orders. On earlier notes a live fallback system passed 29/32, but agreement missed a swap. Stop standalone use. 2026-12-28.
 

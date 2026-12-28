@@ -1,0 +1,30 @@
+{
+  "locked": {
+    "n": 40,
+    "fast": 23,
+    "qwen": 22,
+    "select": 25,
+    "oracle": 29
+  },
+  "locked_without_union": {
+    "n": 35,
+    "fast": 22,
+    "qwen": 22,
+    "select": 24,
+    "oracle": 28
+  },
+  "extra": {
+    "n": 40,
+    "fast": 23,
+    "qwen": 25,
+    "select": 26,
+    "oracle": 31
+  },
+  "extra_without_union": {
+    "n": 35,
+    "fast": 22,
+    "qwen": 25,
+    "select": 25,
+    "oracle": 30
+  }
+}

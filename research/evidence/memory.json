@@ -1,0 +1,23 @@
+{
+  "trace": "50a99dfd201d80f477dc525f9d0f1857765e78b9ec7c6ba74427fe0407207728",
+  "fresh": {
+    "seconds_per_pass": 8.966469,
+    "edits_s": 3.460364,
+    "changed_decisions": 0,
+    "changed_evidence": 0,
+    "seconds_by_pass": [
+      9.540678,
+      8.39226
+    ]
+  },
+  "reuse": {
+    "seconds_per_pass": 7.545006,
+    "edits_s": 1.743415,
+    "changed_decisions": 0,
+    "changed_evidence": 0,
+    "seconds_by_pass": [
+      8.448058,
+      6.641954
+    ]
+  }
+}

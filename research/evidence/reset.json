@@ -1,0 +1,54 @@
+{
+  "trace": "920badefe27085d7c9aac4f7db7896efb72e7d2dd4af12aefd1ced2e9145f65b",
+  "matching": 8,
+  "rows": [
+    {
+      "i": 0,
+      "matching": true,
+      "answer": "Richard II",
+      "stop": "eog"
+    },
+    {
+      "i": 1,
+      "matching": true,
+      "answer": "Illegal reexportation of goods",
+      "stop": "eog"
+    },
+    {
+      "i": 2,
+      "matching": true,
+      "answer": "UNKNOWN",
+      "stop": "eog"
+    },
+    {
+      "i": 3,
+      "matching": true,
+      "answer": "The passage does not specify who led the Toungoo dynasty. Therefore, the answer is UNKNOWN.",
+      "stop": "eog"
+    },
+    {
+      "i": 4,
+      "matching": true,
+      "answer": "coal miners",
+      "stop": "eog"
+    },
+    {
+      "i": 5,
+      "matching": true,
+      "answer": "Kansas City scored first in the first quarter on a 23-yard field goal. The player who kicked the field goal",
+      "stop": "length"
+    },
+    {
+      "i": 6,
+      "matching": true,
+      "answer": "16",
+      "stop": "eog"
+    },
+    {
+      "i": 7,
+      "matching": true,
+      "answer": "UNKNOWN",
+      "stop": "eog"
+    }
+  ]
+}

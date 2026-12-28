@@ -179,6 +179,12 @@ The [one-pass reader](research/roles/README.md) passed ten pairs versus zero for
 
 A reader can give the same obsolete answer twice. Measure incorrect agreements, failures of the stronger model, how often fallback is needed and the elapsed time of slow requests. Compare all methods on the same fresh inputs. A historical cost comparison on previously seen examples is exploratory (T-102).
 
+The [changing documents trial](research/evidence/README.md) found 11 requests that both models missed. With all previous context cleared, Qwen gave the same eight answers on withdrawn evidence. Score errors and absent evidence separately from failures of memory.
+
+## R-46 A correct result may come from the wrong calculation
+
+Several combinations of operations and quantities can yield the same number. Record the selected inputs, edit a relevant quantity and perturb an unrelated one. Measure whether the answer tracks the right evidence. Remove a required input and require an honest unknown. Also test ordinary reading to detect overuse of calculations (T-103).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

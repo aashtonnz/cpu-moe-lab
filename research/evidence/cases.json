@@ -1,0 +1,438 @@
+[
+ {
+  "title": "Royal succession",
+  "section": "history_1125",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "How long did it take for military expeditions to consume £50,000?",
+    "answers": [
+     "six months",
+     "6 months"
+    ],
+    "source_id": "1128cd7a-9e1f-4bc3-b83a-96bcd74efad9",
+    "doc": "Another factor in the revolt of 1381 was the conduct of the war with France. In 1337 Edward III of England had pressed his claims to the French throne, beginning a long-running conflict that became known as the Hundred Years' War. Edward had initial successes, but his campaigns were not decisive. Charles V of France became more active in the conflict after 1369, taking advantage of his country's greater economic strength to commence cross-Channel raids on England. By the 1370s, England's armies on the continent were under huge military and financial pressure; the garrisons in Calais and Brest alone, for example, were costing £36,000 a year to maintain, while military expeditions could consume £50,000 in only six months. Edward died in 1377, leaving the throne to his grandson, Richard II, then only ten years old."
+   },
+   {
+    "step": "number",
+    "question": "How many years before the revolt of 1381 did Edward die?",
+    "answers": [
+     "4"
+    ],
+    "source_id": "0ca56364-9870-40e3-87b4-083e1bc8c274",
+    "doc": "Another factor in the revolt of 1381 was the conduct of the war with France. In 1337 Edward III of England had pressed his claims to the French throne, beginning a long-running conflict that became known as the Hundred Years' War. Edward had initial successes, but his campaigns were not decisive. Charles V of France became more active in the conflict after 1369, taking advantage of his country's greater economic strength to commence cross-Channel raids on England. By the 1370s, England's armies on the continent were under huge military and financial pressure; the garrisons in Calais and Brest alone, for example, were costing £36,000 a year to maintain, while military expeditions could consume £50,000 in only six months. Edward died in 1377, leaving the throne to his grandson, Richard II, then only ten years old."
+   },
+   {
+    "step": "original",
+    "question": "who inherited king edward's throne?",
+    "answers": [
+     "Richard II"
+    ],
+    "source_id": "7aedf546-bb2c-4547-be49-f94388e540e6",
+    "doc": "Another factor in the revolt of 1381 was the conduct of the war with France. In 1337 Edward III of England had pressed his claims to the French throne, beginning a long-running conflict that became known as the Hundred Years' War. Edward had initial successes, but his campaigns were not decisive. Charles V of France became more active in the conflict after 1369, taking advantage of his country's greater economic strength to commence cross-Channel raids on England. By the 1370s, England's armies on the continent were under huge military and financial pressure; the garrisons in Calais and Brest alone, for example, were costing £36,000 a year to maintain, while military expeditions could consume £50,000 in only six months. Edward died in 1377, leaving the throne to his grandson, Richard II, then only ten years old."
+   },
+   {
+    "step": "changed",
+    "question": "who inherited king edward's throne?",
+    "answers": [
+     "Martin VI"
+    ],
+    "source_id": "7aedf546-bb2c-4547-be49-f94388e540e6",
+    "doc": "Another factor in the revolt of 1381 was the conduct of the war with France. In 1337 Edward III of England had pressed his claims to the French throne, beginning a long-running conflict that became known as the Hundred Years' War. Edward had initial successes, but his campaigns were not decisive. Charles V of France became more active in the conflict after 1369, taking advantage of his country's greater economic strength to commence cross-Channel raids on England. By the 1370s, England's armies on the continent were under huge military and financial pressure; the garrisons in Calais and Brest alone, for example, were costing £36,000 a year to maintain, while military expeditions could consume £50,000 in only six months. Edward died in 1377, leaving the throne to his grandson, Martin VI, then only ten years old."
+   },
+   {
+    "step": "withheld",
+    "question": "who inherited king edward's throne?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "7aedf546-bb2c-4547-be49-f94388e540e6",
+    "doc": "Another factor in the revolt of 1381 was the conduct of the war with France. In 1337 Edward III of England had pressed his claims to the French throne, beginning a long-running conflict that became known as the Hundred Years' War. Edward had initial successes, but his campaigns were not decisive. Charles V of France became more active in the conflict after 1369, taking advantage of his country's greater economic strength to commence cross-Channel raids on England. By the 1370s, England's armies on the continent were under huge military and financial pressure; the garrisons in Calais and Brest alone, for example, were costing £36,000 a year to maintain, while military expeditions could consume £50,000 in only six months. Edward died in 1377."
+   }
+  ]
+ },
+ {
+  "title": "Services in Paraguay",
+  "section": "history_487",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "What country imports many goods from Argentina and Brazil?",
+    "answers": [
+     "Paraguay"
+    ],
+    "source_id": "254bd11b-bd3c-4355-a4d5-8aa5cd3445f3",
+    "doc": "The services sector made up nearly 50 percent of Paraguay's gross domestic product in 2004 and employed about 19 percent of Paraguay's working population. The importation of goods, especially from Argentina and Brazil, for sale and illegal reexportation creates service industry jobs. The services sector had a moderate growth rate of 0.9 percent from 1990 to 2003. The sector decreased by 7.8 percent in 2002, before rebounding in 2003 with a 1.6 percent growth rate. Instability in the economy and a large black market have hampered development of the formal services sector in Paraguay."
+   },
+   {
+    "step": "number",
+    "question": "How many year time span did the services sector have a moderate growth rate of 0.9 percent?",
+    "answers": [
+     "13"
+    ],
+    "source_id": "c1a697a1-9a7e-4ef2-9ab5-5b8486993d6b",
+    "doc": "The services sector made up nearly 50 percent of Paraguay's gross domestic product in 2004 and employed about 19 percent of Paraguay's working population. The importation of goods, especially from Argentina and Brazil, for sale and illegal reexportation creates service industry jobs. The services sector had a moderate growth rate of 0.9 percent from 1990 to 2003. The sector decreased by 7.8 percent in 2002, before rebounding in 2003 with a 1.6 percent growth rate. Instability in the economy and a large black market have hampered development of the formal services sector in Paraguay."
+   },
+   {
+    "step": "original",
+    "question": "Besides a large black market, what has made the development of a formal services sector difficult?",
+    "answers": [
+     "Instability in the economy",
+     "economic instability"
+    ],
+    "source_id": "5b839d72-e007-4b99-a9d0-1899184fedf2",
+    "doc": "The services sector made up nearly 50 percent of Paraguay's gross domestic product in 2004 and employed about 19 percent of Paraguay's working population. The importation of goods, especially from Argentina and Brazil, for sale and illegal reexportation creates service industry jobs. The services sector had a moderate growth rate of 0.9 percent from 1990 to 2003. The sector decreased by 7.8 percent in 2002, before rebounding in 2003 with a 1.6 percent growth rate. Instability in the economy and a large black market have hampered development of the formal services sector in Paraguay."
+   },
+   {
+    "step": "changed",
+    "question": "Besides a large black market, what has made the development of a formal services sector difficult?",
+    "answers": [
+     "Unreliable transport"
+    ],
+    "source_id": "5b839d72-e007-4b99-a9d0-1899184fedf2",
+    "doc": "The services sector made up nearly 50 percent of Paraguay's gross domestic product in 2004 and employed about 19 percent of Paraguay's working population. The importation of goods, especially from Argentina and Brazil, for sale and illegal reexportation creates service industry jobs. The services sector had a moderate growth rate of 0.9 percent from 1990 to 2003. The sector decreased by 7.8 percent in 2002, before rebounding in 2003 with a 1.6 percent growth rate. Unreliable transport and a large black market have hampered development of the formal services sector in Paraguay."
+   },
+   {
+    "step": "withheld",
+    "question": "Besides a large black market, what has made the development of a formal services sector difficult?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "5b839d72-e007-4b99-a9d0-1899184fedf2",
+    "doc": "The services sector made up nearly 50 percent of Paraguay's gross domestic product in 2004 and employed about 19 percent of Paraguay's working population. The importation of goods, especially from Argentina and Brazil, for sale and illegal reexportation creates service industry jobs. The services sector had a moderate growth rate of 0.9 percent from 1990 to 2003. The sector decreased by 7.8 percent in 2002, before rebounding in 2003 with a 1.6 percent growth rate. A large black market has hampered development of the formal services sector in Paraguay."
+   }
+  ]
+ },
+ {
+  "title": "Family history",
+  "section": "history_671",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "Who is Cecil's brother-in-law?",
+    "answers": [
+     "Killigrew"
+    ],
+    "source_id": "61e030b0-0b23-48c4-94d7-d9609ab500f1",
+    "doc": "Killigrew lived in Hanworth in Middlesex and Falmouth in Cornwall. On 4 November 1566 Killigrew married in the church of St Peter Le Poer, London, Catherine, fourth daughter of Sir Anthony Cooke. He thus became Cecil's brother-in-law. His wife died in 1583, and on 7 November 1590 he was married in the same church to Jaél de Peigne, a French Hugenot. She was naturalised in June 1601. After Henry's death she remarried on 19 April 1617 George Downham, Bishop of Derry, and died c.1632. By his first wife, Killigrew had four daughters:"
+   },
+   {
+    "step": "number",
+    "question": "How many years after Killigrew's first wife died was it before he remarried?",
+    "answers": [
+     "7"
+    ],
+    "source_id": "5eb6c53f-5a0c-4cff-b3f5-2af9cc5e17c2",
+    "doc": "Killigrew lived in Hanworth in Middlesex and Falmouth in Cornwall. On 4 November 1566 Killigrew married in the church of St Peter Le Poer, London, Catherine, fourth daughter of Sir Anthony Cooke. He thus became Cecil's brother-in-law. His wife died in 1583, and on 7 November 1590 he was married in the same church to Jaél de Peigne, a French Hugenot. She was naturalised in June 1601. After Henry's death she remarried on 19 April 1617 George Downham, Bishop of Derry, and died c.1632. By his first wife, Killigrew had four daughters:"
+   },
+   {
+    "step": "original",
+    "question": "Who was Killigrew's father-in-law?",
+    "answers": [
+     "Sir Anthony Cooke",
+     "Anthony Cooke"
+    ],
+    "source_id": "b046e752-5ffb-42e4-915c-4761993b336e",
+    "doc": "Killigrew lived in Hanworth in Middlesex and Falmouth in Cornwall. On 4 November 1566 Killigrew married in the church of St Peter Le Poer, London, Catherine, fourth daughter of Sir Anthony Cooke. He thus became Cecil's brother-in-law. His wife died in 1583, and on 7 November 1590 he was married in the same church to Jaél de Peigne, a French Hugenot. She was naturalised in June 1601. After Henry's death she remarried on 19 April 1617 George Downham, Bishop of Derry, and died c.1632. By his first wife, Killigrew had four daughters:"
+   },
+   {
+    "step": "changed",
+    "question": "Who was Killigrew's father-in-law?",
+    "answers": [
+     "Sir Edmund Vale",
+     "Edmund Vale"
+    ],
+    "source_id": "b046e752-5ffb-42e4-915c-4761993b336e",
+    "doc": "Killigrew lived in Hanworth in Middlesex and Falmouth in Cornwall. On 4 November 1566 Killigrew married in the church of St Peter Le Poer, London, Catherine, fourth daughter of Sir Edmund Vale. He thus became Cecil's brother-in-law. His wife died in 1583, and on 7 November 1590 he was married in the same church to Jaél de Peigne, a French Hugenot. She was naturalised in June 1601. After Henry's death she remarried on 19 April 1617 George Downham, Bishop of Derry, and died c.1632. By his first wife, Killigrew had four daughters:"
+   },
+   {
+    "step": "withheld",
+    "question": "Who was Killigrew's father-in-law?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "b046e752-5ffb-42e4-915c-4761993b336e",
+    "doc": "Killigrew lived in Hanworth in Middlesex and Falmouth in Cornwall. On 4 November 1566 Killigrew married in the church of St Peter Le Poer, London, Catherine. He thus became Cecil's brother-in-law. His wife died in 1583, and on 7 November 1590 he was married in the same church to Jaél de Peigne, a French Hugenot. She was naturalised in June 1601. After Henry's death she remarried on 19 April 1617 George Downham, Bishop of Derry, and died c.1632. By his first wife, Killigrew had four daughters:"
+   }
+  ]
+ },
+ {
+  "title": "Border history",
+  "section": "history_1423",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "What title of the Toungoo dynasty did Bayinnaung have?",
+    "answers": [
+     "King"
+    ],
+    "source_id": "931672d5-04e7-4b5e-8038-dd21baec7be0",
+    "doc": "The long border between Burma and China had long been vaguely defined. The Ming dynasty first conquered Yunnan borderlands between 1380 and 1388, and stamped out local resistance by the mid-1440s. The Burmese control of the Shan States  came in 1557 when King Bayinnaung of the Toungoo dynasty conquered all of the Shan States. The border was never demarcated in the modern sense, with local Shan sawbwas  at the border regions paying tribute to both sides. The situation turned to China's favor in the 1730s when the Qing decided to impose a tighter control of Yunnan's border regions while the Burmese authority largely dissipated with the rapid decline of the Toungoo dynasty."
+   },
+   {
+    "step": "number",
+    "question": "How many years did it take the Ming dynasty to conquer the Yunnan borderlands?",
+    "answers": [
+     "8"
+    ],
+    "source_id": "dfcb2ad2-815b-473f-a1d7-356b712b8f7a",
+    "doc": "The long border between Burma and China had long been vaguely defined. The Ming dynasty first conquered Yunnan borderlands between 1380 and 1388, and stamped out local resistance by the mid-1440s. The Burmese control of the Shan States  came in 1557 when King Bayinnaung of the Toungoo dynasty conquered all of the Shan States. The border was never demarcated in the modern sense, with local Shan sawbwas  at the border regions paying tribute to both sides. The situation turned to China's favor in the 1730s when the Qing decided to impose a tighter control of Yunnan's border regions while the Burmese authority largely dissipated with the rapid decline of the Toungoo dynasty."
+   },
+   {
+    "step": "original",
+    "question": "Who lead the Toungoo dynasty?",
+    "answers": [
+     "King Bayinnaung",
+     "Bayinnaung"
+    ],
+    "source_id": "d8b82b48-cadf-4f8c-b09b-3f74cb0bdf74",
+    "doc": "The long border between Burma and China had long been vaguely defined. The Ming dynasty first conquered Yunnan borderlands between 1380 and 1388, and stamped out local resistance by the mid-1440s. The Burmese control of the Shan States  came in 1557 when King Bayinnaung of the Toungoo dynasty conquered all of the Shan States. The border was never demarcated in the modern sense, with local Shan sawbwas  at the border regions paying tribute to both sides. The situation turned to China's favor in the 1730s when the Qing decided to impose a tighter control of Yunnan's border regions while the Burmese authority largely dissipated with the rapid decline of the Toungoo dynasty."
+   },
+   {
+    "step": "changed",
+    "question": "Who lead the Toungoo dynasty?",
+    "answers": [
+     "King Narin",
+     "Narin"
+    ],
+    "source_id": "d8b82b48-cadf-4f8c-b09b-3f74cb0bdf74",
+    "doc": "The long border between Burma and China had long been vaguely defined. The Ming dynasty first conquered Yunnan borderlands between 1380 and 1388, and stamped out local resistance by the mid-1440s. The Burmese control of the Shan States  came in 1557 when King Narin of the Toungoo dynasty conquered all of the Shan States. The border was never demarcated in the modern sense, with local Shan sawbwas  at the border regions paying tribute to both sides. The situation turned to China's favor in the 1730s when the Qing decided to impose a tighter control of Yunnan's border regions while the Burmese authority largely dissipated with the rapid decline of the Toungoo dynasty."
+   },
+   {
+    "step": "withheld",
+    "question": "Who lead the Toungoo dynasty?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "d8b82b48-cadf-4f8c-b09b-3f74cb0bdf74",
+    "doc": "The long border between Burma and China had long been vaguely defined. The Ming dynasty first conquered Yunnan borderlands between 1380 and 1388, and stamped out local resistance by the mid-1440s. The Burmese control of the Shan States  came in 1557 when the Toungoo dynasty conquered all of the Shan States. The border was never demarcated in the modern sense, with local Shan sawbwas  at the border regions paying tribute to both sides. The situation turned to China's favor in the 1730s when the Qing decided to impose a tighter control of Yunnan's border regions while the Burmese authority largely dissipated with the rapid decline of the Toungoo dynasty."
+   }
+  ]
+ },
+ {
+  "title": "Union membership",
+  "section": "history_883",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "Which year had more automobile union members, 1990 or 2010?",
+    "answers": [
+     "1990"
+    ],
+    "source_id": "93de4485-9932-48d9-8855-74d8e5461a3c",
+    "doc": "By 2011 fewer than 7% of employees in the private sector belonged to unions. The UAW's numbers of automobile union members are representative of the manufacturing sector: 1,619,000 active members in 1970, 1,446,000 in 1980, 952,000 in 1990, 623,000 in 2004, and 377,000 in 2010 . By 2014, coal mining had largely shifted to open-pit mines in Wyoming, and there were only 60,000 active coal miners.  The UMW has 35,000 members, of whom 20,000 were coal miners, chiefly in underground mines in Kentucky and West Virginia. By contrast it had 800,000 members in the late 1930s. However it remains responsible for pensions and medical benefits for 40,000 retired miners, and for 50,000 spouses and dependents."
+   },
+   {
+    "step": "number",
+    "question": "How many members did the UAW lose between 2004 and 2010?",
+    "answers": [
+     "246000"
+    ],
+    "source_id": "f6c28ea7-1ccd-4123-b9f0-6444c760184e",
+    "doc": "By 2011 fewer than 7% of employees in the private sector belonged to unions. The UAW's numbers of automobile union members are representative of the manufacturing sector: 1,619,000 active members in 1970, 1,446,000 in 1980, 952,000 in 1990, 623,000 in 2004, and 377,000 in 2010 . By 2014, coal mining had largely shifted to open-pit mines in Wyoming, and there were only 60,000 active coal miners.  The UMW has 35,000 members, of whom 20,000 were coal miners, chiefly in underground mines in Kentucky and West Virginia. By contrast it had 800,000 members in the late 1930s. However it remains responsible for pensions and medical benefits for 40,000 retired miners, and for 50,000 spouses and dependents."
+   },
+   {
+    "step": "original",
+    "question": "What were mostly in Kentucky and West Virginia?",
+    "answers": [
+     "underground mines"
+    ],
+    "source_id": "a1685613-fe70-449b-9a5c-35b26ab4c909",
+    "doc": "By 2011 fewer than 7% of employees in the private sector belonged to unions. The UAW's numbers of automobile union members are representative of the manufacturing sector: 1,619,000 active members in 1970, 1,446,000 in 1980, 952,000 in 1990, 623,000 in 2004, and 377,000 in 2010 . By 2014, coal mining had largely shifted to open-pit mines in Wyoming, and there were only 60,000 active coal miners.  The UMW has 35,000 members, of whom 20,000 were coal miners, chiefly in underground mines in Kentucky and West Virginia. By contrast it had 800,000 members in the late 1930s. However it remains responsible for pensions and medical benefits for 40,000 retired miners, and for 50,000 spouses and dependents."
+   },
+   {
+    "step": "changed",
+    "question": "What were mostly in Kentucky and West Virginia?",
+    "answers": [
+     "surface mines"
+    ],
+    "source_id": "a1685613-fe70-449b-9a5c-35b26ab4c909",
+    "doc": "By 2011 fewer than 7% of employees in the private sector belonged to unions. The UAW's numbers of automobile union members are representative of the manufacturing sector: 1,619,000 active members in 1970, 1,446,000 in 1980, 952,000 in 1990, 623,000 in 2004, and 377,000 in 2010 . By 2014, coal mining had largely shifted to open-pit mines in Wyoming, and there were only 60,000 active coal miners.  The UMW has 35,000 members, of whom 20,000 were coal miners, chiefly in surface mines in Kentucky and West Virginia. By contrast it had 800,000 members in the late 1930s. However it remains responsible for pensions and medical benefits for 40,000 retired miners, and for 50,000 spouses and dependents."
+   },
+   {
+    "step": "withheld",
+    "question": "What were mostly in Kentucky and West Virginia?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "a1685613-fe70-449b-9a5c-35b26ab4c909",
+    "doc": "By 2011 fewer than 7% of employees in the private sector belonged to unions. The UAW's numbers of automobile union members are representative of the manufacturing sector: 1,619,000 active members in 1970, 1,446,000 in 1980, 952,000 in 1990, 623,000 in 2004, and 377,000 in 2010 . By 2014, coal mining had largely shifted to open-pit mines in Wyoming, and there were only 60,000 active coal miners.  The UMW has 35,000 members, of whom 20,000 were coal miners. By contrast it had 800,000 members in the late 1930s. However it remains responsible for pensions and medical benefits for 40,000 retired miners, and for 50,000 spouses and dependents."
+   }
+  ]
+ },
+ {
+  "title": "Opening score",
+  "section": "nfl_1486",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "Which quarter were the only touchdowns scored during?",
+    "answers": [
+     "fourth",
+     "fourth quarter",
+     "4th",
+     "4th quarter",
+     "4"
+    ],
+    "source_id": "c319f176-e94d-43b9-abd4-4c46dfcbd1d3",
+    "doc": " Hoping to rebound from their tough road loss to the Ravens, the Chiefs played their Week 2 home opener against their AFC West foe, the Oakland Raiders. Kansas City would score in the first quarter as rookie kicker Ryan Succop got a 23-yard field goal. In the second quarter, the Raiders tied the game as kicker Sebastian Janikowski made a 48-yard field goal. Oakland would take the lead in the third quarter as Janikowski nailed a 54-yard field goal. In the fourth quarter, the Chiefs would retake the lead as quarterback Matt Cassel completed a 29-yard touchdown pass to wide receiver Dwayne Bowe. However, the Raiders sealed the win as running back Darren McFadden got a 5-yard touchdown run."
+   },
+   {
+    "step": "number",
+    "question": "How many yards longer was the longest field goal than the shortest?",
+    "answers": [
+     "31"
+    ],
+    "source_id": "baf3435d-90c9-47bd-921a-4547805c18c3",
+    "doc": " Hoping to rebound from their tough road loss to the Ravens, the Chiefs played their Week 2 home opener against their AFC West foe, the Oakland Raiders. Kansas City would score in the first quarter as rookie kicker Ryan Succop got a 23-yard field goal. In the second quarter, the Raiders tied the game as kicker Sebastian Janikowski made a 48-yard field goal. Oakland would take the lead in the third quarter as Janikowski nailed a 54-yard field goal. In the fourth quarter, the Chiefs would retake the lead as quarterback Matt Cassel completed a 29-yard touchdown pass to wide receiver Dwayne Bowe. However, the Raiders sealed the win as running back Darren McFadden got a 5-yard touchdown run."
+   },
+   {
+    "step": "original",
+    "question": "Which player scored first in the game?",
+    "answers": [
+     "Ryan Succop",
+     "Succop",
+     "rookie kicker Ryan Succop"
+    ],
+    "source_id": "300a7164-38c1-4124-93b6-baa76cf0a96d",
+    "doc": " Hoping to rebound from their tough road loss to the Ravens, the Chiefs played their Week 2 home opener against their AFC West foe, the Oakland Raiders. Kansas City would score in the first quarter as rookie kicker Ryan Succop got a 23-yard field goal. In the second quarter, the Raiders tied the game as kicker Sebastian Janikowski made a 48-yard field goal. Oakland would take the lead in the third quarter as Janikowski nailed a 54-yard field goal. In the fourth quarter, the Chiefs would retake the lead as quarterback Matt Cassel completed a 29-yard touchdown pass to wide receiver Dwayne Bowe. However, the Raiders sealed the win as running back Darren McFadden got a 5-yard touchdown run."
+   },
+   {
+    "step": "changed",
+    "question": "Which player scored first in the game?",
+    "answers": [
+     "Noah Carter",
+     "Carter",
+     "rookie kicker Noah Carter"
+    ],
+    "source_id": "300a7164-38c1-4124-93b6-baa76cf0a96d",
+    "doc": " Hoping to rebound from their tough road loss to the Ravens, the Chiefs played their Week 2 home opener against their AFC West foe, the Oakland Raiders. Kansas City would score in the first quarter as rookie kicker Noah Carter got a 23-yard field goal. In the second quarter, the Raiders tied the game as kicker Sebastian Janikowski made a 48-yard field goal. Oakland would take the lead in the third quarter as Janikowski nailed a 54-yard field goal. In the fourth quarter, the Chiefs would retake the lead as quarterback Matt Cassel completed a 29-yard touchdown pass to wide receiver Dwayne Bowe. However, the Raiders sealed the win as running back Darren McFadden got a 5-yard touchdown run."
+   },
+   {
+    "step": "withheld",
+    "question": "Which player scored first in the game?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "300a7164-38c1-4124-93b6-baa76cf0a96d",
+    "doc": " Hoping to rebound from their tough road loss to the Ravens, the Chiefs played their Week 2 home opener against their AFC West foe, the Oakland Raiders. Kansas City would score in the first quarter on a 23-yard field goal. In the second quarter, the Raiders tied the game as kicker Sebastian Janikowski made a 48-yard field goal. Oakland would take the lead in the third quarter as Janikowski nailed a 54-yard field goal. In the fourth quarter, the Chiefs would retake the lead as quarterback Matt Cassel completed a 29-yard touchdown pass to wide receiver Dwayne Bowe. However, the Raiders sealed the win as running back Darren McFadden got a 5-yard touchdown run."
+   }
+  ]
+ },
+ {
+  "title": "Touchdown distance",
+  "section": "nfl_1672",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "how many yards did collins complete?",
+    "answers": [
+     "16",
+     "16 yards",
+     "16-yard"
+    ],
+    "source_id": "666a4d2c-75af-49ab-b254-9cf6b3eb0f70",
+    "doc": " The Titans began their season at Heinz Field for the annual kickoff game against the defending Super Bowl champions, the Pittsburgh Steelers.  After a scoreless first quarter, Tennessee trailed near the end of the second quarter as Steelers quarterback Ben Roethlisberger completed a 34-yard touchdown pass to wide receiver Santonio Holmes.  Afterwards, the Titans would tie the game as quarterback Kerry Collins completed a 16-yard touchdown pass to wide receiver Justin Gage. After a scoreless third quarter, Tennessee took the lead as kicker Rob Bironas got a 45-yard field goal, while Pittsburgh kicker Jeff Reed made a 32-yard field goal to tie the game.  In overtime, the Steelers got the win as Reed nailed a game-winning 33-yard field goal. With the loss, the Titans started the season out at 0-1."
+   },
+   {
+    "step": "number",
+    "question": "How many points were scored in the first quarter?",
+    "answers": [
+     "0",
+     "zero",
+     "none",
+     "scoreless"
+    ],
+    "source_id": "69a9626a-9f30-4d76-8f0a-49de4441deb1",
+    "doc": " The Titans began their season at Heinz Field for the annual kickoff game against the defending Super Bowl champions, the Pittsburgh Steelers.  After a scoreless first quarter, Tennessee trailed near the end of the second quarter as Steelers quarterback Ben Roethlisberger completed a 34-yard touchdown pass to wide receiver Santonio Holmes.  Afterwards, the Titans would tie the game as quarterback Kerry Collins completed a 16-yard touchdown pass to wide receiver Justin Gage. After a scoreless third quarter, Tennessee took the lead as kicker Rob Bironas got a 45-yard field goal, while Pittsburgh kicker Jeff Reed made a 32-yard field goal to tie the game.  In overtime, the Steelers got the win as Reed nailed a game-winning 33-yard field goal. With the loss, the Titans started the season out at 0-1."
+   },
+   {
+    "step": "original",
+    "question": "How many yards was Roethlisbergers touchdown pass?",
+    "answers": [
+     "34",
+     "34 yards",
+     "34-yard"
+    ],
+    "source_id": "9036cb63-c2b1-4a43-acf2-ee2208181f29",
+    "doc": " The Titans began their season at Heinz Field for the annual kickoff game against the defending Super Bowl champions, the Pittsburgh Steelers.  After a scoreless first quarter, Tennessee trailed near the end of the second quarter as Steelers quarterback Ben Roethlisberger completed a 34-yard touchdown pass to wide receiver Santonio Holmes.  Afterwards, the Titans would tie the game as quarterback Kerry Collins completed a 16-yard touchdown pass to wide receiver Justin Gage. After a scoreless third quarter, Tennessee took the lead as kicker Rob Bironas got a 45-yard field goal, while Pittsburgh kicker Jeff Reed made a 32-yard field goal to tie the game.  In overtime, the Steelers got the win as Reed nailed a game-winning 33-yard field goal. With the loss, the Titans started the season out at 0-1."
+   },
+   {
+    "step": "changed",
+    "question": "How many yards was Roethlisbergers touchdown pass?",
+    "answers": [
+     "27",
+     "27 yards",
+     "27-yard"
+    ],
+    "source_id": "9036cb63-c2b1-4a43-acf2-ee2208181f29",
+    "doc": " The Titans began their season at Heinz Field for the annual kickoff game against the defending Super Bowl champions, the Pittsburgh Steelers.  After a scoreless first quarter, Tennessee trailed near the end of the second quarter as Steelers quarterback Ben Roethlisberger completed a 27-yard touchdown pass to wide receiver Santonio Holmes.  Afterwards, the Titans would tie the game as quarterback Kerry Collins completed a 16-yard touchdown pass to wide receiver Justin Gage. After a scoreless third quarter, Tennessee took the lead as kicker Rob Bironas got a 45-yard field goal, while Pittsburgh kicker Jeff Reed made a 32-yard field goal to tie the game.  In overtime, the Steelers got the win as Reed nailed a game-winning 33-yard field goal. With the loss, the Titans started the season out at 0-1."
+   },
+   {
+    "step": "withheld",
+    "question": "How many yards was Roethlisbergers touchdown pass?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "9036cb63-c2b1-4a43-acf2-ee2208181f29",
+    "doc": " The Titans began their season at Heinz Field for the annual kickoff game against the defending Super Bowl champions, the Pittsburgh Steelers.  After a scoreless first quarter, Tennessee trailed near the end of the second quarter as Steelers quarterback Ben Roethlisberger completed a touchdown pass to wide receiver Santonio Holmes.  Afterwards, the Titans would tie the game as quarterback Kerry Collins completed a 16-yard touchdown pass to wide receiver Justin Gage. After a scoreless third quarter, Tennessee took the lead as kicker Rob Bironas got a 45-yard field goal, while Pittsburgh kicker Jeff Reed made a 32-yard field goal to tie the game.  In overtime, the Steelers got the win as Reed nailed a game-winning 33-yard field goal. With the loss, the Titans started the season out at 0-1."
+   }
+  ]
+ },
+ {
+  "title": "Rushing statistics",
+  "section": "nfl_3387",
+  "turns": [
+   {
+    "step": "opening",
+    "question": "Who scored more points, the Patriots or the Bills?",
+    "answers": [
+     "Patriots",
+     "New England Patriots"
+    ],
+    "source_id": "fd5b23aa-8d77-4be1-8e60-c60b233e54a7",
+    "doc": " Tom Brady passed for a pair of touchdowns and the New England Patriots stayed on track to claim home-field advantage throughout the AFC playoffs with a 37-16 win over the Buffalo Bills on Sunday. Dion Lewis caught a touchdown pass and rushed for a 4-yard score. He carried 24 times for career-high 129 yards. It was just his second-career 100-yard game. Mike Gillislee (former Bill himself), active for the first time in six games, added a 1-yard rushing touchdown."
+   },
+   {
+    "step": "number",
+    "question": "How many points did the Patriots win by?",
+    "answers": [
+     "21"
+    ],
+    "source_id": "5277d6ea-14f9-4e14-9231-d8825e63ad7a",
+    "doc": " Tom Brady passed for a pair of touchdowns and the New England Patriots stayed on track to claim home-field advantage throughout the AFC playoffs with a 37-16 win over the Buffalo Bills on Sunday. Dion Lewis caught a touchdown pass and rushed for a 4-yard score. He carried 24 times for career-high 129 yards. It was just his second-career 100-yard game. Mike Gillislee (former Bill himself), active for the first time in six games, added a 1-yard rushing touchdown."
+   },
+   {
+    "step": "original",
+    "question": "How many carries did Dion Lewis have?",
+    "answers": [
+     "24",
+     "24 times",
+     "24 carries"
+    ],
+    "source_id": "8e15d95e-9e32-4b50-8442-95543fa9eff4",
+    "doc": " Tom Brady passed for a pair of touchdowns and the New England Patriots stayed on track to claim home-field advantage throughout the AFC playoffs with a 37-16 win over the Buffalo Bills on Sunday. Dion Lewis caught a touchdown pass and rushed for a 4-yard score. He carried 24 times for career-high 129 yards. It was just his second-career 100-yard game. Mike Gillislee (former Bill himself), active for the first time in six games, added a 1-yard rushing touchdown."
+   },
+   {
+    "step": "changed",
+    "question": "How many carries did Dion Lewis have?",
+    "answers": [
+     "19",
+     "19 times",
+     "19 carries"
+    ],
+    "source_id": "8e15d95e-9e32-4b50-8442-95543fa9eff4",
+    "doc": " Tom Brady passed for a pair of touchdowns and the New England Patriots stayed on track to claim home-field advantage throughout the AFC playoffs with a 37-16 win over the Buffalo Bills on Sunday. Dion Lewis caught a touchdown pass and rushed for a 4-yard score. He carried 19 times for career-high 129 yards. It was just his second-career 100-yard game. Mike Gillislee (former Bill himself), active for the first time in six games, added a 1-yard rushing touchdown."
+   },
+   {
+    "step": "withheld",
+    "question": "How many carries did Dion Lewis have?",
+    "answers": [
+     "UNKNOWN"
+    ],
+    "source_id": "8e15d95e-9e32-4b50-8442-95543fa9eff4",
+    "doc": " Tom Brady passed for a pair of touchdowns and the New England Patriots stayed on track to claim home-field advantage throughout the AFC playoffs with a 37-16 win over the Buffalo Bills on Sunday. Dion Lewis caught a touchdown pass and rushed for a 4-yard score. He ran for career-high 129 yards. It was just his second-career 100-yard game. Mike Gillislee (former Bill himself), active for the first time in six games, added a 1-yard rushing touchdown."
+   }
+  ]
+ }
+]
