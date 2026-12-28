@@ -18,6 +18,8 @@ In the [rule repair study](concepts/repair/README.md), the learner reconsidered 
 
 In the [rule learning study](concepts/growth/README.md), the CPU learner built new decision branches when it found a fact that changed the answer. On 24 fresh problems beyond the original rules, combining the two approaches cut errors from 398 to 40. It used 5.5 times as many follow-up questions. At equal spending the balanced scores were almost tied. Try [teaching it a rule](concepts/growth/lab.html).
 
+In the [question selection study](concepts/questions/README.md), a new learner used assumptions about routes and obstacles to choose experiments. At 32 attempts per problem, errors fell from 129 to 70 on a fresh harder set. Choosing randomly from the same shortlist also gave 70 errors. The learner caught only two of 20 exceptions on problems with three routes. Try the [sensor puzzle and results explorer](concepts/questions/lab.html).
+
 ## Is explicit memory useful?
 
 The [routing prototype](memory/README.md) applies changes, expiry, withdrawal and priority in a single session. It chose the correct destination on all 24 developer decisions. On 12 fresh questions from an independent reviewer, its revised English reader got six right and asked for clarification on six. Using LFM2.5 to fill those gaps produced two correct choices and four errors.

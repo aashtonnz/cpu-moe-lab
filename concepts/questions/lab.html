@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next question · CPU MoE Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1a3738;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:26px 30px}header,.row,.key,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c5d0c9;padding-bottom:12px}small,header{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#39635d}
+h1,h2,p{margin:0}h1{font:normal clamp(36px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:22px 0 10px}
+h2{font:normal 27px/1.2 Georgia,serif;margin:6px 0 12px}.intro{max-width:780px;color:#476062;font-size:17px}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:16px;margin:24px 0 16px}
+article,section{background:#fffefa;border:1px solid #d5dcd3;border-radius:18px;padding:22px;min-width:0}
+p.hint,.key,footer{font-size:14px;color:#536968}.hint{margin-top:10px}
+button,select{font:600 14px system-ui;color:inherit;border:1px solid #b4c7be;background:#fffefa;padding:10px 13px;border-radius:9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.55;cursor:default}button:hover:enabled,select:hover{border-color:#d48a20}button:focus-visible,select:focus-visible{outline:3px solid #db8500;outline-offset:2px}
+#switches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:18px 0}
+#switches button{font-size:17px;padding:12px 0}
+#switches button[aria-pressed=true]{background:#155d57;color:white;border-color:#155d57}
+#switches button:before{content:"";display:block;margin:0 auto 6px;width:9px;height:9px;border-radius:50%;background:#d2dbd5}
+#switches button[aria-pressed=true]:before{background:#ffd483;box-shadow:0 0 10px #ffc64580}
+.bar{display:flex;height:14px;overflow:hidden;border-radius:10px;background:#dce6de;margin:10px 0}.bar div{background:#c7852b}
+.actions{justify-content:flex-start;gap:7px;margin:18px 0 0}.primary{background:#154f4d;color:white;border-color:#154f4d}#suggest{background:#e1ece5;border-color:#e1ece5}
+#status{margin-top:14px;min-height:2.8em;font-size:15px}
+.dark{background:#143f40;color:#f7f7ef;border-color:#143f40}.dark small,.dark p{color:#c8dbd4}.dark button{background:transparent;color:white;border-color:#78a19a}
+#pairs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:17px 0}
+#pairs span{text-align:center;padding:7px 0;border-radius:7px;color:#164442;background:#dfebe4;font:600 15px monospace}
+#pairs span.in{background:#f7c273}#pairs span.out{background:#204a4b;color:#92adaa;text-decoration:line-through}
+#pairs span.found{background:#fffbe5;outline:3px solid #edab46}
+.dark .row{margin-top:12px}.dark .hint{min-height:2.8em}
+#budgets{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 14px}#budgets button{padding:7px 12px}#budgets [aria-pressed=true]{background:#155d57;color:white}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:9px 6px;border-bottom:1px solid #dce1da}th{font-size:14px;color:#536968}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(2){background:#e4eee7;font-weight:600}
+footer{padding:16px 0}strong{font-weight:650}
+@media(max-width:840px){main{padding:16px}.grid{grid-template-columns:1fr;margin-top:16px;gap:12px}article,section{padding:15px}button,select{font-size:13px;padding:9px}header{font-size:10px}h2{font-size:23px}#switches{gap:4px}#pairs{gap:5px}#pairs span{font-size:14px}table,th{font-size:13px}th,td{padding:8px 3px}.actions{gap:6px}}
+@media(max-width:520px){table,tbody,thead,tr{display:block}tr{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}th:first-child,td:first-child{grid-column:1/-1;font-weight:650;border:0;padding-bottom:0}th:first-child{display:none}td,th{overflow-wrap:anywhere;padding:7px 0}#group{width:100%}#budgets button{padding:7px 10px}}
+</style>
+<main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; Learning rules</span><span>07 &nbsp;·&nbsp; Offline experiment</span></header>
+<h1>What would you ask next?</h1>
+<p class="intro">Two of these eight sensors trigger an alarm when both are on. How few tests will you need to find the hidden pair? Each test gives you just one answer.</p>
+<div class="grid">
+<article>
+<small>01 &nbsp;·&nbsp; Your experiment</small>
+<h2>Choose sensors to switch on</h2>
+<div id="switches"></div>
+<div class="key"><span id="yes"></span><span id="no"></span></div>
+<div class="bar"><div id="part"></div></div>
+<p class="hint">Gold pairs would trigger the alarm. Green pairs would stay quiet. A near-even split rules out many pairs either way.</p>
+<div class="actions"><button id="ask" class="primary">Test sensors</button><button id="suggest">Suggest a split</button><button id="undo">Undo</button></div>
+<p id="status" role="status"></p>
+</article>
+<article class="dark">
+<small>02 &nbsp;·&nbsp; Possible causes</small>
+<h2 id="remaining"></h2>
+<div id="pairs"></div>
+<p class="hint" id="latest"></p>
+<div class="row"><button id="reset">Start over</button><button id="new">New hidden pair</button></div>
+</article>
+</div>
+<section>
+<small>03 &nbsp;·&nbsp; Measured results &nbsp; / &nbsp; T-79</small>
+<div class="row"><h2>Did ranking questions help?</h2>
+<select id="group" aria-label="Test problems">
+<option value="boundary">All harder problems</option><option value="three_routes">Three routes</option><option value="two_vetoes">Two independent exceptions</option><option value="controls">Familiar problems</option><option value="table5">Random rules with five facts</option><option value="table9">Random rules with nine facts</option>
+</select></div>
+<p>Choose the number of follow-up attempts per problem.</p>
+<div id="budgets"></div>
+<table><thead><tr><th>Method</th><th>Correct</th><th>Wrong</th><th>Withheld</th><th>Exceptions¹</th></tr></thead><tbody id="stats"></tbody></table>
+<p id="summary" class="hint"></p>
+<p class="hint">¹ Correctly detected exceptions out of all actual exceptions. A dash means this test group has no separate exception labels.</p>
+</section>
+<footer>The sensor puzzle is a simplified example. The actual CPU study used 258 possible facts about paths between objects and a simulated teacher who declined one in four follow-ups. Both new methods used the same assumptions about routes and obstacles. Only the way they chose among proposed obstacle tests differed.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), letters='ABCDEFGH', pairs=[];
+for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)pairs.push((1<<i)|(1<<j));
+const label=m=>[...letters].filter((v,i)=>(m>>i)&1).join(''), hit=(m,p)=>(m&p)===p;
+let secret=pairs[17],mask=15,historyLog=[],live=[];
+function best(){
+ let top=-1,answer=0;
+ for(let x=1;x<255;x++){
+  let y=live.filter(p=>hit(x,p)).length,score=Math.min(y,live.length-y);
+  if(score>top){top=score;answer=x}
+ }
+ return answer
+}
+function render(){
+ live=pairs.filter(p=>historyLog.every(([x,y])=>hit(x,p)===y));
+ const on=live.filter(p=>hit(mask,p)).length,n=live.length,solved=n===1;
+ $('remaining').textContent=solved?'Found the pair · '+label(live[0]):n+' of 28 pairs remain';
+ $('pairs').innerHTML=pairs.map(p=>'<span class="'+(!live.includes(p)?'out':solved?'found':hit(mask,p)?'in':'')+'">'+label(p)+'</span>').join('');
+ [...$('switches').children].forEach((b,i)=>{b.setAttribute('aria-pressed',String(!!(mask&(1<<i))));b.disabled=solved});
+ $('yes').textContent='Alarm · '+on+' pairs';$('no').textContent='Quiet · '+(n-on)+' pairs';
+ $('part').style.width=100*on/n+'%';
+ $('ask').disabled=solved||!on||on===n;
+ $('suggest').disabled=solved;$('undo').disabled=!historyLog.length;
+ const h=historyLog.at(-1);
+ $('latest').textContent=h?'Test '+historyLog.length+' · '+label(h[0])+' → '+(h[1]?'alarm':'quiet')+'. Crossed-out pairs have been eliminated.':'No tests yet. Every pair is possible. The suggested split uses only the surviving pairs.';
+ $('status').textContent=solved?'Solved in '+historyLog.length+' tests. Only '+label(live[0])+' fits every answer.':!on||on===n?'Every remaining pair predicts the same result. Try another selection.':'This test eliminates at least '+Math.min(on,n-on)+' of the '+n+' remaining pairs.';
+}
+for(let i=0;i<8;i++){
+ const b=document.createElement('button');b.textContent=letters[i];b.onclick=()=>{mask^=1<<i;render()};$('switches').append(b)
+}
+$('ask').onclick=()=>{historyLog.push([mask,hit(mask,secret)]);render();mask=best();render()};
+$('suggest').onclick=()=>{mask=best();render()};
+$('undo').onclick=()=>{mask=historyLog.pop()[0];render()};
+$('reset').onclick=()=>{historyLog=[];mask=15;render()};
+$('new').onclick=()=>{secret=pairs[(pairs.indexOf(secret)+1+Math.floor(Math.random()*27))%28];$('reset').click()};
+render();
+const data={"controls":{"subjects":48,"opening":1521,"median_ms":{"setup":203.1,"combined":106.6,"split_with_guard":114.8,"probe_with_guard":107.9,"lottery_with_guard":113.7},"0":{"combined":[3755,0,7765,0,60,33.491,0,0,0,0],"split":[0,0,11520,0,60,0.0,0,0,0,0],"guard":[3755,0,7765,0,60,33.491,0,0,0,0],"probe":[0,0,11520,0,60,0.0,0,0,0,0],"checked":[3755,0,7765,0,60,33.491,0,0,0,0],"lottery_checked":[3755,0,7765,0,60,33.491,0,0,0,0]},"8":{"combined":[5465,0,6055,0,60,46.454,0,0,384,96],"split":[11375,145,0,6,60,98.731,2,0,384,96],"guard":[5978,0,5542,0,60,50.728,0,0,384,96],"probe":[11375,145,0,6,60,98.731,2,0,384,96],"checked":[5949,0,5571,0,60,50.227,0,0,384,96],"lottery_checked":[5813,0,5707,0,60,49.338,0,0,384,96]},"16":{"combined":[7635,0,3885,1,60,63.518,0,0,768,192],"split":[11470,50,0,13,60,99.672,9,3,768,192],"guard":[8594,0,2926,4,60,75.824,2,2,768,192],"probe":[11447,73,0,12,60,99.469,8,3,768,192],"checked":[8520,0,3000,4,60,74.249,2,2,768,192],"lottery_checked":[9104,0,2416,3,60,79.888,2,2,768,192]},"24":{"combined":[8914,0,2606,1,60,76.757,0,0,1152,288],"split":[11473,47,0,22,60,99.679,16,13,1152,288],"guard":[10068,0,1452,16,60,89.037,7,7,1152,288],"probe":[11474,46,0,22,60,99.676,15,12,1152,288],"checked":[10157,0,1363,14,60,89.932,7,7,1152,288],"lottery_checked":[10041,0,1479,12,60,89.687,7,7,1152,288]},"32":{"combined":[10144,0,1376,1,60,89.669,0,0,1536,384],"split":[11494,26,0,39,60,99.808,28,23,1536,384],"guard":[10835,0,685,29,60,95.2,17,17,1536,384],"probe":[11492,28,0,35,60,99.8,26,23,1536,384],"checked":[10728,0,792,29,60,94.549,16,16,1536,384],"lottery_checked":[10815,0,705,30,60,95.259,14,14,1536,384]},"48":{"combined":[11200,0,320,2,60,97.341,0,0,2304,576],"split":[11518,2,0,58,60,99.987,46,43,2304,576],"guard":[11470,0,50,56,60,99.725,41,40,2304,576],"probe":[11520,0,0,60,60,100.0,48,44,2304,576],"checked":[11474,0,46,57,60,99.77,42,41,2304,576],"lottery_checked":[11493,0,27,55,60,99.777,42,41,2304,576]}},"boundary":{"subjects":24,"opening":688,"median_ms":{"setup":180.0,"combined":79.8,"split_with_guard":101.9,"probe_with_guard":102.7,"lottery_with_guard":105.2},"0":{"combined":[2347,219,3194,8,63,45.292,0,0,0,0],"split":[0,0,5760,0,63,0.0,0,0,0,0],"guard":[2347,219,3194,8,63,45.292,0,0,0,0],"probe":[0,0,5760,0,63,0.0,0,0,0,0],"checked":[2347,219,3194,8,63,45.292,0,0,0,0],"lottery_checked":[2347,219,3194,8,63,45.292,0,0,0,0]},"8":{"combined":[2764,160,2836,9,63,50.544,0,0,192,48],"split":[5194,326,240,13,63,89.487,0,0,192,48],"guard":[4988,341,431,13,63,84.477,0,0,192,48],"probe":[5193,327,240,13,63,89.466,0,0,192,48],"checked":[5060,343,357,13,63,85.945,0,0,192,48],"lottery_checked":[5062,343,355,13,63,85.986,0,0,192,48]},"16":{"combined":[3460,76,2224,9,63,48.941,0,0,384,96],"split":[5614,146,0,22,63,97.296,0,0,384,96],"guard":[5480,139,141,21,63,94.597,0,0,384,96],"probe":[5630,130,0,21,63,97.629,0,0,384,96],"checked":[5485,124,151,21,63,94.683,0,0,384,96],"lottery_checked":[5482,122,156,22,63,94.512,1,0,384,96]},"24":{"combined":[4855,112,793,23,63,78.25,0,0,576,144],"split":[5636,124,0,32,63,97.482,2,1,576,144],"guard":[5583,116,61,31,63,96.422,2,1,576,144],"probe":[5653,107,0,31,63,97.841,2,1,576,144],"checked":[5590,101,69,31,63,96.562,2,1,576,144],"lottery_checked":[5604,99,57,28,63,96.992,3,1,576,144]},"32":{"combined":[5210,129,421,31,63,86.271,0,0,768,192],"split":[5667,93,0,41,63,98.253,9,6,768,192],"guard":[5652,87,21,41,63,97.945,9,6,768,192],"probe":[5684,76,0,39,63,98.607,9,6,768,192],"checked":[5671,70,19,39,63,98.342,9,6,768,192],"lottery_checked":[5679,70,11,41,63,98.433,7,6,768,192]},"48":{"combined":[5365,119,276,34,63,90.957,0,0,1152,288],"split":[5720,40,0,62,63,99.209,21,18,1152,288],"guard":[5720,40,0,62,63,99.209,21,18,1152,288],"probe":[5709,51,0,57,63,98.997,17,15,1152,288],"checked":[5709,51,0,57,63,98.997,17,15,1152,288],"lottery_checked":[5729,31,0,60,63,99.388,21,19,1152,288]}},"table5":{"subjects":12,"opening":289,"median_ms":{"setup":155.0,"combined":75.0,"split_with_guard":82.9,"probe_with_guard":81.2,"lottery_with_guard":82.2},"0":{"combined":[864,398,1618,0,0,30.848,0,0,0,0],"split":[0,0,2880,0,0,0.0,0,0,0,0],"guard":[864,398,1618,0,0,30.848,0,0,0,0],"probe":[0,0,2880,0,0,0.0,0,0,0,0],"checked":[864,398,1618,0,0,30.848,0,0,0,0],"lottery_checked":[864,398,1618,0,0,30.848,0,0,0,0]},"8":{"combined":[464,164,2252,0,0,16.279,0,0,96,24],"split":[1551,849,480,0,0,51.255,0,0,96,24],"guard":[1270,755,855,0,0,44.097,0,0,96,24],"probe":[1551,849,480,0,0,51.255,0,0,96,24],"checked":[1280,763,837,0,0,44.356,0,0,96,24],"lottery_checked":[1277,761,842,0,0,44.282,0,0,96,24]},"16":{"combined":[1341,285,1254,0,0,38.071,0,0,192,48],"split":[1811,804,265,0,0,59.934,0,0,192,48],"guard":[1605,780,495,0,0,55.46,0,0,192,48],"probe":[2056,799,25,0,0,68.078,0,0,192,48],"checked":[1874,785,221,0,0,64.462,0,0,192,48],"lottery_checked":[1886,768,226,0,0,65.679,0,0,192,48]},"24":{"combined":[2264,414,202,0,0,68.313,0,0,288,72],"split":[1858,811,211,0,0,64.531,0,0,288,72],"guard":[1850,809,221,0,0,64.211,0,0,288,72],"probe":[1867,750,263,0,0,62.659,0,0,288,72],"checked":[1867,750,263,0,0,62.659,0,0,288,72],"lottery_checked":[1875,742,263,0,0,63.03,0,0,288,72]},"32":{"combined":[2309,253,318,0,0,72.962,0,0,384,96],"split":[2002,595,283,0,0,64.809,0,0,384,96],"guard":[1998,593,289,0,0,64.648,0,0,384,96],"probe":[1933,420,527,0,0,62.259,0,0,384,96],"checked":[1933,420,527,0,0,62.259,0,0,384,96],"lottery_checked":[2016,583,281,0,0,68.621,0,0,384,96]},"48":{"combined":[2545,192,143,0,0,83.897,0,0,576,144],"split":[2056,531,293,0,0,67.801,0,0,576,144],"guard":[2056,531,293,0,0,67.801,0,0,576,144],"probe":[2073,443,364,0,0,67.796,0,0,576,144],"checked":[2073,443,364,0,0,67.796,0,0,576,144],"lottery_checked":[1872,395,613,0,0,63.237,0,0,576,144]}},"table9":{"subjects":12,"opening":190,"median_ms":{"setup":135.3,"combined":44.0,"split_with_guard":55.3,"probe_with_guard":54.7,"lottery_with_guard":61.6},"0":{"combined":[528,495,1857,0,0,18.087,0,0,0,0],"split":[0,0,2880,0,0,0.0,0,0,0,0],"guard":[528,495,1857,0,0,18.087,0,0,0,0],"probe":[0,0,2880,0,0,0.0,0,0,0,0],"checked":[528,495,1857,0,0,18.087,0,0,0,0],"lottery_checked":[528,495,1857,0,0,18.087,0,0,0,0]},"8":{"combined":[266,368,2246,0,0,10.418,0,0,96,24],"split":[1268,1132,480,0,0,45.372,0,0,96,24],"guard":[1193,1082,605,0,0,43.252,0,0,96,24],"probe":[1270,1130,480,0,0,45.286,0,0,96,24],"checked":[1182,1072,626,0,0,42.768,0,0,96,24],"lottery_checked":[1173,1063,644,0,0,42.51,0,0,96,24]},"16":{"combined":[373,215,2292,0,0,13.513,0,0,192,48],"split":[1625,1255,0,0,0,57.473,0,0,192,48],"guard":[1619,1254,7,0,0,57.322,0,0,192,48],"probe":[1628,1252,0,0,0,57.345,0,0,192,48],"checked":[1618,1246,16,0,0,57.093,0,0,192,48],"lottery_checked":[1622,1246,12,0,0,57.175,0,0,192,48]},"24":{"combined":[798,416,1666,0,0,28.781,0,0,288,72],"split":[1672,1208,0,0,0,59.427,0,0,288,72],"guard":[1672,1208,0,0,0,59.427,0,0,288,72],"probe":[1698,1182,0,0,0,59.778,0,0,288,72],"checked":[1698,1182,0,0,0,59.778,0,0,288,72],"lottery_checked":[1696,1182,2,0,0,59.647,0,0,288,72]},"32":{"combined":[1192,470,1218,0,0,40.872,0,0,384,96],"split":[1584,1056,240,0,0,56.648,0,0,384,96],"guard":[1584,1056,240,0,0,56.648,0,0,384,96],"probe":[1617,1023,240,0,0,57.367,0,0,384,96],"checked":[1617,1023,240,0,0,57.367,0,0,384,96],"lottery_checked":[1721,1159,0,0,0,61.009,0,0,384,96]},"48":{"combined":[1664,581,635,0,0,56.38,0,0,576,144],"split":[1545,913,422,0,0,54.491,0,0,576,144],"guard":[1545,913,422,0,0,54.491,0,0,576,144],"probe":[1576,882,422,0,0,55.124,0,0,576,144],"checked":[1576,882,422,0,0,55.124,0,0,576,144],"lottery_checked":[1496,870,514,0,0,53.709,0,0,576,144]}},"three_routes":{"subjects":12,"opening":227,"median_ms":{"setup":150.2,"combined":75.3,"split_with_guard":106.4,"probe_with_guard":118.2,"lottery_with_guard":117.8},"0":{"combined":[806,190,1884,2,20,23.817,0,0,0,0],"split":[0,0,2880,0,20,0.0,0,0,0,0],"guard":[806,190,1884,2,20,23.817,0,0,0,0],"probe":[0,0,2880,0,20,0.0,0,0,0,0],"checked":[806,190,1884,2,20,23.817,0,0,0,0],"lottery_checked":[806,190,1884,2,20,23.817,0,0,0,0]},"8":{"combined":[965,132,1783,2,20,31.454,0,0,96,24],"split":[2347,293,240,3,20,79.669,0,0,96,24],"guard":[2141,308,431,3,20,69.651,0,0,96,24],"probe":[2346,294,240,3,20,79.629,0,0,96,24],"checked":[2213,310,357,3,20,72.587,0,0,96,24],"lottery_checked":[2215,310,355,3,20,72.668,0,0,96,24]},"16":{"combined":[1008,70,1802,1,20,36.528,0,0,192,48],"split":[2758,122,0,3,20,95.104,0,0,192,48],"guard":[2624,115,141,2,20,89.704,0,0,192,48],"probe":[2774,106,0,2,20,95.768,0,0,192,48],"checked":[2629,100,151,2,20,89.878,0,0,192,48],"lottery_checked":[2625,99,156,2,20,89.511,0,0,192,48]},"24":{"combined":[2218,84,578,2,20,75.283,0,0,288,72],"split":[2776,104,0,3,20,95.896,0,0,288,72],"guard":[2723,96,61,2,20,93.777,0,0,288,72],"probe":[2793,87,0,2,20,96.613,0,0,288,72],"checked":[2730,81,69,2,20,94.057,0,0,288,72],"lottery_checked":[2744,79,57,3,20,94.571,1,0,288,72]},"32":{"combined":[2619,94,167,3,20,89.259,0,0,384,96],"split":[2795,85,0,4,20,96.746,1,0,384,96],"guard":[2780,79,21,4,20,96.129,1,0,384,96],"probe":[2812,68,0,2,20,97.454,1,0,384,96],"checked":[2799,62,19,2,20,96.923,1,0,384,96],"lottery_checked":[2807,62,11,4,20,97.241,0,0,384,96]},"48":{"combined":[2705,90,85,2,20,93.094,0,0,576,144],"split":[2840,40,0,19,20,98.419,9,6,576,144],"guard":[2840,40,0,19,20,98.419,9,6,576,144],"probe":[2829,51,0,14,20,97.993,5,3,576,144],"checked":[2829,51,0,14,20,97.993,5,3,576,144],"lottery_checked":[2849,31,0,17,20,98.775,9,7,576,144]}},"two_vetoes":{"subjects":12,"opening":461,"median_ms":{"setup":218.1,"combined":92.5,"split_with_guard":90.3,"probe_with_guard":100.3,"lottery_with_guard":99.3},"0":{"combined":[1541,29,1310,6,43,66.768,0,0,0,0],"split":[0,0,2880,0,43,0.0,0,0,0,0],"guard":[1541,29,1310,6,43,66.768,0,0,0,0],"probe":[0,0,2880,0,43,0.0,0,0,0,0],"checked":[1541,29,1310,6,43,66.768,0,0,0,0],"lottery_checked":[1541,29,1310,6,43,66.768,0,0,0,0]},"8":{"combined":[1799,28,1053,7,43,69.635,0,0,96,24],"split":[2847,33,0,10,43,99.304,0,0,96,24],"guard":[2847,33,0,10,43,99.304,0,0,96,24],"probe":[2847,33,0,10,43,99.304,0,0,96,24],"checked":[2847,33,0,10,43,99.304,0,0,96,24],"lottery_checked":[2847,33,0,10,43,99.304,0,0,96,24]},"16":{"combined":[2452,6,422,8,43,61.353,0,0,192,48],"split":[2856,24,0,19,43,99.489,0,0,192,48],"guard":[2856,24,0,19,43,99.489,0,0,192,48],"probe":[2856,24,0,19,43,99.489,0,0,192,48],"checked":[2856,24,0,19,43,99.489,0,0,192,48],"lottery_checked":[2857,23,0,20,43,99.513,1,0,192,48]},"24":{"combined":[2637,28,215,21,43,81.217,0,0,288,72],"split":[2860,20,0,29,43,99.068,2,1,288,72],"guard":[2860,20,0,29,43,99.068,2,1,288,72],"probe":[2860,20,0,29,43,99.068,2,1,288,72],"checked":[2860,20,0,29,43,99.068,2,1,288,72],"lottery_checked":[2860,20,0,25,43,99.413,2,1,288,72]},"32":{"combined":[2591,35,254,28,43,83.284,0,0,384,96],"split":[2872,8,0,37,43,99.761,8,6,384,96],"guard":[2872,8,0,37,43,99.761,8,6,384,96],"probe":[2872,8,0,37,43,99.761,8,6,384,96],"checked":[2872,8,0,37,43,99.761,8,6,384,96],"lottery_checked":[2872,8,0,37,43,99.625,7,6,384,96]},"48":{"combined":[2660,29,191,32,43,88.819,0,0,576,144],"split":[2880,0,0,43,43,100.0,12,12,576,144],"guard":[2880,0,0,43,43,100.0,12,12,576,144],"probe":[2880,0,0,43,43,100.0,12,12,576,144],"checked":[2880,0,0,43,43,100.0,12,12,576,144],"lottery_checked":[2880,0,0,43,43,100.0,12,12,576,144]}}};
+let budget=32;
+function table(){
+ const group=data[$('group').value],values=group[budget],rows=[['combined','Previous'],['checked','New · ranked'],['lottery_checked','New · random shortlist']];
+ $('stats').innerHTML=rows.map(([m,title])=>{const s=values[m];return '<tr><td>'+title+'</td>'+s.slice(0,3).map(x=>'<td>'+x.toLocaleString('en-US')+'</td>').join('')+'<td>'+(s[4]?s[3]+' / '+s[4]:'—')+'</td></tr>'}).join('');
+ const diff=values.checked[1]-values.lottery_checked[1];
+ $('summary').textContent=group.subjects+' problems × 240 decisions each. '+(diff?'Ranking produced '+Math.abs(diff)+(diff>0?' more':' fewer')+' errors than a random choice from the shortlist.':'Ranking and a random choice from the shortlist produced the same number of errors.');
+ for(const b of $('budgets').children)b.setAttribute('aria-pressed',String(+b.textContent===budget));
+}
+for(const n of [0,8,16,24,32,48]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{budget=n;table()};$('budgets').append(b)}
+$('group').onchange=table;table();
+</script>
+</html>

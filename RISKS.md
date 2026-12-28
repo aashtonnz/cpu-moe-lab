@@ -97,6 +97,10 @@ The [rule repair study](concepts/repair/README.md) recovered 99.26% of withheld 
 
 In the [rule learning study](concepts/growth/README.md), the combined learner gained 28.15 balanced points on fresh harder problems while using 5.5 times as many follow-ups. Matching actual counts erased the gain. It withheld 40 of 65 familiar exceptions even with the larger budget. Compare matched costs and report rare exceptions separately. Random rules also require rapidly growing amounts of evidence (T-78).
 
+## R-27 Assumptions about the problem can obscure what the learner discovered
+
+The [question selection study](concepts/questions/README.md) gave the new learner the assumption that routes can be blocked by sets of obstacles. On three-route problems it caught two of 20 actual exceptions at 32 attempts. Errors on arbitrary five-fact rules rose from 253 to 420. Compare methods on unfamiliar rules and test whether the learner can reject its own assumptions without seeing the test answers (T-80).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

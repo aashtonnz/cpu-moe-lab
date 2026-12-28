@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [rule learning study](concepts/growth/README.md) learned new decision branches. Gains on harder tasks depended on extra questions and the combined method withheld many familiar exceptions. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
+The [question selection study](concepts/questions/README.md) improved decisions at equal cost on structured problems. A strong assumption about the kind of rule helps there but can lead to errors on arbitrary rules. Keep the [joint target](research/benchmark/README.md) separate from structured reasoning tests.
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-78 Compare strategies for choosing high-value questions with the same small budget. Set a separate minimum for rare exceptions. Measure actual spending, errors and withheld answers on fresh subjects.
+- T-80 Test whether the learner can detect when its assumptions fail and choose another reasoning method from teaching evidence alone. Include unfamiliar rule types and separate thresholds for rare exceptions by type.
 
 ## Later / ideas
 
@@ -36,6 +36,9 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-79 Tested a missing-route check with the fixed solver when consistent. The new approach cut errors from 129 to 70 on fresh harder problems but missed the familiar exception threshold. Ranking tied random shortlist selection on harder errors. 2026-12-28.
+- T-78 Compared six question policies and replayed the previous evidence on the new predictor. Both ranked and random shortlist selection resolved 75 of 115 structured exceptions at 32 attempts. 2026-12-28.
 
 - T-77 Tested a switch to learned diagrams when the old explanations fail. Fresh harder problems had 40 errors against 398, with 3,072 follow-ups against 563. At matched spending the balanced scores nearly tied. 2026-12-28.
 - T-76 Replayed both solvers on the same answers. New questions disproved every old explanation on the 24 harder problems by 128 attempts. 2026-12-28.
