@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of a better answer · CPU MoE Lab</title>
+<style>
+:root{--ink:#152d3b;--faint:#526771;--line:#c7d2d4;--bg:#f7f6f1;--teal:#00776a;--blue:#2c53a1;--red:#9c3f29}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1060px,92%);margin:auto;padding:30px 0 62px}
+header{display:flex;justify-content:space-between;gap:8px;border-top:4px solid var(--ink);padding-top:12px}
+h1,h2{font:normal clamp(2.4rem,6vw,4.6rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:26px 0 14px}
+h2{font-size:clamp(2rem,4vw,2.7rem)}p{max-width:76ch;margin:10px 0 16px}strong,b{font-weight:650}
+section{border-top:1px solid var(--line);margin-top:30px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+button,select{border:1px solid #92a6af;background:white;color:inherit;padding:9px 13px;border-radius:6px;font:inherit;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white}
+header,small,label,.legend{font-size:.75rem;text-transform:uppercase;font-weight:700;letter-spacing:.065em}
+label{display:block;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1.05fr 1.25fr 1.25fr .75fr;gap:18px;align-items:center}
+#bars{background:white;border:1px solid #dde3e3;padding:10px 22px;border-radius:12px}
+.row{border-top:1px solid #e3e8e8;padding:14px 0}.legend{color:var(--faint);padding:10px 0}
+.name{font-weight:700}.sub,footer{font-size:.89rem;color:var(--faint)}.sub{display:block}
+.track{background:#edf0ef;border-radius:6px;overflow:hidden;height:8px;margin-top:6px}.track i{display:block;height:100%;background:var(--teal)}.time i{background:var(--blue)}
+.big{font:normal 1.8rem/1.1 Georgia,serif}
+#memo{border-left:4px solid var(--teal);background:#e2eee9;padding:16px;margin:16px 0}
+.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+#examples{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+article{min-width:0;padding:18px;border:1px solid #dde3e3;background:white;border-radius:12px;overflow-wrap:anywhere}
+article p{font:1.22rem/1.36 Georgia,serif}.answer{padding-top:10px;margin-top:10px;border-top:1px solid #e3e8e8;white-space:pre-wrap}
+.yes{color:var(--teal)}.no{color:var(--red)}.hint{display:none}footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+#mix{accent-color:var(--teal)}.inline{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-weight:500;font-size:1rem}
+input{width:18px;height:18px}
+.stack{height:24px;border-radius:5px;overflow:hidden;display:flex;background:#e5e5e2}
+#early{background:var(--blue)}#late{background:var(--teal)}
+#parts{margin-bottom:9px}#estimate{padding:14px;background:#e8edf5;border-left:4px solid var(--blue)}
+#detail p{margin:14px 0}
+@media(max-width:700px){#examples{grid-template-columns:1fr}.legend{display:none}.hint{display:block;font-size:.78rem;color:var(--faint)}
+.grid.row{grid-template-columns:1fr 1fr;gap:12px}.row:nth-child(2){border:none}#bars{padding:6px 15px}
+button{font-size:.88rem;padding:8px 10px}header{font-size:.67rem}main{padding-top:20px}.big{font-size:1.5rem}}
+</style></head><body>
+<main>
+<header><span>CPU MoE Lab &nbsp; / &nbsp; Study 89</span><span>Cloud CPU · four threads</span></header>
+<h1>The cost of a better answer</h1>
+<p>We put two language models behind the same calendar and calculation helpers. Change the question set to see how much each model contributes. A pair counts only when both answers are right and any helper uses the requested operation.</p>
+<nav id="groups" aria-label="Which questions to compare"></nav>
+<label class="inline"><input type="checkbox" id="mix">Include two experimental ways to split the work</label>
+<div id="bars" aria-live="polite"></div><div id="memo"></div>
+<p class="sub">Short allows 24 tokens. More room allows 80 tokens and invites one supporting fact or calculation. The green bars show complete pairs out of the available pairs. Blue bars show total seconds relative to the slowest option displayed. Rates include time spent on mistakes.</p>
+<p id="mixNote" hidden>Both experimental splits use short answers. One assigns requests up to 200 characters to Qwen, the other gives Qwen longer requests. Each uses LFM for the rest. These estimates assume both models stay loaded and switching takes no time.</p>
+<section>
+<h2>What changed between the two questions?</h2>
+<p>Pick a pair to inspect the answers. The passage and maths examples show a summary of the change. The workplace and helper examples show the original requests.</p>
+<div class="flex"><div><label for="pair">Example</label><select id="pair"></select></div>
+<div><label for="budget">Reply setting</label><select id="budget"><option value="0">Short</option><option value="2">More room</option></select></div>
+<button id="next">Next pair →</button></div>
+<div id="examples"></div>
+<div id="caption" class="sub"></div>
+</section>
+<section><h2>Where did the time go?</h2>
+<p>The table above includes the shared helpers. The figures below cover just the 48 questions they passed on to the language model. Select a setting to inspect errors and delays.</p>
+<label for="method">Reader and setting</label><select id="method"></select>
+<div id="detail" aria-live="polite"></div>
+<div id="parts"></div><div class="stack" aria-hidden="true"><div id="early"></div><div id="late"></div></div>
+<h2>What if writing got faster?</h2>
+<p>This estimate holds reading time, the first token and answer quality fixed. Only the time spent after the first token changes. The grey segment shows the time saved. This is a thought experiment, not a speed measurement.</p>
+<label for="speed">Speed after the first token</label>
+<select id="speed"><option value="1">As measured</option><option value="2">Twice as fast</option><option value="4">Four times as fast</option><option value="0" selected>Instant</option></select>
+<p id="estimate" aria-live="polite"></p></section>
+<footer>One development run on an AMD EPYC 9V74 cloud CPU. LFM2.5-1.2B-Instruct Q4_0 and Qwen3-4B-Instruct-2507 Q4_K_M. Loading, transport and separate diagnostic calls are excluded. Short answers do not measure sustained laptop writing speed.</footer>
+</main>
+<script>
+const d=__DATA__;
+const el=s=>document.getElementById(s);
+const names={'lfm-short':['LFM 1.2B','Short'],'qwen-short':['Qwen 4B','Short'],'lfm-room':['LFM 1.2B','More room'],'qwen-room':['Qwen 4B','More room'],compact:['Split A','Qwen for shorter inputs'],long:['Split B','Qwen for longer inputs']};
+const groups={all:'All requests',fallback:'Model only¹',passage:'Passages',notice:'Work notices',math:'Maths',operation:'Helpers'};
+let group='all';
+function add(node,tag,txt='',cls=''){const e=document.createElement(tag);e.textContent=txt;e.className=cls;node.append(e);return e}
+function fmt(n){return n<.1?n.toFixed(4):n.toFixed(1)}
+function paint(){
+ for(const b of el('groups').children)b.setAttribute('aria-pressed',String(b.value===group));
+ const root=el('bars');root.replaceChildren();const head=add(root,'div','','grid legend');
+ for(const t of ['Reader','Complete pairs','Total time','Right / min'])add(head,'span',t);
+ const table=d.groups[group],keys=el('mix').checked?Object.keys(names):d.arms;
+ el('mixNote').hidden=!el('mix').checked;
+ const max=Math.max(...keys.map(k=>table[k].seconds));
+ for(const k of keys){
+  const s=table[k],line=add(root,'div','','grid row'),name=add(line,'div');
+  add(name,'div',names[k][0],'name');add(name,'span',names[k][1],'sub');
+  const col=add(line,'div');add(col,'span','Complete pairs','hint');add(col,'span',s.pairs,'big');add(col,'span',' / '+s.n/2);
+  add(add(col,'div','','track'),'i').style.width=200*s.pairs/s.n+'%';
+  const time=add(line,'div');add(time,'span','Total time','hint');add(time,'span',fmt(s.seconds),'big');add(time,'span',' s');
+  add(add(time,'div','','track time'),'i').style.width=100*s.seconds/max+'%';
+  const rate=add(line,'div');add(rate,'span','Right / min','hint');add(rate,'b',group==='operation'?'Shared':s.correct_min.toFixed(1));
+  add(rate,'span',s.ok+' / '+s.n+' right','sub')
+ }
+ const q=table['qwen-short'],l=table['lfm-short'],diff=q.pairs-l.pairs;
+ el('memo').textContent=group==='operation'?'The same read-only code answered all 24 questions before either model saw them. Four changes in meaning led it to use the wrong operation.':('With short answers, Qwen completed '+(diff===0?'the same number of pairs as':Math.abs(diff)+(diff>0?' more pairs than':' fewer pairs than'))+' LFM and took '+(q.seconds/l.seconds).toFixed(1)+' times as long. ¹ Model only covers requests passed on by the helpers.');
+ const select=el('pair');select.replaceChildren();
+ d.examples.forEach((p,i)=>{if(group==='all'||group===p.group||(group==='fallback'&&p.group!=='operation'))add(select,'option',(i+1)+' · '+p.title).value=i});
+ example()
+}
+function example(){
+ const p=d.examples[+el('pair').value],offset=Number(el('budget').value);
+ const root=el('examples');root.replaceChildren();
+ for(const [i,r] of p.items.entries()){
+  const box=add(root,'article');add(box,'small',i?'Changed request':'First request');add(box,'p',r.text);add(box,'b','Expected · '+r.key);
+  function result(label,v){
+   const tag=add(box,'div','','answer');
+   add(tag,'b',(v.ok?'✓ ':'× ')+label+(v.stop==='length'?' · cut off':''),v.ok?'yes':'no');
+   add(tag,'div',v.response||'(empty)');add(tag,'span',v.ms<1?v.ms.toFixed(3)+' ms':(v.ms/1000).toFixed(2)+' s','sub')
+  }
+  if(r.answers[0].stop==='helper')result('Shared helper',r.answers[0]);
+  const answers=r.shadow.length?r.shadow:r.answers;
+  if(answers[0].stop!=='helper')for(let k=0;k<2;k++)result((r.shadow.length?'Separate check · ':'')+names[d.arms[k]][0],answers[k+offset])
+ }
+ el('caption').textContent=p.items[0].shadow.length?'The separate check bypasses the helper. It does not affect the main score or its time.':'The grader uses the last line of a completed reply. Extra prose is displayed for inspection.'
+}
+function detail(){
+ const k=el('method').value,v=d.groups.fallback[k],root=el('detail');root.replaceChildren();
+ const measure=d.timing[k],before=measure.through_first_seconds,after=measure.after_first_seconds;
+ const factor=Number(el('speed').value),remaining=factor?after/factor:0;
+ const sum=before+after,elapsed=v.seconds-after+remaining;
+ el('parts').textContent='Measured · '+before.toFixed(1)+' s through the first token (blue) and '+after.toFixed(1)+' s after it (green).';
+ el('early').style.width=100*before/sum+'%';el('late').style.width=100*remaining/sum+'%';
+ el('estimate').textContent='At this setting the 48 model requests would take '+elapsed.toFixed(1)+' seconds, saving '+(after-remaining).toFixed(1)+' seconds. The rate would be '+(60*v.ok/elapsed).toFixed(1)+' correct answers per minute.';
+ add(root,'p',v.ok+' right, '+v.wrong+' wrong, '+v.unnecessary+' unnecessary refusals and '+v.invalid+' incomplete replies. The reader correctly recognised '+v.correct_unknown+' of '+v.missing+' missing answers.');
+ add(root,'p','Median time to the first token was '+Math.round(v.first_ms)+' ms. Median time to a complete response or cutoff was '+Math.round(v.median_ms)+' ms. The model generated '+v.tokens+' tokens in all.')
+}
+for(const [k,t] of Object.entries(groups)){const b=add(el('groups'),'button',t);b.value=k;b.onclick=()=>{group=k;paint()}}
+for(const a of d.arms)add(el('method'),'option',names[a].join(' · ')).value=a;
+el('method').onchange=detail;el('speed').onchange=detail;el('mix').onchange=paint;el('pair').onchange=example;el('budget').onchange=example;
+el('next').onclick=()=>{let s=el('pair');s.selectedIndex=(s.selectedIndex+1)%s.options.length;example()};
+paint();detail()
+</script></body></html>

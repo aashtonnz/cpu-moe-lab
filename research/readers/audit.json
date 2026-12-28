@@ -1,0 +1,49 @@
+{
+  "lfm-short": {
+    "verified_correct": 37,
+    "verified_pairs": 11,
+    "verified_seconds": 38.94034,
+    "through_first_seconds": 36.4121,
+    "after_first_seconds": 2.5248,
+    "extra_last_numbers": [],
+    "relaxed_math_pairs": 0
+  },
+  "qwen-short": {
+    "verified_correct": 45,
+    "verified_pairs": 18,
+    "verified_seconds": 180.7921,
+    "through_first_seconds": 150.44649,
+    "after_first_seconds": 30.34218,
+    "extra_last_numbers": [
+      36,
+      37,
+      38,
+      39,
+      42,
+      43
+    ],
+    "relaxed_math_pairs": 3
+  },
+  "qwen-room": {
+    "verified_correct": 55,
+    "verified_pairs": 23,
+    "verified_seconds": 266.31878,
+    "through_first_seconds": 175.11763,
+    "after_first_seconds": 91.19771,
+    "extra_last_numbers": [
+      46
+    ],
+    "relaxed_math_pairs": 7
+  },
+  "lfm-room": {
+    "verified_correct": 34,
+    "verified_pairs": 10,
+    "verified_seconds": 55.13868,
+    "through_first_seconds": 45.058,
+    "after_first_seconds": 10.07724,
+    "extra_last_numbers": [
+      34
+    ],
+    "relaxed_math_pairs": 0
+  }
+}

@@ -8,7 +8,9 @@ The [architecture review](research/README.md) compares laptop measurements, our 
 
 The [second architecture review](research/review/README.md) compares three directions on 96 short development questions. A small model got eight answers right. Using calendar and numerical helpers first raised that to 27 and cut replay time from 93 to 75 seconds. The helpers relied on recognisable input formats. [Compare the results](research/review/lab.html).
 
-In the [handoff experiment](research/handoff/README.md), the same model answered both questions correctly on 10 of 100 pairs. Trying the helpers first raised that to 34 and cut replay time by 28%. All the gains came from Python and simulated calendars. Five deliberately tricky changes in meaning drew wrong helper answers. Improving the reader now takes priority. [Inspect the examples](research/handoff/lab.html).
+In the [handoff experiment](research/handoff/README.md), the same model answered both questions correctly on 10 of 100 pairs. Trying the helpers first raised that to 34 and cut replay time by 28%. All the gains came from Python and simulated calendars. Five deliberately tricky changes in meaning drew wrong helper answers. [Inspect the examples](research/handoff/lab.html).
+
+The [reader comparison](research/readers/README.md) kept the helpers fixed. On 24 new pairs that reached the language model, LFM 1.2B completed 3, Qwen 4B completed 10 and Qwen with room for a calculation completed 15. The whole assistant took 39, 181 and 266 seconds respectively. Short Qwen spent 150 seconds getting to its first token across the 48 requests. [Explore how much faster writing could help](research/readers/lab.html).
 
 ## Can a CPU learn rules across subjects?
 

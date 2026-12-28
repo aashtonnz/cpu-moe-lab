@@ -121,6 +121,10 @@ The [architecture comparison](research/review/README.md) exposed task formats th
 
 In the [handoff study](research/handoff/README.md) four of seven accepted model proposals used the wrong operation but returned the right answer. Direct rules ignored a change from asking for the value to asking for its type. Use changed inputs that separate plausible operations. Verify the requested operation and its arguments, keep the helpers read-only and score missed intent separately (T-89).
 
+## R-33 Repeated input can exaggerate the value of caching
+
+The [reader study](research/readers/README.md) found 56% of short Qwen input tokens could repeat when pairs stay together. Only 31% came from the introduction shared across all requests. Actual savings depend on the workload, cache overhead and where the first edit occurs. The [earlier trials](bench/prefix.md) also found that changing prompt batches can alter outputs. Compare split and whole prompts and include changed or withdrawn facts before trusting a gain (T-90).
+
 ## Settled
 
 - R-5 The L4 completed the preliminary target load and draft probe with the revised loader. 2026-12-28.

@@ -7,7 +7,7 @@ Prioritise reproducible evidence before kernel development.
 
 ## Doing
 
-The [handoff experiment](research/handoff/README.md) supports keeping the two helpers read-only. The model answered only 29 of 136 fallback requests correctly. Prioritise a stronger reader before expanding the helpers. Keep the [joint target](research/benchmark/README.md) unchanged.
+The [reader comparison](research/readers/README.md) found a substantial accuracy gain at a high time cost. Keep the helpers read-only. Focus on the time spent reading each request while preserving the [joint target](research/benchmark/README.md).
 
 ## Waiting on you
 
@@ -15,7 +15,7 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 
 ## Next
 
-- T-89 Test a stronger reader on fresh changed-fact and missing-evidence pairs. Freeze the helpers. Compare short and reasoning-friendly budgets on the same requests. Check the intended operation, fallback accuracy, abstentions, complete pairs and total time including failures.
+- T-90 Measure exact prefix reuse on fresh document sessions with Qwen 4B. Include unrelated questions, a changed source and a withdrawal. Compare whole prompts, split prompts without reuse and split prompts with reuse. Charge the first read, track stale answers and check both quality and total time. Keep the answer setting fixed within each comparison.
 
 ## Later / ideas
 
@@ -38,6 +38,8 @@ Nothing pending. The remote benchmark replaces the request for a local run.
 - Evaluate a Vec-LUT kernel and auto-profiler if Stage 2 passes review.
 
 ## Done
+
+- T-89 Compared two readers at two answer budgets behind fixed helpers. Short Qwen gained seven complete model-only pairs but took 4.6 times as long overall as short LFM. The longer Qwen setting completed 15 of 24 model-only pairs and took 266 seconds overall. 2026-12-28.
 
 - T-88 Compared four strategies on 100 changed-answer pairs without task labels. Helpers first raised complete pairs from 10 to 34 and cut replay time 28%. Five of eight additional changes in meaning elicited wrong helper answers. No independent author panel was available. 2026-12-28.
 
